@@ -26,12 +26,12 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 1.07 | Services IP : DHCP et relais, DNS, NTP, Syslog | 1.7, 4.4, 5.6 | ✅ |
 | 1.08 | NAT statique, NAT dynamique et PAT | 4.3 | ✅ |
 | | **→ NetCorp NC.01 : le premier bureau de Lyon** | | ✅ |
-| 1.09 | Listes de contrôle d'accès (ACL) | 4.6 | ⏳ |
-| 1.10 | Accès sécurisé : SSH, AAA, RADIUS et TACACS+ | 4.1 | ⏳ |
-| 1.11 | Sécurité L2 : port-security, DHCP snooping, DAI | 4.7 | ⏳ |
-| 1.12 | IPv6 : SLAAC, DHCPv6 et OSPFv3 | 1.4, 3.3 | ⏳ |
-| 1.13 | Redondance de passerelle : HSRP et VRRP | 3.4 | ⏳ |
-| | **→ NetCorp NC.02 : la croissance** | | ⏳ |
+| 1.09 | Listes de contrôle d'accès IPv4 | 4.6 | ✅ |
+| 1.10 | Accès sécurisé : SSH, AAA local et RADIUS | 4.1, 4.2 | ✅ |
+| 1.11 | Sécurité L2 : DHCP snooping, DAI et port-security | 4.7 | ✅ |
+| 1.12 | IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3 | 1.4, 1.7, 3.1 | ✅ |
+| 1.13 | Redondance de passerelle : HSRP et VRRP | 3.4 | ✅ |
+| | **→ NetCorp NC.02 : la croissance** | | ✅ |
 | 1.14 | VPN IPsec site à site | 4.5 | ⏳ |
 | 1.15 | Un vrai serveur DNS (bind9) | 4.4 | ⏳ |
 | 1.16 | Supervision : SNMP, Syslog, transferts SCP | 4.2, 5.4, 5.6 | ⏳ |

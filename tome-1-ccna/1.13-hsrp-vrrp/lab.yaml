@@ -1,0 +1,48 @@
+id: "1.13"
+title: "Redondance de passerelle : HSRP et VRRP"
+short: "HSRP-VRRP"
+level: 3
+duration: "2 h 30"
+certifications: [CCNA 3.4]
+nodes:
+  R3:
+    kind: iol-l3
+    x: 500
+    y: 90
+    role: "Cœur + Internet simulé"
+    label_pos: top
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.3/32, desc: "Router-ID"}
+      - {if: lo1, ipv4: 198.51.100.1/24, desc: "Simule Internet"}
+  R1:
+    kind: iol-l3
+    x: 260
+    y: 280
+    role: "Passerelle A"
+    label_pos: left
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID"}
+      - {if: e0/0.10, ipv4: 192.168.10.1/24, desc: "VLAN 10 (VIP .254)"}
+      - {if: e0/0.20, ipv4: 192.168.20.1/24, desc: "VLAN 20 (VIP .254)"}
+  R2:
+    kind: iol-l3
+    x: 740
+    y: 280
+    role: "Passerelle B"
+    label_pos: right
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID"}
+      - {if: e0/0.10, ipv4: 192.168.10.2/24, desc: "VLAN 10 (VIP .254)"}
+      - {if: e0/0.20, ipv4: 192.168.20.2/24, desc: "VLAN 20 (VIP .254)"}
+  SW1: {kind: iol-l2, x: 500, y: 450, role: "Switch d'accès", label_pos: right}
+  PC1: {kind: vpcs, x: 330, y: 620, role: "VLAN 10 · gw .254"}
+  PC2: {kind: vpcs, x: 670, y: 620, role: "VLAN 20 · gw .254"}
+groups:
+  - {name: "Groupe FHRP", nodes: [R1, R2], color: green, pad: 60}
+links:
+  - {a: "R1:e0/1", b: "R3:e0/1", style: routed, subnet: 10.1.3.0/24, a_ip: ".1", b_ip: ".3"}
+  - {a: "R2:e0/1", b: "R3:e0/2", style: routed, subnet: 10.2.3.0/24, a_ip: ".2", b_ip: ".3"}
+  - {a: "R1:e0/0", b: "SW1:e0/0", style: trunk, label: "Trunk 10,20"}
+  - {a: "R2:e0/0", b: "SW1:e0/1", style: trunk, label: "Trunk 10,20"}
+  - {a: "SW1:e1/0", b: "PC1:eth0", label: "VLAN 10", subnet: 192.168.10.0/24, b_ip: ".10", show_subnet: false}
+  - {a: "SW1:e1/1", b: "PC2:eth0", label: "VLAN 20", subnet: 192.168.20.0/24, b_ip: ".10", show_subnet: false}

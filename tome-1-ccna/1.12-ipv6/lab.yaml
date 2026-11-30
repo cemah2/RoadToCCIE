@@ -1,0 +1,40 @@
+id: "1.12"
+title: "IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3"
+short: "IPv6"
+level: 3
+duration: "3 h"
+certifications: [CCNA 1.4, CCNA 3.1, CCNA 1.7]
+nodes:
+  PC1: {kind: vpcs, x: 30, y: 170, role: "SLAAC"}
+  R1:
+    kind: iol-l3
+    x: 350
+    y: 170
+    role: "Site 1"
+    label_pos: top
+    addresses: [{if: lo0, ipv6: "2001:db8:ffff::1/128", desc: "Loopback"}]
+  R3:
+    kind: iol-l3
+    x: 870
+    y: 170
+    role: "Site 3 (relais DHCPv6)"
+    label_pos: top
+    addresses: [{if: lo0, ipv6: "2001:db8:ffff::3/128", desc: "Loopback"}]
+  CLIENT3: {kind: iol-l3, x: 1190, y: 170, role: "Hôte (DHCPv6 relayé)", label_pos: bottom}
+  R2:
+    kind: iol-l3
+    x: 610
+    y: 400
+    role: "Site 2 (serveur DHCPv6)"
+    label_pos: right
+    addresses: [{if: lo0, ipv6: "2001:db8:ffff::2/128", desc: "Loopback"}]
+  CLIENT2: {kind: iol-l3, x: 610, y: 610, role: "Hôte (DHCPv6)", label_pos: right}
+groups:
+  - {name: "OSPFv3 · zone 0", nodes: [R1, R2, R3], color: blue, pad: 70}
+links:
+  - {a: "R1:e0/0", b: "PC1:eth0", ipv6: "2001:db8:100::/64", a_ip6: "::1", b_ip6: "slaac"}
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, b_dist: 16, ipv6: "2001:db8:12::/64", a_ip6: "eui-64", b_ip6: "::2"}
+  - {a: "R1:e0/2", b: "R3:e0/2", style: routed, ipv6: "2001:db8:13::/64", a_ip6: "::1", b_ip6: "::3"}
+  - {a: "R2:e0/2", b: "R3:e0/1", style: routed, a_dist: 16, ipv6: "2001:db8:23::/64", a_ip6: "::2", b_ip6: "::3"}
+  - {a: "R2:e0/0", b: "CLIENT2:e0/0", ipv6: "2001:db8:200::/64", a_ip6: "::2", b_ip6: "dhcpv6"}
+  - {a: "R3:e0/0", b: "CLIENT3:e0/0", ipv6: "2001:db8:300::/64", a_ip6: "::3", b_ip6: "dhcpv6"}

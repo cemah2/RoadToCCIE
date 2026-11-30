@@ -11,7 +11,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | Étape | Titre | Ce qui change | À faire après | Statut |
 |---|---|---|---|---|
 | NC.01 | Le premier bureau de Lyon | 1 routeur, 3 switchs, VLAN, EtherChannel, Rapid PVST+, DHCP, PAT, NTP, Syslog, SSH | Lab 1.08 | ✅ Disponible |
-| NC.02 | La croissance | Switchs de cœur L3 redondants, HSRP/VRRP, OSPF interne, IPv6 en double pile | Lab 1.13 | ⏳ |
+| NC.02 | La croissance | Switchs de cœur L3 redondants, HSRP, OSPF interne, IPv6 en double pile, sécurité d'accès, plan de migration | Lab 1.13 | ✅ Disponible |
 | NC.03 | Le siège | Second site, campus à trois niveaux, OSPF multizone, résumés | Lab 2.09 | ⏳ |
 | NC.04 | Deux opérateurs | Double raccordement BGP, politiques d'entrée et de sortie | Lab 2.16 | ⏳ |
 | NC.05 | Les agences | Agences en DMVPN et IPsec, pare-feu (FortiGate ou ASA) en périmètre, DMZ | Labs 2.21 et 3.03 | ⏳ |
@@ -33,4 +33,5 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | Lab | Titre | Niveau | Durée | Certifications |
 |---|---|---|---|---|
 | [NC.01](netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
+| [NC.02](netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 <!-- labgen:catalog:end -->

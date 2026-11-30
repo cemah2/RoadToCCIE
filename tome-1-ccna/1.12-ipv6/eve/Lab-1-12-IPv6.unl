@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-1-12-IPv6" id="994bf4da-909c-5f59-9e70-f63a0248509b" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 1.12 - IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3</description>
+  <topology>
+    <nodes>
+      <node id="1" name="PC1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="94" top="235">
+        <interface id="0" name="eth0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="R1" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="462" top="235">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="2"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="3"/>
+      </node>
+      <node id="3" name="R3" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="1060" top="235">
+        <interface id="0" name="e0/0" type="ethernet" network_id="6"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="4"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="3"/>
+      </node>
+      <node id="4" name="CLIENT3" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="1428" top="235">
+        <interface id="0" name="e0/0" type="ethernet" network_id="6"/>
+      </node>
+      <node id="5" name="R2" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="761" top="499">
+        <interface id="0" name="e0/0" type="ethernet" network_id="5"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="2"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="4"/>
+      </node>
+      <node id="6" name="CLIENT2" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="761" top="741">
+        <interface id="0" name="e0/0" type="ethernet" network_id="5"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-R1-e0_0" left="278" top="235" visibility="0"/>
+      <network id="2" type="bridge" name="Net-R1-e0_1" left="612" top="367" visibility="0"/>
+      <network id="3" type="bridge" name="Net-R1-e0_2" left="761" top="235" visibility="0"/>
+      <network id="4" type="bridge" name="Net-R2-e0_2" left="910" top="367" visibility="0"/>
+      <network id="5" type="bridge" name="Net-R2-e0_0" left="761" top="620" visibility="0"/>
+      <network id="6" type="bridge" name="Net-R3-e0_0" left="1244" top="235" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">c2V0IHBjbmFtZSBQQzEKaXAgYXV0bwo=</config>
+      <config id="2">aG9zdG5hbWUgUjEKIQpubyBpcCBkb21haW4gbG9va3VwCiEKaW50ZXJmYWNlIExvb3BiYWNrMAogaXB2NiBhZGRyZXNzIDIwMDE6REI4OkZGRkY6OjEvMTI4CiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBMQU4gMSAoUEMxKQogaXB2NiBhZGRyZXNzIEZFODA6OjEgbGluay1sb2NhbAogaXB2NiBhZGRyZXNzIDIwMDE6REI4OjEwMDo6MS82NAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzEKIGRlc2NyaXB0aW9uIFZlcnMgUjIgZTAvMSAoYWRyZXNzZSBhIGNvbmZpZ3VyZXIgZW4gRVVJLTY0KQogaXB2NiBlbmFibGUKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8yCiBkZXNjcmlwdGlvbiBWZXJzIFIzIGUwLzIKIGlwdjYgYWRkcmVzcyBGRTgwOjoxIGxpbmstbG9jYWwKIGlwdjYgYWRkcmVzcyAyMDAxOkRCODoxMzo6MS82NAogbm8gc2h1dGRvd24KIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="3">aG9zdG5hbWUgUjMKIQpubyBpcCBkb21haW4gbG9va3VwCiEKaW50ZXJmYWNlIExvb3BiYWNrMAogaXB2NiBhZGRyZXNzIDIwMDE6REI4OkZGRkY6OjMvMTI4CiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBMQU4gMyAoQ0xJRU5UMykKIGlwdjYgYWRkcmVzcyBGRTgwOjozIGxpbmstbG9jYWwKIGlwdjYgYWRkcmVzcyAyMDAxOkRCODozMDA6OjMvNjQKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBWZXJzIFIyIGUwLzIKIGlwdjYgYWRkcmVzcyBGRTgwOjozIGxpbmstbG9jYWwKIGlwdjYgYWRkcmVzcyAyMDAxOkRCODoyMzo6My82NAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzIKIGRlc2NyaXB0aW9uIFZlcnMgUjEgZTAvMgogaXB2NiBhZGRyZXNzIEZFODA6OjMgbGluay1sb2NhbAogaXB2NiBhZGRyZXNzIDIwMDE6REI4OjEzOjozLzY0CiBubyBzaHV0ZG93bgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="4">aG9zdG5hbWUgQ0xJRU5UMwohCm5vIGlwIGRvbWFpbiBsb29rdXAKIQohIENlIHJvdXRldXIgam91ZSBsZSByb2xlIGQndW4gcG9zdGUgOiBwYXMgZGUgcm91dGFnZSBJUHY2IChwYXMgZCdpcHY2IHVuaWNhc3Qtcm91dGluZykKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBDYXJ0ZSByZXNlYXUgZHUgcG9zdGUKIGlwdjYgZW5hYmxlCiBubyBzaHV0ZG93bgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="5">aG9zdG5hbWUgUjIKIQpubyBpcCBkb21haW4gbG9va3VwCiEKaW50ZXJmYWNlIExvb3BiYWNrMAogaXB2NiBhZGRyZXNzIDIwMDE6REI4OkZGRkY6OjIvMTI4CiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBMQU4gMiAoQ0xJRU5UMikKIGlwdjYgYWRkcmVzcyBGRTgwOjoyIGxpbmstbG9jYWwKIGlwdjYgYWRkcmVzcyAyMDAxOkRCODoyMDA6OjIvNjQKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBWZXJzIFIxIGUwLzEKIGlwdjYgYWRkcmVzcyBGRTgwOjoyIGxpbmstbG9jYWwKIGlwdjYgYWRkcmVzcyAyMDAxOkRCODoxMjo6Mi82NAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzIKIGRlc2NyaXB0aW9uIFZlcnMgUjMgZTAvMQogaXB2NiBhZGRyZXNzIEZFODA6OjIgbGluay1sb2NhbAogaXB2NiBhZGRyZXNzIDIwMDE6REI4OjIzOjoyLzY0CiBubyBzaHV0ZG93bgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="6">aG9zdG5hbWUgQ0xJRU5UMgohCm5vIGlwIGRvbWFpbiBsb29rdXAKIQohIENlIHJvdXRldXIgam91ZSBsZSByb2xlIGQndW4gcG9zdGUgOiBwYXMgZGUgcm91dGFnZSBJUHY2IChwYXMgZCdpcHY2IHVuaWNhc3Qtcm91dGluZykKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBDYXJ0ZSByZXNlYXUgZHUgcG9zdGUKIGlwdjYgZW5hYmxlCiBubyBzaHV0ZG93bgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+    </configs>
+  </objects>
+</lab>

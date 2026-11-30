@@ -1,0 +1,44 @@
+id: "1.09"
+title: "Listes de contrôle d'accès IPv4"
+short: "ACL"
+level: 2
+duration: "2 h 30"
+certifications: [CCNA 4.6]
+nodes:
+  PC1: {kind: vpcs, x: 70, y: 130, role: "Administrateur"}
+  PC2: {kind: vpcs, x: 70, y: 340, role: "Utilisateur"}
+  SW1: {kind: iol-l2, x: 240, y: 235, role: "LAN utilisateurs", label_pos: top}
+  R1:
+    kind: iol-l3
+    x: 450
+    y: 235
+    role: "Site utilisateurs"
+    label_pos: top
+    addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID, source d'administration"}]
+  R2:
+    kind: iol-l3
+    x: 700
+    y: 235
+    role: "Cœur"
+    label_pos: top
+    addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID, administration de R2"}]
+  SRV1: {kind: iol-server, x: 700, y: 450, role: "Serveur HTTP et Telnet", label_pos: right}
+  R3:
+    kind: iol-l3
+    x: 950
+    y: 235
+    role: "Routeur partenaire"
+    label_pos: right
+    addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router-ID"}]
+  PC3: {kind: vpcs, x: 950, y: 450, role: "Poste partenaire", label_pos: right}
+groups:
+  - {name: "LAN utilisateurs", nodes: [PC1, PC2, SW1], color: teal}
+  - {name: "Réseau partenaire", nodes: [R3, PC3], color: orange, pad: 60}
+links:
+  - {a: "SW1:e1/0", b: "PC1:eth0", subnet: 192.168.1.0/24, b_ip: ".10", show_subnet: false}
+  - {a: "SW1:e1/1", b: "PC2:eth0", subnet: 192.168.1.0/24, b_ip: ".20", show_subnet: false}
+  - {a: "SW1:e0/0", b: "R1:e0/0", subnet: 192.168.1.0/24, b_ip: ".254"}
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/0", b: "SRV1:e0/0", subnet: 192.168.2.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "R2:e0/2", b: "R3:e0/2", style: routed, subnet: 10.2.3.0/24, a_ip: ".2", b_ip: ".3"}
+  - {a: "R3:e0/0", b: "PC3:eth0", subnet: 192.168.3.0/24, a_ip: ".254", b_ip: ".10"}

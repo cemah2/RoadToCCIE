@@ -1,0 +1,85 @@
+id: "NC.02"
+title: "NetCorp 02 : la croissance"
+short: "NetCorp-02"
+level: 4
+duration: "6 h"
+certifications: [CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7]
+nodes:
+  LYO-RTR1:
+    kind: iol-l3
+    x: 500
+    y: 100
+    role: "Routeur de bordure"
+    label_pos: left
+    addresses:
+      - {if: lo0, ipv4: 10.1.255.1/32, ipv6: "2001:db8:1:ffff::1/128", desc: "Loopback, serveur DHCP et NTP interne"}
+  ISP1:
+    kind: iol-isp
+    x: 930
+    y: 100
+    role: "Opérateur : Internet, DNS, NTP"
+    addresses:
+      - {if: lo1, ipv4: 198.51.100.1/24, ipv6: "2001:db8:cafe::1/64", desc: "Internet (www.example.lab)"}
+      - {if: lo2, ipv4: 198.51.100.53/32, desc: "DNS de l'opérateur"}
+      - {if: lo3, ipv4: 198.51.100.123/32, desc: "NTP de l'opérateur"}
+  LYO-CORE1:
+    kind: iol-l3sw
+    x: 230
+    y: 320
+    role: "Cœur 1 (ex-LYO-SW1)"
+    label_pos: left
+    addresses:
+      - {if: lo0, ipv4: 10.1.255.2/32, ipv6: "2001:db8:1:ffff::2/128", desc: "Loopback, router-ID"}
+      - {if: vl10, ipv4: 10.1.10.252/24, ipv6: "2001:db8:1:10::252/64", desc: "VLAN 10 ADMIN (VIP .254)"}
+      - {if: vl20, ipv4: 10.1.20.252/24, ipv6: "2001:db8:1:20::252/64", desc: "VLAN 20 USERS (VIP .254)"}
+      - {if: vl30, ipv4: 10.1.30.252/24, ipv6: "2001:db8:1:30::252/64", desc: "VLAN 30 SERVEURS (VIP .254)"}
+      - {if: vl40, ipv4: 10.1.40.252/24, ipv6: "2001:db8:1:40::252/64", desc: "VLAN 40 VOIX (VIP .254)"}
+      - {if: vl99, ipv4: 10.1.99.252/24, desc: "VLAN 99 MGMT (VIP .254)"}
+  LYO-CORE2:
+    kind: iol-l3sw
+    x: 770
+    y: 320
+    role: "Cœur 2 (nouveau)"
+    label_pos: right
+    addresses:
+      - {if: lo0, ipv4: 10.1.255.3/32, ipv6: "2001:db8:1:ffff::3/128", desc: "Loopback, router-ID"}
+      - {if: vl10, ipv4: 10.1.10.253/24, ipv6: "2001:db8:1:10::253/64", desc: "VLAN 10 ADMIN (VIP .254)"}
+      - {if: vl20, ipv4: 10.1.20.253/24, ipv6: "2001:db8:1:20::253/64", desc: "VLAN 20 USERS (VIP .254)"}
+      - {if: vl30, ipv4: 10.1.30.253/24, ipv6: "2001:db8:1:30::253/64", desc: "VLAN 30 SERVEURS (VIP .254)"}
+      - {if: vl40, ipv4: 10.1.40.253/24, ipv6: "2001:db8:1:40::253/64", desc: "VLAN 40 VOIX (VIP .254)"}
+      - {if: vl99, ipv4: 10.1.99.253/24, desc: "VLAN 99 MGMT (VIP .254)"}
+  LYO-SRV1: {kind: linux-desktop, x: 70, y: 120, role: "Serveur · 10.1.30.10", label_pos: right}
+  LYO-SW2:
+    kind: iol-l2
+    x: 230
+    y: 530
+    role: "Accès étage 1"
+    label_pos: left
+    addresses: [{if: vl99, ipv4: 10.1.99.12/24, desc: "Management"}]
+  LYO-SW3:
+    kind: iol-l2
+    x: 770
+    y: 530
+    role: "Accès étage 2"
+    label_pos: right
+    addresses: [{if: vl99, ipv4: 10.1.99.13/24, desc: "Management"}]
+  PC-ADM1: {kind: vpcs, x: 110, y: 700, role: "VLAN 10"}
+  PC-USR1: {kind: vpcs, x: 350, y: 700, role: "VLAN 20"}
+  PC-USR2: {kind: vpcs, x: 770, y: 700, role: "VLAN 20"}
+links:
+  - {a: "LYO-RTR1:e0/1", b: "ISP1:e0/1", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1", ipv6: "2001:db8:cafe:1::/64", a_ip6: "::2", b_ip6: "::1", show_ipv6: false}
+  - {a: "LYO-RTR1:e0/0", b: "LYO-CORE1:e0/0", style: routed, b_dist: 50, subnet: 10.1.0.0/30, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:1:f1::/64", a_ip6: "::1", b_ip6: "::2", show_ipv6: false}
+  - {a: "LYO-RTR1:e0/2", b: "LYO-CORE2:e0/0", style: routed, b_dist: 22, subnet: 10.1.0.4/30, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:1:f2::/64", a_ip6: "::1", b_ip6: "::3", show_ipv6: false}
+  - {a: "LYO-CORE1:e0/3", b: "LYO-CORE2:e0/3", style: trunk, bundle: "Po3"}
+  - {a: "LYO-CORE1:e1/3", b: "LYO-CORE2:e1/3", style: trunk, bundle: "Po3", label: "LACP"}
+  - {a: "LYO-CORE1:e0/1", b: "LYO-SW2:e0/1", style: trunk, bundle: "Po1"}
+  - {a: "LYO-CORE1:e0/2", b: "LYO-SW2:e0/2", style: trunk, bundle: "Po1"}
+  - {a: "LYO-CORE1:e1/1", b: "LYO-SW3:e0/1", style: trunk, bundle: "Po2", b_dist: 40}
+  - {a: "LYO-CORE1:e1/2", b: "LYO-SW3:e0/2", style: trunk, bundle: "Po2", b_dist: 40}
+  - {a: "LYO-CORE2:e0/1", b: "LYO-SW2:e1/2", style: trunk, a_dist: 40, b_dist: 40}
+  - {a: "LYO-CORE2:e0/2", b: "LYO-SW3:e1/2", style: trunk}
+  - {a: "LYO-SW2:e0/3", b: "LYO-SW3:e0/3", style: disabled, label: "À supprimer"}
+  - {a: "LYO-CORE1:e1/0", b: "LYO-SRV1:e0", label: "VLAN 30", subnet: 10.1.30.0/24, b_ip: ".10", ipv6: "2001:db8:1:30::/64", b_ip6: "::10", show_subnet: false, show_ipv6: false}
+  - {a: "LYO-SW2:e1/0", b: "PC-ADM1:eth0", label: "VLAN 10"}
+  - {a: "LYO-SW2:e1/1", b: "PC-USR1:eth0", label: "VLAN 20"}
+  - {a: "LYO-SW3:e1/0", b: "PC-USR2:eth0", label: "VLAN 20"}

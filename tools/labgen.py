@@ -106,12 +106,17 @@ def iface_long(kind_name: str, short: str) -> str:
     return short
 
 
+AUTO6 = {"eui-64": "EUI-64", "slaac": "SLAAC", "dhcpv6": "DHCPv6"}
+
+
 def combine(prefix: str | None, host: str | None) -> str | None:
     """'10.1.2.0/24' + '.1' -> '10.1.2.1/24' ; '2001:db8:12::/64' + '::1' -> '2001:db8:12::1/64'."""
     if host is None or host == "":
         return None
     if not isinstance(host, str):
         die(f"adresse hôte {host!r} : mets-la entre guillemets dans lab.yaml (ex. b_ip: \".10\")")
+    if host.lower() in AUTO6:  # adresse IPv6 obtenue automatiquement (EUI-64, SLAAC, DHCPv6)
+        return f"{prefix} {AUTO6[host.lower()]}" if prefix else AUTO6[host.lower()]
     if not host.startswith(".") and not host.startswith("::"):
         return host  # adresse complète fournie
     if not prefix:
@@ -130,6 +135,22 @@ def short_host(addr: str | None) -> str | None:
         if ip.network.prefixlen >= 24:
             return "." + str(ip.ip).split(".")[-1]
         return str(ip.ip)
+    return str(ip.ip)
+
+
+def host_label(a4: str | None, a6: str | None) -> str | None:
+    """Étiquette d'hôte du schéma : partie hôte IPv4, sinon IPv6 ('::1', 'EUI-64'…)."""
+    if a4:
+        return short_host(a4)
+    if not a6:
+        return None
+    for v in AUTO6.values():
+        if a6.endswith(v):
+            return v
+    ip = ipaddress.ip_interface(a6)
+    host = int(ip.ip) - int(ip.network.network_address)
+    if ip.network.prefixlen >= 64 and host < 0x10000:
+        return f"::{host:x}"
     return str(ip.ip)
 
 
@@ -389,7 +410,7 @@ def render_svg(lab: Lab) -> str:
             for net_end, other in (("a_node", (bx, by)), ("b_node", (ax, ay))):
                 if l[net_end].startswith("net:"):
                     netw = lab.networks[l[net_end][4:]]
-                    half = float(netw.get("width", 160)) / 2 - 12
+                    half = 0 if netw.get("shape") == "cloud" else float(netw.get("width", 160)) / 2 - 12
                     nx = min(max(other[0], float(netw["x"]) - half), float(netw["x"]) + half)
                     if net_end == "a_node":
                         ax, ay = nx, float(netw["y"])
@@ -408,8 +429,8 @@ def render_svg(lab: Lab) -> str:
             out.append(f'<line x1="{ax2:.1f}" y1="{ay2:.1f}" x2="{bx2:.1f}" y2="{by2:.1f}" stroke="{color}" '
                        f'stroke-width="{width}"{d} stroke-linecap="round"/>')
             # étiquettes d'interface
-            for end, node, ifc, host, sx, sy, sgn in (("a", l["a_node"], l["a_if"], short_host(l["a_addr"]), ax2, ay2, 1),
-                                                      ("b", l["b_node"], l["b_if"], short_host(l["b_addr"]), bx2, by2, -1)):
+            for end, node, ifc, host, sx, sy, sgn in (("a", l["a_node"], l["a_if"], host_label(l["a_addr"], l["a_addr6"]), ax2, ay2, 1),
+                                                      ("b", l["b_node"], l["b_if"], host_label(l["b_addr"], l["b_addr6"]), bx2, by2, -1)):
                 if not ifc:
                     continue
                 dist = radius[node] + 22 + float(l.get(f"{end}_dist", 0))
@@ -458,6 +479,12 @@ def render_svg(lab: Lab) -> str:
     # réseaux multipoints (bus)
     for name, n in lab.networks.items():
         x, yy = float(n["x"]), float(n["y"])
+        if n.get("shape") == "cloud":  # nuage : Cloud0 / Internet réel (eve_type pnet0…)
+            out.append(sym_cloud(x, yy)[0])
+            labels_layer.append(text(x - 4, yy + 2, n.get("label", name), 10.5, 700, "#455a64"))
+            if n.get("subnet"):
+                labels_layer.append(text(x, yy + 36, n["subnet"], 11, 600, "#455a64", halo=True))
+            continue
         w = float(n.get("width", 160))
         color = n.get("color", "#8e24aa")
         out.append(f'<rect x="{x-w/2}" y="{yy-7}" width="{w}" height="14" rx="7" fill="{color}" opacity="0.85"/>')

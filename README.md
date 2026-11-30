@@ -17,12 +17,12 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | Tome | Contenu | Certification | Labs |
 |---|---|---|---|
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
-| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 8 / 24 |
+| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 13 / 24 |
 | [Tome 2 · CCNP Enterprise](docs/roadmap.md#tome-2--ccnp-enterprise-encor-et-enarsi) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR + ENARSI | 0 / 42 |
 | [Tome 3 · CCIE et au-delà](docs/roadmap.md#tome-3--ccie-enterprise-infrastructure-et-technologies-voisines) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 0 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
 | [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
-| [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 1 / 10 |
+| [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 2 / 10 |
 
 Le plan détaillé est dans la [feuille de route](docs/roadmap.md).
 
@@ -71,7 +71,13 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [1.06](tome-1-ccna/1.06-ospfv2/) | [OSPFv2 en zone unique](tome-1-ccna/1.06-ospfv2/) | ★★☆☆☆ | 2 h | CCNA 3.1, CCNA 3.3.a, CCNA 3.3.b, CCNA 3.3.c, CCNA 3.3.d |
 | [1.07](tome-1-ccna/1.07-services-ip/) | [Services IP : DHCP et relais, DNS, NTP, Syslog](tome-1-ccna/1.07-services-ip/) | ★★☆☆☆ | 2 h | CCNA 1.7, CCNA 4.4, CCNA 5.6 |
 | [1.08](tome-1-ccna/1.08-nat-pat/) | [NAT statique, NAT dynamique et PAT](tome-1-ccna/1.08-nat-pat/) | ★★☆☆☆ | 1 h 30 | CCNA 4.3 |
+| [1.09](tome-1-ccna/1.09-acl/) | [Listes de contrôle d'accès IPv4](tome-1-ccna/1.09-acl/) | ★★☆☆☆ | 2 h 30 | CCNA 4.6 |
+| [1.10](tome-1-ccna/1.10-aaa-radius/) | [Accès sécurisé : SSH, AAA local et RADIUS](tome-1-ccna/1.10-aaa-radius/) | ★★★☆☆ | 3 h | CCNA 4.1, CCNA 4.2 |
+| [1.11](tome-1-ccna/1.11-securite-l2/) | [Sécurité L2 : DHCP snooping, DAI et port-security](tome-1-ccna/1.11-securite-l2/) | ★★☆☆☆ | 2 h 30 | CCNA 4.7 |
+| [1.12](tome-1-ccna/1.12-ipv6/) | [IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3](tome-1-ccna/1.12-ipv6/) | ★★★☆☆ | 3 h | CCNA 1.4, CCNA 3.1, CCNA 1.7 |
+| [1.13](tome-1-ccna/1.13-hsrp-vrrp/) | [Redondance de passerelle : HSRP et VRRP](tome-1-ccna/1.13-hsrp-vrrp/) | ★★★☆☆ | 2 h 30 | CCNA 3.4 |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
+| [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 <!-- labgen:catalog:end -->
 
 ## Avertissement

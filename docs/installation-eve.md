@@ -86,6 +86,15 @@ Pour une image installée depuis un ISO (Ubuntu, VyOS, ISE, Windows), le script 
 
 Le workbook n'utilise que des **licences d'essai ou d'évaluation** : FortiGate en mode évaluation (limité mais suffisant pour les labs), ISE en évaluation de 90 jours, c8000v sans licence (débit limité), Windows en évaluation. Pense à exporter tes configurations avant expiration d'une période d'essai.
 
+### Clavier AZERTY dans les consoles graphiques (VNC)
+
+La console HTML5 d'EVE-NG envoie les **caractères** tapés, et QEMU les retraduit en touches avec une table **américaine** avant de les transmettre à la VM. Il faut donc que la table de QEMU et la disposition de la VM correspondent :
+
+- **solution simple** : laisse la VM (Lubuntu, Ubuntu…) en clavier **English (US)** et tape normalement sur ton clavier AZERTY. Lettres, chiffres et symboles arrivent correctement, seuls les caractères accentués sont perdus ;
+- **tout en français** : nœud arrêté, **Edit**, ajoute ` -k fr` à la fin du champ **QEMU custom options**, puis règle la VM en clavier **French**.
+
+Une VM en French sans `-k fr` donne des lettres inversées (`a` devient `q`). Les consoles texte (Telnet, IOL, VPCS) ne sont pas concernées.
+
 ## 4. Budgets de ressources
 
 Chaque lab indique sa consommation estimée sous son schéma.

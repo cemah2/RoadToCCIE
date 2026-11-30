@@ -1,0 +1,14 @@
+# A placer EN TETE de /etc/freeradius/3.0/mods-config/files/authorize
+# (le fichier /etc/freeradius/3.0/users est un lien vers lui)
+#
+# Ligne 1 : nom de l'utilisateur et attributs de controle (le mot de passe)
+# Lignes suivantes, indentees : attributs renvoyes dans l'Access-Accept
+
+netadmin  Cleartext-Password := "Admin!Radius"
+          Service-Type = NAS-Prompt-User,
+          Cisco-AVPair = "shell:priv-lvl=15"
+
+helpdesk  Cleartext-Password := "Help!Radius"
+          Service-Type = NAS-Prompt-User,
+          Cisco-AVPair = "shell:priv-lvl=1"
+

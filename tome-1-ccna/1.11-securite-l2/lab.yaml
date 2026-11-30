@@ -1,0 +1,32 @@
+id: "1.11"
+title: "Sécurité L2 : DHCP snooping, DAI et port-security"
+short: "Securite-L2"
+level: 2
+duration: "2 h 30"
+certifications: [CCNA 4.7]
+nodes:
+  R1:
+    kind: iol-l3
+    x: 500
+    y: 100
+    role: "Passerelle + serveur DHCP"
+    label_pos: right
+    addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Cible des tests (simule Internet)"}]
+  SW1: {kind: iol-l2, x: 500, y: 260, label_pos: left}
+  PC1: {kind: vpcs, x: 130, y: 430, role: "DHCP"}
+  PC2: {kind: vpcs, x: 320, y: 430, role: "DHCP"}
+  PIRATE: {kind: iol-l3, x: 540, y: 440, role: "Routeur du stagiaire", label_pos: bottom}
+  SW-BUREAU: {kind: iol-l2, x: 840, y: 430, role: "Petit switch non géré", label_pos: right}
+  PC3: {kind: vpcs, x: 740, y: 590, role: "DHCP"}
+  PC4: {kind: vpcs, x: 940, y: 590, role: "DHCP"}
+groups:
+  - {name: "Non autorisé", nodes: [PIRATE], color: red, pad: 75}
+  - {name: "Bureau 13", nodes: [SW-BUREAU, PC3, PC4], color: orange, pad: 55}
+links:
+  - {a: "R1:e0/0", b: "SW1:e0/0", label: "VLAN 10 · 192.168.10.0/24", a_ip: ".254", subnet: 192.168.10.0/24, show_subnet: false}
+  - {a: "SW1:e1/0", b: "PC1:eth0"}
+  - {a: "SW1:e1/1", b: "PC2:eth0"}
+  - {a: "SW1:e1/2", b: "PIRATE:e0/0", style: disabled, subnet: 192.168.10.0/24, b_ip: ".66", show_subnet: false}
+  - {a: "SW1:e1/3", b: "SW-BUREAU:e0/0"}
+  - {a: "SW-BUREAU:e0/1", b: "PC3:eth0"}
+  - {a: "SW-BUREAU:e0/2", b: "PC4:eth0"}

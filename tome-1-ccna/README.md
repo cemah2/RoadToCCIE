@@ -5,10 +5,10 @@ Ce tome couvre la partie pratique du **CCNA 200-301 v2.0** : commutation, routag
 ## Comment travailler ce tome
 
 1. Fais les labs dans l'ordre : chacun suppose acquis les précédents.
-2. Après le lab 1.08, attaque l'étape [NetCorp NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/) : c'est le premier examen de synthèse, sans indices pas à pas.
+2. Après le lab 1.08, attaque l'étape [NetCorp NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/) : c'est le premier examen de synthèse, sans indices pas à pas. Après le lab 1.13, enchaîne avec [NetCorp NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/).
 3. Pour chaque lab, essaie de répondre aux **questions d'entretien** à voix haute, sans notes. C'est exactement ce qu'on te demandera pour un premier poste.
 
-Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Le lab 1.14 (IPsec) utilise des c8000v.
+Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Le lab 1.10 a besoin d'un accès Internet pour son serveur Linux (réseau Cloud0 d'EVE), et le lab 1.14 (IPsec) utilise des c8000v.
 
 ## Labs disponibles
 
@@ -23,8 +23,13 @@ Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Le lab 
 | [1.06](1.06-ospfv2/) | [OSPFv2 en zone unique](1.06-ospfv2/) | ★★☆☆☆ | 2 h | CCNA 3.1, CCNA 3.3.a, CCNA 3.3.b, CCNA 3.3.c, CCNA 3.3.d |
 | [1.07](1.07-services-ip/) | [Services IP : DHCP et relais, DNS, NTP, Syslog](1.07-services-ip/) | ★★☆☆☆ | 2 h | CCNA 1.7, CCNA 4.4, CCNA 5.6 |
 | [1.08](1.08-nat-pat/) | [NAT statique, NAT dynamique et PAT](1.08-nat-pat/) | ★★☆☆☆ | 1 h 30 | CCNA 4.3 |
+| [1.09](1.09-acl/) | [Listes de contrôle d'accès IPv4](1.09-acl/) | ★★☆☆☆ | 2 h 30 | CCNA 4.6 |
+| [1.10](1.10-aaa-radius/) | [Accès sécurisé : SSH, AAA local et RADIUS](1.10-aaa-radius/) | ★★★☆☆ | 3 h | CCNA 4.1, CCNA 4.2 |
+| [1.11](1.11-securite-l2/) | [Sécurité L2 : DHCP snooping, DAI et port-security](1.11-securite-l2/) | ★★☆☆☆ | 2 h 30 | CCNA 4.7 |
+| [1.12](1.12-ipv6/) | [IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3](1.12-ipv6/) | ★★★☆☆ | 3 h | CCNA 1.4, CCNA 3.1, CCNA 1.7 |
+| [1.13](1.13-hsrp-vrrp/) | [Redondance de passerelle : HSRP et VRRP](1.13-hsrp-vrrp/) | ★★★☆☆ | 2 h 30 | CCNA 3.4 |
 <!-- labgen:catalog:end -->
 
 ## À venir
 
-Labs 1.09 à 1.24 : ACL, AAA avec RADIUS et TACACS+, sécurité L2, IPv6 et OSPFv3, HSRP/VRRP, IPsec, DNS, supervision, téléphonie, sans-fil, virtualisation, automatisation, IA, dépannage et examen blanc. Voir la [feuille de route](../docs/roadmap.md#tome-1--ccna).
+Labs 1.14 à 1.24 : IPsec, DNS, supervision, téléphonie, sans-fil, virtualisation, automatisation, IA, dépannage et examen blanc. Voir la [feuille de route](../docs/roadmap.md#tome-1--ccna).
