@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-2-01-Trunks-VTP" id="de3a8f96-0ad1-54ed-b813-283be1a8dae4" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 2.01 - Trunks et VTP : DTP, VTPv3 et VLAN étendus</description>
+  <topology>
+    <nodes>
+      <node id="1" name="SW1" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="577" top="166">
+        <interface id="16" name="e0/1" type="ethernet" network_id="1"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="2"/>
+      </node>
+      <node id="2" name="SW2" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="290" top="385">
+        <interface id="1" name="e1/0" type="ethernet" network_id="4"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="1"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="5"/>
+      </node>
+      <node id="3" name="SW3" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="864" top="385">
+        <interface id="32" name="e0/2" type="ethernet" network_id="2"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="3"/>
+      </node>
+      <node id="4" name="SW4" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="864" top="603">
+        <interface id="1" name="e1/0" type="ethernet" network_id="6"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="7"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="3"/>
+      </node>
+      <node id="5" name="PC1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="163" top="592">
+        <interface id="0" name="eth0" type="ethernet" network_id="4"/>
+      </node>
+      <node id="6" name="PC3" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="416" top="592">
+        <interface id="0" name="eth0" type="ethernet" network_id="5"/>
+      </node>
+      <node id="7" name="PC2" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="738" top="798">
+        <interface id="0" name="eth0" type="ethernet" network_id="6"/>
+      </node>
+      <node id="8" name="PC4" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="991" top="798">
+        <interface id="0" name="eth0" type="ethernet" network_id="7"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-SW1-e0_1" left="433" top="275" visibility="0"/>
+      <network id="2" type="bridge" name="Net-SW1-e0_2" left="721" top="275" visibility="0"/>
+      <network id="3" type="bridge" name="Net-SW3-e0_3" left="864" top="494" visibility="0"/>
+      <network id="4" type="bridge" name="Net-SW2-e1_0" left="226" top="488" visibility="0"/>
+      <network id="5" type="bridge" name="Net-SW2-e1_1" left="353" top="488" visibility="0"/>
+      <network id="6" type="bridge" name="Net-SW4-e1_0" left="801" top="701" visibility="0"/>
+      <network id="7" type="bridge" name="Net-SW4-e1_1" left="928" top="701" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgU1cxCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmludGVyZmFjZSBFdGhlcm5ldDAvMQogZGVzY3JpcHRpb24gVmVycyBTVzIgZTAvMQogc3dpdGNocG9ydCBtb2RlIGR5bmFtaWMgYXV0bwohCmludGVyZmFjZSBFdGhlcm5ldDAvMgogZGVzY3JpcHRpb24gVmVycyBTVzMgZTAvMgogc3dpdGNocG9ydCBtb2RlIGR5bmFtaWMgZGVzaXJhYmxlCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="2">aG9zdG5hbWUgU1cyCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmludGVyZmFjZSBFdGhlcm5ldDAvMQogZGVzY3JpcHRpb24gVmVycyBTVzEgZTAvMQogc3dpdGNocG9ydCBtb2RlIGR5bmFtaWMgYXV0bwohCmludGVyZmFjZSBFdGhlcm5ldDEvMAogZGVzY3JpcHRpb24gUEMxCiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiEKaW50ZXJmYWNlIEV0aGVybmV0MS8xCiBkZXNjcmlwdGlvbiBQQzMKIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3MKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="3">aG9zdG5hbWUgU1czCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmludGVyZmFjZSBFdGhlcm5ldDAvMgogZGVzY3JpcHRpb24gVmVycyBTVzEgZTAvMgogc3dpdGNocG9ydCBtb2RlIGR5bmFtaWMgYXV0bwohCmludGVyZmFjZSBFdGhlcm5ldDAvMwogZGVzY3JpcHRpb24gVmVycyBTVzQgZTAvMwogc3dpdGNocG9ydCB0cnVuayBlbmNhcHN1bGF0aW9uIGRvdDFxCiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmsKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="4">aG9zdG5hbWUgU1c0CiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmludGVyZmFjZSBFdGhlcm5ldDAvMwogZGVzY3JpcHRpb24gVmVycyBTVzMgZTAvMwogc3dpdGNocG9ydCBtb2RlIGFjY2VzcwohCmludGVyZmFjZSBFdGhlcm5ldDEvMAogZGVzY3JpcHRpb24gUEMyCiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiEKaW50ZXJmYWNlIEV0aGVybmV0MS8xCiBkZXNjcmlwdGlvbiBQQzQKIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3MKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="5">c2V0IHBjbmFtZSBQQzEKaXAgMTkyLjE2OC4xMC4xLzI0Cg==</config>
+      <config id="6">c2V0IHBjbmFtZSBQQzMKaXAgMTcyLjIwLjAuMy8yNAo=</config>
+      <config id="7">c2V0IHBjbmFtZSBQQzIKaXAgMTkyLjE2OC4xMC4yLzI0Cg==</config>
+      <config id="8">c2V0IHBjbmFtZSBQQzQKaXAgMTcyLjIwLjAuNC8yNAo=</config>
+    </configs>
+  </objects>
+</lab>

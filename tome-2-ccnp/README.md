@@ -1,0 +1,26 @@
+# Tome 2 · CCNP Enterprise (ENCOR et ENARSI)
+
+Ce tome couvre la partie pratique du **CCNP Enterprise** : l'examen commun **ENCOR 350-401** (architecture, virtualisation, infrastructure, assurance, sécurité, automatisation) et l'examen de spécialité **ENARSI 300-410** (routage avancé et services). Le niveau monte nettement : les labs sont plus longs, les topologies plus grandes, et une partie des indices disparaît.
+
+## Comment travailler ce tome
+
+1. Les labs sont regroupés par blocs (commutation, IGP, BGP, services, VPN, sécurité, automatisation). Dans un bloc, fais-les dans l'ordre.
+2. Après le lab 2.09, attaque [NetCorp NC.03](../fil-rouge-netcorp/), puis les étapes NC.04, NC.06 et NC.07 au fil des blocs.
+3. Chaque lab se termine par des questions d'entretien de niveau ingénieur confirmé : réponds-y à voix haute, puis compare avec la solution.
+
+Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.33) demande 16 Go à lui seul.
+
+## Labs disponibles
+
+<!-- labgen:catalog:start -->
+| Lab | Titre | Niveau | Durée | Certifications |
+|---|---|---|---|---|
+| [2.01](2.01-trunks-vtp/) | [Trunks et VTP : DTP, VTPv3 et VLAN étendus](2.01-trunks-vtp/) | ★★★☆☆ | 2 h 30 | ENCOR 3.1.a, CCIE EI 1.1.c |
+| [2.02](2.02-mst/) | [MST : région, instances et interopérabilité avec Rapid PVST+](2.02-mst/) | ★★★☆☆ | 3 h | ENCOR 3.1.c, CCIE EI 1.1.e |
+| [2.03](2.03-protections-stp/) | [Spanning tree : optimisation, protections et dépannage](2.03-protections-stp/) | ★★★☆☆ | 2 h 30 | ENCOR 3.1.c, CCIE EI 1.1.e |
+| [2.04](2.04-campus-fhrp/) | [Campus : HSRP avec suivi IP SLA, VRRPv3 et GLBP](2.04-campus-fhrp/) | ★★★☆☆ | 3 h | ENCOR 3.3.c, ENCOR 1.1.b, ENCOR 4.4, CCIE EI 4.5.a |
+<!-- labgen:catalog:end -->
+
+## Plan du tome
+
+Voir la [feuille de route](../docs/roadmap.md#tome-2--ccnp-enterprise-encor-et-enarsi).

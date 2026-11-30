@@ -50,6 +50,18 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 1.22 | Messages `NATIVE_VLAN_MISMATCH` et blocage PVID sur IOL-L2 | ⏳ |
 | 1.23 | Panne OSPF par désaccord de minuteries, relais DHCP vers l'adresse du lien | ⏳ |
 
+## Tome 2
+
+| Lab | Point | État |
+|---|---|---|
+| 2.01 | Négociation ISL (`n-isl`) et refus de `switchport mode trunk` sans encapsulation sur IOL-L2-XE | ⏳ |
+| 2.01 | VTPv3 sur IOL-L2 : `vtp primary vlan`, transport du VLAN étendu 2000, élagage du VLAN natif | ⏳ |
+| 2.02 | Libellés `Bound(PVST)` et `Bound(RSTP)` entre régions, message `PVSTSIM_FAIL` | ⏳ |
+| 2.02 | Coût MST par défaut des interfaces IOL (2 000 000, soit 10 Mb/s) | ⏳ |
+| 2.03 | Messages `BLOCK_BPDUGUARD`, `ROOTGUARD_BLOCK` et `LOOPGUARD_BLOCK` sur IOL-L2 ; Loop Guard déclenché par `bpdufilter` en face | ⏳ |
+| 2.04 | GLBP accepté par IOL-L2-XE en mode routage (sinon, faire la partie 5 sur deux routeurs IOL) | ⏳ |
+| 2.04 | IP SLA `icmp-echo` avec `source-interface` sur un port routé d'IOL-L2 | ⏳ |
+
 ## Fil rouge
 
 | Étape | Point | État |

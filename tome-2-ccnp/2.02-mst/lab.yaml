@@ -1,0 +1,30 @@
+id: "2.02"
+title: "MST : région, instances et interopérabilité avec Rapid PVST+"
+short: "MST"
+level: 3
+duration: "3 h"
+certifications: [ENCOR 3.1.c, CCIE EI 1.1.e]
+nodes:
+  DS1: {kind: iol-l2, x: 260, y: 130, role: "Distribution 1", label_pos: left}
+  DS2: {kind: iol-l2, x: 640, y: 130, role: "Distribution 2", label_pos: top}
+  AS1: {kind: iol-l2, x: 260, y: 400, role: "Accès 1", label_pos: left}
+  AS2: {kind: iol-l2, x: 640, y: 400, role: "Accès 2", label_pos: bottom}
+  LEGACY: {kind: iol-l2, x: 930, y: 400, role: "Rapid PVST+", label_pos: right}
+  PC1: {kind: vpcs, x: 150, y: 600, role: "VLAN 10"}
+  PC2: {kind: vpcs, x: 370, y: 600, role: "VLAN 30"}
+  PC3: {kind: vpcs, x: 520, y: 600, role: "VLAN 10"}
+  PC4: {kind: vpcs, x: 930, y: 600, role: "VLAN 30"}
+groups:
+  - {name: "Région MST NETCORP", nodes: [DS1, DS2, AS1, AS2], color: blue, pad: 70}
+links:
+  - {a: "DS1:e0/0", b: "DS2:e0/0", style: trunk}
+  - {a: "DS1:e0/1", b: "AS1:e0/1", style: trunk}
+  - {a: "DS2:e0/1", b: "AS1:e0/2", style: trunk}
+  - {a: "DS1:e0/2", b: "AS2:e0/1", style: trunk}
+  - {a: "DS2:e0/2", b: "AS2:e0/2", style: trunk}
+  - {a: "DS2:e0/3", b: "LEGACY:e0/1", style: trunk, a_dist: 85}
+  - {a: "AS2:e0/3", b: "LEGACY:e0/2", style: trunk}
+  - {a: "AS1:e1/0", b: "PC1:eth0", subnet: 192.168.10.0/24, b_ip: ".1", show_subnet: false}
+  - {a: "AS1:e1/1", b: "PC2:eth0", subnet: 192.168.30.0/24, b_ip: ".2", show_subnet: false}
+  - {a: "AS2:e1/0", b: "PC3:eth0", subnet: 192.168.10.0/24, b_ip: ".3", show_subnet: false}
+  - {a: "LEGACY:e1/0", b: "PC4:eth0", subnet: 192.168.30.0/24, b_ip: ".4", show_subnet: false}

@@ -1,0 +1,26 @@
+id: "2.03"
+title: "Spanning tree : optimisation, protections et dépannage"
+short: "Protections-STP"
+level: 3
+duration: "2 h 30"
+certifications: [ENCOR 3.1.c, CCIE EI 1.1.e]
+nodes:
+  DSW1: {kind: iol-l2, x: 260, y: 120, role: "Racine visée", label_pos: left}
+  DSW2: {kind: iol-l2, x: 640, y: 120, role: "Racine de secours", label_pos: top}
+  ASW1: {kind: iol-l2, x: 260, y: 390, role: "Accès bâtiment A", label_pos: left}
+  ASW2: {kind: iol-l2, x: 640, y: 390, role: "Accès bâtiment B", label_pos: bottom}
+  ROGUE: {kind: iol-l2, x: 930, y: 390, role: "Switch non autorisé", label_pos: right}
+  PC1: {kind: vpcs, x: 150, y: 600, role: "VLAN 10"}
+  PC2: {kind: vpcs, x: 370, y: 600, role: "VLAN 20"}
+  PC3: {kind: vpcs, x: 520, y: 600, role: "VLAN 10"}
+links:
+  - {a: "DSW1:e0/0", b: "DSW2:e0/0", style: trunk}
+  - {a: "DSW1:e0/1", b: "ASW1:e0/1", style: trunk}
+  - {a: "DSW2:e0/1", b: "ASW1:e0/2", style: trunk}
+  - {a: "DSW1:e0/2", b: "ASW2:e0/1", style: trunk}
+  - {a: "DSW2:e0/2", b: "ASW2:e0/2", style: trunk}
+  - {a: "DSW2:e0/3", b: "ROGUE:e0/1", style: disabled, label: "trunk, éteint côté ROGUE", a_dist: 85}
+  - {a: "ASW2:e1/1", b: "ROGUE:e0/0", style: disabled, label: "accès, éteint côté ROGUE"}
+  - {a: "ASW1:e1/0", b: "PC1:eth0", subnet: 192.168.10.0/24, b_ip: ".1", show_subnet: false}
+  - {a: "ASW1:e1/1", b: "PC2:eth0", subnet: 192.168.20.0/24, b_ip: ".2", show_subnet: false}
+  - {a: "ASW2:e1/0", b: "PC3:eth0", subnet: 192.168.10.0/24, b_ip: ".3", show_subnet: false}

@@ -2,7 +2,7 @@
 
 Plan complet du workbook. ✅ = disponible, ⏳ = à venir. L'ordre proposé est celui du parcours conseillé ; les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) s'intercalent après les labs indiqués.
 
-Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 350-401** et **ENARSI 300-410**, et au **CCIE Enterprise Infrastructure v1.1**.
+Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 350-401 v1.2** (en vigueur depuis le 19 mars 2026) et **ENARSI 300-410**, et au **CCIE Enterprise Infrastructure v1.1**. La version 1.2 d'ENCOR a retiré le sans-fil (parti dans la filière CCNP Wireless) et renforcé le multicast et l'automatisation.
 
 ## Tome 0 · Fondations
 
@@ -49,10 +49,10 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | Lab | Titre | Statut |
 |---|---|---|
 | **Commutation et campus** | | |
-| 2.01 | VLAN et trunks avancés, VTPv3 | ⏳ |
-| 2.02 | MST (802.1s) | ⏳ |
-| 2.03 | Optimisation et dépannage de Spanning Tree | ⏳ |
-| 2.04 | Campus à trois niveaux, HSRP avec suivi, VRRPv3, GLBP | ⏳ |
+| 2.01 | VLAN et trunks avancés, VTPv3 | ✅ |
+| 2.02 | MST (802.1s) | ✅ |
+| 2.03 | Optimisation et dépannage de Spanning Tree | ✅ |
+| 2.04 | Campus à trois niveaux, HSRP avec suivi, VRRPv3, GLBP | ✅ |
 | **Protocoles de routage internes** | | |
 | 2.05 | OSPF multizone et types de LSA | ⏳ |
 | 2.06 | OSPF : zones spéciales et résumés | ⏳ |
@@ -92,7 +92,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.33 | Segmentation et sécurité de bout en bout | ⏳ |
 | | **→ NetCorp NC.06 : la sécurisation** | ⏳ |
 | **Sans-fil et architectures** | | |
-| 2.34 | Sans-fil : WLAN, sécurité et itinérance sur 9800-CL | ⏳ |
+| 2.34 | Sans-fil : WLAN, sécurité et itinérance sur 9800-CL (hors ENCOR v1.2, utile au métier) | ⏳ |
 | 2.35 | Architectures : SD-Access, SD-WAN, cloud (atelier de conception) | ⏳ |
 | 2.36 | Virtualisation réseau : LISP et VXLAN | ⏳ |
 | **Automatisation** | | |

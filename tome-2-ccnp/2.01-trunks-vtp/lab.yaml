@@ -1,0 +1,23 @@
+id: "2.01"
+title: "Trunks et VTP : DTP, VTPv3 et VLAN étendus"
+short: "Trunks-VTP"
+level: 3
+duration: "2 h 30"
+certifications: [ENCOR 3.1.a, CCIE EI 1.1.c]
+nodes:
+  SW1: {kind: iol-l2, x: 450, y: 110, role: "Serveur VTP primaire", label_pos: top}
+  SW2: {kind: iol-l2, x: 200, y: 300, role: "Client VTP", label_pos: left}
+  SW3: {kind: iol-l2, x: 700, y: 300, role: "Transparent", label_pos: right}
+  SW4: {kind: iol-l2, x: 700, y: 490, role: "Client VTP", label_pos: right}
+  PC1: {kind: vpcs, x: 90, y: 480, role: "VLAN 10"}
+  PC3: {kind: vpcs, x: 310, y: 480, role: "VLAN 2000"}
+  PC2: {kind: vpcs, x: 590, y: 660, role: "VLAN 10"}
+  PC4: {kind: vpcs, x: 810, y: 660, role: "VLAN 2000"}
+links:
+  - {a: "SW1:e0/1", b: "SW2:e0/1", style: trunk, label: "auto / auto"}
+  - {a: "SW1:e0/2", b: "SW3:e0/2", style: trunk, label: "desirable / auto"}
+  - {a: "SW3:e0/3", b: "SW4:e0/3", style: trunk, label: "trunk / access"}
+  - {a: "SW2:e1/0", b: "PC1:eth0", subnet: 192.168.10.0/24, b_ip: ".1", show_subnet: false}
+  - {a: "SW2:e1/1", b: "PC3:eth0", subnet: 172.20.0.0/24, b_ip: ".3", show_subnet: false}
+  - {a: "SW4:e1/0", b: "PC2:eth0", subnet: 192.168.10.0/24, b_ip: ".2", show_subnet: false}
+  - {a: "SW4:e1/1", b: "PC4:eth0", subnet: 172.20.0.0/24, b_ip: ".4", show_subnet: false}
