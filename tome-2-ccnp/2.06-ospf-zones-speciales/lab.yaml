@@ -1,0 +1,21 @@
+id: "2.06"
+title: "OSPF : zones stub, totally stubby, NSSA et résumés"
+short: "OSPF-Zones-Speciales"
+level: 3
+duration: "3 h"
+certifications: [ENCOR 3.2.b, ENARSI 1.10.c, CCIE EI 1.4]
+nodes:
+  R1: {kind: iol-l3, x: 470, y: 130, role: "ASBR · défaut et 203.0.113.0/24", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router ID, zone 0"}, {if: lo10, ipv4: 203.0.113.1/24, desc: "Externe (redistribué)"}]}
+  R2: {kind: iol-l3, x: 250, y: 300, role: "ABR 0/10", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router ID, zone 0"}]}
+  R3: {kind: iol-l3, x: 690, y: 300, role: "ABR 0/20", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router ID, zone 0"}]}
+  R4: {kind: iol-l3, x: 250, y: 500, role: "LAN 10.10.x", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.4/32, desc: "Router ID, zone 10"}, {if: lo1, ipv4: 10.10.0.1/24, desc: "LAN, zone 10"}, {if: lo2, ipv4: 10.10.1.1/24, desc: "LAN, zone 10"}, {if: lo3, ipv4: 10.10.2.1/24, desc: "LAN, zone 10"}, {if: lo4, ipv4: 10.10.3.1/24, desc: "LAN, zone 10"}]}
+  R5: {kind: iol-l3, x: 690, y: 500, role: "ASBR · 172.20.x", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.5/32, desc: "Router ID, zone 20"}, {if: lo1, ipv4: 10.20.0.1/24, desc: "LAN, zone 20"}, {if: lo10, ipv4: 172.20.0.1/24, desc: "Partenaire (redistribué)"}, {if: lo11, ipv4: 172.20.1.1/24, desc: "Partenaire (redistribué)"}, {if: lo12, ipv4: 172.20.2.1/24, desc: "Partenaire (redistribué)"}, {if: lo13, ipv4: 172.20.3.1/24, desc: "Partenaire (redistribué)"}]}
+groups:
+  - {name: "Zone 0", nodes: [R1, R2, R3], color: blue, pad: 75}
+  - {name: "Zone 10", nodes: [R4], color: green, pad: 75}
+  - {name: "Zone 20", nodes: [R5], color: orange, pad: 75}
+links:
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/2", b: "R3:e0/2", style: routed, subnet: 10.1.3.0/24, a_ip: ".1", b_ip: ".3"}
+  - {a: "R2:e0/0", b: "R4:e0/0", style: routed, subnet: 10.2.4.0/24, a_ip: ".2", b_ip: ".4", b_side: -1}
+  - {a: "R3:e0/0", b: "R5:e0/0", style: routed, subnet: 10.3.5.0/24, a_ip: ".3", b_ip: ".5", b_side: -1}

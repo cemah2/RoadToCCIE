@@ -1,0 +1,19 @@
+id: "2.07"
+title: "OSPF : lien virtuel, authentification et filtrage"
+short: "OSPF-Securite-Filtrage"
+level: 4
+duration: "3 h"
+certifications: [ENCOR 3.2.b, ENARSI 1.10.b, ENARSI 1.10.c, CCIE EI 1.4]
+nodes:
+  R1: {kind: iol-l3, x: 120, y: 260, role: "Siège", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router ID, zone 0"}, {if: lo1, ipv4: 10.0.1.1/24, desc: "LAN du siège, zone 0"}]}
+  R2: {kind: iol-l3, x: 360, y: 260, role: "ABR 0/1", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router ID, zone 0"}]}
+  R3: {kind: iol-l3, x: 600, y: 260, role: "Zones 1 et 2", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router ID, zone 1"}]}
+  R4: {kind: iol-l3, x: 840, y: 260, role: "Usine", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.4/32, desc: "Router ID, zone 2"}, {if: lo1, ipv4: 192.168.40.1/24, desc: "Production, zone 2"}, {if: lo2, ipv4: 192.168.41.1/24, desc: "Bureaux, zone 2"}, {if: lo3, ipv4: 192.168.42.1/24, desc: "Supervision, zone 2"}, {if: lo4, ipv4: 192.168.43.1/24, desc: "Laboratoire, zone 2"}]}
+groups:
+  - {name: "Zone 0", nodes: [R1], color: blue, pad: 80}
+  - {name: "Zone 1 (transit)", nodes: [R2, R3], color: green, pad: 70}
+  - {name: "Zone 2", nodes: [R4], color: orange, pad: 80}
+links:
+  - {a: "R1:e0/0", b: "R2:e0/0", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/1", b: "R3:e0/1", style: routed, subnet: 10.2.3.0/24, a_ip: ".2", b_ip: ".3"}
+  - {a: "R3:e0/2", b: "R4:e0/2", style: routed, subnet: 10.3.4.0/24, a_ip: ".3", b_ip: ".4"}

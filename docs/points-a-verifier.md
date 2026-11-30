@@ -61,6 +61,10 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.03 | Messages `BLOCK_BPDUGUARD`, `ROOTGUARD_BLOCK` et `LOOPGUARD_BLOCK` sur IOL-L2 ; Loop Guard déclenché par `bpdufilter` en face | ⏳ |
 | 2.04 | GLBP accepté par IOL-L2-XE en mode routage (sinon, faire la partie 5 sur deux routeurs IOL) | ⏳ |
 | 2.04 | IP SLA `icmp-echo` avec `source-interface` sur un port routé d'IOL-L2 | ⏳ |
+| 2.05 | Coût OSPF d'une loopback IOL avec une référence de 100 Gb/s (12) | ⏳ |
+| 2.06 | Message `mismatched Stub/Transit area option bit` ; `summary-address` sur l'ABR traducteur NSSA | ⏳ |
+| 2.07 | `ip ospf authentication key-chain` en HMAC-SHA-256 sur IOL-XE ; comportement RFC 3509 de R3 sans zone 0 | ⏳ |
+| 2.08 | Authentification IPsec d'OSPFv3 sur IOL ; `distance` dans la famille IPv4 ; métrique 0 des loopbacks OSPFv3 | ⏳ |
 
 ## Fil rouge
 

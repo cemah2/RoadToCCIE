@@ -1,0 +1,26 @@
+id: "2.05"
+title: "OSPF multizone : rôles des routeurs et types de LSA"
+short: "OSPF-Multizone"
+level: 3
+duration: "3 h"
+certifications: [ENCOR 3.2.b, ENARSI 1.10, CCIE EI 1.4]
+networks:
+  BACKBONE: {x: 470, y: 110, width: 640, label: "Segment de backbone", subnet: 10.0.123.0/24}
+nodes:
+  R1: {kind: iol-l3, x: 260, y: 260, role: "ABR 0/1", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router ID, zone 0"}]}
+  R3: {kind: iol-l3, x: 470, y: 260, role: "DR visé", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router ID, zone 0"}]}
+  R2: {kind: iol-l3, x: 680, y: 260, role: "ABR 0/2", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router ID, zone 0"}]}
+  R4: {kind: iol-l3, x: 260, y: 450, role: "LAN .4.0/24", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.4/32, desc: "Router ID, zone 1"}, {if: lo1, ipv4: 192.168.4.1/24, desc: "LAN, zone 1"}]}
+  R6: {kind: iol-l3, x: 260, y: 630, role: "LAN .6.0/24", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.6/32, desc: "Router ID, zone 1"}, {if: lo1, ipv4: 192.168.6.1/24, desc: "LAN, zone 1"}]}
+  R5: {kind: iol-l3, x: 680, y: 450, role: "ASBR", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.5/32, desc: "Router ID, zone 2"}, {if: lo1, ipv4: 192.168.5.1/24, desc: "LAN, zone 2"}, {if: lo10, ipv4: 172.16.0.1/24, desc: "Partenaire A (externe)"}, {if: lo11, ipv4: 172.16.1.1/24, desc: "Partenaire B (externe)"}, {if: lo12, ipv4: 172.16.2.1/24, desc: "Partenaire C (non annoncé)"}]}
+groups:
+  - {name: "Zone 0", nodes: [R1, R2, R3], color: blue, pad: 75}
+  - {name: "Zone 1", nodes: [R4, R6], color: green, pad: 75}
+  - {name: "Zone 2", nodes: [R5], color: orange, pad: 75}
+links:
+  - {a: "R1:e0/0", b: "net:BACKBONE", subnet: 10.0.123.0/24, a_ip: ".1", show_subnet: false}
+  - {a: "R3:e0/0", b: "net:BACKBONE", subnet: 10.0.123.0/24, a_ip: ".3", show_subnet: false}
+  - {a: "R2:e0/0", b: "net:BACKBONE", subnet: 10.0.123.0/24, a_ip: ".2", show_subnet: false}
+  - {a: "R1:e0/1", b: "R4:e0/1", style: routed, subnet: 10.1.4.0/24, a_ip: ".1", b_ip: ".4", b_side: -1}
+  - {a: "R4:e0/2", b: "R6:e0/2", style: routed, subnet: 10.4.6.0/24, a_ip: ".4", b_ip: ".6", b_side: -1}
+  - {a: "R2:e0/1", b: "R5:e0/1", style: routed, subnet: 10.2.5.0/24, a_ip: ".2", b_ip: ".5", b_side: -1}

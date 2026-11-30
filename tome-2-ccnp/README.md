@@ -19,6 +19,10 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.02](2.02-mst/) | [MST : région, instances et interopérabilité avec Rapid PVST+](2.02-mst/) | ★★★☆☆ | 3 h | ENCOR 3.1.c, CCIE EI 1.1.e |
 | [2.03](2.03-protections-stp/) | [Spanning tree : optimisation, protections et dépannage](2.03-protections-stp/) | ★★★☆☆ | 2 h 30 | ENCOR 3.1.c, CCIE EI 1.1.e |
 | [2.04](2.04-campus-fhrp/) | [Campus : HSRP avec suivi IP SLA, VRRPv3 et GLBP](2.04-campus-fhrp/) | ★★★☆☆ | 3 h | ENCOR 3.3.c, ENCOR 1.1.b, ENCOR 4.4, CCIE EI 4.5.a |
+| [2.05](2.05-ospf-multizone/) | [OSPF multizone : rôles des routeurs et types de LSA](2.05-ospf-multizone/) | ★★★☆☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10, CCIE EI 1.4 |
+| [2.06](2.06-ospf-zones-speciales/) | [OSPF : zones stub, totally stubby, NSSA et résumés](2.06-ospf-zones-speciales/) | ★★★☆☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10.c, CCIE EI 1.4 |
+| [2.07](2.07-ospf-securite-filtrage/) | [OSPF : lien virtuel, authentification et filtrage](2.07-ospf-securite-filtrage/) | ★★★★☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10.b, ENARSI 1.10.c, CCIE EI 1.4 |
+| [2.08](2.08-ospfv3-af/) | [OSPFv3 avec familles d'adresses (IPv4 et IPv6)](2.08-ospfv3-af/) | ★★★☆☆ | 2 h 30 | ENCOR 3.2.b, ENARSI 1.10.a, CCIE EI 1.4 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

@@ -2,7 +2,7 @@
 
 Plan complet du workbook. ✅ = disponible, ⏳ = à venir. L'ordre proposé est celui du parcours conseillé ; les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) s'intercalent après les labs indiqués.
 
-Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 350-401 v1.2** (en vigueur depuis le 19 mars 2026) et **ENARSI 300-410**, et au **CCIE Enterprise Infrastructure v1.1**. La version 1.2 d'ENCOR a retiré le sans-fil (parti dans la filière CCNP Wireless) et renforcé le multicast et l'automatisation.
+Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 350-401 v1.2** (en vigueur depuis le 19 mars 2026) et **ENARSI 300-410 v1.2**, et au **CCIE Enterprise Infrastructure v1.1**. La version 1.2 d'ENCOR a retiré le sans-fil (parti dans la filière CCNP Wireless) et renforcé le multicast et l'automatisation.
 
 ## Tome 0 · Fondations
 
@@ -54,10 +54,10 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.03 | Optimisation et dépannage de Spanning Tree | ✅ |
 | 2.04 | Campus à trois niveaux, HSRP avec suivi, VRRPv3, GLBP | ✅ |
 | **Protocoles de routage internes** | | |
-| 2.05 | OSPF multizone et types de LSA | ⏳ |
-| 2.06 | OSPF : zones spéciales et résumés | ⏳ |
-| 2.07 | OSPF : authentification, filtrage, liens virtuels | ⏳ |
-| 2.08 | OSPFv3 avec familles d'adresses | ⏳ |
+| 2.05 | OSPF multizone et types de LSA | ✅ |
+| 2.06 | OSPF : zones spéciales et résumés | ✅ |
+| 2.07 | OSPF : authentification, filtrage, liens virtuels | ✅ |
+| 2.08 | OSPFv3 avec familles d'adresses | ✅ |
 | 2.09 | EIGRP classique et nommé | ⏳ |
 | | **→ NetCorp NC.03 : le siège** | ⏳ |
 | 2.10 | Redistribution et contrôle des routes | ⏳ |
