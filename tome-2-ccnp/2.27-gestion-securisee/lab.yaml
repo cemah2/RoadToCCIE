@@ -1,0 +1,21 @@
+id: "2.27"
+title: "Gestion sécurisée : VRF de gestion, SSH, NTP authentifié, Syslog et SNMPv3 avancés"
+short: "Gestion-securisee"
+level: 4
+duration: "4 h"
+certifications: [ENCOR 3.3.a, ENCOR 4.1, ENCOR 5.1.a]
+networks:
+  INTERNET: {x: 100, y: 110, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  R1: {kind: iol-l3, x: 430, y: 340, role: "Cœur · relais NTP", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID, serveur NTP interne"}]}
+  R2: {kind: iol-l3, x: 740, y: 340, role: "Routeur d'agence", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID, source NTP"}]}
+  SW-OOB: {kind: iol-l2, x: 590, y: 110, role: "Switch de gestion hors bande", label_pos: top}
+  LNX1: {kind: linux-desktop, x: 340, y: 110, role: "Supervision · NTP · Syslog", label_pos: top}
+  PC2: {kind: vpcs, x: 960, y: 340, role: "Poste de l'agence"}
+links:
+  - {a: "LNX1:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "LNX1:e0", b: "SW-OOB:e0/0", style: oob, subnet: 10.0.99.0/24, a_ip: ".20", label: "VRF MGMT"}
+  - {a: "R1:e0/3", b: "SW-OOB:e0/1", style: oob, subnet: 10.0.99.0/24, a_ip: ".1", show_subnet: false, a_side: -1}
+  - {a: "R2:e0/3", b: "SW-OOB:e0/2", style: oob, subnet: 10.0.99.0/24, a_ip: ".2", show_subnet: false}
+  - {a: "R1:e0/0", b: "R2:e0/0", style: routed, subnet: 10.0.12.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/1", b: "PC2:eth0", subnet: 10.2.10.0/24, a_ip: ".254", b_ip: ".10"}
