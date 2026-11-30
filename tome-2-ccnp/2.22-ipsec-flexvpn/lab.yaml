@@ -1,0 +1,17 @@
+id: "2.22"
+title: "IPsec avancé : VTI, IKEv2 et FlexVPN"
+short: "IPsec-FlexVPN"
+level: 4
+duration: "3 h 30"
+certifications: [ENCOR 2.2.b]
+nodes:
+  HUB: {kind: iol-l3, x: 470, y: 110, role: "Siège · serveur FlexVPN", label_pos: top, addresses: [{if: lo1, ipv4: 192.168.0.1/24, desc: "LAN du siège"}, {if: lo100, ipv4: 10.200.0.1/32, desc: "Adresse des tunnels FlexVPN"}, {if: tu1, ipv4: 172.31.255.1/30, desc: "VTI vers le partenaire"}]}
+  INET: {kind: iol-isp, x: 470, y: 300, role: "Internet", label_pos: right}
+  BR1: {kind: iol-l3, x: 170, y: 490, role: "Agence 1 · client FlexVPN", label_pos: bottom, addresses: [{if: lo1, ipv4: 192.168.1.1/24, desc: "LAN de l'agence 1"}]}
+  BR2: {kind: iol-l3, x: 470, y: 520, role: "Agence 2 · client FlexVPN", label_pos: bottom, addresses: [{if: lo1, ipv4: 192.168.2.1/24, desc: "LAN de l'agence 2"}]}
+  PARTNER: {kind: iol-l3, x: 770, y: 490, role: "Partenaire · VTI statique", label_pos: bottom, addresses: [{if: lo1, ipv4: 172.30.0.1/24, desc: "LAN du partenaire"}, {if: tu1, ipv4: 172.31.255.2/30, desc: "VTI vers NetCorp"}]}
+links:
+  - {a: "HUB:e0/1", b: "INET:e0/0", style: wan, subnet: 100.64.0.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "BR1:e0/1", b: "INET:e0/1", style: wan, subnet: 100.64.1.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "BR2:e0/1", b: "INET:e0/2", style: wan, subnet: 100.64.2.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "PARTNER:e0/1", b: "INET:e0/3", style: wan, subnet: 100.64.3.0/30, a_ip: ".2", b_ip: ".1"}

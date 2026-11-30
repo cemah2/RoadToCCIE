@@ -36,6 +36,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.19](2.19-ipv6-avance/) | [IPv6 avancé : délégation de préfixe, options DHCPv6 et tunnel 6in4](2.19-ipv6-avance/) | ★★★☆☆ | 3 h | ENARSI 4.4, ENCOR 2.2.b |
 | [2.20](2.20-gre/) | [Tunnels GRE : routage par-dessus, routage récursif et MTU](2.20-gre/) | ★★★☆☆ | 2 h | ENCOR 2.2.b, ENARSI 2.3 |
 | [2.21](2.21-dmvpn/) | [DMVPN : phases 1, 2 et 3, protégé par IPsec](2.21-dmvpn/) | ★★★★☆ | 4 h | ENARSI 2.3, ENCOR 2.2.b, CCIE EI 3.2 |
+| [2.22](2.22-ipsec-flexvpn/) | [IPsec avancé : VTI, IKEv2 et FlexVPN](2.22-ipsec-flexvpn/) | ★★★★☆ | 3 h 30 | ENCOR 2.2.b |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

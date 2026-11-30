@@ -76,7 +76,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.19 | IPv6 avancé : préfixes délégués, options DHCPv6, tunnel 6in4 | ✅ |
 | 2.20 | Tunnels GRE et routage récursif | ✅ |
 | 2.21 | DMVPN phases 1, 2 et 3 avec IPsec | ✅ |
-| 2.22 | IPsec avancé : VTI, IKEv2, FlexVPN | ⏳ |
+| 2.22 | IPsec avancé : VTI, IKEv2, FlexVPN | ✅ |
 | 2.23 | Dépannage des VPN | ⏳ |
 | **QoS, multicast et supervision** | | |
 | 2.24 | QoS : classification, marquage, files d'attente | ⏳ |

@@ -76,6 +76,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.19 | Délégation de préfixe DHCPv6 sur IOL (route installée par le serveur, `import dns-server`) | ⏳ |
 | 2.20 | Message `RECURDOWN`, MTU IP 1476 par défaut et option `-D` de VPCS | ⏳ |
 | 2.21 | DMVPN phase 3 et IPsec IKEv2 sur IOL-XE (`ip nhrp nhs … nbma … multicast`, routes `H`) | ⏳ |
+| 2.22 | FlexVPN sur IOL-XE (autorisation IKEv2 locale, routes poussées, `Virtual-Access`) ; ESP AES-GCM avec PFS groupe 19 | ⏳ |
 
 ## Fil rouge
 
