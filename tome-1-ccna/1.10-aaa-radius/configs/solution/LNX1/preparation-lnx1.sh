@@ -15,7 +15,7 @@ sudo nmcli con add type ethernet ifname ens3 con-name LAB-ens3 \
      ipv6.method ignore connection.autoconnect-priority 10 >/dev/null
 sudo nmcli con up LAB-ens3 >/dev/null
 # ens4 : Cloud0, adresse et route par defaut obtenues par DHCP (acces Internet)
-ip -br addr show ens3 ens4
+ip -br addr
 
 echo "== 2. Installation de FreeRADIUS =="
 sudo apt-get update -qq
