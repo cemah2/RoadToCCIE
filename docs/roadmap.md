@@ -96,7 +96,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.35 | Architectures : conception, SD-Access, SD-WAN et raccordement au cloud | ✅ |
 | 2.36 | Virtualisation du réseau : LISP et VXLAN | ✅ |
 | **Automatisation** | | |
-| 2.37 | Python et Netmiko | ⏳ |
+| 2.37 | Python et Netmiko : inventaire, sauvegarde, déploiement et conformité | ✅ |
 | 2.38 | NETCONF, RESTCONF et YANG | ⏳ |
 | 2.39 | Ansible pour le réseau | ⏳ |
 | 2.40 | EEM, Guest Shell et télémétrie | ⏳ |

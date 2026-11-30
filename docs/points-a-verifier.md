@@ -91,6 +91,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.34 | Syntaxe 9800 17.9 : `security ft` + `akm ft dot1x`, transition PSK + SAE, OWE, `mobility anchor`, `wireless mobility mac-address`, profil *flex* (`vlan-name` / `vlan-id`), `no central-dhcp` ; certificat `vwlc-ssc` nécessaire au tunnel de mobilité ; tunnel de mobilité entre deux 9800-CL dans EVE ; attributs VLAN de FreeRADIUS renvoyés en PEAP sans `use_tunneled_reply` | ⏳ |
 | 2.35 | `tunnel route-via … mandatory` sur IOL ; deux tunnels VTI de même source vers deux pairs avec un seul profil IKEv2 ; temps de bascule réel (DPD ou *hold time*) ; `ping -t` de VPCS | ⏳ |
 | 2.36 | Syntaxe LISP d'IOS-XE 17.9 (`locator-set`, `instance-id 0`, `service ipv4`, `eid-record`) ; VXLAN statique sur c8000v (`bridge-domain`, `service instance`, `nve1`, `ingress-replication`) et licence nécessaire ; `mtu 1600` sur IOL et c8000v ; option `-l` du *ping* VPCS | ⏳ |
+| 2.37 | Netmiko récent sur Python 3.8 (Lubuntu 20.04) ; modèles TextFSM face aux sorties d'IOL (`show version`, `show ip ospf neighbor`) et noms des champs (`status`, `state`) ; `send_config_set(..., cmd_verify=False)` avec une bannière sur une ligne | ⏳ |
 
 ## Fil rouge
 

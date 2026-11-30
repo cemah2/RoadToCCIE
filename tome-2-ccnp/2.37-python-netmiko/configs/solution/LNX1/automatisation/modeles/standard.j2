@@ -1,0 +1,10 @@
+banner login ^Acces reserve au personnel autorise de NetCorp.^
+service password-encryption
+logging host {{ syslog }}
+{% if equipement.ntp == "master" -%}
+ntp master 4
+{% else -%}
+ntp server {{ equipement.ntp }}
+{% endif -%}
+line vty 0 4
+ transport input ssh

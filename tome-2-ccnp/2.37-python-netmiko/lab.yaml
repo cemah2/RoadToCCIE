@@ -1,0 +1,20 @@
+id: "2.37"
+title: "Python et Netmiko : inventaire, sauvegarde, déploiement et conformité"
+short: "Python-Netmiko"
+level: 3
+duration: "4 h"
+certifications: [ENCOR 6.1, ENCOR 6.2, ENCOR 6.7]
+networks:
+  INTERNET: {x: 120, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  LNX1: {kind: linux-desktop, x: 120, y: 280, role: "Station d'automatisation", label_pos: top}
+  R1: {kind: iol-l3, x: 380, y: 280, role: "Cœur", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Administration"}]}
+  R2: {kind: iol-l3, x: 640, y: 150, role: "Agence 2", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Administration"}]}
+  R3: {kind: iol-l3, x: 640, y: 410, role: "Agence 3", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Administration"}]}
+  SW1: {kind: iol-l2, x: 900, y: 410, role: "Switch de l'agence 3", label_pos: bottom, addresses: [{if: vl99, ipv4: 10.3.99.11/24, desc: "Administration"}]}
+links:
+  - {a: "LNX1:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "LNX1:e0", b: "R1:e0/0", subnet: 10.0.99.0/24, a_ip: ".20", b_ip: ".254", label: "Administration"}
+  - {a: "R1:e0/1", b: "R2:e0/0", style: routed, subnet: 10.0.12.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/2", b: "R3:e0/0", style: routed, subnet: 10.0.13.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R3:e0/1", b: "SW1:e0/0", subnet: 10.3.99.0/24, a_ip: ".254", label: "VLAN 99"}

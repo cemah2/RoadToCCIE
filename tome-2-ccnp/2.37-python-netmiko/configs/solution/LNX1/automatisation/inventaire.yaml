@@ -1,0 +1,22 @@
+# Lab 2.37 - inventaire du parc (la source de verite des scripts)
+syslog: 10.0.99.20
+equipements:
+  - nom: R1
+    adresse: 10.255.0.1
+    role: coeur
+    ntp: master
+    voisins_ospf: 2
+  - nom: R2
+    adresse: 10.255.0.2
+    role: agence
+    ntp: 10.255.0.1
+    voisins_ospf: 1
+  - nom: R3
+    adresse: 10.255.0.3
+    role: agence
+    ntp: 10.255.0.1
+    voisins_ospf: 1
+  - nom: SW1
+    adresse: 10.3.99.11
+    role: acces
+    ntp: 10.255.0.1

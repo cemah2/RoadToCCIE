@@ -51,6 +51,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.34](2.34-sans-fil-9800/) | [Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect](2.34-sans-fil-9800/) | ★★★★☆ | 4 h | CCNP Wireless (hors ENCOR v1.2) |
 | [2.35](2.35-architectures-cloud/) | [Architectures : conception, SD-Access, SD-WAN et raccordement au cloud](2.35-architectures-cloud/) | ★★★☆☆ | 4 h (2 h de conception, 2 h de pratique) | ENCOR 1.1, ENCOR 1.2, ENCOR 1.3, ENCOR 4.5, ENCOR 2.2.b |
 | [2.36](2.36-lisp-vxlan/) | [Virtualisation du réseau : LISP et VXLAN](2.36-lisp-vxlan/) | ★★★★☆ | 3 h 30 | ENCOR 2.3.a, ENCOR 2.3.b |
+| [2.37](2.37-python-netmiko/) | [Python et Netmiko : inventaire, sauvegarde, déploiement et conformité](2.37-python-netmiko/) | ★★★☆☆ | 4 h | ENCOR 6.1, ENCOR 6.2, ENCOR 6.7 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome
