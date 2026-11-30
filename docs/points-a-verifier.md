@@ -96,6 +96,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.39 | Paquet `ansible` d'Ubuntu 24.04 (collections `cisco.ios` incluses ?) ; noms d'interfaces de l'image Ubuntu Server dans EVE ; `ios_l2_interfaces` (clés `trunk.native_vlan`, `allowed_vlans`, `encapsulation`) sur IOL-L2 ; ordre des commandes envoyées pour le trunk (coupure de la session ?) ; `ios_banner` face à la bannière multiligne du lab 2.37 | ⏳ |
 | 2.40 | IOx et Guest Shell sur c8000v 17.9 dans EVE (mémoire suffisante, version de CentOS et de Python) ; télémétrie gRPC *dial-out* sans licence ; XPath avec prédicat `[name="GigabitEthernet2"]` ; clé du dépôt InfluxData (`influxdata-archive.key`) ; EEM `event cli … sync yes` sur IOS-XE | ⏳ |
 | 2.41 | IOL ajoute-t-il `subnets` automatiquement à `redistribute eigrp` (le ticket 2 disparaîtrait) ? Messages exacts (`K-value mismatch`, `mismatched Stub/Transit area option bit`, `has larger interface MTU`) | ⏳ |
+| 2.42 | Authentification OSPF par chaîne de clés HMAC-SHA-256 sur IOL ; HSRPv2 IPv6 (`standby 16 ipv6 autoconfig`) sur IOL-L2 en mode L3 ; `spanning-tree mst 0-1 priority` ; mots-clés `non500-isakmp` et `esp` dans une ACL de CoPP ; temps total réaliste de l'examen (6 h) | ⏳ |
 
 ## Fil rouge
 

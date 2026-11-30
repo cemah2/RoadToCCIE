@@ -102,7 +102,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.40 | Automatisation embarquée : EEM, Guest Shell et télémétrie | ✅ |
 | **Synthèse** | | |
 | 2.41 | Tickets de dépannage ENARSI | ✅ |
-| 2.42 | Examen blanc pratique CCNP | ⏳ |
+| 2.42 | Examen blanc pratique CCNP : la clinique Saint-Éloi | ✅ |
 
 ## Tome 3 · CCIE Enterprise Infrastructure et technologies voisines
 

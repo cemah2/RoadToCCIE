@@ -1,0 +1,58 @@
+id: "2.42"
+title: "Examen blanc pratique CCNP : la clinique Saint-Éloi"
+short: "Examen-blanc-CCNP"
+level: 5
+duration: "6 h"
+certifications: [ENCOR v1.2, ENARSI v1.2]
+nodes:
+  ISP: {kind: iol-isp, x: 560, y: 70, role: "Opérateur · AS 65100", label_pos: right, addresses: [{if: lo1, ipv4: 198.51.100.1/24, desc: "Internet, NTP"}]}
+  R1:
+    kind: iol-l3
+    x: 330
+    y: 200
+    role: "Bordure du site 1 · AS 65010"
+    label_pos: left
+    addresses:
+      - {if: lo0, ipv4: 10.10.255.1/32, ipv6: "2001:db8:10:ffff::1/128", desc: "Router-ID, DHCP, NTP"}
+      - {if: tu0, ipv4: 172.31.12.1/30, desc: "VTI vers le site 2 (zone 2)"}
+  DS1:
+    kind: iol-l3sw
+    x: 180
+    y: 380
+    role: "Distribution 1"
+    label_pos: left
+    addresses:
+      - {if: lo0, ipv4: 10.10.255.2/32, desc: "Router-ID"}
+      - {if: vl10, ipv4: 10.10.10.252/24, ipv6: "2001:db8:10:10::252/64", desc: "VLAN 10 SOINS (VIP .254)"}
+      - {if: vl20, ipv4: 10.10.20.252/24, desc: "VLAN 20 ADMIN (VIP .254)"}
+      - {if: vl99, ipv4: 10.10.99.252/24, desc: "VLAN 99 MGMT (VIP .254)"}
+  DS2:
+    kind: iol-l3sw
+    x: 480
+    y: 380
+    role: "Distribution 2"
+    label_pos: right
+    addresses:
+      - {if: lo0, ipv4: 10.10.255.3/32, desc: "Router-ID"}
+      - {if: vl10, ipv4: 10.10.10.253/24, ipv6: "2001:db8:10:10::253/64", desc: "VLAN 10 SOINS (VIP .254)"}
+      - {if: vl20, ipv4: 10.10.20.253/24, desc: "VLAN 20 ADMIN (VIP .254)"}
+      - {if: vl99, ipv4: 10.10.99.253/24, desc: "VLAN 99 MGMT (VIP .254)"}
+  AS1: {kind: iol-l2, x: 330, y: 540, role: "Accès", label_pos: left, addresses: [{if: vl99, ipv4: 10.10.99.11/24, desc: "Gestion"}]}
+  PC10: {kind: vpcs, x: 220, y: 680, role: "VLAN 10 · DHCP"}
+  PC20: {kind: vpcs, x: 440, y: 680, role: "VLAN 20 · DHCP"}
+  R2: {kind: iol-l3, x: 800, y: 200, role: "Site 2", label_pos: right, addresses: [{if: lo0, ipv4: 10.20.255.1/32, desc: "Router-ID"}, {if: tu0, ipv4: 172.31.12.2/30, desc: "VTI vers le site 1 (zone 2)"}]}
+  PC-S2: {kind: vpcs, x: 680, y: 380, role: "Site 2 · 10.20.10.10"}
+  LEG1: {kind: iol-l3, x: 920, y: 380, role: "Ancien réseau · EIGRP 100", label_pos: right, addresses: [{if: lo1, ipv4: 10.20.60.1/24, desc: "Serveurs anciens"}]}
+links:
+  - {a: "ISP:e0/0", b: "R1:e0/0", style: wan, subnet: 203.0.113.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "ISP:e0/1", b: "R2:e0/0", style: wan, subnet: 203.0.113.4/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/1", b: "DS1:e0/0", style: routed, subnet: 10.10.0.0/30, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:10:f1::/64", a_ip6: "::1", b_ip6: "::2", show_ipv6: false, b_dist: 22}
+  - {a: "R1:e0/2", b: "DS2:e0/0", style: routed, subnet: 10.10.0.4/30, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:10:f2::/64", a_ip6: "::1", b_ip6: "::2", show_ipv6: false, b_dist: 22}
+  - {a: "DS1:e0/1", b: "DS2:e0/1", style: trunk, bundle: Po1, a_dist: 12, b_dist: 12}
+  - {a: "DS1:e0/2", b: "DS2:e0/2", style: trunk, bundle: Po1, a_dist: 12, b_dist: 12}
+  - {a: "DS1:e0/3", b: "AS1:e0/0", style: trunk}
+  - {a: "DS2:e0/3", b: "AS1:e0/1", style: trunk}
+  - {a: "AS1:e1/0", b: "PC10:eth0"}
+  - {a: "AS1:e1/1", b: "PC20:eth0"}
+  - {a: "R2:e0/1", b: "PC-S2:eth0", subnet: 10.20.10.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "R2:e0/2", b: "LEG1:e0/0", style: routed, subnet: 10.20.250.0/30, a_ip: ".1", b_ip: ".2", label: "EIGRP 100"}
