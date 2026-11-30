@@ -1,0 +1,135 @@
+# Lab 2.18 · NAT avancée : NAT dans les VRF et NAT64
+
+| | |
+|---|---|
+| **Niveau** | ★★★★☆ |
+| **Durée estimée** | 2 h 30 |
+| **Blueprint** | ENCOR v1.2 3.3.b (NAT/PAT) ; ENARSI v1.2 1.6 (VRF-Lite) |
+| **Prérequis** | Lab 1.08 (NAT), lab 2.12 (VRF-Lite) |
+| **Technologies** | NAT dans les VRF (`ip nat inside source … vrf`), routes statiques vers la table globale (`global`), pools d'adresses, `show ip nat translations vrf`, `debug ip nat`, NAT64 avec état (préfixe `64:ff9b::/96`), NVI (en théorie) |
+
+## Contexte
+
+NetCorp héberge sur un même routeur Catalyst 8000V deux clients, A et B, qui utilisent **les mêmes adresses** (`10.1.1.0/24`) dans deux VRF. Tous deux doivent accéder à Internet, chacun avec sa propre adresse publique, pour que les plaintes pour abus puissent être attribuées au bon client. En parallèle, un nouveau réseau de test est en **IPv6 seulement** : ses postes doivent quand même joindre un serveur web d'Internet qui, lui, n'existe qu'en IPv4.
+
+## Objectifs
+
+- Faire sortir des VRF vers la table globale.
+- Traduire des adresses identiques venant de deux VRF, sans confusion au retour.
+- Lire et dépanner une table de traduction.
+- Mettre en place NAT64 et comprendre l'adresse IPv6 qui « contient » une adresse IPv4.
+
+## Topologie
+
+![Topologie du lab 2.18](topology.svg)
+
+<!-- labgen:resources:start -->
+**5 nœuds** : 1 × Routeur opérateur (IOL-XE), 1 × Catalyst 8000V 17.9.4a, 3 × PC virtuel (VPCS)  
+**RAM estimée** : ~4.6 Go · Fichier EVE : [`eve/Lab-2-18-NAT-Avancee.zip`](eve/Lab-2-18-NAT-Avancee.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | IPv6 | Connecté à / rôle |
+|---|---|---|---|---|
+| **ISP** | Ethernet0/0 | `203.0.113.1/28` | - | R1 Gi2 |
+| **ISP** | Loopback1 | `198.51.100.80/32` | - | Serveur web (IPv4 seulement) |
+| **R1** | GigabitEthernet1 | `10.1.1.1/24` | - | PC-A eth0 |
+| **R1** | GigabitEthernet2 | `203.0.113.2/28` | - | ISP e0/0 |
+| **R1** | GigabitEthernet3 | `10.1.1.1/24` | - | PC-B eth0 |
+| **R1** | GigabitEthernet4 | - | `2001:db8:64::1/64` | PC6 eth0 |
+| **PC-A** | eth0 | `10.1.1.10/24` | - | R1 Gi1 |
+| **PC-B** | eth0 | `10.1.1.10/24` | - | R1 Gi3 |
+| **PC6** | eth0 | - | `2001:db8:64::10/64` | R1 Gi4 |
+<!-- labgen:addressing:end -->
+
+| Adresse publique (`203.0.113.0/28`) | Usage |
+|---|---|
+| `.1` | Opérateur |
+| `.2` | R1 Gi2, et adresse de traduction du client A |
+| `.4` | Adresse de traduction NAT64 |
+| `.5` | Adresse de traduction du client B |
+
+## Mise en place
+
+1. Importe `eve/Lab-2-18-NAT-Avancee.zip` et démarre tous les nœuds (le Catalyst 8000V met quelques minutes à démarrer).
+2. Les VRF, les interfaces et la route par défaut de la table globale sont en place. Aucune traduction.
+3. L'opérateur route `.4` et `.5` vers R1.
+
+## Règles
+
+- Ne modifie que R1.
+- Client A : traduction vers l'adresse de Gi2. Client B : traduction vers `203.0.113.5`.
+- NAT64 : préfixe bien connu `64:ff9b::/96`, adresse IPv4 `203.0.113.4`.
+
+## Tâches
+
+### Partie 1 : sortir des VRF
+
+**Tâche 1.** Depuis PC-A, pingue `198.51.100.80`. Où le paquet s'arrête-t-il ? Ajoute dans chaque VRF une route par défaut qui sort par la table globale. Le ping passe-t-il maintenant ? Pourquoi ?
+
+### Partie 2 : traduire deux fois la même adresse
+
+**Tâche 2.** Configure la traduction du client A, puis celle du client B (avec un pool). Lance un ping continu vers `198.51.100.80` depuis PC-A **et** PC-B en même temps.
+
+**Tâche 3.** Affiche `show ip nat translations`, puis la même chose par VRF. Comment R1 sait-il, au retour, à quel PC renvoyer chaque réponse, alors qu'ils ont la même adresse ?
+
+**Tâche 4.** Active `debug ip nat` quelques secondes. Repère une traduction aller et une traduction retour. Puis affiche `show ip nat statistics` : que signifient `hits` et `misses` ?
+
+**Tâche 5.** *(Papier)* Pourquoi donner une adresse publique différente à chaque client plutôt que la même ?
+
+### Partie 3 : NAT64
+
+**Tâche 6.** *(Papier)* Écris l'adresse IPv6 qui représente `198.51.100.80` dans le préfixe `64:ff9b::/96`.
+
+**Tâche 7.** Configure NAT64 avec état sur R1. Depuis PC6, pingue cette adresse. Affiche `show nat64 translations` : quelles adresses voit-on des deux côtés ?
+
+**Tâche 8.** *(Papier)* Dans la vraie vie, un poste ne tape pas `64:ff9b::…` : quel service lui fournit cette adresse ? Quelles applications cassent malgré tout avec NAT64 ?
+
+### Partie 4 : culture NAT
+
+**Tâche 9.** *(Papier)* Un utilisateur interne veut joindre un serveur interne **par son adresse publique** (épingle à cheveux, *hairpinning*). Pourquoi la NAT classique *inside/outside* ne le permet-elle pas ? Qu'apportait NVI (`ip nat enable`) sur IOS classique, et pourquoi ne l'utilise-t-on pas sur IOS-XE ? Quelle solution utilise-t-on à la place ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show ip route vrf CLIENT-A` | `S* 0.0.0.0/0 [1/0] via 203.0.113.1, GigabitEthernet2` |
+| `show ip nat translations vrf CLIENT-A` | `203.0.113.2` ↔ `10.1.1.10` |
+| `show ip nat translations vrf CLIENT-B` | `203.0.113.5` ↔ `10.1.1.10` |
+| `show nat64 translations` | `64:ff9b::c633:6450` ↔ `198.51.100.80`, `2001:db8:64::10` ↔ `203.0.113.4` |
+| PC-A, PC-B → `198.51.100.80` ; PC6 → `64:ff9b::c633:6450` | Ping OK |
+
+## Indices
+
+<details>
+<summary>Tâche 1 : une route qui change de table</summary>
+
+`ip route vrf CLIENT-A 0.0.0.0 0.0.0.0 GigabitEthernet2 203.0.113.1 global` : le mot-clé `global` indique que le prochain saut est dans la table globale.
+</details>
+
+<details>
+<summary>Tâche 6 : du décimal à l'hexadécimal</summary>
+
+Chaque octet de l'adresse IPv4 devient deux chiffres hexadécimaux, placés dans les 32 derniers bits de l'adresse IPv6.
+</details>
+
+## Pour aller plus loin
+
+- Ajoute une traduction statique avec redirection de port vers un serveur du client A (`ip nat inside source static tcp … vrf CLIENT-A extendable`).
+- Configure un DNS64 sur un Linux (bind9, lab 1.15) pour le réseau IPv6.
+- Compare avec NAT66 (NPTv6) : traduction de préfixe IPv6 à IPv6.
+
+## Questions d'entretien
+
+1. Comment la NAT distingue-t-elle deux adresses identiques venant de deux VRF ?
+2. Que fait le mot-clé `global` dans une route statique de VRF ?
+3. Différence entre NAT64 avec et sans état ?
+4. Qu'est-ce que DNS64 ?
+5. Qu'est-ce que le *hairpinning* ?
+6. Quels protocoles posent problème avec la NAT, et pourquoi ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et la configuration de [R1](configs/solution/R1.cfg).

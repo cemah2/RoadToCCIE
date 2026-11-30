@@ -32,6 +32,8 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.15](2.15-bgp-filtrage/) | [BGP : filtrage, listes de préfixes, AS-path et communautés](2.15-bgp-filtrage/) | ★★★★☆ | 3 h | ENARSI 1.11, ENARSI 1.2, CCIE EI 1.5 |
 | [2.16](2.16-bgp-double-raccordement/) | [BGP : double raccordement Internet en double pile](2.16-bgp-double-raccordement/) | ★★★★☆ | 4 h | ENARSI 1.11, ENARSI 1.8, CCIE EI 1.5 |
 | [2.17](2.17-bgp-rr-ipv6/) | [BGP : réflecteurs de routes et MP-BGP IPv6](2.17-bgp-rr-ipv6/) | ★★★★☆ | 3 h | ENARSI 1.11, CCIE EI 1.5 |
+| [2.18](2.18-nat-avancee/) | [NAT avancée : NAT dans les VRF et NAT64](2.18-nat-avancee/) | ★★★★☆ | 2 h 30 | ENCOR 3.3.b, ENARSI 1.6 |
+| [2.19](2.19-ipv6-avance/) | [IPv6 avancé : délégation de préfixe, options DHCPv6 et tunnel 6in4](2.19-ipv6-avance/) | ★★★☆☆ | 3 h | ENARSI 4.4, ENCOR 2.2.b |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

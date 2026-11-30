@@ -1,0 +1,17 @@
+id: "2.18"
+title: "NAT avancée : NAT dans les VRF et NAT64"
+short: "NAT-Avancee"
+level: 4
+duration: "2 h 30"
+certifications: [ENCOR 3.3.b, ENARSI 1.6]
+nodes:
+  ISP: {kind: iol-isp, x: 470, y: 90, role: "Opérateur · Internet IPv4", label_pos: top, addresses: [{if: lo1, ipv4: 198.51.100.80/32, desc: "Serveur web (IPv4 seulement)"}]}
+  R1: {kind: c8000v, x: 470, y: 300, role: "Routeur multiclient", label_pos: left}
+  PC-A: {kind: vpcs, x: 160, y: 470, role: "VRF CLIENT-A"}
+  PC-B: {kind: vpcs, x: 470, y: 520, role: "VRF CLIENT-B"}
+  PC6: {kind: vpcs, x: 780, y: 470, role: "IPv6 seulement"}
+links:
+  - {a: "R1:Gi2", b: "ISP:e0/0", style: wan, subnet: 203.0.113.0/28, a_ip: ".2", b_ip: ".1"}
+  - {a: "R1:Gi1", b: "PC-A:eth0", subnet: 10.1.1.0/24, a_ip: ".1", b_ip: ".10", label: "CLIENT-A"}
+  - {a: "R1:Gi3", b: "PC-B:eth0", subnet: 10.1.1.0/24, a_ip: ".1", b_ip: ".10", label: "CLIENT-B"}
+  - {a: "R1:Gi4", b: "PC6:eth0", ipv6: "2001:db8:64::/64", a_ip6: "::1", b_ip6: "::10", label: "IPv6"}

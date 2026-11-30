@@ -1,0 +1,21 @@
+id: "2.19"
+title: "IPv6 avancé : délégation de préfixe, options DHCPv6 et tunnel 6in4"
+short: "IPv6-Avance"
+level: 3
+duration: "3 h"
+certifications: [ENARSI 4.4, ENCOR 2.2.b]
+nodes:
+  ISP: {kind: iol-isp, x: 470, y: 80, role: "Opérateur IPv6 · délègue des /56", label_pos: top, addresses: [{if: lo1, ipv6: "2001:db8:cafe::53/128", desc: "DNS de l'opérateur"}, {if: lo2, ipv6: "2001:db8:cafe::80/128", desc: "Serveur web"}]}
+  R1: {kind: iol-l3, x: 470, y: 260, role: "Routeur de l'agence (CPE)", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Extrémité du tunnel"}, {if: tu0, ipv6: "2001:db8:4000:ff::1/64", desc: "Tunnel 6in4 vers R3"}]}
+  PC1: {kind: vpcs, x: 160, y: 380, role: "LAN 1 · SLAAC + DHCPv6 sans état"}
+  CLIENT2: {kind: iol-l3, x: 220, y: 560, role: "LAN 2 · DHCPv6 avec état", label_pos: left}
+  R2: {kind: iol-l3, x: 600, y: 460, role: "Réseau IPv4 seulement", label_pos: right}
+  R3: {kind: iol-l3, x: 600, y: 640, role: "Petite agence", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Extrémité du tunnel"}, {if: tu0, ipv6: "2001:db8:4000:ff::3/64", desc: "Tunnel 6in4 vers R1"}]}
+  PC3: {kind: vpcs, x: 880, y: 640, role: "LAN 3 · SLAAC"}
+links:
+  - {a: "R1:e0/1", b: "ISP:e0/0", style: wan, ipv6: "2001:db8:cafe:1::/64", a_ip6: "slaac", b_ip6: "::1"}
+  - {a: "R1:e0/0", b: "PC1:eth0", ipv6: "2001:db8:4000:1::/64", a_ip6: "::1", b_ip6: "slaac"}
+  - {a: "R1:e0/2", b: "CLIENT2:e0/0", ipv6: "2001:db8:4000:2::/64", a_ip6: "::1", b_ip6: "dhcpv6"}
+  - {a: "R1:e0/3", b: "R2:e0/0", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/1", b: "R3:e0/1", style: routed, subnet: 10.2.3.0/24, a_ip: ".2", b_ip: ".3"}
+  - {a: "R3:e0/0", b: "PC3:eth0", ipv6: "2001:db8:4000:3::/64", a_ip6: "::1", b_ip6: "slaac"}

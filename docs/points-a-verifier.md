@@ -72,6 +72,8 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.13 à 2.15 | Choix du meilleur chemin sur R3 et chez les opérateurs (départage par identifiant ou ancienneté) ; fuite de transit visible chez ISPB | ⏳ |
 | 2.16 | BFD pour les voisins BGP IPv6 sur IOL ; statut de l'`advertise-map` ; passerelle IPv6 de VPCS apprise par les annonces de routeur | ⏳ |
 | 2.17 | Prochain saut `::FFFF:a.b.c.d` affiché pour IPv6 sur session IPv4 ; OSPFv3 sur liens en *link-local* seulement | ⏳ |
+| 2.18 | NAT dans les VRF et NAT64 avec état sur Catalyst 8000V 17.9 ; ping IPv6 de VPCS vers `64:ff9b::/96` | ⏳ |
+| 2.19 | Délégation de préfixe DHCPv6 sur IOL (route installée par le serveur, `import dns-server`) | ⏳ |
 
 ## Fil rouge
 
