@@ -1,0 +1,15 @@
+// /etc/bind/named.conf.local - Lab 1.15 : zones dont DNS1 fait autorite
+zone "netcorp.lab" {
+	type master;
+	file "/etc/bind/db.netcorp.lab";
+};
+
+zone "100.168.192.in-addr.arpa" {
+	type master;
+	file "/etc/bind/db.192.168.100";
+};
+
+zone "2.168.192.in-addr.arpa" {
+	type master;
+	file "/etc/bind/db.192.168.2";
+};

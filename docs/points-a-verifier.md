@@ -1,0 +1,52 @@
+# Points à vérifier en faisant les labs
+
+Les labs sont écrits et générés sans accès à un serveur EVE-NG. Le format des fichiers EVE, le câblage et les plans d'adressage sont contrôlés automatiquement. Les points ci-dessous dépendent du comportement réel des images et n'ont pas encore été confirmés. Si tu observes un écart, note la commande et la sortie obtenue : la correction sera reportée dans le lab.
+
+Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (corrigé ou à corriger)
+
+## Général
+
+| Point | État |
+|---|---|
+| Import des fichiers `.zip` dans EVE-NG Pro 7, configurations de démarrage chargées | ✅ |
+| Numérotation des interfaces IOL (`e0/x`, `e1/x`), VPCS et Linux | ✅ |
+| Formats exacts des sorties VPCS dans les solutions (ping TCP `-P 6`, messages ICMP) | ⏳ |
+| `tools/prepare-lubuntu.sh` : clé `layout=` de LXQt et démarrage automatique de `setxkbmap` | ⏳ |
+
+## Tome 0
+
+| Lab | Point | État |
+|---|---|---|
+| 0.03 | Capture Wireshark depuis EVE (conteneur ou intégration client) | ✅ |
+| 0.04 | Interface `ens3` de Lubuntu, ping et `shutdown` sur R1 | ✅ |
+| 0.04 | `scp` vers IOS-XE depuis Lubuntu 20.04 sans option `-O` | ⏳ |
+
+## Tome 1
+
+| Lab | Point | État |
+|---|---|---|
+| 1.04 | Câblage des EtherChannel (`show cdp neighbors`) | ✅ |
+| 1.09 | Message *administratively prohibited* affiché par VPCS ; réponse RST au port 443 | ⏳ |
+| 1.10 | Script de préparation de LNX1, FreeRADIUS, `radtest` | ✅ |
+| 1.10 | `test aaa group … new-code` ou `legacy` sur IOL-XE 17.15 | ⏳ |
+| 1.10 | Repli sur la base locale après 6 s quand FreeRADIUS est arrêté | ⏳ |
+| 1.11 | DHCP snooping, DAI et port-security sur IOL-L2 (messages et compteurs) | ⏳ |
+| 1.11 | Le serveur DHCP « pirate » répond avant R1 | ⏳ |
+| 1.12 | Pool DHCPv6 choisi par l'interface de R2 qui reçoit les requêtes relayées | ⏳ |
+| 1.12 | `ipv6 nd autoconfig default-route` (Pour aller plus loin) | ⏳ |
+| 1.13 | `fhrp version vrrp v3` accepté par IOL-XE | ⏳ |
+| 1.14 | Chargement de la configuration de démarrage des Catalyst 8000V par EVE | ⏳ |
+| 1.14 | IPsec IKEv2 sur Catalyst 8000V sans licence (débit limité) | ⏳ |
+| 1.15 | Installation de bind9 sur Lubuntu par Cloud0 | ⏳ |
+| 1.16 | SNMPv3 `authPriv` (AES 128) entre IOL-XE et `snmpwalk` de Lubuntu | ⏳ |
+| 1.16 | `archive` avec `path scp://` et mot de passe dans l'URL | ⏳ |
+| 1.17 | Comportement du VLAN voix avec un « téléphone » simulé par un routeur IOL | ⏳ |
+| 1.18 | Nom du modèle EVE (`c9800cl`), installation depuis l'ISO, accès à l'interface web | ⏳ |
+| 1.18 | Ordre des commandes de sécurité des WLAN sur 9800 (clé PSK avant `akm psk`) | ⏳ |
+
+## Fil rouge
+
+| Étape | Point | État |
+|---|---|---|
+| NC.02 | Temps de bascule à l'arrêt complet d'un cœur (moins de 10 s) | ⏳ |
+| NC.02 | Relais DHCP des cœurs avec l'option 82 désactivée sur l'accès | ⏳ |

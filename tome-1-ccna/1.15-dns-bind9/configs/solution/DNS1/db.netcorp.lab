@@ -1,0 +1,18 @@
+; /etc/bind/db.netcorp.lab - zone directe
+$TTL 3600
+@       IN  SOA   dns1.netcorp.lab. admin.netcorp.lab. (
+                  2026120102 ; numero de serie (AAAAMMJJnn), a incrementer a chaque modification
+                  3600       ; refresh
+                  900        ; retry
+                  604800     ; expire
+                  300 )      ; TTL des reponses negatives
+@         IN  NS     dns1.netcorp.lab.
+@         IN  MX  10 mail.netcorp.lab.
+
+dns1      IN  A      192.168.100.53
+mail      IN  A      192.168.100.25
+r1        IN  A      192.168.1.254
+r2        IN  A      10.255.0.2
+intranet  IN  A      192.168.2.80
+www       IN  CNAME  intranet
+ftp       IN  CNAME  intranet.netcorp.lab.

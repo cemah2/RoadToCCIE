@@ -1,0 +1,8 @@
+; /etc/bind/db.192.168.100 - zone inverse de 192.168.100.0/24
+$TTL 3600
+@       IN  SOA   dns1.netcorp.lab. admin.netcorp.lab. (
+                  2026120101 3600 900 604800 300 )
+@       IN  NS    dns1.netcorp.lab.
+53      IN  PTR   dns1.netcorp.lab.
+25      IN  PTR   mail.netcorp.lab.
+254     IN  PTR   r1.netcorp.lab.

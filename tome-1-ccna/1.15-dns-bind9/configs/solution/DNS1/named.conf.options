@@ -1,0 +1,22 @@
+// /etc/bind/named.conf.options - Lab 1.15
+acl "reseaux-netcorp" {
+	127.0.0.1;
+	192.168.0.0/16;
+	10.0.0.0/8;
+};
+
+options {
+	directory "/var/cache/bind";
+
+	// Serveur recursif pour les reseaux internes uniquement
+	recursion yes;
+	allow-recursion { reseaux-netcorp; };
+	allow-query { reseaux-netcorp; };
+
+	// Pas de transfert de zone vers l'exterieur
+	allow-transfer { none; };
+
+	dnssec-validation auto;
+	listen-on { any; };
+	listen-on-v6 { any; };
+};

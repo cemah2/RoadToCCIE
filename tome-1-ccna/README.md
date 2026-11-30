@@ -8,7 +8,7 @@ Ce tome couvre la partie pratique du **CCNA 200-301 v2.0** : commutation, routag
 2. Après le lab 1.08, attaque l'étape [NetCorp NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/) : c'est le premier examen de synthèse, sans indices pas à pas. Après le lab 1.13, enchaîne avec [NetCorp NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/).
 3. Pour chaque lab, essaie de répondre aux **questions d'entretien** à voix haute, sans notes. C'est exactement ce qu'on te demandera pour un premier poste.
 
-Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Le lab 1.10 a besoin d'un accès Internet pour son serveur Linux (réseau Cloud0 d'EVE), et le lab 1.14 (IPsec) utilise des c8000v.
+Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Les labs 1.10, 1.15, 1.16 et 1.18 ont besoin d'un accès Internet pour leur serveur Linux (réseau Cloud0 d'EVE). Le lab 1.14 (IPsec) utilise deux Catalyst 8000V (8 Go au total), et le lab 1.18 un Catalyst 9800-CL (8 Go, image à récupérer).
 
 ## Labs disponibles
 
@@ -28,8 +28,13 @@ Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Le lab 
 | [1.11](1.11-securite-l2/) | [Sécurité L2 : DHCP snooping, DAI et port-security](1.11-securite-l2/) | ★★☆☆☆ | 2 h 30 | CCNA 4.7 |
 | [1.12](1.12-ipv6/) | [IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3](1.12-ipv6/) | ★★★☆☆ | 3 h | CCNA 1.4, CCNA 3.1, CCNA 1.7 |
 | [1.13](1.13-hsrp-vrrp/) | [Redondance de passerelle : HSRP et VRRP](1.13-hsrp-vrrp/) | ★★★☆☆ | 2 h 30 | CCNA 3.4 |
+| [1.14](1.14-vpn-ipsec/) | [VPN IPsec site à site : crypto map et VTI](1.14-vpn-ipsec/) | ★★★☆☆ | 3 h | CCNA 4.5, CCNA 4.3 |
+| [1.15](1.15-dns-bind9/) | [Un vrai serveur DNS : bind9](1.15-dns-bind9/) | ★★☆☆☆ | 2 h 30 | CCNA 4.4, CCNA 1.7 |
+| [1.16](1.16-supervision/) | [Supervision : Syslog, SNMP et sauvegarde des configurations](1.16-supervision/) | ★★★☆☆ | 3 h | CCNA 5.6, CCNA 5.4, CCNA 4.2 |
+| [1.17](1.17-ports-telephonie/) | [Ports d'extrémité et téléphonie IP](1.17-ports-telephonie/) | ★★☆☆☆ | 2 h | CCNA 2.2, CCNA 2.3, CCNA 1.7 |
+| [1.18](1.18-sans-fil/) | [Réseaux sans fil : notions RF et contrôleur 9800-CL](1.18-sans-fil/) | ★★★☆☆ | 3 h | CCNA Sans-fil |
 <!-- labgen:catalog:end -->
 
 ## À venir
 
-Labs 1.14 à 1.24 : IPsec, DNS, supervision, téléphonie, sans-fil, virtualisation, automatisation, IA, dépannage et examen blanc. Voir la [feuille de route](../docs/roadmap.md#tome-1--ccna).
+Labs 1.19 à 1.24 : virtualisation et conteneurs, automatisation, IA, dépannage et examen blanc. Voir la [feuille de route](../docs/roadmap.md#tome-1--ccna).

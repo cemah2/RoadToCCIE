@@ -1,0 +1,35 @@
+id: "1.14"
+title: "VPN IPsec site à site : crypto map et VTI"
+short: "VPN-IPsec"
+level: 3
+duration: "3 h"
+certifications: [CCNA 4.5, CCNA 4.3]
+nodes:
+  PC1: {kind: vpcs, x: 70, y: 380, role: "LAN siège"}
+  R1:
+    kind: c8000v
+    x: 250
+    y: 220
+    role: "Siège · Tunnel0 .1"
+    label_pos: top
+    addresses: [{if: tu0, ipv4: 172.16.12.1/30, desc: "VTI vers R2 (partie 3)"}]
+  ISP:
+    kind: iol-isp
+    x: 560
+    y: 220
+    role: "Opérateur + Internet"
+    label_pos: top
+    addresses: [{if: lo1, ipv4: 198.51.100.1/24, desc: "Simule Internet"}]
+  R2:
+    kind: c8000v
+    x: 870
+    y: 220
+    role: "Agence · Tunnel0 .2"
+    label_pos: top
+    addresses: [{if: tu0, ipv4: 172.16.12.2/30, desc: "VTI vers R1 (partie 3)"}]
+  PC2: {kind: vpcs, x: 1050, y: 380, role: "LAN agence"}
+links:
+  - {a: "R1:Gi1", b: "PC1:eth0", subnet: 192.168.1.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "R1:Gi2", b: "ISP:e0/1", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "ISP:e0/2", b: "R2:Gi2", style: wan, subnet: 203.0.113.4/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:Gi1", b: "PC2:eth0", subnet: 192.168.2.0/24, a_ip: ".254", b_ip: ".10"}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-1-18-Sans-fil" id="182bd43c-343f-5d60-8b8c-085a91cb39a8" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 1.18 - Réseaux sans fil : notions RF et contrôleur 9800-CL</description>
+  <topology>
+    <nodes>
+      <node id="1" name="LNX1" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="cb2447aa-80d8-599e-87bd-4702e2d7f7cc" delay="0" icon="Server.png" config="0" left="221" top="350">
+        <interface id="0" name="e0" type="ethernet" network_id="2"/>
+        <interface id="1" name="e1" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="R1" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="543" top="350">
+        <interface id="0" name="e0/0" type="ethernet" network_id="3"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="2"/>
+      </node>
+      <node id="3" name="SW1" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="841" top="350">
+        <interface id="0" name="e0/0" type="ethernet" network_id="3"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="4"/>
+      </node>
+      <node id="4" name="WLC1" type="qemu" template="c9800cl" image="c9800cl-17.09.04a" console="telnet" cpu="4" ram="8192" ethernet="3" uuid="2fb513e8-429c-5667-b197-fe7acdf0ce2b" delay="0" icon="WLC.png" config="0" left="1141" top="350">
+        <interface id="1" name="Gi2" type="ethernet" network_id="4"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="pnet0" name="INTERNET" left="221" top="580" visibility="1"/>
+      <network id="2" type="bridge" name="Net-LNX1-e0" left="382" top="350" visibility="0"/>
+      <network id="3" type="bridge" name="Net-R1-e0_0" left="692" top="350" visibility="0"/>
+      <network id="4" type="bridge" name="Net-SW1-e0_1" left="991" top="350" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="2">aG9zdG5hbWUgUjEKIQpubyBpcCBkb21haW4gbG9va3VwCiEKaXAgZGhjcCBleGNsdWRlZC1hZGRyZXNzIDE5Mi4xNjguMTAuMjAwIDE5Mi4xNjguMTAuMjU0CmlwIGRoY3AgZXhjbHVkZWQtYWRkcmVzcyAxOTIuMTY4LjMwLjIwMCAxOTIuMTY4LjMwLjI1NAohCmlwIGRoY3AgcG9vbCBTVEFGRgogbmV0d29yayAxOTIuMTY4LjEwLjAgMjU1LjI1NS4yNTUuMAogZGVmYXVsdC1yb3V0ZXIgMTkyLjE2OC4xMC4yNTQKIGRucy1zZXJ2ZXIgMTk4LjUxLjEwMC41MwohCmlwIGRoY3AgcG9vbCBJTlZJVEVTCiBuZXR3b3JrIDE5Mi4xNjguMzAuMCAyNTUuMjU1LjI1NS4wCiBkZWZhdWx0LXJvdXRlciAxOTIuMTY4LjMwLjI1NAogZG5zLXNlcnZlciAxOTguNTEuMTAwLjUzCiBsZWFzZSAwIDQKIQppbnRlcmZhY2UgRXRoZXJuZXQwLzAKIGRlc2NyaXB0aW9uIFRydW5rIHZlcnMgU1cxCiBubyBpcCBhZGRyZXNzCiBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDAvMC4xMAogZGVzY3JpcHRpb24gVkxBTiAxMCBTVEFGRgogZW5jYXBzdWxhdGlvbiBkb3QxUSAxMAogaXAgYWRkcmVzcyAxOTIuMTY4LjEwLjI1NCAyNTUuMjU1LjI1NS4wCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wLjMwCiBkZXNjcmlwdGlvbiBWTEFOIDMwIElOVklURVMKIGVuY2Fwc3VsYXRpb24gZG90MVEgMzAKIGlwIGFkZHJlc3MgMTkyLjE2OC4zMC4yNTQgMjU1LjI1NS4yNTUuMAohCmludGVyZmFjZSBFdGhlcm5ldDAvMC45OQogZGVzY3JpcHRpb24gVkxBTiA5OSBNR01ULVdJRkkKIGVuY2Fwc3VsYXRpb24gZG90MVEgOTkKIGlwIGFkZHJlc3MgMTkyLjE2OC45OS4yNTQgMjU1LjI1NS4yNTUuMAohCmludGVyZmFjZSBFdGhlcm5ldDAvMQogZGVzY3JpcHRpb24gU2VydmV1cnMgKExOWDEpCiBpcCBhZGRyZXNzIDE5Mi4xNjguMTAwLjI1NCAyNTUuMjU1LjI1NS4wCiBubyBzaHV0ZG93bgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="3">aG9zdG5hbWUgU1cxCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCnZsYW4gMTAKIG5hbWUgU1RBRkYKdmxhbiAzMAogbmFtZSBJTlZJVEVTCnZsYW4gOTkKIG5hbWUgTUdNVC1XSUZJCnZsYW4gOTk5CiBuYW1lIE5BVElGCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBUcnVuayB2ZXJzIFIxCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgdHJ1bmsgbmF0aXZlIHZsYW4gOTk5CiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAxMCwzMCw5OQogc3dpdGNocG9ydCBtb2RlIHRydW5rCiBzd2l0Y2hwb3J0IG5vbmVnb3RpYXRlCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBUcnVuayB2ZXJzIFdMQzEgR2kyCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgdHJ1bmsgbmF0aXZlIHZsYW4gOTk5CiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAxMCwzMCw5OQogc3dpdGNocG9ydCBtb2RlIHRydW5rCiBzd2l0Y2hwb3J0IG5vbmVnb3RpYXRlCiEKaW50ZXJmYWNlIEV0aGVybmV0MS8wCiBkZXNjcmlwdGlvbiBGdXR1cmUgYm9ybmUgV2ktRmkgKG1vZGUgbG9jYWwgOiBhY2NlcyBWTEFOIDk5KQogc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiA5OQogc3dpdGNocG9ydCBtb2RlIGFjY2Vzcwogc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdAohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+    </configs>
+  </objects>
+</lab>

@@ -17,7 +17,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | Tome | Contenu | Certification | Labs |
 |---|---|---|---|
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
-| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 13 / 24 |
+| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 18 / 24 |
 | [Tome 2 · CCNP Enterprise](docs/roadmap.md#tome-2--ccnp-enterprise-encor-et-enarsi) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR + ENARSI | 0 / 42 |
 | [Tome 3 · CCIE et au-delà](docs/roadmap.md#tome-3--ccie-enterprise-infrastructure-et-technologies-voisines) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 0 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
@@ -76,6 +76,11 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [1.11](tome-1-ccna/1.11-securite-l2/) | [Sécurité L2 : DHCP snooping, DAI et port-security](tome-1-ccna/1.11-securite-l2/) | ★★☆☆☆ | 2 h 30 | CCNA 4.7 |
 | [1.12](tome-1-ccna/1.12-ipv6/) | [IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3](tome-1-ccna/1.12-ipv6/) | ★★★☆☆ | 3 h | CCNA 1.4, CCNA 3.1, CCNA 1.7 |
 | [1.13](tome-1-ccna/1.13-hsrp-vrrp/) | [Redondance de passerelle : HSRP et VRRP](tome-1-ccna/1.13-hsrp-vrrp/) | ★★★☆☆ | 2 h 30 | CCNA 3.4 |
+| [1.14](tome-1-ccna/1.14-vpn-ipsec/) | [VPN IPsec site à site : crypto map et VTI](tome-1-ccna/1.14-vpn-ipsec/) | ★★★☆☆ | 3 h | CCNA 4.5, CCNA 4.3 |
+| [1.15](tome-1-ccna/1.15-dns-bind9/) | [Un vrai serveur DNS : bind9](tome-1-ccna/1.15-dns-bind9/) | ★★☆☆☆ | 2 h 30 | CCNA 4.4, CCNA 1.7 |
+| [1.16](tome-1-ccna/1.16-supervision/) | [Supervision : Syslog, SNMP et sauvegarde des configurations](tome-1-ccna/1.16-supervision/) | ★★★☆☆ | 3 h | CCNA 5.6, CCNA 5.4, CCNA 4.2 |
+| [1.17](tome-1-ccna/1.17-ports-telephonie/) | [Ports d'extrémité et téléphonie IP](tome-1-ccna/1.17-ports-telephonie/) | ★★☆☆☆ | 2 h | CCNA 2.2, CCNA 2.3, CCNA 1.7 |
+| [1.18](tome-1-ccna/1.18-sans-fil/) | [Réseaux sans fil : notions RF et contrôleur 9800-CL](tome-1-ccna/1.18-sans-fil/) | ★★★☆☆ | 3 h | CCNA Sans-fil |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 <!-- labgen:catalog:end -->

@@ -1,0 +1,169 @@
+# Lab 1.15 · Un vrai serveur DNS : bind9
+
+| | |
+|---|---|
+| **Niveau** | ★★☆☆☆ |
+| **Durée estimée** | 2 h 30 |
+| **Blueprint** | CCNA v2.0 : 4.4 (DNS), 1.7 (options DHCP) |
+| **Prérequis** | Labs 0.04, 1.07 et 1.10 (préparation d'un serveur Linux) |
+| **Technologies** | bind9, zone directe et zones inverses, enregistrements SOA, NS, A, CNAME, MX, PTR, numéro de série, TTL, serveur récursif et ACL, `dig` et `nslookup`, IOS client DNS, DHCP qui distribue le DNS |
+
+## Contexte
+
+Jusqu'ici, NetCorp utilisait le DNS de l'opérateur et des entrées `ip host` sur les routeurs. Avec l'arrivée d'un intranet et de nouveaux serveurs, il faut un **DNS interne** qui fasse autorité pour le domaine `netcorp.lab` et qui résolve aussi les noms d'Internet pour les postes. Tu vas installer **bind9**, le serveur DNS le plus répandu, et y déclarer les noms de l'entreprise.
+
+## Objectifs
+
+- Comprendre les rôles d'un serveur DNS : autorité et récursion.
+- Écrire une zone directe et des zones inverses, et en vérifier la syntaxe.
+- Connaître les enregistrements courants (SOA, NS, A, CNAME, MX, PTR) et le rôle du numéro de série et du TTL.
+- Interroger un serveur avec `dig` et `nslookup`, et lire une réponse.
+- Configurer IOS et les postes (par DHCP) pour utiliser ce DNS.
+- Distinguer une panne de résolution d'une panne de connectivité.
+
+## Topologie
+
+![Topologie du lab 1.15](topology.svg)
+
+<!-- labgen:resources:start -->
+**5 nœuds** : 1 × Linux Lubuntu 20.04 (bureau), 2 × Routeur IOL-XE 17.15, 1 × PC virtuel (VPCS), 1 × Serveur simulé (IOL-XE)  
+**RAM estimée** : ~3.2 Go · Fichier EVE : [`eve/Lab-1-15-DNS-bind9.zip`](eve/Lab-1-15-DNS-bind9.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **DNS1** | e0 | `192.168.100.53/24` | R1 e0/0 |
+| **DNS1** | e1 | - | INTERNET (réseau) |
+| **R1** | Ethernet0/0 | `192.168.100.254/24` | DNS1 e0 |
+| **R1** | Ethernet0/1 | `192.168.1.254/24` | PC1 eth0 |
+| **R1** | Ethernet0/2 | `10.1.2.1/24` | R2 e0/2 |
+| **R1** | Loopback0 | `10.255.0.1/32` | Router-ID |
+| **PC1** | eth0 | - | R1 e0/1 |
+| **R2** | Ethernet0/0 | `192.168.2.254/24` | SRV-WEB e0/0 |
+| **R2** | Ethernet0/2 | `10.1.2.2/24` | R1 e0/2 |
+| **R2** | Loopback0 | `10.255.0.2/32` | Router-ID |
+| **SRV-WEB** | Ethernet0/0 | `192.168.2.80/24` | R2 e0/0 |
+<!-- labgen:addressing:end -->
+
+| Nom à créer | Type | Valeur |
+|---|---|---|
+| `dns1.netcorp.lab` | A | 192.168.100.53 |
+| `mail.netcorp.lab` | A | 192.168.100.25 (serveur fictif) |
+| `r1.netcorp.lab` | A | 192.168.1.254 |
+| `r2.netcorp.lab` | A | 10.255.0.2 |
+| `intranet.netcorp.lab` | A | 192.168.2.80 |
+| `www.netcorp.lab` | CNAME | `intranet.netcorp.lab` |
+| `netcorp.lab` | MX | priorité 10, `mail.netcorp.lab` |
+
+## Mise en place
+
+1. Importe `eve/Lab-1-15-DNS-bind9.zip` et démarre tous les nœuds.
+2. **DNS1** est relié au lab par `ens3` et à Internet par `ens4` (Cloud0), comme LNX1 au lab 1.10. Prépare son réseau et installe bind9, à la main ou avec le script [`preparation-dns1.sh`](configs/solution/DNS1/preparation-dns1.sh) :
+   ```
+   wget https://raw.githubusercontent.com/cemah2/RoadToCCIE/main/tome-1-ccna/1.15-dns-bind9/configs/solution/DNS1/preparation-dns1.sh
+   bash preparation-dns1.sh
+   ```
+   Le script ne configure aucune zone : c'est l'objet du lab.
+3. R1 et R2 routent entre les trois LAN (OSPF). R1 distribue des adresses sur le LAN de PC1, mais pas encore de DNS. **SRV-WEB** héberge l'intranet (HTTP).
+4. Les fichiers de bind9 sont dans `/etc/bind/`. Après chaque modification : vérifie la syntaxe, puis `sudo systemctl reload named`.
+
+## Règles
+
+- Aucune entrée `ip host` sur les routeurs : toute la résolution passe par DNS1.
+- Le serveur ne répond qu'aux réseaux internes (`127.0.0.1`, `192.168.0.0/16`, `10.0.0.0/8`) et refuse les transferts de zone.
+
+## Tâches
+
+### Partie 1 : un serveur récursif
+
+**Tâche 1.** Sur DNS1, sans rien configurer d'autre que l'installation, interroge le serveur local : `dig @127.0.0.1 www.cisco.com`. Que contient la section `ANSWER` ? Que signifie le drapeau `ra` ? Refais la requête : pourquoi le temps de réponse (`Query time`) a-t-il changé ?
+
+**Tâche 2.** Dans `named.conf.options`, limite la récursion et les requêtes aux réseaux internes (ACL `reseaux-netcorp`), et interdis les transferts de zone. Vérifie la syntaxe avec `named-checkconf` et recharge.
+
+### Partie 2 : la zone netcorp.lab
+
+**Tâche 3.** Déclare la zone directe `netcorp.lab` dans `named.conf.local`, puis écris son fichier `/etc/bind/db.netcorp.lab` avec le SOA, le NS et les noms du tableau. Vérifie avec `named-checkzone`, recharge, puis interroge chaque nom avec `dig`. Que signifie le drapeau `aa` dans les réponses ?
+
+**Tâche 4.** Crée les zones inverses de `192.168.100.0/24` et `192.168.2.0/24`, avec un PTR pour chaque adresse de ces réseaux qui a un nom. Vérifie avec `dig -x 192.168.2.80`.
+
+**Tâche 5.** Un collègue ajoute la ligne suivante à la fin de la zone directe, puis recharge le serveur :
+```
+ftp       IN  CNAME  intranet.netcorp.lab
+```
+Interroge `ftp.netcorp.lab`. Que se passe-t-il ? Corrige l'erreur. Le collègue affirme ensuite qu'en production, son ajout n'apparaîtrait pas sur le serveur DNS secondaire : qu'a-t-il oublié de modifier ?
+
+### Partie 3 : les clients
+
+**Tâche 6.** Sur R1 et R2, active la résolution de noms avec DNS1 comme serveur et `netcorp.lab` comme domaine. Depuis R1, pingue `intranet`, puis `www.cisco.com`. Explique les deux résultats.
+
+**Tâche 7.** Modifie le pool DHCP de R1 pour distribuer le DNS et le domaine aux postes. Sur PC1, renouvelle le bail, puis pingue `intranet.netcorp.lab` et `www.netcorp.lab`.
+
+**Tâche 8.** Depuis R1, ouvre une connexion HTTP vers l'intranet **par son nom** : `telnet www 80`, puis `GET / HTTP/1.0` et deux fois Entrée.
+
+### Partie 4 : comprendre et dépanner
+
+**Tâche 9.** Change l'adresse de `intranet` en `192.168.2.81` dans la zone, sans toucher au numéro de série, et recharge. Que répond DNS1 ? Remets la bonne adresse et incrémente le numéro de série. Que deviendrait le TTL (3 600 s) pour un client qui a interrogé le serveur juste avant la modification ?
+
+**Tâche 10.** Capture le trafic sur le lien DNS1–R1 pendant un `ping intranet` depuis R1 (lab 0.03). Quel protocole et quel port de transport utilise le DNS ? Dans quels cas utilise-t-il l'autre protocole ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `named-checkconf` | Aucune sortie (pas d'erreur) |
+| `named-checkzone netcorp.lab /etc/bind/db.netcorp.lab` | `loaded serial 2026120102`, `OK` |
+| `dig @192.168.100.53 www.netcorp.lab` | Un CNAME vers `intranet.netcorp.lab`, puis le A `192.168.2.80`, drapeau `aa` |
+| `dig @192.168.100.53 netcorp.lab MX` | `10 mail.netcorp.lab.` |
+| `dig -x 192.168.2.80` | `intranet.netcorp.lab.` |
+| `dig @192.168.100.53 netcorp.lab AXFR` | `Transfer failed.` |
+| `ping intranet` sur R1 | `Translating "intranet"...domain server (192.168.100.53) [OK]`, puis succès |
+| `ping www.netcorp.lab` sur PC1 | Résolu en `192.168.2.80`, succès |
+
+## Indices
+
+<details>
+<summary>Tâche 3 : structure d'un fichier de zone</summary>
+
+```
+$TTL 3600
+@  IN  SOA  dns1.netcorp.lab. admin.netcorp.lab. ( <série> <refresh> <retry> <expire> <ttl-négatif> )
+@  IN  NS   dns1.netcorp.lab.
+dns1  IN  A  192.168.100.53
+```
+`@` désigne le nom de la zone. Un nom **sans point final** est relatif : la zone y est ajoutée. Dans le SOA, `admin.netcorp.lab.` correspond à l'adresse `admin@netcorp.lab`.
+</details>
+
+<details>
+<summary>Tâche 4 : nom d'une zone inverse</summary>
+
+On écrit les octets du réseau à l'envers, suivis de `in-addr.arpa` : `192.168.100.0/24` devient `100.168.192.in-addr.arpa`. Dans le fichier, `53 IN PTR dns1.netcorp.lab.` décrit l'adresse `192.168.100.53`.
+</details>
+
+<details>
+<summary>Tâche 6 : les trois commandes IOS</summary>
+
+`ip domain lookup` (active la résolution, désactivée dans nos configurations de base), `ip name-server`, `ip domain name`.
+</details>
+
+## Pour aller plus loin
+
+- Ajoute un **DNS secondaire** (un second Lubuntu) qui reçoit la zone par transfert (`type slave`) : observe le rôle du numéro de série et de `allow-transfer`.
+- Ajoute les enregistrements **AAAA** de la maquette IPv6 du lab 1.12.
+- Configure des **redirecteurs** (`forwarders`) vers le DNS de l'opérateur plutôt qu'une récursion complète. Avantages et inconvénients ?
+- Mesure l'effet du cache : `dig` deux fois de suite sur un nom d'Internet, puis `sudo rndc flush`.
+
+## Questions d'entretien
+
+1. Quelle est la différence entre un serveur DNS faisant autorité et un serveur récursif ?
+2. À quoi servent les enregistrements SOA, NS, A, AAAA, CNAME, MX et PTR ?
+3. Que se passe-t-il si on oublie d'incrémenter le numéro de série ?
+4. Quel port et quel protocole le DNS utilise-t-il ?
+5. Un utilisateur dit « Internet ne marche pas ». Comment déterminer en deux commandes s'il s'agit d'un problème de DNS ?
+6. Pourquoi ne faut-il pas laisser un serveur récursif ouvert à tout Internet ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md), les fichiers de [DNS1](configs/solution/DNS1/) et les configurations de [R1](configs/solution/R1.cfg) et [R2](configs/solution/R2.cfg).

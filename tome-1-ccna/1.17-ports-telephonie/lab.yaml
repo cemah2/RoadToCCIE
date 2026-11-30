@@ -1,0 +1,25 @@
+id: "1.17"
+title: "Ports d'extrémité et téléphonie IP"
+short: "Ports-Telephonie"
+level: 2
+duration: "2 h"
+certifications: [CCNA 2.2, CCNA 2.3, CCNA 1.7]
+nodes:
+  R1:
+    kind: iol-l3
+    x: 480
+    y: 100
+    role: "Passerelle + DHCP (DATA et VOIX)"
+    label_pos: right
+    addresses:
+      - {if: e0/0.10, ipv4: 192.168.10.254/24, desc: "VLAN 10 DATA"}
+      - {if: e0/0.40, ipv4: 192.168.40.254/24, desc: "VLAN 40 VOIX"}
+  SW1: {kind: iol-l2, x: 480, y: 280, label_pos: right}
+  TEL1: {kind: iol-l3, x: 180, y: 470, role: "Téléphone + PC (simulés)", label_pos: bottom}
+  TEL2: {kind: iol-l3, x: 480, y: 470, role: "Téléphone + PC (simulés)", label_pos: bottom}
+  PC3: {kind: vpcs, x: 780, y: 470, role: "Poste seul (DHCP)"}
+links:
+  - {a: "R1:e0/0", b: "SW1:e0/0", style: trunk, label: "Trunk 10,40"}
+  - {a: "SW1:e1/0", b: "TEL1:e0/0", label: "Bureau 1"}
+  - {a: "SW1:e1/1", b: "TEL2:e0/0", label: "Bureau 2"}
+  - {a: "SW1:e1/2", b: "PC3:eth0", label: "Bureau 3"}

@@ -1,0 +1,171 @@
+# Lab 1.14 · VPN IPsec site à site : crypto map et VTI
+
+| | |
+|---|---|
+| **Niveau** | ★★★☆☆ |
+| **Durée estimée** | 3 h |
+| **Blueprint** | CCNA v2.0 : 4.5 (VPN IPsec site à site et accès distant), 4.3 (NAT) |
+| **Prérequis** | Labs 0.03, 1.06 et 1.08 |
+| **Technologies** | IKEv2 (proposition, politique, trousseau de clés, profil), ESP en mode tunnel, *transform-set*, crypto map et trafic « intéressant », exemption de NAT, interface tunnel virtuelle (VTI), OSPF dans le tunnel, dépannage IPsec |
+
+## Contexte
+
+NetCorp ouvre une agence. Les deux sites ont chacun un accès Internet chez le même opérateur et naviguent déjà par PAT. Les postes de l'agence doivent maintenant joindre ceux du siège, et une liaison louée coûterait trop cher. Tu vas monter un **VPN IPsec** à travers Internet : d'abord avec une crypto map, la méthode historique, puis avec une interface tunnel, la méthode moderne qui permet de faire passer un protocole de routage.
+
+## Objectifs
+
+- Comprendre ce que protège IPsec et comment se déroule la négociation IKEv2.
+- Configurer un VPN IPsec par crypto map et identifier le trafic à chiffrer.
+- Résoudre le conflit classique entre NAT et VPN.
+- Vérifier l'état des associations de sécurité (SA) et les compteurs de paquets chiffrés.
+- Migrer vers une interface tunnel virtuelle (VTI) et y faire tourner OSPF.
+- Dépanner une négociation qui échoue.
+
+## Topologie
+
+![Topologie du lab 1.14](topology.svg)
+
+<!-- labgen:resources:start -->
+**5 nœuds** : 2 × PC virtuel (VPCS), 2 × Catalyst 8000V 17.9.4a, 1 × Routeur opérateur (IOL-XE)  
+**RAM estimée** : ~8.6 Go · Fichier EVE : [`eve/Lab-1-14-VPN-IPsec.zip`](eve/Lab-1-14-VPN-IPsec.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **PC1** | eth0 | `192.168.1.10/24` | R1 Gi1 |
+| **R1** | GigabitEthernet1 | `192.168.1.254/24` | PC1 eth0 |
+| **R1** | GigabitEthernet2 | `203.0.113.2/30` | ISP e0/1 |
+| **R1** | Tunnel0 | `172.16.12.1/30` | VTI vers R2 (partie 3) |
+| **ISP** | Ethernet0/1 | `203.0.113.1/30` | R1 Gi2 |
+| **ISP** | Ethernet0/2 | `203.0.113.5/30` | R2 Gi2 |
+| **ISP** | Loopback1 | `198.51.100.1/24` | Simule Internet |
+| **R2** | GigabitEthernet1 | `192.168.2.254/24` | PC2 eth0 |
+| **R2** | GigabitEthernet2 | `203.0.113.6/30` | ISP e0/2 |
+| **R2** | Tunnel0 | `172.16.12.2/30` | VTI vers R1 (partie 3) |
+| **PC2** | eth0 | `192.168.2.10/24` | R2 Gi1 |
+<!-- labgen:addressing:end -->
+
+## Paramètres du VPN
+
+| Paramètre | Valeur |
+|---|---|
+| Négociation | IKEv2 : chiffrement AES-CBC 256, intégrité SHA-256, groupe Diffie-Hellman 19 |
+| Authentification | Clé prépartagée `Vpn!Lab2026` |
+| Protection des données | ESP, AES 256, HMAC SHA-256, mode tunnel |
+| Trafic protégé | Entre `192.168.1.0/24` (siège) et `192.168.2.0/24` (agence) |
+| Noms imposés | Proposition `PROP-AES256`, politique `POL-VPN`, trousseau `KR-VPN`, profil `PROF-AGENCE` (sur R1) ou `PROF-SIEGE` (sur R2), *transform-set* `TS-AES256`, crypto map `CMAP`, profil IPsec `IPSEC-VTI` |
+
+## Mise en place
+
+1. Importe `eve/Lab-1-14-VPN-IPsec.zip` et démarre tous les nœuds. **R1 et R2 sont des Catalyst 8000V** : compte 3 à 5 minutes de démarrage et 4 Go de RAM chacun. Sans licence, leur débit est limité, ce qui ne gêne pas les tests.
+2. Les deux sites ont leur adressage, une route par défaut vers l'ISP et du PAT vers Internet (ACL standard `NAT-LAN`).
+3. **ISP** ne connaît que les réseaux publics. Ne le modifie pas.
+
+## Règles
+
+- Aucune route vers les réseaux privés sur l'ISP.
+- Pas de route statique vers le LAN distant en partie 2 : c'est la crypto map qui décide du trafic à chiffrer.
+
+## Tâches
+
+### Partie 1 : constat
+
+**Tâche 1.** Depuis PC1, pingue `198.51.100.1`, puis PC2 (`192.168.2.10`). Pourquoi le premier ping fonctionne-t-il et pas le second ? Où le paquet vers PC2 est-il jeté ?
+
+### Partie 2 : VPN par crypto map
+
+**Tâche 2.** Sur R1 et R2, configure les éléments IKEv2 avec les paramètres et les noms imposés : proposition, politique, trousseau, profil.
+
+**Tâche 3.** Configure la phase IPsec : *transform-set*, ACL étendue `VPN-SIEGE-AGENCE` (sur R1) ou `VPN-AGENCE-SIEGE` (sur R2) qui décrit le trafic à protéger, crypto map `CMAP` (séquence 10) appliquée à l'interface WAN.
+
+**Tâche 4.** Depuis PC1, pingue PC2. Le ping échoue toujours, et `show crypto ipsec sa` montre des compteurs à zéro. Trouve la cause, puis corrige **sans retirer le PAT** : les PC doivent toujours naviguer sur Internet.
+
+**Tâche 5.** Une fois le ping fonctionnel, vérifie :
+- l'état de la négociation IKEv2 (`show crypto ikev2 sa`) ;
+- les compteurs de paquets chiffrés et déchiffrés (`show crypto ipsec sa`) ;
+- ce que voit l'opérateur : capture sur le lien ISP–R1 (lab 0.03), puis filtre `esp or isakmp`. Peux-tu lire le contenu des pings ?
+
+### Partie 3 : VPN par interface tunnel (VTI)
+
+**Tâche 6.** Retire la crypto map de l'interface WAN. Crée le profil IPsec `IPSEC-VTI`, qui réutilise le *transform-set* et le profil IKEv2, puis une interface `Tunnel0` en mode IPsec : `172.16.12.1/30` sur R1, `.2` sur R2. Le trafic entre les LAN doit passer par le tunnel.
+
+**Tâche 7.** Remplace tes routes statiques par **OSPF** (processus 1, zone 0) sur l'interface tunnel et les LAN (passifs). Pourquoi aurait-il été difficile de faire tourner OSPF avec la crypto map ?
+
+**Tâche 8.** L'exemption de NAT de la partie 2 est-elle encore nécessaire avec la VTI ? Explique.
+
+### Partie 4 : dépannage
+
+**Tâche 9.** Sur R2, change la clé prépartagée (ajoute un caractère). Réinitialise les sessions (`clear crypto session`) et refais le ping. Que montrent `show crypto ikev2 sa` et `debug crypto ikev2` ? Rétablis la bonne clé.
+
+**Tâche 10.** Sur R2, remplace le groupe Diffie-Hellman par le 14. Que se passe-t-il ? Quelle phase de la négociation échoue ? Rétablis, puis sauvegarde les deux routeurs.
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show crypto ikev2 sa` | Une SA `READY`, entre `203.0.113.2/500` et `203.0.113.6/500`, AES-CBC 256, SHA-256, DH 19 |
+| `show crypto ipsec sa` | `#pkts encaps` et `#pkts decaps` qui augmentent pendant un ping entre les LAN |
+| `show crypto session` | `Session status: UP-ACTIVE` |
+| Partie 2 : `show ip nat translations` sur R1 pendant un ping vers PC2 | Aucune traduction pour ce flux |
+| Partie 3 : `show ip ospf neighbor` | Voisin sur `Tunnel0` en `FULL` |
+| Partie 3 : `show ip route ospf` | `192.168.2.0/24` via `172.16.12.2`, `Tunnel0` |
+| Capture sur le lien ISP–R1 | Uniquement de l'IKE (UDP 500) et de l'ESP (protocole 50) entre les deux sites |
+
+## Indices
+
+<details>
+<summary>Tâche 1 : qui connaît 192.168.2.0/24 ?</summary>
+
+R1 envoie le paquet à l'ISP par sa route par défaut, après l'avoir traduit en `203.0.113.2`. L'ISP ne connaît pas `192.168.2.0/24` : le paquet est jeté. Même sans NAT, aucun opérateur ne route les adresses privées.
+</details>
+
+<details>
+<summary>Tâche 4 : l'ordre des opérations</summary>
+
+Sur l'interface de sortie, IOS applique la **NAT avant le chiffrement**. Le paquet de PC1 est d'abord traduit en `203.0.113.2`, puis comparé à l'ACL de la crypto map, qui attend `192.168.1.0/24` en source : il ne correspond plus. Il faut exclure de la NAT le trafic entre les deux LAN. L'ACL de NAT devient une ACL **étendue** : supprime d'abord l'ACL standard du même nom.
+</details>
+
+<details>
+<summary>Tâche 6 : syntaxe de la VTI</summary>
+
+```
+crypto ipsec profile IPSEC-VTI
+ set transform-set TS-AES256
+ set ikev2-profile PROF-AGENCE
+interface Tunnel0
+ ip address 172.16.12.1 255.255.255.252
+ tunnel source GigabitEthernet2
+ tunnel destination 203.0.113.6
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile IPSEC-VTI
+```
+</details>
+
+<details>
+<summary>Tâche 9 : lire les messages IKEv2</summary>
+
+Avec une clé différente, l'échange IKE_SA_INIT (algorithmes, Diffie-Hellman) réussit, mais l'échange IKE_AUTH échoue : chaque côté vérifie l'authentification de l'autre avec sa propre clé.
+</details>
+
+## Pour aller plus loin
+
+- Ajoute un troisième site et compare : combien de crypto maps et de VTI faudrait-il en maillage complet ? C'est le problème que résout **DMVPN** (lab 2.21).
+- Remplace la clé prépartagée par des certificats (lab 2.22).
+- **VPN d'accès distant** : un utilisateur nomade se connecte avec un client (Cisco Secure Client, FortiClient) en IPsec ou en TLS. Le lab 3.03 en met un en place sur le FortiGate.
+- Fais passer de l'IPv6 dans la VTI (`tunnel mode ipsec ipv6` ou double pile dans le tunnel).
+
+## Questions d'entretien
+
+1. Quels services de sécurité IPsec apporte-t-il ?
+2. Quelle est la différence entre ESP et AH ? Pourquoi AH n'est-il presque plus utilisé ?
+3. Que se passe-t-il pendant les échanges IKE_SA_INIT et IKE_AUTH d'IKEv2 ?
+4. Pourquoi faut-il exclure le trafic VPN de la NAT ?
+5. Quels sont les avantages d'une VTI sur une crypto map ?
+6. Quelle est la différence entre un VPN site à site et un VPN d'accès distant ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md), [`configs/solution/R1.cfg`](configs/solution/R1.cfg) et [`configs/solution/R2.cfg`](configs/solution/R2.cfg) (état final, partie 3).

@@ -103,6 +103,10 @@ def iface_long(kind_name: str, short: str) -> str:
         for pat, rep in rules:
             if re.match(pat, short, re.I):
                 return re.sub(pat, rep, short, flags=re.I)
+    for pat, rep in ((r"^Gi(\d+(?:/\d+)*)(\.\d+)?$", r"GigabitEthernet\1\2"), (r"^lo(\d+)$", r"Loopback\1"),
+                     (r"^tu(\d+)$", r"Tunnel\1"), (r"^vl(\d+)$", r"Vlan\1")):
+        if re.match(pat, short):
+            return re.sub(pat, rep, short)
     return short
 
 
@@ -302,10 +306,20 @@ def sym_cloud(x, y):
     return f'<path d="{p}" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>', 40
 
 
+def sym_wlc(x, y):
+    """Contrôleur Wi-Fi : boîtier violet et ondes."""
+    b = (f'<rect x="{x-34}" y="{y-22}" width="68" height="44" rx="8" fill="#6a1b9a" stroke="#4a148c" stroke-width="2"/>'
+         f'<circle cx="{x}" cy="{y+9}" r="3.2" fill="#ffffff"/>')
+    for r in (8, 14, 20):
+        b += (f'<path d="M{x-r*0.7:.1f},{y+9-r*0.7:.1f} A{r},{r} 0 0 1 {x+r*0.7:.1f},{y+9-r*0.7:.1f}" '
+              f'fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>')
+    return b, 36
+
+
 SYMBOLS = {
     "router": sym_router, "switch": sym_switch, "l3switch": lambda x, y: sym_switch(x, y, "#00695c", "#004d40", True),
     "firewall": sym_firewall, "server": sym_server, "pc": sym_pc, "linux": sym_linux,
-    "isp": sym_isp, "cloud": sym_cloud,
+    "isp": sym_isp, "cloud": sym_cloud, "wlc": sym_wlc,
 }
 
 

@@ -132,6 +132,20 @@ c8000v:
   symbol: router
   ram_estimate_mb: 4096
 
+c9800cl:
+  label: "Catalyst 9800-CL (contrôleur Wi-Fi)"
+  type: qemu
+  template: c9800cl
+  image: c9800cl-17.09.04a
+  cpu: 4
+  ram: 8192
+  ethernet: 3
+  console: telnet
+  iface: {format: "Gi{n}", first: 1}
+  icon: WLC.png
+  symbol: wlc
+  ram_estimate_mb: 8192
+
 fortigate:
   label: "FortiGate-VM 7.6.8"
   type: qemu

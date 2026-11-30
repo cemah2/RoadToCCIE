@@ -1,0 +1,34 @@
+id: "1.18"
+title: "Réseaux sans fil : notions RF et contrôleur 9800-CL"
+short: "Sans-fil"
+level: 3
+duration: "3 h"
+certifications: [CCNA Sans-fil]
+networks:
+  INTERNET: {x: 140, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  LNX1: {kind: linux-desktop, x: 140, y: 270, role: "RADIUS + navigateur", label_pos: top}
+  R1:
+    kind: iol-l3
+    x: 420
+    y: 270
+    role: "Passerelle des VLAN Wi-Fi"
+    label_pos: top
+    addresses:
+      - {if: e0/0.10, ipv4: 192.168.10.254/24, desc: "VLAN 10 STAFF (clients Wi-Fi internes)"}
+      - {if: e0/0.30, ipv4: 192.168.30.254/24, desc: "VLAN 30 INVITES (clients Wi-Fi invités)"}
+      - {if: e0/0.99, ipv4: 192.168.99.254/24, desc: "VLAN 99 MGMT-WIFI (contrôleur et bornes)"}
+  SW1: {kind: iol-l2, x: 680, y: 270, label_pos: top}
+  WLC1:
+    kind: c9800cl
+    x: 940
+    y: 270
+    role: "Contrôleur Wi-Fi"
+    label_pos: top
+    no_config: true
+    addresses: [{if: vl99, ipv4: 192.168.99.10/24, desc: "Interface de gestion sans fil"}]
+links:
+  - {a: "LNX1:e0", b: "R1:e0/1", subnet: 192.168.100.0/24, a_ip: ".10", b_ip: ".254"}
+  - {a: "LNX1:e1", b: "net:INTERNET", style: wan, label: "DHCP (accès Internet)"}
+  - {a: "R1:e0/0", b: "SW1:e0/0", style: trunk, label: "Trunk 10,30,99"}
+  - {a: "SW1:e0/1", b: "WLC1:Gi2", style: trunk, label: "Trunk 10,30,99"}

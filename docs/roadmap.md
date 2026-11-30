@@ -32,11 +32,11 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 1.12 | IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3 | 1.4, 1.7, 3.1 | ✅ |
 | 1.13 | Redondance de passerelle : HSRP et VRRP | 3.4 | ✅ |
 | | **→ NetCorp NC.02 : la croissance** | | ✅ |
-| 1.14 | VPN IPsec site à site | 4.5 | ⏳ |
-| 1.15 | Un vrai serveur DNS (bind9) | 4.4 | ⏳ |
-| 1.16 | Supervision : SNMP, Syslog, transferts SCP | 4.2, 5.4, 5.6 | ⏳ |
-| 1.17 | Ports d'extrémité et téléphonie IP | 2.2 | ⏳ |
-| 1.18 | Réseaux sans fil : WLC 9800-CL | Sans-fil | ⏳ |
+| 1.14 | VPN IPsec site à site : crypto map et VTI | 4.5 | ✅ |
+| 1.15 | Un vrai serveur DNS : bind9 | 4.4 | ✅ |
+| 1.16 | Supervision : Syslog, SNMP et sauvegarde des configurations | 4.2, 5.4, 5.6 | ✅ |
+| 1.17 | Ports d'extrémité et téléphonie IP | 2.2 | ✅ |
+| 1.18 | Réseaux sans fil : notions RF et contrôleur 9800-CL | Sans-fil | ✅ |
 | 1.19 | Virtualisation et conteneurs : VM, Docker | 1.2 | ⏳ |
 | 1.20 | Gestion du réseau : API REST, JSON, Ansible | 5.3, 5.5 | ⏳ |
 | 1.21 | L'IA au service de l'ingénieur réseau | 5.1, 5.2 | ⏳ |
