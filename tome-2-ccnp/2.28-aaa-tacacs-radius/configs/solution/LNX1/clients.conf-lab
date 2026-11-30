@@ -1,0 +1,6 @@
+# A ajouter a la fin de /etc/freeradius/3.0/clients.conf - Lab 2.28
+client R2 {
+    ipaddr    = 10.255.0.2
+    secret    = Radius!2026
+    shortname = R2
+}

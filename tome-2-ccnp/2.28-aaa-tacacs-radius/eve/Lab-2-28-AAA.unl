@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-2-28-AAA" id="1c5f4e19-adc0-5f73-902d-b1ed61bddb26" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 2.28 - AAA avancé : TACACS+ et RADIUS avec des serveurs Linux</description>
+  <topology>
+    <nodes>
+      <node id="1" name="LNX1" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="5d2a61f3-6423-5f40-9157-0149b88a078f" delay="0" icon="Server.png" config="0" left="473" top="178">
+        <interface id="0" name="e0" type="ethernet" network_id="2"/>
+        <interface id="1" name="e1" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="R1" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="473" top="430">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="3"/>
+      </node>
+      <node id="3" name="R2" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="864" top="430">
+        <interface id="16" name="e0/1" type="ethernet" network_id="3"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="pnet0" name="INTERNET" left="186" top="178" visibility="1"/>
+      <network id="2" type="bridge" name="Net-LNX1-e0" left="473" top="304" visibility="0"/>
+      <network id="3" type="bridge" name="Net-R1-e0_1" left="669" top="430" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="2">aG9zdG5hbWUgUjEKIQpubyBpcCBkb21haW4gbG9va3VwCmlwIGRvbWFpbiBuYW1lIG5ldGNvcnAubGFiCnVzZXJuYW1lIGFkbWluIHByaXZpbGVnZSAxNSBhbGdvcml0aG0tdHlwZSBzY3J5cHQgc2VjcmV0IE5ldENvcnAhMjAyNgohCmlwIHNzaCB2ZXJzaW9uIDIKIQppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDEwLjI1NS4wLjEgMjU1LjI1NS4yNTUuMjU1CiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBSZXNlYXUgZGVzIHNlcnZldXJzCiBpcCBhZGRyZXNzIDEwLjAuNTAuMjU0IDI1NS4yNTUuMjU1LjAKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBWZXJzIFIyCiBpcCBhZGRyZXNzIDEwLjAuMTIuMSAyNTUuMjU1LjI1NS4wCiBubyBzaHV0ZG93bgohCnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCAxMC4yNTUuMC4xCiBuZXR3b3JrIDEwLjAuMC4wIDAuMjU1LjI1NS4yNTUgYXJlYSAwCiEKaXAgYWNjZXNzLWxpc3Qgc3RhbmRhcmQgTUdNVC1BQ0NFU1MKIHBlcm1pdCAxMC4wLjUwLjAgMC4wLjAuMjU1CiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwpsaW5lIHZ0eSAwIDQKIGFjY2Vzcy1jbGFzcyBNR01ULUFDQ0VTUyBpbgogbG9naW4gbG9jYWwKIHRyYW5zcG9ydCBpbnB1dCBzc2gKIQplbmQK</config>
+      <config id="3">aG9zdG5hbWUgUjIKIQpubyBpcCBkb21haW4gbG9va3VwCmlwIGRvbWFpbiBuYW1lIG5ldGNvcnAubGFiCnVzZXJuYW1lIGFkbWluIHByaXZpbGVnZSAxNSBhbGdvcml0aG0tdHlwZSBzY3J5cHQgc2VjcmV0IE5ldENvcnAhMjAyNgohCmlwIHNzaCB2ZXJzaW9uIDIKIQppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDEwLjI1NS4wLjIgMjU1LjI1NS4yNTUuMjU1CiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBWZXJzIFIxCiBpcCBhZGRyZXNzIDEwLjAuMTIuMiAyNTUuMjU1LjI1NS4wCiBubyBzaHV0ZG93bgohCnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCAxMC4yNTUuMC4yCiBuZXR3b3JrIDEwLjAuMC4wIDAuMjU1LjI1NS4yNTUgYXJlYSAwCiEKaXAgYWNjZXNzLWxpc3Qgc3RhbmRhcmQgTUdNVC1BQ0NFU1MKIHBlcm1pdCAxMC4wLjUwLjAgMC4wLjAuMjU1CiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwpsaW5lIHZ0eSAwIDQKIGFjY2Vzcy1jbGFzcyBNR01ULUFDQ0VTUyBpbgogbG9naW4gbG9jYWwKIHRyYW5zcG9ydCBpbnB1dCBzc2gKIQplbmQK</config>
+    </configs>
+  </objects>
+</lab>

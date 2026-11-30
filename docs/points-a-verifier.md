@@ -82,6 +82,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.25 | `ip multicast-routing` ou `… distributed` sur IOL-XE ; état (S,G) de R3 quand l'interface RPF n'a pas PIM (interface entrante `Null` ou `Ethernet0/1`) ; `ip igmp version 3` et `join-group … source` sur un IOL sans routage multicast (RCV2) ; réponses des IOL à un *ping* multicast | ⏳ |
 | 2.26 | SPAN local et RSPAN (`remote-span`) sur IOL-L2 ; ERSPAN et *packet trace* sur c8000v 17.9 sans licence ; noms `ens3`/`ens4`/`ens5` de la Lubuntu avec trois interfaces ; syntaxe `nfcapd` 1.6 ; `show flow monitor … cache sort highest counter bytes long top 5` ; libellé exact du motif de perte (`Ipv4Acl`) ; résolution DNS de VPCS (`ip dns`) | ⏳ |
 | 2.27 | `access-class … vrf-also` (refus sans le mot-clé) ; agent SNMP et traps dans la VRF `MGMT` sur IOL ; *engine ID* IOL (`8000000903` + MAC) ; Syslog TCP 601 vers rsyslog (découpage des messages) ; interopérabilité NTP MD5 IOS ↔ chrony 3.5 ; perte de synchronisation avec `serve-only` seul ; `logging buffered discriminator` ; syntaxe PTP du Catalyst 9300 (papier) | ⏳ |
+| 2.28 | Paquet `tacacs+` (service `tacacs_plus`) sur Lubuntu 20.04 et syntaxe des règles `cmd` ; format de `/var/log/tac_plus.acct` ; message `Invalid AUTHEN packet (check keys)` et bascule en local sur IOL ; sortie de `test aaa … new-code` ; chemin du fichier *detail* de FreeRADIUS | ⏳ |
 
 ## Fil rouge
 

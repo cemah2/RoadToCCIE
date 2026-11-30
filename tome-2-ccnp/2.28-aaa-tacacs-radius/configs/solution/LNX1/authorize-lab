@@ -1,0 +1,8 @@
+# A ajouter au DEBUT de /etc/freeradius/3.0/mods-config/files/authorize - Lab 2.28
+carol   Cleartext-Password := "Carol!2026"
+        Service-Type = NAS-Prompt-User,
+        Cisco-AVPair = "shell:priv-lvl=15"
+
+dave    Cleartext-Password := "Dave!2026"
+        Service-Type = NAS-Prompt-User,
+        Cisco-AVPair = "shell:priv-lvl=1"
