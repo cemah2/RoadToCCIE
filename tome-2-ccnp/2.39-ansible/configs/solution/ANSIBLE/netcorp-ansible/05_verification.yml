@@ -1,0 +1,27 @@
+---
+# Lab 2.39, tache 9 : verifications automatiques apres deploiement
+- name: Voisins OSPF
+  hosts: routeurs
+  gather_facts: false
+  tasks:
+    - name: Lecture des voisins
+      cisco.ios.ios_command:
+        commands: show ip ospf neighbor
+      register: ospf
+
+    - name: Nombre de voisins FULL conforme
+      ansible.builtin.assert:
+        that:
+          - (ospf.stdout[0] | regex_findall('FULL')) | length == voisins_ospf
+        success_msg: "{{ inventory_hostname }} : {{ voisins_ospf }} voisin(s) FULL"
+        fail_msg: "{{ inventory_hostname }} : voisins OSPF incomplets"
+
+- name: Joignabilite des nouveaux VLAN
+  hosts: R3
+  gather_facts: false
+  tasks:
+    - name: Ping du coeur depuis chaque passerelle
+      cisco.ios.ios_ping:
+        dest: 10.255.0.1
+        source: "Ethernet0/1.{{ item.vlan }}"
+      loop: "{{ vlans_routes }}"

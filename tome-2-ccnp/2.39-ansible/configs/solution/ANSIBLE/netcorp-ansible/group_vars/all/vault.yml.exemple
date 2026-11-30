@@ -1,0 +1,4 @@
+# Lab 2.39 - modele du coffre-fort. A copier en vault.yml, puis a chiffrer :
+#   cp vault.yml.exemple vault.yml && ansible-vault encrypt vault.yml
+# Ne jamais versionner vault.yml en clair.
+vault_mot_de_passe: "NetCorp!2026"

@@ -1,0 +1,28 @@
+---
+- name: Banniere de connexion
+  cisco.ios.ios_banner:
+    banner: login
+    text: "{{ banniere }}"
+    state: present
+
+- name: Chiffrement des mots de passe et journaux
+  cisco.ios.ios_config:
+    lines:
+      - service password-encryption
+      - "logging host {{ syslog }}"
+
+- name: NTP (maitre sur R1, client ailleurs)
+  cisco.ios.ios_config:
+    lines:
+      - "{{ 'ntp master 4' if ntp_maitre else 'ntp server ' ~ ntp_serveur }}"
+
+- name: SSH seulement sur les lignes VTY
+  cisco.ios.ios_config:
+    parents: line vty 0 4
+    lines:
+      - transport input ssh
+      - access-class MGMT-ACCESS in
+
+- name: Sauvegarde de la configuration si modifiee
+  cisco.ios.ios_config:
+    save_when: modified

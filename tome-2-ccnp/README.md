@@ -53,6 +53,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.36](2.36-lisp-vxlan/) | [Virtualisation du réseau : LISP et VXLAN](2.36-lisp-vxlan/) | ★★★★☆ | 3 h 30 | ENCOR 2.3.a, ENCOR 2.3.b |
 | [2.37](2.37-python-netmiko/) | [Python et Netmiko : inventaire, sauvegarde, déploiement et conformité](2.37-python-netmiko/) | ★★★☆☆ | 4 h | ENCOR 6.1, ENCOR 6.2, ENCOR 6.7 |
 | [2.38](2.38-netconf-restconf-yang/) | [NETCONF, RESTCONF et YANG](2.38-netconf-restconf-yang/) | ★★★★☆ | 4 h | ENCOR 4.6, ENCOR 6.2, ENCOR 6.3, ENCOR 6.4, ENCOR 6.5 |
+| [2.39](2.39-ansible/) | [Ansible pour le réseau : inventaire, coffre-fort, modules de ressources et idempotence](2.39-ansible/) | ★★★☆☆ | 4 h | ENCOR 6.7 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

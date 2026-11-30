@@ -1,0 +1,30 @@
+---
+# Lab 2.39, tache 4 : faits et ressources reseau, exportes en JSON
+- name: Collecte des faits
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Dossier des faits
+      ansible.builtin.file:
+        path: faits
+        state: directory
+        mode: "0755"
+      delegate_to: localhost
+      run_once: true
+
+    - name: Faits et ressources (interfaces L3)
+      cisco.ios.ios_facts:
+        gather_subset: min
+        gather_network_resources:
+          - l3_interfaces
+
+    - name: Resume par equipement
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} : {{ ansible_net_hostname }}, version {{ ansible_net_version }}, {{ ansible_network_resources.l3_interfaces | length }} interfaces L3"
+
+    - name: Export JSON
+      ansible.builtin.copy:
+        content: "{{ ansible_network_resources | to_nice_json }}"
+        dest: "faits/{{ inventory_hostname }}.json"
+        mode: "0644"
+      delegate_to: localhost

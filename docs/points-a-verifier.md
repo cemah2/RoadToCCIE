@@ -93,6 +93,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.36 | Syntaxe LISP d'IOS-XE 17.9 (`locator-set`, `instance-id 0`, `service ipv4`, `eid-record`) ; VXLAN statique sur c8000v (`bridge-domain`, `service instance`, `nve1`, `ingress-replication`) et licence nécessaire ; `mtu 1600` sur IOL et c8000v ; option `-l` du *ping* VPCS | ⏳ |
 | 2.37 | Netmiko récent sur Python 3.8 (Lubuntu 20.04) ; modèles TextFSM face aux sorties d'IOL (`show version`, `show ip ospf neighbor`) et noms des champs (`status`, `state`) ; `send_config_set(..., cmd_verify=False)` avec une bannière sur une ligne | ⏳ |
 | 2.38 | `netconf-yang feature candidate-datastore` sur c8000v 17.9 ; codes RESTCONF réels (`409` pour un `POST` en double, `204` pour `PUT`) ; chemin du modèle opérationnel `Cisco-IOS-XE-interfaces-oper` ; `get_schema` de ncclient | ⏳ |
+| 2.39 | Paquet `ansible` d'Ubuntu 24.04 (collections `cisco.ios` incluses ?) ; noms d'interfaces de l'image Ubuntu Server dans EVE ; `ios_l2_interfaces` (clés `trunk.native_vlan`, `allowed_vlans`, `encapsulation`) sur IOL-L2 ; ordre des commandes envoyées pour le trunk (coupure de la session ?) ; `ios_banner` face à la bannière multiligne du lab 2.37 | ⏳ |
 
 ## Fil rouge
 

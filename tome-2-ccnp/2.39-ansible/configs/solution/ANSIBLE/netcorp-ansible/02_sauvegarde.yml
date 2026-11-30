@@ -1,0 +1,12 @@
+---
+# Lab 2.39, tache 5 : sauvegarde des configurations avant toute modification
+- name: Sauvegarde des configurations
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Sauvegarde de la running-config
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: sauvegardes
+          filename: "{{ inventory_hostname }}.cfg"

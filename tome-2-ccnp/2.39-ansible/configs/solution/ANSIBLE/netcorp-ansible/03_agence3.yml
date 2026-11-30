@@ -1,0 +1,71 @@
+---
+# Lab 2.39, taches 6 et 7 : VLAN de l'agence 3 (modules de ressources) et passerelles sur R3
+- name: VLAN et ports de SW1
+  hosts: SW1
+  gather_facts: false
+  tasks:
+    - name: VLAN
+      cisco.ios.ios_vlans:
+        config: "{{ vlans }}"
+        state: merged
+
+    - name: Ports d'acces
+      cisco.ios.ios_l2_interfaces:
+        config:
+          - name: Ethernet0/1
+            mode: access
+            access:
+              vlan: 10
+          - name: Ethernet0/2
+            mode: access
+            access:
+              vlan: 20
+        state: merged
+
+    # Attention : la session d'administration de SW1 passe par ce port.
+    # Le VLAN 99 reste natif (non etiquete) pour ne pas couper la branche sur laquelle on est assis.
+    - name: Liaison montante en trunk, VLAN 99 natif
+      cisco.ios.ios_l2_interfaces:
+        config:
+          - name: Ethernet0/0
+            mode: trunk
+            trunk:
+              encapsulation: dot1q
+              native_vlan: 99
+              allowed_vlans: ["10", "20", "99"]
+        state: merged
+
+    - name: Sauvegarde de la configuration si modifiee
+      cisco.ios.ios_config:
+        save_when: modified
+
+- name: Passerelles et DHCP sur R3
+  hosts: R3
+  gather_facts: false
+  tasks:
+    - name: Sous-interfaces
+      cisco.ios.ios_config:
+        parents: "interface Ethernet0/1.{{ item.vlan }}"
+        lines:
+          - "description {{ item.nom }}"
+          - "encapsulation dot1Q {{ item.vlan }}"
+          - "ip address {{ item.passerelle }} 255.255.255.0"
+      loop: "{{ vlans_routes }}"
+
+    - name: Adresses exclues du DHCP
+      cisco.ios.ios_config:
+        lines:
+          - "ip dhcp excluded-address {{ item.reseau | regex_replace('0$', '250') }} {{ item.passerelle }}"
+      loop: "{{ vlans_routes }}"
+
+    - name: Etendues DHCP
+      cisco.ios.ios_config:
+        parents: "ip dhcp pool AGENCE3-{{ item.vlan }}"
+        lines:
+          - "network {{ item.reseau }} 255.255.255.0"
+          - "default-router {{ item.passerelle }}"
+      loop: "{{ vlans_routes }}"
+
+    - name: Sauvegarde de la configuration si modifiee
+      cisco.ios.ios_config:
+        save_when: modified

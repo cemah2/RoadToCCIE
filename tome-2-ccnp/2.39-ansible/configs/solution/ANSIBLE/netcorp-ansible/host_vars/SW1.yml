@@ -1,0 +1,4 @@
+vlans:
+  - {vlan_id: 10, name: UTILISATEURS}
+  - {vlan_id: 20, name: IMPRIMANTES}
+  - {vlan_id: 99, name: ADMINISTRATION}

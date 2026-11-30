@@ -1,0 +1,4 @@
+# Agence 3 : passerelles des VLAN, portees par des sous-interfaces de Ethernet0/1
+vlans_routes:
+  - {vlan: 10, nom: UTILISATEURS, reseau: 10.3.10.0, passerelle: 10.3.10.254}
+  - {vlan: 20, nom: IMPRIMANTES, reseau: 10.3.20.0, passerelle: 10.3.20.254}

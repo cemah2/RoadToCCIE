@@ -1,0 +1,7 @@
+---
+# Lab 2.39, tache 8 : le standard NetCorp, applique par un role (a tester d'abord avec --check --diff)
+- name: Standard NetCorp
+  hosts: all
+  gather_facts: false
+  roles:
+    - standard

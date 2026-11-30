@@ -1,0 +1,15 @@
+# Lab 2.39 - inventaire Ansible (groupes, adresses d'administration)
+all:
+  children:
+    routeurs:
+      hosts:
+        R1:
+          ansible_host: 10.255.0.1
+        R2:
+          ansible_host: 10.255.0.2
+        R3:
+          ansible_host: 10.255.0.3
+    switchs:
+      hosts:
+        SW1:
+          ansible_host: 10.3.99.11
