@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Lab 1.10 - preparation de LNX1 (Lubuntu) : reseau + serveur FreeRADIUS
 # A lancer depuis LNX1, une fois l'acces Internet (ens4, Cloud0) fonctionnel :
+#   wget https://raw.githubusercontent.com/cemah2/RoadToCCIE/main/tome-1-ccna/1.10-aaa-radius/configs/solution/LNX1/preparation-lnx1.sh
 #   bash preparation-lnx1.sh
 set -euo pipefail
 BASE="https://raw.githubusercontent.com/cemah2/RoadToCCIE/main/tome-1-ccna/1.10-aaa-radius/configs/solution/LNX1"
@@ -18,7 +19,7 @@ ip -br addr show ens3 ens4
 
 echo "== 2. Installation de FreeRADIUS =="
 sudo apt-get update -qq
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq freeradius freeradius-utils
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq freeradius freeradius-utils curl
 
 echo "== 3. Configuration =="
 CONF=/etc/freeradius/3.0
