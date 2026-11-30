@@ -1,0 +1,16 @@
+id: "2.40"
+title: "Automatisation embarquée : EEM, Guest Shell et télémétrie"
+short: "EEM-Telemetrie"
+level: 4
+duration: "3 h 30"
+certifications: [ENCOR 6.6]
+networks:
+  INTERNET: {x: 130, y: 460, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  LNX1: {kind: linux-desktop, x: 130, y: 270, role: "Collecteur Telegraf", label_pos: top}
+  R1: {kind: c8000v, x: 450, y: 270, role: "Routeur instrumenté", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID"}, {if: VirtualPortGroup0, ipv4: 192.168.35.1/24, desc: "Réseau du Guest Shell"}]}
+  R2: {kind: iol-l3, x: 760, y: 270, role: "Voisin OSPF", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID"}]}
+links:
+  - {a: "LNX1:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "LNX1:e0", b: "R1:Gi1", subnet: 10.0.99.0/24, a_ip: ".20", b_ip: ".1", label: "Administration"}
+  - {a: "R1:Gi2", b: "R2:e0/0", style: routed, subnet: 10.0.12.0/30, a_ip: ".1", b_ip: ".2"}

@@ -99,7 +99,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.37 | Python et Netmiko : inventaire, sauvegarde, déploiement et conformité | ✅ |
 | 2.38 | NETCONF, RESTCONF et YANG | ✅ |
 | 2.39 | Ansible pour le réseau : inventaire, coffre-fort, modules de ressources et idempotence | ✅ |
-| 2.40 | EEM, Guest Shell et télémétrie | ⏳ |
+| 2.40 | Automatisation embarquée : EEM, Guest Shell et télémétrie | ✅ |
 | **Synthèse** | | |
 | 2.41 | Tickets de dépannage ENARSI | ⏳ |
 | 2.42 | Examen blanc pratique CCNP | ⏳ |

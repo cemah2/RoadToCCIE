@@ -18,7 +18,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 |---|---|---|---|
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
 | [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 24 / 24 |
-| [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 39 / 42 |
+| [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 40 / 42 |
 | [Tome 3 · CCIE et au-delà](docs/roadmap.md#tome-3--ccie-enterprise-infrastructure-et-technologies-voisines) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 0 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
 | [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
@@ -126,6 +126,7 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [2.37](tome-2-ccnp/2.37-python-netmiko/) | [Python et Netmiko : inventaire, sauvegarde, déploiement et conformité](tome-2-ccnp/2.37-python-netmiko/) | ★★★☆☆ | 4 h | ENCOR 6.1, ENCOR 6.2, ENCOR 6.7 |
 | [2.38](tome-2-ccnp/2.38-netconf-restconf-yang/) | [NETCONF, RESTCONF et YANG](tome-2-ccnp/2.38-netconf-restconf-yang/) | ★★★★☆ | 4 h | ENCOR 4.6, ENCOR 6.2, ENCOR 6.3, ENCOR 6.4, ENCOR 6.5 |
 | [2.39](tome-2-ccnp/2.39-ansible/) | [Ansible pour le réseau : inventaire, coffre-fort, modules de ressources et idempotence](tome-2-ccnp/2.39-ansible/) | ★★★☆☆ | 4 h | ENCOR 6.7 |
+| [2.40](tome-2-ccnp/2.40-eem-guestshell-telemetrie/) | [Automatisation embarquée : EEM, Guest Shell et télémétrie](tome-2-ccnp/2.40-eem-guestshell-telemetrie/) | ★★★★☆ | 3 h 30 | ENCOR 6.6 |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 | [NC.03](fil-rouge-netcorp/netcorp-03-le-siege/) | [NetCorp 03 : le siège de Paris](fil-rouge-netcorp/netcorp-03-le-siege/) | ★★★★☆ | 8 h | ENCOR 3.2.b, ENCOR 3.3.c, ENCOR 1.1.a, ENCOR 4.4, ENARSI 1.10 |
