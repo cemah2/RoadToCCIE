@@ -54,7 +54,7 @@ Serveurs Syslog, RADIUS, TACACS+, outils d'automatisation, supervision : derriè
 
 **Tâche 1.** Sur LNX1, affiche les interfaces en format court, leurs adresses, la table de routage et la version du système. Quel est le nom de l'interface reliée à R1 ?
 
-**Tâche 2.** Configure LNX1 de façon **persistante** : `192.168.10.10/24`, passerelle `192.168.10.254`. Vérifie avec `ip -br addr` et `ip route`. Redémarre LNX1 pour t'assurer que la configuration survit.
+**Tâche 2.** Configure l'interface reliée à R1 (`ens3` sur l'image Lubuntu d'EVE, jamais `lo`) de façon **persistante** : `192.168.10.10/24`, passerelle `192.168.10.254`. Vérifie avec `ip -br addr` et `ip route`. Redémarre LNX1 pour t'assurer que la configuration survit.
 
 ### Partie 2 : diagnostiquer
 
