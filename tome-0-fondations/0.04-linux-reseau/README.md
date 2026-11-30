@@ -86,7 +86,7 @@ Serveurs Syslog, RADIUS, TACACS+, outils d'automatisation, supervision : derriè
 
 | Vérification | Résultat attendu |
 |---|---|
-| `ip -br addr` | L'interface en `UP` avec `192.168.10.10/24`, y compris après redémarrage |
+| `ip -br addr` | `ens3` en `UP` avec `192.168.10.10/24` (et rien d'autre que `127.0.0.1/8` sur `lo`), y compris après redémarrage |
 | `ip route` | `default via 192.168.10.254` |
 | `ping -c 3 10.255.0.2` | 3 réponses, TTL 254 |
 | `ip neigh` | Une seule entrée : 192.168.10.254 (R1) |
@@ -106,6 +106,12 @@ sudo nmcli con mod "<connexion>" ipv4.method manual ipv4.addresses 192.168.10.10
 sudo nmcli con up "<connexion>"
 ```
 Une commande `sudo ip addr add …` fonctionne aussi, mais elle disparaît au redémarrage.
+</details>
+
+<details>
+<summary>Tâche 3 : un ping qui répond « trop bien »</summary>
+
+Un ping avec `ttl=64` et un temps de l'ordre de 0,02 ms ne traverse aucun réseau : c'est ta propre machine qui répond. Vérifie avec `ip -br addr` que l'adresse est bien sur `ens3` et pas sur `lo`. Une vraie réponse de R1 arrive avec `ttl=255` et un temps proche de 1 ms.
 </details>
 
 <details>

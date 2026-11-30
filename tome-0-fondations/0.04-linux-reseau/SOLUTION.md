@@ -45,6 +45,8 @@ $ ip neigh
 192.168.10.254 dev ens3 lladdr aa:bb:cc:00:02:00 REACHABLE
 ```
 
+> **Piège fréquent** : si l'adresse a été ajoutée sur `lo` au lieu de `ens3` (`ip addr add 192.168.10.10/24 dev lo`), tout le préfixe 192.168.10.0/24 devient local, comme 127.0.0.0/8. LNX1 répond alors lui-même aux pings vers 192.168.10.254 : `ttl=64`, temps d'environ 0,02 ms, et le ping continue même si R1 est éteint. Correction : `sudo ip addr del 192.168.10.10/24 dev lo`, puis configurer `ens3`.
+
 Une seule entrée ARP : pour joindre 10.255.0.2, hors de son réseau, LNX1 envoie la trame à **sa passerelle**. Il n'a besoin que de l'adresse MAC de R1. Le TTL de 254 (255 − 1) indique que la réponse a traversé un routeur : IOS émet ses réponses avec un TTL initial de 255.
 
 **Tâche 4.**
