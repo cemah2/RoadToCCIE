@@ -27,6 +27,9 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.10](2.10-redistribution/) | [Redistribution mutuelle et contrôle des routes](2.10-redistribution/) | ★★★★☆ | 3 h | ENARSI 1.1, ENARSI 1.2, ENARSI 1.3, ENARSI 1.4, CCIE EI 1.2 |
 | [2.11](2.11-pbr-ipsla/) | [Deux opérateurs : IP SLA, routes suivies, NAT par route map et PBR](2.11-pbr-ipsla/) | ★★★☆☆ | 3 h | ENCOR 3.2.d, ENCOR 4.4, ENCOR 3.3.b, ENARSI 1.7, CCIE EI 1.2.d |
 | [2.12](2.12-vrf-lite/) | [VRF-Lite : tables de routage séparées et fuite de routes](2.12-vrf-lite/) | ★★★☆☆ | 2 h 30 | ENCOR 2.2.a, ENARSI 1.6, CCIE EI 1.2.b |
+| [2.13](2.13-bgp-sessions/) | [BGP : sessions eBGP et iBGP](2.13-bgp-sessions/) | ★★★☆☆ | 3 h | ENCOR 3.2.c, ENARSI 1.11, CCIE EI 1.5 |
+| [2.14](2.14-bgp-attributs/) | [BGP : attributs et choix du meilleur chemin](2.14-bgp-attributs/) | ★★★★☆ | 3 h | ENARSI 1.11, CCIE EI 1.5 |
+| [2.15](2.15-bgp-filtrage/) | [BGP : filtrage, listes de préfixes, AS-path et communautés](2.15-bgp-filtrage/) | ★★★★☆ | 3 h | ENARSI 1.11, ENARSI 1.2, CCIE EI 1.5 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

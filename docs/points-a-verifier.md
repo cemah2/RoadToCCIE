@@ -69,6 +69,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.10 | `distribute-list route-map … in` avec `match tag` sous OSPF ; boucle du résumé externe sans étiquette | ⏳ |
 | 2.11 | NAT par *route map* avec `match interface` ; `set ip next-hop verify-availability … track` | ⏳ |
 | 2.12 | Routes statiques entre VRF avec une interface de sortie d'une autre VRF | ⏳ |
+| 2.13 à 2.15 | Choix du meilleur chemin sur R3 et chez les opérateurs (départage par identifiant ou ancienneté) ; fuite de transit visible chez ISPB | ⏳ |
 
 ## Fil rouge
 
