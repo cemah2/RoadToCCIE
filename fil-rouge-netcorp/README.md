@@ -16,7 +16,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | NC.04 | Deux opérateurs | Second opérateur, AS et préfixe indépendant, BGP, DMZ, secours croisé entre sites | Lab 2.16 | ✅ Disponible |
 | NC.05 | Les agences | Trois agences en DMVPN phase 3 protégé par IPsec, deux hubs, EIGRP redistribué dans OSPF ; pare-feu ASA devant la DMZ | Labs 2.21 et 3.03 | ✅ Disponible |
 | NC.06 | La sécurisation | ISE : TACACS+ pour les administrateurs, 802.1X et MAB (Lyon fermé, Paris en surveillance) ; CoPP ; réseau invité en VRF | Lab 2.33 | ✅ Disponible |
-| NC.07 | Le rachat | Intégration d'une société sous EIGRP, adresses en conflit, redistribution, NAT | Lab 2.10 | ⏳ |
+| NC.07 | Le rachat | Société de Grenoble sous EIGRP en `10.1.0.0/16` comme Lyon : redistribution mutuelle filtrée et étiquetée, double NAT statique | Lab 2.10 | ✅ Disponible |
 | NC.08 | Le WAN opérateur | MPLS L3VPN fourni par TransitNet, puis migration vers le SD-WAN | Lab 3.16 | ⏳ |
 | NC.09 | Le datacenter | Fabric VXLAN EVPN, services centralisés, supervision | Lab 3.10 | ⏳ |
 | NC.10 | L'automatisation | NetBox comme source de vérité, Ansible, télémétrie, puis mock final de style CCIE | Lab 3.26 | ⏳ |
@@ -39,4 +39,5 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | [NC.04](netcorp-04-deux-operateurs/) | [NetCorp 04 : deux opérateurs](netcorp-04-deux-operateurs/) | ★★★★☆ | 8 h | ENARSI 1.11, ENARSI 1.8, ENCOR 3.2.c, CCIE EI 1.5 |
 | [NC.05](netcorp-05-les-agences/) | [NetCorp 05 : les agences](netcorp-05-les-agences/) | ★★★★☆ | 8 h | ENARSI 2.3, ENARSI 1.2, ENCOR 2.2.b, CCIE EI 3.2 |
 | [NC.06](netcorp-06-la-securisation/) | [NetCorp 06 : la sécurisation](netcorp-06-la-securisation/) | ★★★★☆ | 8 h | ENCOR 5.1.b, ENCOR 5.2.b, ENCOR 2.2.a, ENCOR 5.4.b, CCIE EI 5.1 |
+| [NC.07](netcorp-07-le-rachat/) | [NetCorp 07 : le rachat](netcorp-07-le-rachat/) | ★★★★☆ | 8 h | ENARSI 1.2, ENARSI 1.4, ENARSI 1.1, ENCOR 3.3.b, CCIE EI 1.2 |
 <!-- labgen:catalog:end -->

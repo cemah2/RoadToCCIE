@@ -22,7 +22,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | [Tome 3 · CCIE et au-delà](tome-3-ccie/) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 3 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
 | [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
-| [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 6 / 10 |
+| [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 7 / 10 |
 
 Le plan détaillé est dans la [feuille de route](docs/roadmap.md).
 
@@ -138,6 +138,7 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [NC.04](fil-rouge-netcorp/netcorp-04-deux-operateurs/) | [NetCorp 04 : deux opérateurs](fil-rouge-netcorp/netcorp-04-deux-operateurs/) | ★★★★☆ | 8 h | ENARSI 1.11, ENARSI 1.8, ENCOR 3.2.c, CCIE EI 1.5 |
 | [NC.05](fil-rouge-netcorp/netcorp-05-les-agences/) | [NetCorp 05 : les agences](fil-rouge-netcorp/netcorp-05-les-agences/) | ★★★★☆ | 8 h | ENARSI 2.3, ENARSI 1.2, ENCOR 2.2.b, CCIE EI 3.2 |
 | [NC.06](fil-rouge-netcorp/netcorp-06-la-securisation/) | [NetCorp 06 : la sécurisation](fil-rouge-netcorp/netcorp-06-la-securisation/) | ★★★★☆ | 8 h | ENCOR 5.1.b, ENCOR 5.2.b, ENCOR 2.2.a, ENCOR 5.4.b, CCIE EI 5.1 |
+| [NC.07](fil-rouge-netcorp/netcorp-07-le-rachat/) | [NetCorp 07 : le rachat](fil-rouge-netcorp/netcorp-07-le-rachat/) | ★★★★☆ | 8 h | ENARSI 1.2, ENARSI 1.4, ENARSI 1.1, ENCOR 3.3.b, CCIE EI 1.2 |
 <!-- labgen:catalog:end -->
 
 ## Avertissement

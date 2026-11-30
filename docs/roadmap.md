@@ -61,7 +61,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.09 | EIGRP classique et nommé | ✅ |
 | | **→ NetCorp NC.03 : le siège** | ✅ |
 | 2.10 | Redistribution et contrôle des routes | ✅ |
-| | **→ NetCorp NC.07 : le rachat** (peut se faire plus tard) | ⏳ |
+| | **→ NetCorp NC.07 : le rachat** (peut se faire plus tard, après NC.06) | ✅ |
 | 2.11 | Policy-Based Routing, IP SLA et suivi d'objets | ✅ |
 | 2.12 | VRF-Lite | ✅ |
 | **BGP** | | |
