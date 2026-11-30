@@ -1,0 +1,24 @@
+id: "2.29"
+title: "Protéger l'infrastructure : ACL avancées, uRPF et CoPP"
+short: "ACL-uRPF-CoPP"
+level: 4
+duration: "3 h 30"
+certifications: [ENCOR 5.2.a, ENCOR 5.2.b]
+nodes:
+  ATT: {kind: iol-server, x: 110, y: 110, role: "Internet · prestataire et attaquant", label_pos: top, addresses: [{if: lo1, ipv4: 10.1.10.99/32, desc: "Adresse usurpée (LAN de NetCorp)"}]}
+  ISP: {kind: iol-isp, x: 380, y: 110, role: "Opérateur", label_pos: top, addresses: [{if: lo0, ipv4: 8.8.8.8/32, ipv6: "2001:db8:8888::8/128", desc: "Serveur Internet"}]}
+  R1: {kind: iol-l3, x: 380, y: 300, role: "Routeur de bordure", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Administration"}]}
+  SRV: {kind: iol-server, x: 700, y: 300, role: "Serveur web de la DMZ", label_pos: top}
+  R2: {kind: iol-l3, x: 380, y: 460, role: "Routeur interne", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID"}]}
+  ADM: {kind: iol-server, x: 560, y: 660, role: "Poste d'administration", label_pos: bottom, addresses: [{if: lo1, ipv4: 172.31.0.1/32, desc: "Adresse usurpée (inexistante)"}]}
+  PC1: {kind: vpcs, x: 780, y: 660, role: "Poste utilisateur"}
+networks:
+  LAN: {x: 580, y: 565, width: 520, label: "LAN des utilisateurs", subnet: 10.1.10.0/24}
+links:
+  - {a: "ATT:e0/0", b: "ISP:e0/1", style: wan, subnet: 198.51.100.0/24, a_ip: ".66", b_ip: ".1", a_ip6: "2001:db8:ffff:2::66/64", b_ip6: "2001:db8:ffff:2::1/64", show_ipv6: false}
+  - {a: "ISP:e0/0", b: "R1:e0/0", style: wan, subnet: 203.0.113.0/30, a_ip: ".1", b_ip: ".2", a_ip6: "2001:db8:ffff:1::1/64", b_ip6: "2001:db8:ffff:1::2/64", show_ipv6: false}
+  - {a: "R1:e0/1", b: "SRV:e0/0", subnet: 192.0.2.0/24, a_ip: ".1", b_ip: ".10", a_ip6: "2001:db8:1:20::1/64", b_ip6: "2001:db8:1:20::10/64", label: "DMZ"}
+  - {a: "R1:e0/2", b: "R2:e0/0", style: routed, subnet: 10.0.12.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/1", b: "net:LAN", subnet: 10.1.10.0/24, a_ip: ".254", show_subnet: false}
+  - {a: "ADM:e0/0", b: "net:LAN", subnet: 10.1.10.0/24, a_ip: ".10", show_subnet: false}
+  - {a: "PC1:eth0", b: "net:LAN", subnet: 10.1.10.0/24, a_ip: ".11", show_subnet: false}

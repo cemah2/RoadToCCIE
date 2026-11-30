@@ -43,6 +43,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.26](2.26-span-netflow/) | [Observer le trafic : SPAN, RSPAN, ERSPAN, Flexible NetFlow et debug conditionnel](2.26-span-netflow/) | ★★★☆☆ | 3 h 30 | ENCOR 4.1, ENCOR 4.2, ENCOR 4.3 |
 | [2.27](2.27-gestion-securisee/) | [Gestion sécurisée : VRF de gestion, SSH, NTP authentifié, Syslog et SNMPv3 avancés](2.27-gestion-securisee/) | ★★★★☆ | 4 h | ENCOR 3.3.a, ENCOR 4.1, ENCOR 5.1.a |
 | [2.28](2.28-aaa-tacacs-radius/) | [AAA avancé : TACACS+ et RADIUS avec des serveurs Linux](2.28-aaa-tacacs-radius/) | ★★★★☆ | 3 h 30 | ENCOR 5.1.b |
+| [2.29](2.29-acl-urpf-copp/) | [Protéger l'infrastructure : ACL avancées, uRPF et CoPP](2.29-acl-urpf-copp/) | ★★★★☆ | 3 h 30 | ENCOR 5.2.a, ENCOR 5.2.b |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

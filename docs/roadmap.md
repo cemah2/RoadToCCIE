@@ -85,7 +85,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.27 | Gestion sécurisée : VRF de gestion, SSH, NTP authentifié, Syslog et SNMPv3 avancés | ✅ |
 | **Sécurité de l'infrastructure** | | |
 | 2.28 | AAA avancé : TACACS+ et RADIUS avec des serveurs Linux | ✅ |
-| 2.29 | ACL avancées, uRPF et CoPP | ⏳ |
+| 2.29 | Protéger l'infrastructure : ACL avancées, uRPF et CoPP | ✅ |
 | 2.30 | IPv6 First Hop Security | ⏳ |
 | 2.31 | Cisco ISE : déploiement et premiers pas | ⏳ |
 | 2.32 | 802.1X et MAB avec ISE | ⏳ |
