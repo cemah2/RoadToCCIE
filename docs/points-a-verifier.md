@@ -73,3 +73,6 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 |---|---|---|
 | NC.02 | Temps de bascule à l'arrêt complet d'un cœur (moins de 10 s) | ⏳ |
 | NC.02 | Relais DHCP des cœurs avec l'option 82 désactivée sur l'accès | ⏳ |
+| NC.03 | 19 nœuds simultanés sur le serveur (RAM, CPU) | ⏳ |
+| NC.03 | Port LACP passif des deux côtés affiché `(I)` ; blocage PVID sur le défaut de VLAN natif | ⏳ |
+| NC.03 | Perte de la route par défaut de Lyon si la zone 1 passe en *stub* avant la liaison louée | ⏳ |
