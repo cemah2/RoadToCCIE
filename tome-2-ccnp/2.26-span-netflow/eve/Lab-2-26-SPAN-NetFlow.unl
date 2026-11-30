@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-2-26-SPAN-NetFlow" id="3d67d57c-9ddf-5b21-9d47-e360cb27262e" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 2.26 - Observer le trafic : SPAN, RSPAN, ERSPAN, Flexible NetFlow et debug conditionnel</description>
+  <topology>
+    <nodes>
+      <node id="1" name="ISP" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="405" top="137">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+      </node>
+      <node id="2" name="R1" type="qemu" template="c8000v" image="c8000v-17-09-04a" console="telnet" cpu="1" ram="4096" ethernet="4" uuid="39ae967e-c1eb-56d7-a90e-69f0d00983ae" delay="0" icon="CSRv1000.png" config="1" left="405" top="327">
+        <interface id="0" name="Gi1" type="ethernet" network_id="4"/>
+        <interface id="1" name="Gi2" type="ethernet" network_id="2"/>
+        <interface id="2" name="Gi3" type="ethernet" network_id="3"/>
+      </node>
+      <node id="3" name="LNX1" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="3" uuid="c7530b34-3233-5fe6-a61d-c3c3b86b08fe" delay="0" icon="Server.png" config="0" left="887" top="327">
+        <interface id="0" name="e0" type="ethernet" network_id="8"/>
+        <interface id="1" name="e1" type="ethernet" network_id="1"/>
+        <interface id="2" name="e2" type="ethernet" network_id="3"/>
+      </node>
+      <node id="4" name="SW1" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="405" top="534">
+        <interface id="0" name="e0/0" type="ethernet" network_id="4"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="6"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="5"/>
+      </node>
+      <node id="5" name="SW2" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="887" top="534">
+        <interface id="16" name="e0/1" type="ethernet" network_id="7"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="5"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="8"/>
+      </node>
+      <node id="6" name="PC1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="163" top="534">
+        <interface id="0" name="eth0" type="ethernet" network_id="6"/>
+      </node>
+      <node id="7" name="PC2" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="1152" top="534">
+        <interface id="0" name="eth0" type="ethernet" network_id="7"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="pnet0" name="INTERNET" left="1221" top="327" visibility="1"/>
+      <network id="2" type="bridge" name="Net-R1-Gi2" left="405" top="232" visibility="0"/>
+      <network id="3" type="bridge" name="Net-R1-Gi3" left="646" top="327" visibility="0"/>
+      <network id="4" type="bridge" name="Net-R1-Gi1" left="405" top="430" visibility="0"/>
+      <network id="5" type="bridge" name="Net-SW1-e0_2" left="646" top="534" visibility="0"/>
+      <network id="6" type="bridge" name="Net-SW1-e0_1" left="284" top="534" visibility="0"/>
+      <network id="7" type="bridge" name="Net-SW2-e0_1" left="1020" top="534" visibility="0"/>
+      <network id="8" type="bridge" name="Net-SW2-e0_3" left="887" top="430" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgSVNQCiEKbm8gaXAgZG9tYWluIGxvb2t1cAppcCBkbnMgc2VydmVyCmlwIGhvc3Qgd3d3LmV4ZW1wbGUubmV0IDguOC44LjgKIQppbnRlcmZhY2UgTG9vcGJhY2swCiBkZXNjcmlwdGlvbiBTZXJ2ZXVyIHB1YmxpYyAoRE5TLCB3ZWIpCiBpcCBhZGRyZXNzIDguOC44LjggMjU1LjI1NS4yNTUuMjU1CiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBOZXRDb3JwCiBpcCBhZGRyZXNzIDIwMy4wLjExMy4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQppcCByb3V0ZSAxMC4wLjAuMCAyNTUuMC4wLjAgMjAzLjAuMTEzLjIKIQppcCBodHRwIHNlcnZlcgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="2">aG9zdG5hbWUgUjEKIQpubyBpcCBkb21haW4gbG9va3VwCiEKaXAgYWNjZXNzLWxpc3QgZXh0ZW5kZWQgQUNMLVNPUlRJRQogcmVtYXJrIFJlZ2xlcyBoZXJpdGVlcyBkZSBsJ2FuY2llbiBwYXJlLWZldQogZGVueSAgIHVkcCBhbnkgaG9zdCA4LjguOC44IGVxIGRvbWFpbgogcGVybWl0IGlwIGFueSBhbnkKIQppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MQogZGVzY3JpcHRpb24gVmVycyBTVzEgKHRydW5rKQogbm8gaXAgYWRkcmVzcwogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MS4xMAogZGVzY3JpcHRpb24gVkxBTiAxMCBVVElMSVNBVEVVUlMKIGVuY2Fwc3VsYXRpb24gZG90MVEgMTAKIGlwIGFkZHJlc3MgMTAuMS4xMC4yNTQgMjU1LjI1NS4yNTUuMAohCmludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQyCiBkZXNjcmlwdGlvbiBJbnRlcm5ldAogaXAgYWRkcmVzcyAyMDMuMC4xMTMuMiAyNTUuMjU1LjI1NS4yNTIKIGlwIGFjY2Vzcy1ncm91cCBBQ0wtU09SVElFIG91dAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MwogZGVzY3JpcHRpb24gUmVzZWF1IGRlIHN1cGVydmlzaW9uIChMTlgxKQogaXAgYWRkcmVzcyAxMC4wLjEwMC4yNTQgMjU1LjI1NS4yNTUuMAogbm8gc2h1dGRvd24KIQppcCByb3V0ZSAwLjAuMC4wIDAuMC4wLjAgMjAzLjAuMTEzLjEKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="4">aG9zdG5hbWUgU1cxCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCnZsYW4gMTAKIG5hbWUgVVRJTElTQVRFVVJTCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBWZXJzIFIxICh0cnVuaykKIHN3aXRjaHBvcnQgdHJ1bmsgZW5jYXBzdWxhdGlvbiBkb3QxcQogc3dpdGNocG9ydCBtb2RlIHRydW5rCiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAxMAohCmludGVyZmFjZSBFdGhlcm5ldDAvMQogZGVzY3JpcHRpb24gUEMxCiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDEwCiBzcGFubmluZy10cmVlIHBvcnRmYXN0IGVkZ2UKIQppbnRlcmZhY2UgRXRoZXJuZXQwLzIKIGRlc2NyaXB0aW9uIFRydW5rIGludGVyLXN3aXRjaHMKIHN3aXRjaHBvcnQgdHJ1bmsgZW5jYXBzdWxhdGlvbiBkb3QxcQogc3dpdGNocG9ydCBtb2RlIHRydW5rCiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAxMAohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="5">aG9zdG5hbWUgU1cyCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCnZsYW4gMTAKIG5hbWUgVVRJTElTQVRFVVJTCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBMaWJyZQogc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzEKIGRlc2NyaXB0aW9uIFBDMgogc3dpdGNocG9ydCBtb2RlIGFjY2Vzcwogc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAxMAogc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdCBlZGdlCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8yCiBkZXNjcmlwdGlvbiBUcnVuayBpbnRlci1zd2l0Y2hzCiBzd2l0Y2hwb3J0IHRydW5rIGVuY2Fwc3VsYXRpb24gZG90MXEKIHN3aXRjaHBvcnQgbW9kZSB0cnVuawogc3dpdGNocG9ydCB0cnVuayBhbGxvd2VkIHZsYW4gMTAKIQppbnRlcmZhY2UgRXRoZXJuZXQwLzMKIGRlc2NyaXB0aW9uIEFuYWx5c2V1ciAoTE5YMSBlbnMzKQogc3dpdGNocG9ydCBtb2RlIGFjY2Vzcwogc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAxMAogc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdCBlZGdlCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="6">c2V0IHBjbmFtZSBQQzEKaXAgMTAuMS4xMC4xMS8yNCAxMC4xLjEwLjI1NAppcCBkbnMgOC44LjguOAo=</config>
+      <config id="7">c2V0IHBjbmFtZSBQQzIKaXAgMTAuMS4xMC4xMi8yNCAxMC4xLjEwLjI1NAppcCBkbnMgOC44LjguOAo=</config>
+    </configs>
+  </objects>
+</lab>

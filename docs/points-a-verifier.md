@@ -80,6 +80,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.23 | `nat force-encap` (IKEv2) suffit-il d'un seul côté pour forcer UDP 4500 entre agences ? Messages exacts de `debug nhrp` (« Authentication string mismatch ») et de `debug crypto ikev2` (`AUTHENTICATION_FAILED`) ; ACL ESP sur l'IOL ISP | ⏳ |
 | 2.24 | QoS sur IOL-XE : HQoS (`shape average` + politique fille LLQ), `fair-queue` avec `bandwidth remaining`, `random-detect dscp-based`, *policer* en sortie sur PE ; débit réel d'un `ping … timeout 0` (doit dépasser 1 Mbit/s) ; format exact de `show ip sla statistics` (codec) | ⏳ |
 | 2.25 | `ip multicast-routing` ou `… distributed` sur IOL-XE ; état (S,G) de R3 quand l'interface RPF n'a pas PIM (interface entrante `Null` ou `Ethernet0/1`) ; `ip igmp version 3` et `join-group … source` sur un IOL sans routage multicast (RCV2) ; réponses des IOL à un *ping* multicast | ⏳ |
+| 2.26 | SPAN local et RSPAN (`remote-span`) sur IOL-L2 ; ERSPAN et *packet trace* sur c8000v 17.9 sans licence ; noms `ens3`/`ens4`/`ens5` de la Lubuntu avec trois interfaces ; syntaxe `nfcapd` 1.6 ; `show flow monitor … cache sort highest counter bytes long top 5` ; libellé exact du motif de perte (`Ipv4Acl`) ; résolution DNS de VPCS (`ip dns`) | ⏳ |
 
 ## Fil rouge
 
