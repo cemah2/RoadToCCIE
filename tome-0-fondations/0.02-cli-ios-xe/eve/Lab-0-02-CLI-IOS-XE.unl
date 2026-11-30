@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-0-02-CLI-IOS-XE" id="23f4ff3b-b56f-5737-ae9d-126e62fb93ad" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 0.02 - La CLI Cisco IOS-XE</description>
+  <topology>
+    <nodes>
+      <node id="1" name="R1" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="290" top="166">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="R2" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="750" top="166">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+      </node>
+      <node id="3" name="SW1" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="520" top="362">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="2"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="3"/>
+      </node>
+      <node id="4" name="LNX1" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="4fac8b92-8f88-5577-b9c4-a202ef035174" delay="0" icon="Server.png" config="0" left="520" top="580">
+        <interface id="0" name="e0" type="ethernet" network_id="3"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-R1-e0_0" left="405" top="264" visibility="0"/>
+      <network id="2" type="bridge" name="Net-R2-e0_0" left="635" top="264" visibility="0"/>
+      <network id="3" type="bridge" name="Net-LNX1-e0" left="520" top="471" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgUjEKIQplbmQK</config>
+      <config id="2">aG9zdG5hbWUgUjIKIQplbmQK</config>
+      <config id="3">aG9zdG5hbWUgU1cxCiEKZW5kCg==</config>
+    </configs>
+  </objects>
+</lab>

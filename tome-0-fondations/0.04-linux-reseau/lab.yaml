@@ -1,0 +1,18 @@
+id: "0.04"
+title: "Linux pour l'ingénieur réseau"
+short: "Linux-reseau"
+level: 1
+duration: "2 h"
+certifications: [CCNA 4.2, CCNA 2.4]
+nodes:
+  LNX1: {kind: linux-desktop, x: 140, y: 220, role: "Poste d'administration"}
+  R1: {kind: iol-l3, x: 450, y: 220, role: "Routeur (SSH, SCP)"}
+  R2:
+    kind: iol-l3
+    x: 760
+    y: 220
+    role: "Routeur distant"
+    addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Destination des tests"}]
+links:
+  - {a: "LNX1:e0", b: "R1:e0/0", subnet: 192.168.10.0/24, a_ip: ".10", b_ip: ".254"}
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}

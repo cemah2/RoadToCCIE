@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-0-01-Prise-en-main-EVE" id="e930e9ce-f8fe-56c8-93e4-21467b4dcea7" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 0.01 - Prise en main d&#x27;EVE-NG et réseau de management</description>
+  <topology>
+    <nodes>
+      <node id="1" name="R1" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="267" top="178">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="R2" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="773" top="178">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="1"/>
+      </node>
+      <node id="3" name="SW1" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="520" top="316">
+        <interface id="48" name="e0/3" type="ethernet" network_id="1"/>
+      </node>
+      <node id="4" name="LNX1" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="3701d7ae-791b-535d-98a1-30dd13c1d0d0" delay="0" icon="Server.png" config="0" left="520" top="649">
+        <interface id="0" name="e0" type="ethernet" network_id="1"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="OOB" left="520" top="476" visibility="1"/>
+      <network id="2" type="bridge" name="Net-R1-e0_0" left="520" top="178" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgUjEKIQpubyBpcCBkb21haW4gbG9va3VwCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="2">aG9zdG5hbWUgUjIKIQpubyBpcCBkb21haW4gbG9va3VwCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="3">aG9zdG5hbWUgU1cxCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+    </configs>
+  </objects>
+</lab>

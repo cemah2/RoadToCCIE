@@ -1,0 +1,20 @@
+id: "0.03"
+title: "Analyser le trafic avec Wireshark"
+short: "Wireshark"
+level: 1
+duration: "1 h 30"
+certifications: [CCNA 2.4]
+nodes:
+  PC1: {kind: vpcs, x: 90, y: 260, role: "192.168.1.10 · gw .254"}
+  SW1: {kind: iol-l2, x: 310, y: 260, role: "Switch"}
+  R1: {kind: iol-l3, x: 540, y: 260, role: "Routeur"}
+  R2:
+    kind: iol-l3
+    x: 780
+    y: 260
+    role: "Routeur (telnet ouvert)"
+    addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Destination des tests"}]
+links:
+  - {a: "PC1:eth0", b: "SW1:e1/0", label: "Capture C1"}
+  - {a: "SW1:e0/0", b: "R1:e0/0", label: "Capture C2", subnet: 192.168.1.0/24, b_ip: ".254"}
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, label: "Capture C3", subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}

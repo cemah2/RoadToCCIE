@@ -1,0 +1,188 @@
+# Feuille de route
+
+Plan complet du workbook. ✅ = disponible, ⏳ = à venir. L'ordre proposé est celui du parcours conseillé ; les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) s'intercalent après les labs indiqués.
+
+Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 350-401** et **ENARSI 300-410**, et au **CCIE Enterprise Infrastructure v1.1**.
+
+## Tome 0 · Fondations
+
+| Lab | Titre | Statut |
+|---|---|---|
+| 0.01 | Prise en main d'EVE-NG et réseau de management | ✅ |
+| 0.02 | La CLI Cisco IOS-XE | ✅ |
+| 0.03 | Analyser le trafic avec Wireshark | ✅ |
+| 0.04 | Linux pour l'ingénieur réseau | ✅ |
+
+## Tome 1 · CCNA
+
+| Lab | Titre | Blueprint CCNA v2.0 | Statut |
+|---|---|---|---|
+| 1.01 | VLAN, trunks 802.1Q et CDP/LLDP | 2.1, 2.2, 2.3 | ✅ |
+| 1.02 | Routage inter-VLAN : router-on-a-stick puis switch L3 | 2.1, 3.1 | ✅ |
+| 1.03 | Spanning Tree : Rapid PVST+ et protections | 2.5 | ✅ |
+| 1.04 | EtherChannel : LACP, PAgP et statique, en L2 et en L3 | 2.1 | ✅ |
+| 1.05 | Adressage IPv4/IPv6 et routage statique | 1.3, 1.4, 3.1, 3.2 | ✅ |
+| 1.06 | OSPFv2 en zone unique | 3.1, 3.3 | ✅ |
+| 1.07 | Services IP : DHCP et relais, DNS, NTP, Syslog | 1.7, 4.4, 5.6 | ✅ |
+| 1.08 | NAT statique, NAT dynamique et PAT | 4.3 | ✅ |
+| | **→ NetCorp NC.01 : le premier bureau de Lyon** | | ✅ |
+| 1.09 | Listes de contrôle d'accès (ACL) | 4.6 | ⏳ |
+| 1.10 | Accès sécurisé : SSH, AAA, RADIUS et TACACS+ | 4.1 | ⏳ |
+| 1.11 | Sécurité L2 : port-security, DHCP snooping, DAI | 4.7 | ⏳ |
+| 1.12 | IPv6 : SLAAC, DHCPv6 et OSPFv3 | 1.4, 3.3 | ⏳ |
+| 1.13 | Redondance de passerelle : HSRP et VRRP | 3.4 | ⏳ |
+| | **→ NetCorp NC.02 : la croissance** | | ⏳ |
+| 1.14 | VPN IPsec site à site | 4.5 | ⏳ |
+| 1.15 | Un vrai serveur DNS (bind9) | 4.4 | ⏳ |
+| 1.16 | Supervision : SNMP, Syslog, transferts SCP | 4.2, 5.4, 5.6 | ⏳ |
+| 1.17 | Ports d'extrémité et téléphonie IP | 2.2 | ⏳ |
+| 1.18 | Réseaux sans fil : WLC 9800-CL | Sans-fil | ⏳ |
+| 1.19 | Virtualisation et conteneurs : VM, Docker | 1.2 | ⏳ |
+| 1.20 | Gestion du réseau : API REST, JSON, Ansible | 5.3, 5.5 | ⏳ |
+| 1.21 | L'IA au service de l'ingénieur réseau | 5.1, 5.2 | ⏳ |
+| 1.22 | Dépannage physique : câbles, interfaces, duplex | 2.4 | ⏳ |
+| 1.23 | Tickets de dépannage CCNA | Tout | ⏳ |
+| 1.24 | Examen blanc pratique CCNA | Tout | ⏳ |
+
+## Tome 2 · CCNP Enterprise (ENCOR et ENARSI)
+
+| Lab | Titre | Statut |
+|---|---|---|
+| **Commutation et campus** | | |
+| 2.01 | VLAN et trunks avancés, VTPv3 | ⏳ |
+| 2.02 | MST (802.1s) | ⏳ |
+| 2.03 | Optimisation et dépannage de Spanning Tree | ⏳ |
+| 2.04 | Campus à trois niveaux, HSRP avec suivi, VRRPv3, GLBP | ⏳ |
+| **Protocoles de routage internes** | | |
+| 2.05 | OSPF multizone et types de LSA | ⏳ |
+| 2.06 | OSPF : zones spéciales et résumés | ⏳ |
+| 2.07 | OSPF : authentification, filtrage, liens virtuels | ⏳ |
+| 2.08 | OSPFv3 avec familles d'adresses | ⏳ |
+| 2.09 | EIGRP classique et nommé | ⏳ |
+| | **→ NetCorp NC.03 : le siège** | ⏳ |
+| 2.10 | Redistribution et contrôle des routes | ⏳ |
+| | **→ NetCorp NC.07 : le rachat** (peut se faire plus tard) | ⏳ |
+| 2.11 | Policy-Based Routing, IP SLA et suivi d'objets | ⏳ |
+| 2.12 | VRF-Lite | ⏳ |
+| **BGP** | | |
+| 2.13 | BGP : sessions eBGP et iBGP | ⏳ |
+| 2.14 | BGP : attributs et choix du meilleur chemin | ⏳ |
+| 2.15 | BGP : filtrage, prefix-lists, AS-path, communautés | ⏳ |
+| 2.16 | BGP : double raccordement Internet | ⏳ |
+| | **→ NetCorp NC.04 : deux opérateurs** | ⏳ |
+| 2.17 | BGP : route reflectors et MP-BGP IPv6 | ⏳ |
+| **Services IP et tunnels** | | |
+| 2.18 | NAT avancée : NVI, NAT et VRF, NAT64 | ⏳ |
+| 2.19 | IPv6 avancé : DHCPv6, préfixes délégués, transition | ⏳ |
+| 2.20 | Tunnels GRE et routage récursif | ⏳ |
+| 2.21 | DMVPN phases 1, 2 et 3 avec IPsec | ⏳ |
+| 2.22 | IPsec avancé : VTI, IKEv2, FlexVPN | ⏳ |
+| 2.23 | Dépannage des VPN | ⏳ |
+| **QoS, multicast et supervision** | | |
+| 2.24 | QoS : classification, marquage, files d'attente | ⏳ |
+| 2.25 | Multicast : IGMP et PIM-SM | ⏳ |
+| 2.26 | SPAN, RSPAN, ERSPAN, Flexible NetFlow, debug conditionnel | ⏳ |
+| 2.27 | Gestion sécurisée : SNMPv3, Syslog, NTP authentifié | ⏳ |
+| **Sécurité de l'infrastructure** | | |
+| 2.28 | AAA avancé : TACACS+ et FreeRADIUS sur Linux | ⏳ |
+| 2.29 | ACL avancées, uRPF et CoPP | ⏳ |
+| 2.30 | IPv6 First Hop Security | ⏳ |
+| 2.31 | Cisco ISE : déploiement et premiers pas | ⏳ |
+| 2.32 | 802.1X et MAB avec ISE | ⏳ |
+| 2.33 | Segmentation et sécurité de bout en bout | ⏳ |
+| | **→ NetCorp NC.06 : la sécurisation** | ⏳ |
+| **Sans-fil et architectures** | | |
+| 2.34 | Sans-fil : WLAN, sécurité et itinérance sur 9800-CL | ⏳ |
+| 2.35 | Architectures : SD-Access, SD-WAN, cloud (atelier de conception) | ⏳ |
+| 2.36 | Virtualisation réseau : LISP et VXLAN | ⏳ |
+| **Automatisation** | | |
+| 2.37 | Python et Netmiko | ⏳ |
+| 2.38 | NETCONF, RESTCONF et YANG | ⏳ |
+| 2.39 | Ansible pour le réseau | ⏳ |
+| 2.40 | EEM, Guest Shell et télémétrie | ⏳ |
+| **Synthèse** | | |
+| 2.41 | Tickets de dépannage ENARSI | ⏳ |
+| 2.42 | Examen blanc pratique CCNP | ⏳ |
+
+## Tome 3 · CCIE Enterprise Infrastructure et technologies voisines
+
+| Lab | Titre | Statut |
+|---|---|---|
+| **Sécurité périmétrique multi-constructeur** | | |
+| 3.01 | ASAv : interfaces, NAT et politiques | ⏳ |
+| 3.02 | ASAv : VPN et haute disponibilité | ⏳ |
+| 3.03 | FortiGate : politiques, NAT et VPN IPsec | ⏳ |
+| | **→ NetCorp NC.05 : les agences** (après 2.21 et 3.03) | ⏳ |
+| 3.04 | FortiGate avancé : SD-WAN Fortinet, profils de sécurité | ⏳ |
+| 3.05 | Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS | ⏳ |
+| **Data center** | | |
+| 3.06 | NX-OS : bases et vPC | ⏳ |
+| 3.07 | NX-OS : routage OSPF et BGP | ⏳ |
+| 3.08 | VXLAN en flood and learn | ⏳ |
+| 3.09 | VXLAN BGP EVPN | ⏳ |
+| 3.10 | Fabric VXLAN EVPN multi-locataire | ⏳ |
+| | **→ NetCorp NC.09 : le datacenter** | ⏳ |
+| **SD-WAN Cisco** | | |
+| 3.11 | Contrôleurs SD-WAN et certificats | ⏳ |
+| 3.12 | Raccordement des WAN Edges (c8000v) | ⏳ |
+| 3.13 | Politiques centralisées : contrôle, données, AAR | ⏳ |
+| 3.14 | Groupes de configuration, QoS et accès Internet local | ⏳ |
+| **L'opérateur TransitNet** | | |
+| 3.15 | Cœur MPLS : IS-IS et LDP (IOS XR et IOS-XE) | ⏳ |
+| 3.16 | MPLS L3VPN : TransitNet ouvre ses services | ⏳ |
+| | **→ NetCorp NC.08 : le WAN opérateur** | ⏳ |
+| 3.17 | L3VPN avancé : hub and spoke, extranet, Internet en VRF | ⏳ |
+| 3.18 | L2VPN : VPWS et EVPN | ⏳ |
+| 3.19 | Segment Routing et TI-LFA | ⏳ |
+| 3.20 | BGP opérateur : RR hiérarchiques, RPKI, communautés | ⏳ |
+| **Automatisation et supervision** | | |
+| 3.21 | NetBox, source de vérité | ⏳ |
+| 3.22 | Ansible piloté par NetBox | ⏳ |
+| 3.23 | Intégration continue réseau : Git, pyATS, Batfish | ⏳ |
+| 3.24 | Télémétrie : gNMI, Telegraf, InfluxDB, Grafana | ⏳ |
+| 3.25 | Programmabilité avancée : NETCONF et RESTCONF à l'échelle | ⏳ |
+| 3.26 | Supervision : Zabbix ou LibreNMS, Syslog centralisé | ⏳ |
+| | **→ NetCorp NC.10 : l'automatisation** | ⏳ |
+| 3.27 | Campus fabric LISP/VXLAN sur Catalyst 9000v | ⏳ |
+
+## Tome 4 · Objectif CCIE
+
+| Lab | Titre | Statut |
+|---|---|---|
+| **Approfondissements** | | |
+| 4.01 | OSPF en profondeur | ⏳ |
+| 4.02 | EIGRP en profondeur | ⏳ |
+| 4.03 | BGP en profondeur | ⏳ |
+| 4.04 | Redistribution multipoint complexe | ⏳ |
+| 4.05 | Multicast avancé : BSR, Auto-RP, SSM, MSDP | ⏳ |
+| 4.06 | IPv6 de bout en bout | ⏳ |
+| 4.07 | QoS de bout en bout | ⏳ |
+| 4.08 | DMVPN double hub et front-door VRF | ⏳ |
+| 4.09 | Commutation en profondeur : interopérabilité MST/PVST+ | ⏳ |
+| 4.10 | Sécurité de l'infrastructure en profondeur | ⏳ |
+| **Conception** | | |
+| 4.11 | Atelier de conception : du besoin à l'architecture | ⏳ |
+| 4.12 | Migration sans coupure | ⏳ |
+| 4.13 | Haute disponibilité et convergence | ⏳ |
+| 4.14 | Conception SD-WAN | ⏳ |
+| **Dépannage** | | |
+| 4.15 | Session de dépannage 1 | ⏳ |
+| 4.16 | Session de dépannage 2 | ⏳ |
+| 4.17 | Session de dépannage 3 | ⏳ |
+| **Examens blancs** | | |
+| 4.18 | Examen blanc : module Design | ⏳ |
+| 4.19 | Examen blanc : Deploy, partie 1 | ⏳ |
+| 4.20 | Examen blanc : Deploy, partie 2 | ⏳ |
+| 4.21 | Examen blanc complet (8 h) | ⏳ |
+
+## Parcours Métier
+
+Ce qui fait la différence entre un candidat certifié et un ingénieur réseau opérationnel.
+
+| Module | Titre | Statut |
+|---|---|---|
+| M.01 | Documenter un réseau : schémas, plans d'adressage, NetBox | ⏳ |
+| M.02 | Gérer un changement : MOP, fenêtre de maintenance, retour arrière | ⏳ |
+| M.03 | Méthodologie de dépannage et gestion des tickets | ⏳ |
+| M.04 | Exploitation et conformité : sauvegardes, audits, durcissement | ⏳ |
+| M.05 | Préparer un entretien technique d'ingénieur réseau | ⏳ |

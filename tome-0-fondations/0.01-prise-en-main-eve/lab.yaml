@@ -1,0 +1,25 @@
+id: "0.01"
+title: "Prise en main d'EVE-NG et réseau de management"
+short: "Prise-en-main-EVE"
+level: 1
+duration: "1 h 30"
+certifications: [CCNA 1.2]
+networks:
+  OOB: {x: 400, y: 380, width: 560, label: "OOB-MGMT (réseau de management)", subnet: "172.31.0.0/24", color: "#8e24aa"}
+nodes:
+  R1: {kind: iol-l3, x: 180, y: 120, role: "Routeur"}
+  R2: {kind: iol-l3, x: 620, y: 120, role: "Routeur"}
+  SW1:
+    kind: iol-l2
+    x: 400
+    y: 240
+    role: "Switch"
+    label_pos: right
+    addresses: [{if: vl99, ipv4: 172.31.0.11/24, desc: "Management (VLAN 99)"}]
+  LNX1: {kind: linux-desktop, x: 400, y: 530, role: "Poste d'administration"}
+links:
+  - {a: "R1:e0/0", b: "R2:e0/0", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/3", b: "net:OOB", style: oob, subnet: 172.31.0.0/24, a_ip: ".1", show_subnet: false}
+  - {a: "R2:e0/3", b: "net:OOB", style: oob, subnet: 172.31.0.0/24, a_ip: ".2", show_subnet: false}
+  - {a: "SW1:e0/3", b: "net:OOB", style: oob}
+  - {a: "LNX1:e0", b: "net:OOB", style: oob, subnet: 172.31.0.0/24, a_ip: ".200", show_subnet: false}

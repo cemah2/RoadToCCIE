@@ -1,0 +1,30 @@
+# Tome 1 · CCNA
+
+Ce tome couvre la partie pratique du **CCNA 200-301 v2.0** : commutation, routage IPv4 et IPv6, services IP, sécurité, puis gestion et automatisation. Chaque lab indique les points du blueprint qu'il traite.
+
+## Comment travailler ce tome
+
+1. Fais les labs dans l'ordre : chacun suppose acquis les précédents.
+2. Après le lab 1.08, attaque l'étape [NetCorp NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/) : c'est le premier examen de synthèse, sans indices pas à pas.
+3. Pour chaque lab, essaie de répondre aux **questions d'entretien** à voix haute, sans notes. C'est exactement ce qu'on te demandera pour un premier poste.
+
+Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Le lab 1.14 (IPsec) utilise des c8000v.
+
+## Labs disponibles
+
+<!-- labgen:catalog:start -->
+| Lab | Titre | Niveau | Durée | Certifications |
+|---|---|---|---|---|
+| [1.01](1.01-vlans-trunks/) | [VLAN, trunks 802.1Q et CDP/LLDP](1.01-vlans-trunks/) | ★☆☆☆☆ | 1 h 30 | CCNA 2.1.b, CCNA 2.2.a, CCNA 2.3 |
+| [1.02](1.02-inter-vlan/) | [Routage inter-VLAN : router-on-a-stick puis switch L3](1.02-inter-vlan/) | ★☆☆☆☆ | 1 h 30 | CCNA 2.1.a, CCNA 2.1.d, CCNA 3.1 |
+| [1.03](1.03-rapid-pvst/) | [Spanning Tree : Rapid PVST+ et protections](1.03-rapid-pvst/) | ★★☆☆☆ | 2 h | CCNA 2.5.a, CCNA 2.5.b, CCNA 2.5.c, CCNA 2.5.d |
+| [1.04](1.04-etherchannel/) | [EtherChannel : LACP, PAgP et statique, en L2 et en L3](1.04-etherchannel/) | ★★☆☆☆ | 1 h 30 | CCNA 2.1.a, CCNA 2.1.c |
+| [1.05](1.05-adressage-statique/) | [Adressage IPv4/IPv6 et routage statique](1.05-adressage-statique/) | ★★☆☆☆ | 2 h 30 | CCNA 1.3, CCNA 1.4, CCNA 3.1, CCNA 3.2 |
+| [1.06](1.06-ospfv2/) | [OSPFv2 en zone unique](1.06-ospfv2/) | ★★☆☆☆ | 2 h | CCNA 3.1, CCNA 3.3.a, CCNA 3.3.b, CCNA 3.3.c, CCNA 3.3.d |
+| [1.07](1.07-services-ip/) | [Services IP : DHCP et relais, DNS, NTP, Syslog](1.07-services-ip/) | ★★☆☆☆ | 2 h | CCNA 1.7, CCNA 4.4, CCNA 5.6 |
+| [1.08](1.08-nat-pat/) | [NAT statique, NAT dynamique et PAT](1.08-nat-pat/) | ★★☆☆☆ | 1 h 30 | CCNA 4.3 |
+<!-- labgen:catalog:end -->
+
+## À venir
+
+Labs 1.09 à 1.24 : ACL, AAA avec RADIUS et TACACS+, sécurité L2, IPv6 et OSPFv3, HSRP/VRRP, IPsec, DNS, supervision, téléphonie, sans-fil, virtualisation, automatisation, IA, dépannage et examen blanc. Voir la [feuille de route](../docs/roadmap.md#tome-1--ccna).

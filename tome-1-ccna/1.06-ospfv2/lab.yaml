@@ -1,0 +1,51 @@
+id: "1.06"
+title: "OSPFv2 en zone unique"
+short: "OSPFv2"
+level: 2
+duration: "2 h"
+certifications: [CCNA 3.1, CCNA 3.3.a, CCNA 3.3.b, CCNA 3.3.c, CCNA 3.3.d]
+networks:
+  CORE: {x: 400, y: 230, width: 420, label: "LAN de cœur (multi-accès)", subnet: "10.0.123.0/24", color: "#00897b"}
+nodes:
+  R1:
+    kind: iol-l3
+    x: 250
+    y: 100
+    role: "Site / LAN utilisateurs"
+    addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID"}]
+  R2:
+    kind: iol-l3
+    x: 550
+    y: 100
+    role: "Cœur"
+    addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID"}]
+  R3:
+    kind: iol-l3
+    x: 400
+    y: 380
+    role: "Cœur / LAN serveurs"
+    label_pos: left
+    addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router-ID"}]
+  R4:
+    kind: iol-l3
+    x: 790
+    y: 260
+    role: "Bordure Internet"
+    addresses: [{if: lo0, ipv4: 10.255.0.4/32, desc: "Router-ID"}]
+  ISP:
+    kind: iol-isp
+    x: 1040
+    y: 260
+    role: "Opérateur"
+    addresses: [{if: lo1, ipv4: 198.51.100.1/24, desc: "Simule Internet"}]
+  PC1: {kind: vpcs, x: 60, y: 100, role: "192.168.1.10"}
+  PC2: {kind: vpcs, x: 400, y: 560, role: "192.168.3.10"}
+links:
+  - {a: "R1:e0/0", b: "net:CORE", subnet: 10.0.123.0/24, a_ip: ".1", show_subnet: false}
+  - {a: "R2:e0/0", b: "net:CORE", subnet: 10.0.123.0/24, a_ip: ".2", show_subnet: false}
+  - {a: "R3:e0/0", b: "net:CORE", subnet: 10.0.123.0/24, a_ip: ".3", show_subnet: false}
+  - {a: "R2:e0/1", b: "R4:e0/2", style: routed, b_side: 1, b_dist: 6, subnet: 10.2.4.0/24, a_ip: ".2", b_ip: ".4"}
+  - {a: "R3:e0/1", b: "R4:e0/1", style: routed, b_side: 1, b_dist: 6, subnet: 10.3.4.0/24, a_ip: ".3", b_ip: ".4"}
+  - {a: "R4:e0/3", b: "ISP:e0/3", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "R1:e0/2", b: "PC1:eth0", subnet: 192.168.1.0/24, a_ip: ".254", b_ip: ".10", show_subnet: false}
+  - {a: "R3:e0/2", b: "PC2:eth0", subnet: 192.168.3.0/24, a_ip: ".254", b_ip: ".10", show_subnet: false}

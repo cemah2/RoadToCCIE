@@ -1,0 +1,19 @@
+id: "1.01"
+title: "VLAN, trunks 802.1Q et CDP/LLDP"
+short: "VLAN-Trunks"
+level: 1
+duration: "1 h 30"
+certifications: [CCNA 2.1.b, CCNA 2.2.a, CCNA 2.3]
+nodes:
+  SW1: {kind: iol-l2, x: 260, y: 170, role: "Switch d'accès étage 1"}
+  SW2: {kind: iol-l2, x: 640, y: 170, role: "Switch d'accès étage 2"}
+  PC1: {kind: vpcs, x: 160, y: 380, role: "VLAN 10 COMPTA"}
+  PC2: {kind: vpcs, x: 360, y: 380, role: "VLAN 20 RH"}
+  PC3: {kind: vpcs, x: 540, y: 380, role: "VLAN 10 COMPTA"}
+  PC4: {kind: vpcs, x: 740, y: 380, role: "VLAN 20 RH"}
+links:
+  - {a: "SW1:e0/0", b: "SW2:e0/0", style: trunk, label: "Trunk 802.1Q · natif 999"}
+  - {a: "SW1:e1/0", b: "PC1:eth0", label: "VLAN 10", subnet: 192.168.10.0/24, b_ip: ".1", show_subnet: false}
+  - {a: "SW1:e1/1", b: "PC2:eth0", label: "VLAN 20", subnet: 192.168.20.0/24, b_ip: ".2", show_subnet: false}
+  - {a: "SW2:e1/0", b: "PC3:eth0", label: "VLAN 10", subnet: 192.168.10.0/24, b_ip: ".3", show_subnet: false}
+  - {a: "SW2:e1/1", b: "PC4:eth0", label: "VLAN 20", subnet: 192.168.20.0/24, b_ip: ".4", show_subnet: false}

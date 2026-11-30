@@ -1,0 +1,112 @@
+# Format des labs
+
+## 1. Contenu d'un dossier de lab
+
+```
+tome-1-ccna/1.06-ospfv2/
+├── README.md              l'énoncé
+├── SOLUTION.md            la correction commentée
+├── lab.yaml               la description du lab (source de tout le reste)
+├── topology.svg           le schéma (généré)
+├── configs/
+│   ├── initial/*.cfg      configurations chargées au démarrage dans EVE
+│   └── solution/*.cfg     configurations finales complètes
+└── eve/
+    ├── Lab-1-06-OSPFv2.unl   le lab EVE-NG
+    └── Lab-1-06-OSPFv2.zip   le même, prêt à importer
+```
+
+## 2. Structure d'un énoncé
+
+Chaque `README.md` suit la même trame, inspirée des workbooks de préparation au CCIE :
+
+| Section | Contenu |
+|---|---|
+| En-tête | Niveau (★ à ★★★★★), durée, points du blueprint, prérequis, technologies |
+| Contexte | La situation, souvent une demande « métier » |
+| Objectifs | Ce que tu sauras faire à la fin |
+| Topologie | Schéma, ressources EVE nécessaires, plan d'adressage |
+| Mise en place | Import, état de départ, ce qui est préconfiguré |
+| Règles | Contraintes propres au lab, en plus des [règles générales](conventions.md#1-règles-du-jeu) |
+| Tâches | Numérotées, regroupées en parties, de plus en plus exigeantes |
+| Vérifications et résultats attendus | Commandes et sorties à obtenir |
+| Indices | Repliés (`<details>`) : à n'ouvrir qu'après avoir cherché |
+| Pour aller plus loin | Variantes et approfondissements facultatifs |
+| Questions d'entretien | Ce qu'on te demandera en entretien d'embauche sur ce sujet |
+| Solution | Lien vers `SOLUTION.md` |
+
+Les labs du **fil rouge NetCorp** ont un format différent : un cahier des charges noté sur 100 points, une recette (tests de validation) et un livrable à rédiger, comme pour un vrai projet.
+
+## 3. Configurations dans EVE-NG
+
+Les configurations de `configs/initial/` sont **intégrées au fichier `.unl`** : à l'import, chaque nœud démarre avec sa configuration initiale.
+
+| Action dans EVE | Effet |
+|---|---|
+| `write memory` | Sauvegarde dans la NVRAM du nœud (dossier de travail sur le serveur) |
+| **Wipe** | Supprime le dossier de travail : retour à la configuration de démarrage du lab |
+| **Export CFG** / **Export all CFGs** | Copie la configuration courante dans le lab, qui devient la configuration de démarrage |
+| Export du lab (zip) | Sauvegarde portable, configurations exportées comprises |
+
+Pour repartir de zéro, fais un **Wipe** de tous les nœuds. Pour comparer ta configuration avec la solution, les fichiers de `configs/solution/` sont complets et commentés.
+
+## 4. Générer les labs avec labgen
+
+Tout ce qui est marqué « généré » vient de [`tools/labgen.py`](../tools/labgen.py), à partir de `lab.yaml` et du catalogue d'images [`tools/eve-images.yaml`](../tools/eve-images.yaml).
+
+```bash
+pip install -r tools/requirements.txt
+python3 tools/labgen.py build tome-1-ccna/1.06-ospfv2   # un lab
+python3 tools/labgen.py build --all                     # tous les labs + catalogues
+python3 tools/labgen.py catalog                         # catalogues des README seulement
+```
+
+`build` produit `topology.svg`, `eve/*.unl` et `eve/*.zip`, crée une configuration de base pour chaque équipement qui n'en a pas, et remplit les blocs générés des README (entre les marqueurs `<!-- labgen:… -->`, à ne pas éditer à la main).
+
+### Adapter les labs à ton serveur
+
+Si une image porte un autre nom chez toi, modifie le champ `image` du type d'équipement dans `tools/eve-images.yaml`, puis lance `build --all`. Tous les labs sont régénérés avec le bon nom.
+
+### Écrire un lab.yaml
+
+```yaml
+id: "1.06"
+title: "OSPFv2 en zone unique"
+short: "OSPFv2"                    # nom court, utilisé dans le nom des fichiers EVE
+level: 2                           # 1 à 5 étoiles
+duration: "2 h"
+certifications: [CCNA 3.3.a, CCNA 3.3.b]
+
+nodes:
+  R1:
+    kind: iol-l3                   # type défini dans tools/eve-images.yaml
+    x: 200                         # position sur le schéma et dans EVE
+    y: 150
+    role: "Routeur du siège"       # sous-titre sur le schéma
+    addresses:                     # adresses hors liens (loopbacks, SVI…)
+      - {if: lo0, ipv4: 10.255.0.1/32, ipv6: "2001:db8:ffff::1/128"}
+
+networks:                          # segments multi-accès (bus)
+  CORE: {x: 400, y: 300, width: 500, label: "Segment CORE", subnet: 10.0.123.0/24}
+
+links:
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/0", b: "net:CORE", subnet: 10.0.123.0/24, a_ip: ".1", show_subnet: false}
+  - {a: "SW1:e0/0", b: "SW2:e0/0", style: trunk, label: "Trunk", bundle: Po1}
+
+groups:                            # zones colorées sur le schéma
+  - {name: "Zone 0", nodes: [R1, R2], color: blue}
+```
+
+| Champ de lien | Rôle |
+|---|---|
+| `a`, `b` | Extrémités `NŒUD:interface`, ou `net:NOM` pour un segment déclaré dans `networks` |
+| `style` | `access`, `trunk`, `routed`, `wan`, `oob`, `disabled` |
+| `subnet`, `a_ip`, `b_ip` | Sous-réseau et parties hôtes (entre guillemets : `".1"`) |
+| `ipv6`, `a_ip6`, `b_ip6` | Équivalent IPv6 (`"::1"`) |
+| `label` | Texte de la bulle à la place du sous-réseau |
+| `bundle` | Nom d'EtherChannel : les liens du même bundle sont entourés d'une ellipse |
+| `show_subnet`, `show_host`, `show_ipv6` | Afficher ou masquer ces informations sur le schéma |
+| `a_side`, `b_side`, `a_dist`, `b_dist`, `label_offset` | Ajustements de placement des étiquettes |
+
+Les interfaces suivent le nommage du type d'équipement : `e0/0` à `e3/3` pour IOL, `eth0` pour VPCS, `Gi1` pour c8000v, `port1` pour FortiGate, `e0` pour Linux.

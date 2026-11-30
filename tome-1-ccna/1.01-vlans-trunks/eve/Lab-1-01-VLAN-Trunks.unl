@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-1-01-VLAN-Trunks" id="b82cc971-62d0-5aac-afdd-f349f4114ddf" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 1.01 - VLAN, trunks 802.1Q et CDP/LLDP</description>
+  <topology>
+    <nodes>
+      <node id="1" name="SW1" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="359" top="235">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="2"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="3"/>
+      </node>
+      <node id="2" name="SW2" type="iol" template="iol" image="x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin" ethernet="2" nvram="1024" ram="1024" serial="0" delay="0" icon="Switch.png" config="1" left="796" top="235">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="4"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="5"/>
+      </node>
+      <node id="3" name="PC1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="244" top="476">
+        <interface id="0" name="eth0" type="ethernet" network_id="2"/>
+      </node>
+      <node id="4" name="PC2" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="473" top="476">
+        <interface id="0" name="eth0" type="ethernet" network_id="3"/>
+      </node>
+      <node id="5" name="PC3" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="681" top="476">
+        <interface id="0" name="eth0" type="ethernet" network_id="4"/>
+      </node>
+      <node id="6" name="PC4" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="910" top="476">
+        <interface id="0" name="eth0" type="ethernet" network_id="5"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-SW1-e0_0" left="577" top="235" visibility="0"/>
+      <network id="2" type="bridge" name="Net-SW1-e1_0" left="301" top="356" visibility="0"/>
+      <network id="3" type="bridge" name="Net-SW1-e1_1" left="416" top="356" visibility="0"/>
+      <network id="4" type="bridge" name="Net-SW2-e1_0" left="738" top="356" visibility="0"/>
+      <network id="5" type="bridge" name="Net-SW2-e1_1" left="853" top="356" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgU1cxCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="2">aG9zdG5hbWUgU1cyCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="3">c2V0IHBjbmFtZSBQQzEKaXAgMTkyLjE2OC4xMC4xLzI0Cg==</config>
+      <config id="4">c2V0IHBjbmFtZSBQQzIKaXAgMTkyLjE2OC4yMC4yLzI0Cg==</config>
+      <config id="5">c2V0IHBjbmFtZSBQQzMKaXAgMTkyLjE2OC4xMC4zLzI0Cg==</config>
+      <config id="6">c2V0IHBjbmFtZSBQQzQKaXAgMTkyLjE2OC4yMC40LzI0Cg==</config>
+    </configs>
+  </objects>
+</lab>

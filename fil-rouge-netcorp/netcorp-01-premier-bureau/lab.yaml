@@ -1,0 +1,65 @@
+id: "NC.01"
+title: "NetCorp 01 : le premier bureau de Lyon"
+short: "NetCorp-01"
+level: 3
+duration: "4 h"
+certifications: [CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6]
+nodes:
+  LYO-RTR1:
+    kind: iol-l3
+    x: 450
+    y: 110
+    role: "Routeur du site"
+    label_pos: left
+    addresses:
+      - {if: lo0, ipv4: 10.1.255.1/32, desc: "Loopback (source des services)"}
+      - {if: e0/0.10, ipv4: 10.1.10.254/24, desc: "Passerelle VLAN 10 ADMIN"}
+      - {if: e0/0.20, ipv4: 10.1.20.254/24, desc: "Passerelle VLAN 20 USERS"}
+      - {if: e0/0.30, ipv4: 10.1.30.254/24, desc: "Passerelle VLAN 30 SERVEURS"}
+      - {if: e0/0.99, ipv4: 10.1.99.254/24, desc: "Passerelle VLAN 99 MGMT"}
+  ISP1:
+    kind: iol-isp
+    x: 820
+    y: 110
+    role: "Opérateur : Internet, DNS, NTP"
+    addresses:
+      - {if: lo1, ipv4: 198.51.100.1/24, desc: "Internet (www.example.lab)"}
+      - {if: lo2, ipv4: 198.51.100.53/32, desc: "DNS de l'opérateur"}
+      - {if: lo3, ipv4: 198.51.100.123/32, desc: "NTP de l'opérateur"}
+  LYO-SW1:
+    kind: iol-l2
+    x: 450
+    y: 300
+    role: "Distribution"
+    label_pos: left
+    addresses: [{if: vl99, ipv4: 10.1.99.11/24, desc: "Management"}]
+  LYO-SW2:
+    kind: iol-l2
+    x: 230
+    y: 480
+    role: "Accès étage 1"
+    label_pos: left
+    addresses: [{if: vl99, ipv4: 10.1.99.12/24, desc: "Management"}]
+  LYO-SW3:
+    kind: iol-l2
+    x: 670
+    y: 480
+    role: "Accès étage 2"
+    label_pos: right
+    addresses: [{if: vl99, ipv4: 10.1.99.13/24, desc: "Management"}]
+  LYO-SRV1: {kind: linux-desktop, x: 780, y: 300, role: "Serveur Syslog · 10.1.30.10", label_pos: right}
+  PC-ADM1: {kind: vpcs, x: 140, y: 660, role: "VLAN 10 · DHCP"}
+  PC-USR1: {kind: vpcs, x: 320, y: 660, role: "VLAN 20 · DHCP"}
+  PC-USR2: {kind: vpcs, x: 670, y: 660, role: "VLAN 20 · DHCP"}
+links:
+  - {a: "LYO-RTR1:e0/0", b: "LYO-SW1:e0/0", style: trunk, label: "Trunk 10,20,30,99"}
+  - {a: "LYO-RTR1:e0/1", b: "ISP1:e0/1", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "LYO-SW1:e0/1", b: "LYO-SW2:e0/1", style: trunk, bundle: "Po1"}
+  - {a: "LYO-SW1:e0/2", b: "LYO-SW2:e0/2", style: trunk, bundle: "Po1", label: "LACP"}
+  - {a: "LYO-SW1:e1/1", b: "LYO-SW3:e0/1", style: trunk, bundle: "Po2"}
+  - {a: "LYO-SW1:e1/2", b: "LYO-SW3:e0/2", style: trunk, bundle: "Po2", label: "LACP"}
+  - {a: "LYO-SW2:e0/3", b: "LYO-SW3:e0/3", style: trunk, label: "Trunk de secours"}
+  - {a: "LYO-SW1:e1/0", b: "LYO-SRV1:e0", label: "VLAN 30", subnet: 10.1.30.0/24, b_ip: ".10", show_subnet: false}
+  - {a: "LYO-SW2:e1/0", b: "PC-ADM1:eth0", label: "VLAN 10"}
+  - {a: "LYO-SW2:e1/1", b: "PC-USR1:eth0", label: "VLAN 20"}
+  - {a: "LYO-SW3:e1/0", b: "PC-USR2:eth0", label: "VLAN 20"}

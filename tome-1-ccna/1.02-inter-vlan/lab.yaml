@@ -1,0 +1,37 @@
+id: "1.02"
+title: "Routage inter-VLAN : router-on-a-stick puis switch L3"
+short: "Inter-VLAN"
+level: 1
+duration: "1 h 30"
+certifications: [CCNA 2.1.a, CCNA 2.1.d, CCNA 3.1]
+nodes:
+  R1:
+    kind: iol-l3
+    x: 450
+    y: 90
+    role: "Routeur (passerelle en partie A)"
+    addresses:
+      - {if: e0/0.10, ipv4: 192.168.10.254/24, desc: "Partie A : passerelle VLAN 10"}
+      - {if: e0/0.20, ipv4: 192.168.20.254/24, desc: "Partie A : passerelle VLAN 20"}
+      - {if: e0/0.30, ipv4: 192.168.30.254/24, desc: "Partie A : passerelle VLAN 30"}
+      - {if: lo0, ipv4: 10.255.0.1/32, desc: "Simule un serveur distant"}
+  SW1:
+    kind: iol-l3sw
+    x: 450
+    y: 270
+    role: "Distribution (L3 en partie B)"
+    label_pos: left
+    addresses:
+      - {if: vl10, ipv4: 192.168.10.254/24, desc: "Partie B : passerelle VLAN 10"}
+      - {if: vl20, ipv4: 192.168.20.254/24, desc: "Partie B : passerelle VLAN 20"}
+      - {if: vl30, ipv4: 192.168.30.254/24, desc: "Partie B : passerelle VLAN 30"}
+  SW2: {kind: iol-l2, x: 250, y: 430, role: "Accès"}
+  PC1: {kind: vpcs, x: 150, y: 600, role: "VLAN 10 · gw .254"}
+  PC2: {kind: vpcs, x: 350, y: 600, role: "VLAN 20 · gw .254"}
+  PC3: {kind: vpcs, x: 680, y: 430, role: "VLAN 30 · gw .254"}
+links:
+  - {a: "R1:e0/0", b: "SW1:e0/0", style: trunk, label: "A : trunk 802.1Q / B : routé", subnet: 10.0.1.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "SW1:e0/1", b: "SW2:e0/1", style: trunk, label: "Trunk 802.1Q"}
+  - {a: "SW2:e1/0", b: "PC1:eth0", label: "VLAN 10", subnet: 192.168.10.0/24, b_ip: ".1", show_subnet: false}
+  - {a: "SW2:e1/1", b: "PC2:eth0", label: "VLAN 20", subnet: 192.168.20.0/24, b_ip: ".2", show_subnet: false}
+  - {a: "SW1:e1/0", b: "PC3:eth0", label: "VLAN 30", subnet: 192.168.30.0/24, b_ip: ".3", show_subnet: false}

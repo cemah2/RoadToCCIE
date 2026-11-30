@@ -1,0 +1,175 @@
+# =============================================================================
+# Catalogue des équipements utilisables dans les labs (lab.yaml -> "kind")
+#
+# Chaque entrée décrit comment labgen.py doit créer le nœud dans EVE-NG :
+#   type / template / image : valeurs EVE (le dossier ou binaire présent sur TON serveur)
+#   ram / cpu / ethernet    : ressources par défaut du nœud
+#   iface                   : schéma de nommage des interfaces
+#       iol    -> e<x>/<y>  (identifiant EVE = x + y*16, 4 ports par "portgroup")
+#       format -> gabarit avec {n}, premier index "first" (ex. port{n} first 1 => port1 = id 0)
+#   symbol                  : pictogramme utilisé dans les schémas SVG
+#   ram_estimate_mb         : consommation réelle approximative (pour le budget du lab)
+#
+# Si un nom d'image diffère sur ton serveur, corrige-le ICI puis relance :
+#   python3 tools/labgen.py build --all
+# =============================================================================
+
+iol-l3:
+  label: "Routeur IOL-XE 17.15"
+  type: iol
+  template: iol
+  image: x86_64_crb_linux-adventerprisek9-ms.iol.bin
+  ram: 1024
+  nvram: 1024
+  ethernet: 1            # portgroups (1 = e0/0 à e0/3)
+  iface: iol
+  icon: Router.png
+  symbol: router
+  ram_estimate_mb: 600
+
+iol-l2:
+  label: "Switch IOL-L2-XE 17.15"
+  type: iol
+  template: iol
+  image: x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin
+  ram: 1024
+  nvram: 1024
+  ethernet: 2            # e0/0-e0/3 et e1/0-e1/3
+  iface: iol
+  icon: Switch.png
+  symbol: switch
+  ram_estimate_mb: 600
+
+iol-l3sw:
+  label: "Switch L3 IOL-L2-XE 17.15"
+  type: iol
+  template: iol
+  image: x86_64_crb_linux_l2-adventerprisek9-ms.iol.bin
+  ram: 1024
+  nvram: 1024
+  ethernet: 2
+  iface: iol
+  icon: Switch L3.png
+  symbol: l3switch
+  ram_estimate_mb: 600
+
+iol-isp:
+  label: "Routeur opérateur (IOL-XE)"
+  type: iol
+  template: iol
+  image: x86_64_crb_linux-adventerprisek9-ms.iol.bin
+  ram: 1024
+  nvram: 1024
+  ethernet: 1
+  iface: iol
+  icon: Router.png
+  symbol: isp
+  ram_estimate_mb: 600
+
+iol-server:
+  label: "Serveur simulé (IOL-XE)"
+  type: iol
+  template: iol
+  image: x86_64_crb_linux-adventerprisek9-ms.iol.bin
+  ram: 1024
+  nvram: 1024
+  ethernet: 1
+  iface: iol
+  icon: Server.png
+  symbol: server
+  ram_estimate_mb: 600
+
+vpcs:
+  label: "PC virtuel (VPCS)"
+  type: vpcs
+  template: vpcs
+  image: ""
+  ethernet: 1
+  iface: {format: "eth{n}", first: 0}
+  icon: Desktop.png
+  symbol: pc
+  ram_estimate_mb: 10
+
+linux-desktop:
+  label: "Linux Lubuntu 20.04 (bureau)"
+  type: qemu
+  template: linux
+  image: linux-lubuntu-20.04
+  cpu: 1
+  ram: 2048
+  ethernet: 2
+  console: vnc
+  iface: {format: "e{n}", first: 0}
+  icon: Server.png
+  symbol: linux
+  ram_estimate_mb: 1500
+
+linux-server:
+  label: "Ubuntu Server 24.04"
+  type: qemu
+  template: linux
+  image: linux-ubuntu-24.04-server
+  cpu: 1
+  ram: 2048
+  ethernet: 2
+  console: telnet
+  iface: {format: "e{n}", first: 0}
+  icon: Server.png
+  symbol: linux
+  ram_estimate_mb: 1200
+
+c8000v:
+  label: "Catalyst 8000V 17.9.4a"
+  type: qemu
+  template: c8000v
+  image: c8000v-17-09-04a
+  cpu: 1
+  ram: 4096
+  ethernet: 4
+  console: telnet
+  iface: {format: "Gi{n}", first: 1}
+  icon: CSRv1000.png
+  symbol: router
+  ram_estimate_mb: 4096
+
+fortigate:
+  label: "FortiGate-VM 7.6.8"
+  type: qemu
+  template: fortinet
+  image: fortinet-FGT-v7.6.8
+  cpu: 1
+  ram: 2048
+  ethernet: 4
+  console: telnet
+  iface: {format: "port{n}", first: 1}
+  icon: Firewall.png
+  symbol: firewall
+  ram_estimate_mb: 2048
+
+asav:
+  label: "ASAv 9.22"
+  type: qemu
+  template: asav
+  image: asav-922-11
+  cpu: 1
+  ram: 2048
+  ethernet: 4
+  console: telnet
+  iface: {format: "Gi0/{n}", first: 0}
+  icon: ASA.png
+  symbol: firewall
+  ram_estimate_mb: 2048
+
+vyos:
+  label: "VyOS Stream 2026.03"
+  type: qemu
+  template: vyos
+  image: vyos-2026.03
+  cpu: 1
+  ram: 1024
+  ethernet: 4
+  console: telnet
+  iface: {format: "eth{n}", first: 0}
+  icon: Router.png
+  symbol: isp
+  ram_estimate_mb: 600

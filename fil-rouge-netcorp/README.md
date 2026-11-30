@@ -1,0 +1,36 @@
+# Fil rouge · NetCorp
+
+NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape est un **lab de synthèse** qui reprend le réseau là où l'étape précédente l'a laissé. Comme en entreprise, tu hérites de ta propre configuration, avec ses qualités et ses défauts.
+
+- Chaque étape fournit la configuration de départ (la solution de l'étape précédente) : tu peux donc reprendre le fil à n'importe quelle étape.
+- Chaque étape est notée sur 100 points, avec un cahier des charges, une recette et un livrable, comme une vraie mise en service.
+- À partir de l'étape 8, NetCorp rencontre **TransitNet**, l'opérateur que tu construis dans les labs SP du Tome 3, qui lui fournit son WAN MPLS.
+
+## L'histoire
+
+| Étape | Titre | Ce qui change | À faire après | Statut |
+|---|---|---|---|---|
+| NC.01 | Le premier bureau de Lyon | 1 routeur, 3 switchs, VLAN, EtherChannel, Rapid PVST+, DHCP, PAT, NTP, Syslog, SSH | Lab 1.08 | ✅ Disponible |
+| NC.02 | La croissance | Switchs de cœur L3 redondants, HSRP/VRRP, OSPF interne, IPv6 en double pile | Lab 1.13 | ⏳ |
+| NC.03 | Le siège | Second site, campus à trois niveaux, OSPF multizone, résumés | Lab 2.09 | ⏳ |
+| NC.04 | Deux opérateurs | Double raccordement BGP, politiques d'entrée et de sortie | Lab 2.16 | ⏳ |
+| NC.05 | Les agences | Agences en DMVPN et IPsec, pare-feu (FortiGate ou ASA) en périmètre, DMZ | Labs 2.21 et 3.03 | ⏳ |
+| NC.06 | La sécurisation | AAA TACACS+/RADIUS, 802.1X/MAB avec ISE, CoPP, segmentation VRF | Lab 2.33 | ⏳ |
+| NC.07 | Le rachat | Intégration d'une société sous EIGRP, adresses en conflit, redistribution, NAT | Lab 2.10 | ⏳ |
+| NC.08 | Le WAN opérateur | MPLS L3VPN fourni par TransitNet, puis migration vers le SD-WAN | Lab 3.16 | ⏳ |
+| NC.09 | Le datacenter | Fabric VXLAN EVPN, services centralisés, supervision | Lab 3.10 | ⏳ |
+| NC.10 | L'automatisation | NetBox comme source de vérité, Ansible, télémétrie, puis mock final de style CCIE | Lab 3.26 | ⏳ |
+
+## Conventions propres à NetCorp
+
+- **Nommage** : `<SITE>-<RÔLE><n°>`, par exemple `LYO-RTR1`, `LYO-SW2` ou `PAR-CORE1`. Codes de site : LYO (Lyon), PAR (Paris, siège à partir de l'étape 3), agences BDX, LIL, NTE.
+- **Adressage** : `10.<site>.<vlan>.0/24` (Lyon = 1, Paris = 2…), passerelle `.254`. Loopbacks en `10.<site>.255.<n>/32`.
+- **VLAN** : 10 ADMIN, 20 USERS, 30 SERVEURS, 40 VOIX (à partir de l'étape 2), 99 MGMT, 666 PARKING, 999 NATIF.
+
+## Catalogue
+
+<!-- labgen:catalog:start -->
+| Lab | Titre | Niveau | Durée | Certifications |
+|---|---|---|---|---|
+| [NC.01](netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
+<!-- labgen:catalog:end -->

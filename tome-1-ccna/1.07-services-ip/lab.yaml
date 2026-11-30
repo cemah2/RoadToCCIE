@@ -1,0 +1,42 @@
+id: "1.07"
+title: "Services IP : DHCP et relais, DNS, NTP, Syslog"
+short: "Services-IP"
+level: 2
+duration: "2 h"
+certifications: [CCNA 1.7, CCNA 4.4, CCNA 5.6]
+nodes:
+  R1:
+    kind: iol-l3
+    x: 300
+    y: 110
+    role: "Routeur du site · DHCP VLAN 10 · relais"
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.1/32, desc: "Loopback (source Syslog/NTP)"}
+      - {if: e0/0.10, ipv4: 192.168.10.254/24, desc: "Passerelle VLAN 10 UTILISATEURS"}
+      - {if: e0/0.20, ipv4: 192.168.20.254/24, desc: "Passerelle VLAN 20 LABO"}
+  R2:
+    kind: iol-l3
+    x: 680
+    y: 110
+    role: "Services : DNS, NTP, DHCP VLAN 20"
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.2/32, desc: "Serveur DNS et NTP"}
+  SW1:
+    kind: iol-l2
+    x: 300
+    y: 300
+    role: "Accès"
+    label_pos: left
+    addresses:
+      - {if: vl10, ipv4: 192.168.10.253/24, desc: "Management"}
+  LNX1: {kind: linux-desktop, x: 680, y: 320, role: "Serveur Syslog"}
+  PC1: {kind: vpcs, x: 140, y: 480, role: "VLAN 10 · DHCP"}
+  PC2: {kind: vpcs, x: 300, y: 480, role: "VLAN 10 · DHCP"}
+  PC3: {kind: vpcs, x: 460, y: 480, role: "VLAN 20 · DHCP (relais)"}
+links:
+  - {a: "R1:e0/0", b: "SW1:e0/0", style: trunk, label: "Trunk 10, 20"}
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/2", b: "LNX1:e0", subnet: 192.168.100.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "SW1:e1/0", b: "PC1:eth0", label: "VLAN 10"}
+  - {a: "SW1:e1/1", b: "PC2:eth0", label: "VLAN 10"}
+  - {a: "SW1:e1/2", b: "PC3:eth0", label: "VLAN 20"}

@@ -1,0 +1,79 @@
+# RoadToCCIE
+
+**Un workbook de labs pratiques, du premier VLAN au CCIE Enterprise Infrastructure.**
+
+Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco (CCNA, CCNP Enterprise, CCIE EI) servent de colonne vertébrale, mais le workbook couvre aussi ce qu'on rencontre en entreprise : pare-feu Fortinet, serveurs RADIUS et TACACS+, Linux, supervision, automatisation, documentation et gestion du changement.
+
+- 🧪 **Pratique avant tout** : chaque lab est un fichier EVE-NG prêt à importer, avec ses configurations initiales.
+- 📈 **Progressif** : les premiers labs ciblent 1 à 3 technologies ; les derniers sont de grands scénarios multi-technologies.
+- 🧵 **Un fil rouge** : [NetCorp](fil-rouge-netcorp/), une entreprise dont tu construis le réseau du premier bureau jusqu'au datacenter.
+- 🗺️ **Des schémas partout**, générés à partir de la description de chaque lab.
+- ✅ **Des solutions commentées** : configurations complètes, vérifications et réponses aux questions d'entretien.
+
+> Les énoncés sont en français ; les commandes et les termes techniques restent en anglais, comme sur le terrain.
+
+## Le parcours
+
+| Tome | Contenu | Certification | Labs |
+|---|---|---|---|
+| [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
+| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 8 / 24 |
+| [Tome 2 · CCNP Enterprise](docs/roadmap.md#tome-2--ccnp-enterprise-encor-et-enarsi) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR + ENARSI | 0 / 42 |
+| [Tome 3 · CCIE et au-delà](docs/roadmap.md#tome-3--ccie-enterprise-infrastructure-et-technologies-voisines) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 0 / 27 |
+| [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
+| [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
+| [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 1 / 10 |
+
+Le plan détaillé est dans la [feuille de route](docs/roadmap.md).
+
+## Démarrage rapide
+
+1. **Prépare ta plateforme** : EVE-NG Pro (ou Community pour les Tomes 0 et 1), avec les images listées dans [docs/installation-eve.md](docs/installation-eve.md).
+2. **Lis les [conventions](docs/conventions.md)** : nommage, plan d'adressage, règles du jeu et légende des schémas.
+3. **Importe un lab** : télécharge le fichier `eve/Lab-*.zip` du lab, puis dans EVE-NG **File manager › Import**.
+4. **Suis l'énoncé** (`README.md` du lab), vérifie tes résultats, puis compare avec `SOLUTION.md`.
+
+Commence par le [lab 0.01](tome-0-fondations/0.01-prise-en-main-eve/), même si tu connais déjà EVE-NG : il pose le réseau de management et le cycle de vie des configurations utilisés partout ensuite.
+
+## Comment est organisé un lab
+
+```
+tome-1-ccna/1.06-ospfv2/
+├── README.md          énoncé : contexte, tâches, vérifications, indices, questions d'entretien
+├── SOLUTION.md        correction commentée
+├── topology.svg       schéma
+├── lab.yaml           description du lab (source du schéma et du fichier EVE)
+├── configs/initial/   configurations de départ (déjà intégrées au fichier EVE)
+├── configs/solution/  configurations finales
+└── eve/               fichier .unl et archive .zip à importer
+```
+
+Détails et générateur : [docs/format-des-labs.md](docs/format-des-labs.md).
+
+## Matériel de référence
+
+Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 128 Go de RAM et NVMe, avec Proxmox VE et EVE-NG Pro 7.0. Les Tomes 0 et 1 tournent sur bien moins : les labs basés sur IOL demandent 2 à 6 Go de RAM. Chaque lab indique sa consommation estimée.
+
+## Tous les labs disponibles
+
+<!-- labgen:catalog:start -->
+| Lab | Titre | Niveau | Durée | Certifications |
+|---|---|---|---|---|
+| [0.01](tome-0-fondations/0.01-prise-en-main-eve/) | [Prise en main d'EVE-NG et réseau de management](tome-0-fondations/0.01-prise-en-main-eve/) | ★☆☆☆☆ | 1 h 30 | CCNA 1.2 |
+| [0.02](tome-0-fondations/0.02-cli-ios-xe/) | [La CLI Cisco IOS-XE](tome-0-fondations/0.02-cli-ios-xe/) | ★☆☆☆☆ | 2 h | CCNA 4.1, CCNA 2.4 |
+| [0.03](tome-0-fondations/0.03-wireshark/) | [Analyser le trafic avec Wireshark](tome-0-fondations/0.03-wireshark/) | ★☆☆☆☆ | 1 h 30 | CCNA 2.4 |
+| [0.04](tome-0-fondations/0.04-linux-reseau/) | [Linux pour l'ingénieur réseau](tome-0-fondations/0.04-linux-reseau/) | ★☆☆☆☆ | 2 h | CCNA 4.2, CCNA 2.4 |
+| [1.01](tome-1-ccna/1.01-vlans-trunks/) | [VLAN, trunks 802.1Q et CDP/LLDP](tome-1-ccna/1.01-vlans-trunks/) | ★☆☆☆☆ | 1 h 30 | CCNA 2.1.b, CCNA 2.2.a, CCNA 2.3 |
+| [1.02](tome-1-ccna/1.02-inter-vlan/) | [Routage inter-VLAN : router-on-a-stick puis switch L3](tome-1-ccna/1.02-inter-vlan/) | ★☆☆☆☆ | 1 h 30 | CCNA 2.1.a, CCNA 2.1.d, CCNA 3.1 |
+| [1.03](tome-1-ccna/1.03-rapid-pvst/) | [Spanning Tree : Rapid PVST+ et protections](tome-1-ccna/1.03-rapid-pvst/) | ★★☆☆☆ | 2 h | CCNA 2.5.a, CCNA 2.5.b, CCNA 2.5.c, CCNA 2.5.d |
+| [1.04](tome-1-ccna/1.04-etherchannel/) | [EtherChannel : LACP, PAgP et statique, en L2 et en L3](tome-1-ccna/1.04-etherchannel/) | ★★☆☆☆ | 1 h 30 | CCNA 2.1.a, CCNA 2.1.c |
+| [1.05](tome-1-ccna/1.05-adressage-statique/) | [Adressage IPv4/IPv6 et routage statique](tome-1-ccna/1.05-adressage-statique/) | ★★☆☆☆ | 2 h 30 | CCNA 1.3, CCNA 1.4, CCNA 3.1, CCNA 3.2 |
+| [1.06](tome-1-ccna/1.06-ospfv2/) | [OSPFv2 en zone unique](tome-1-ccna/1.06-ospfv2/) | ★★☆☆☆ | 2 h | CCNA 3.1, CCNA 3.3.a, CCNA 3.3.b, CCNA 3.3.c, CCNA 3.3.d |
+| [1.07](tome-1-ccna/1.07-services-ip/) | [Services IP : DHCP et relais, DNS, NTP, Syslog](tome-1-ccna/1.07-services-ip/) | ★★☆☆☆ | 2 h | CCNA 1.7, CCNA 4.4, CCNA 5.6 |
+| [1.08](tome-1-ccna/1.08-nat-pat/) | [NAT statique, NAT dynamique et PAT](tome-1-ccna/1.08-nat-pat/) | ★★☆☆☆ | 1 h 30 | CCNA 4.3 |
+| [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
+<!-- labgen:catalog:end -->
+
+## Avertissement
+
+Projet personnel d'apprentissage, sans lien avec Cisco Systems, Fortinet ou EVE-NG. Les noms de produits appartiennent à leurs propriétaires. Aucune image logicielle n'est fournie : utilise des images obtenues légalement et des licences d'évaluation. Les mots de passe des labs sont volontairement simples et publics : ne les réutilise jamais ailleurs.
