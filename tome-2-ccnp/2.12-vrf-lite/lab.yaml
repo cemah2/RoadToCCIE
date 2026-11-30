@@ -1,0 +1,41 @@
+id: "2.12"
+title: "VRF-Lite : tables de routage séparées et fuite de routes"
+short: "VRF-Lite"
+level: 3
+duration: "2 h 30"
+certifications: [ENCOR 2.2.a, ENARSI 1.6, CCIE EI 1.2.b]
+nodes:
+  PC-R1: {kind: vpcs, x: 100, y: 130, role: "VRF ROUGE · 10.1.1.10"}
+  PC-B1: {kind: vpcs, x: 100, y: 430, role: "VRF BLEU · 10.1.1.10"}
+  R1:
+    kind: iol-l3
+    x: 330
+    y: 280
+    role: "Site A"
+    label_pos: top
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.1/32, desc: "Table globale (management)"}
+      - {if: e0/0.10, ipv4: 10.0.10.1/30, desc: "VRF ROUGE, VLAN 10"}
+      - {if: e0/0.20, ipv4: 10.0.10.1/30, desc: "VRF BLEU, VLAN 20 (même adresse !)"}
+      - {if: e0/0.99, ipv4: 10.0.99.1/30, desc: "Table globale, VLAN 99"}
+  R2:
+    kind: iol-l3
+    x: 650
+    y: 280
+    role: "Site B"
+    label_pos: top
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.2/32, desc: "Table globale (management)"}
+      - {if: e0/0.10, ipv4: 10.0.10.2/30, desc: "VRF ROUGE, VLAN 10"}
+      - {if: e0/0.20, ipv4: 10.0.10.2/30, desc: "VRF BLEU, VLAN 20"}
+      - {if: e0/0.99, ipv4: 10.0.99.2/30, desc: "Table globale, VLAN 99"}
+  PC-R2: {kind: vpcs, x: 880, y: 130, role: "VRF ROUGE · 10.1.2.10"}
+  PC-B2: {kind: vpcs, x: 880, y: 430, role: "VRF BLEU · 10.1.2.10"}
+  SRV: {kind: vpcs, x: 650, y: 520, role: "VRF SERVICES · 10.99.0.10"}
+links:
+  - {a: "R1:e0/0", b: "R2:e0/0", style: trunk, label: "802.1Q : VLAN 10, 20, 99"}
+  - {a: "R1:e0/1", b: "PC-R1:eth0", subnet: 10.1.1.0/24, a_ip: ".254", b_ip: ".10", label: "ROUGE"}
+  - {a: "R1:e0/2", b: "PC-B1:eth0", subnet: 10.1.1.0/24, a_ip: ".254", b_ip: ".10", label: "BLEU"}
+  - {a: "R2:e0/1", b: "PC-R2:eth0", subnet: 10.1.2.0/24, a_ip: ".254", b_ip: ".10", label: "ROUGE"}
+  - {a: "R2:e0/2", b: "PC-B2:eth0", subnet: 10.1.2.0/24, a_ip: ".254", b_ip: ".10", label: "BLEU"}
+  - {a: "R2:e0/3", b: "SRV:eth0", subnet: 10.99.0.0/24, a_ip: ".254", b_ip: ".10", label: "SERVICES"}

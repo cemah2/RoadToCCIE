@@ -1,0 +1,19 @@
+id: "2.10"
+title: "Redistribution mutuelle et contrôle des routes"
+short: "Redistribution"
+level: 4
+duration: "3 h"
+certifications: [ENARSI 1.1, ENARSI 1.2, ENARSI 1.3, ENARSI 1.4, CCIE EI 1.2]
+nodes:
+  R1: {kind: iol-l3, x: 130, y: 300, role: "Filiale (EIGRP)", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router ID (EIGRP)"}, {if: lo1, ipv4: 172.16.1.1/24, desc: "LAN de la filiale (EIGRP)"}, {if: lo2, ipv4: 172.16.2.1/24, desc: "Management de la filiale (EIGRP, à ne pas redistribuer)"}, {if: lo99, ipv4: 172.16.99.1/24, desc: "Partenaire de la filiale (externe EIGRP)"}]}
+  R2: {kind: iol-l3, x: 430, y: 130, role: "Frontière nord", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router ID (OSPF)"}]}
+  R3: {kind: iol-l3, x: 430, y: 470, role: "Frontière sud", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router ID (OSPF)"}]}
+  R4: {kind: iol-l3, x: 730, y: 300, role: "Siège (OSPF)", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.4/32, desc: "Router ID (OSPF)"}, {if: lo1, ipv4: 192.168.4.1/24, desc: "LAN du siège (OSPF)"}, {if: lo44, ipv4: 192.168.44.1/24, desc: "Partenaire du siège (externe OSPF)"}]}
+groups:
+  - {name: "EIGRP 100", nodes: [R1], color: green, pad: 70}
+  - {name: "OSPF 1, zone 0", nodes: [R4], color: blue, pad: 70}
+links:
+  - {a: "R1:e0/0", b: "R2:e0/0", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2", label: "EIGRP"}
+  - {a: "R1:e0/1", b: "R3:e0/0", style: routed, subnet: 10.1.3.0/24, a_ip: ".1", b_ip: ".3", label: "EIGRP"}
+  - {a: "R2:e0/1", b: "R4:e0/0", style: routed, subnet: 10.2.4.0/24, a_ip: ".2", b_ip: ".4", label: "OSPF"}
+  - {a: "R3:e0/1", b: "R4:e0/1", style: routed, subnet: 10.3.4.0/24, a_ip: ".3", b_ip: ".4", label: "OSPF"}

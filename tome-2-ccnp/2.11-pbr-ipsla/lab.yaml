@@ -1,0 +1,20 @@
+id: "2.11"
+title: "Deux opérateurs : IP SLA, routes suivies, NAT par route map et PBR"
+short: "PBR-IPSLA"
+level: 3
+duration: "3 h"
+certifications: [ENCOR 3.2.d, ENCOR 4.4, ENCOR 3.3.b, ENARSI 1.7, CCIE EI 1.2.d]
+nodes:
+  INET: {kind: iol-isp, x: 470, y: 90, role: "Internet", label_pos: top, addresses: [{if: lo1, ipv4: 8.8.8.8/32, desc: "DNS public"}, {if: lo2, ipv4: 9.9.9.9/32, desc: "Service de sauvegarde en ligne"}, {if: lo4, ipv4: 192.0.2.1/32, desc: "Cible de supervision n°1"}, {if: lo5, ipv4: 192.0.2.2/32, desc: "Cible de supervision n°2"}]}
+  ISPA: {kind: iol-isp, x: 230, y: 250, role: "Opérateur A (fibre)", label_pos: left}
+  ISPB: {kind: iol-isp, x: 710, y: 250, role: "Opérateur B (ADSL)", label_pos: right}
+  R1: {kind: iol-l3, x: 470, y: 420, role: "Agence", label_pos: top}
+  PC1: {kind: vpcs, x: 220, y: 600, role: "LAN des utilisateurs"}
+  PC2: {kind: vpcs, x: 720, y: 600, role: "LAN des invités"}
+links:
+  - {a: "ISPA:e0/1", b: "INET:e0/1", style: wan, subnet: 100.64.1.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "ISPB:e0/1", b: "INET:e0/2", style: wan, subnet: 100.64.2.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/1", b: "ISPA:e0/0", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "R1:e0/2", b: "ISPB:e0/0", style: wan, subnet: 198.51.100.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "R1:e0/0", b: "PC1:eth0", subnet: 192.168.10.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "R1:e0/3", b: "PC2:eth0", subnet: 192.168.20.0/24, a_ip: ".254", b_ip: ".10"}

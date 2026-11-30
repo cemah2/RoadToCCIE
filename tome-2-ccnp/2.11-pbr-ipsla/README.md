@@ -1,0 +1,156 @@
+# Lab 2.11 · Deux opérateurs : IP SLA, routes suivies, NAT par route map et PBR
+
+| | |
+|---|---|
+| **Niveau** | ★★★☆☆ |
+| **Durée estimée** | 3 h |
+| **Blueprint** | ENCOR v1.2 3.2.d (PBR), 4.4 (IP SLA), 3.3.b (NAT/PAT) ; ENARSI v1.2 1.7 (PBR) |
+| **Prérequis** | Lab 1.08 (NAT), lab 2.04 (IP SLA et suivi) |
+| **Technologies** | IP SLA `icmp-echo`, objets de suivi avec délais, routes statiques suivies et flottantes, NAT par *route map* (`match interface`), PBR (`ip policy route-map`, `set ip next-hop verify-availability`), `debug ip policy` |
+
+## Contexte
+
+L'agence de NetCorp vient de recevoir un second accès Internet : une ligne ADSL bon marché (opérateur B), en plus de la fibre (opérateur A). Le responsable réseau veut :
+
+- que la fibre reste l'accès principal, et que l'ADSL prenne le relais **automatiquement** si la fibre tombe, y compris quand la panne est chez l'opérateur ;
+- que le Wi-Fi des invités sorte toujours par l'ADSL, pour ne pas consommer la fibre ;
+- que les sauvegardes vers le service en ligne (`9.9.9.9`) passent aussi par l'ADSL.
+
+## Objectifs
+
+- Détecter une panne en amont avec IP SLA, et choisir la bonne cible de supervision.
+- Basculer une route par défaut avec une route suivie et une route flottante.
+- Traduire les adresses selon l'opérateur de sortie.
+- Router selon la source et la destination avec PBR, avec un repli si le prochain saut est mort.
+
+## Topologie
+
+![Topologie du lab 2.11](topology.svg)
+
+<!-- labgen:resources:start -->
+**6 nœuds** : 3 × Routeur opérateur (IOL-XE), 1 × Routeur IOL-XE 17.15, 2 × PC virtuel (VPCS)  
+**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-2-11-PBR-IPSLA.zip`](eve/Lab-2-11-PBR-IPSLA.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **INET** | Ethernet0/1 | `100.64.1.2/30` | ISPA e0/1 |
+| **INET** | Ethernet0/2 | `100.64.2.2/30` | ISPB e0/1 |
+| **INET** | Loopback1 | `8.8.8.8/32` | DNS public |
+| **INET** | Loopback2 | `9.9.9.9/32` | Service de sauvegarde en ligne |
+| **INET** | Loopback4 | `192.0.2.1/32` | Cible de supervision n°1 |
+| **INET** | Loopback5 | `192.0.2.2/32` | Cible de supervision n°2 |
+| **ISPA** | Ethernet0/0 | `203.0.113.1/30` | R1 e0/1 |
+| **ISPA** | Ethernet0/1 | `100.64.1.1/30` | INET e0/1 |
+| **ISPB** | Ethernet0/0 | `198.51.100.1/30` | R1 e0/2 |
+| **ISPB** | Ethernet0/1 | `100.64.2.1/30` | INET e0/2 |
+| **R1** | Ethernet0/0 | `192.168.10.254/24` | PC1 eth0 |
+| **R1** | Ethernet0/1 | `203.0.113.2/30` | ISPA e0/0 |
+| **R1** | Ethernet0/2 | `198.51.100.2/30` | ISPB e0/0 |
+| **R1** | Ethernet0/3 | `192.168.20.254/24` | PC2 eth0 |
+| **PC1** | eth0 | `192.168.10.10/24` | R1 e0/0 |
+| **PC2** | eth0 | `192.168.20.10/24` | R1 e0/3 |
+<!-- labgen:addressing:end -->
+
+## Mise en place
+
+1. Importe `eve/Lab-2-11-PBR-IPSLA.zip` et démarre tous les nœuds.
+2. R1 n'utilise que l'opérateur A : une route par défaut statique et un PAT sur e0/1. Le lien vers l'opérateur B est adressé mais inutilisé.
+3. Les opérateurs et Internet sont prêts. INET héberge deux **cibles de supervision** (`192.0.2.1` et `192.0.2.2`) qui ne servent qu'aux sondes.
+
+## Règles
+
+- Ne modifie que R1.
+- Pour simuler la panne d'un opérateur **en amont**, coupe le lien entre cet opérateur et INET (les deux côtés). Le lien entre R1 et l'opérateur reste *up*.
+- Délais de suivi : 10 s avant de déclarer une panne, 30 s avant de déclarer un retour.
+
+## Tâches
+
+### Partie 1 : basculement de la route par défaut
+
+**Tâche 1.** *(Papier)* Pourquoi une route statique vers `203.0.113.1` ne bascule-t-elle pas quand l'opérateur A tombe en amont ? Pourquoi ne faut-il pas surveiller `8.8.8.8` ?
+
+**Tâche 2.** Crée une sonde IP SLA vers `192.0.2.1` toutes les 5 s (sans autre option) et l'objet de suivi 1 avec les délais demandés. Rends la route par défaut actuelle dépendante de cet objet, et ajoute une route flottante (distance 250) vers l'opérateur B.
+
+**Tâche 3.** Que se passe-t-il pour la sonde elle-même quand la route par défaut bascule vers l'opérateur B ? Démontre le problème (coupe l'opérateur A en amont, observe `show track 1` et `show ip route static` pendant deux minutes), puis corrige-le de deux façons complémentaires.
+
+**Tâche 4.** Crée la sonde 2 et l'objet de suivi 2 pour l'opérateur B, sur le même modèle.
+
+### Partie 2 : NAT selon l'opérateur
+
+**Tâche 5.** Opérateur A coupé, PC1 pingue `8.8.8.8` : ça ne passe pas. Pourquoi ? Remplace le PAT par deux règles de NAT par *route map*, une par interface de sortie. Vérifie avec `show ip nat translations`.
+
+### Partie 3 : PBR
+
+**Tâche 6.** Fais sortir tout le trafic du LAN des invités par l'opérateur B, avec un repli automatique sur le routage normal si l'opérateur B est en panne (objet 2). Vérifie avec `trace 8.8.8.8` sur PC2.
+
+**Tâche 7.** Depuis PC2, pingue PC1. Si ça ne marche plus, explique pourquoi et corrige la politique.
+
+**Tâche 8.** Fais passer le trafic des utilisateurs vers `9.9.9.9` par l'opérateur B, avec le même repli. Le reste du trafic des utilisateurs doit continuer par l'opérateur A.
+
+**Tâche 9.** *(Papier)* Différence entre `set ip next-hop`, `set ip next-hop verify-availability` et `set ip default next-hop` ? Pourquoi le trafic généré par R1 lui-même n'est-il pas soumis à cette politique ?
+
+### Partie 4 : recette des pannes
+
+**Tâche 10.** Remplis ce tableau en simulant chaque situation (traces depuis PC1 et PC2) :
+
+| Situation | PC1 → `8.8.8.8` | PC1 → `9.9.9.9` | PC2 → `8.8.8.8` |
+|---|---|---|---|
+| Nominal | | | |
+| Opérateur A coupé en amont | | | |
+| Opérateur B coupé en amont | | | |
+
+Mesure aussi le temps de bascule et le temps de retour, et explique-les.
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show ip sla statistics` | Deux sondes, code de retour `OK` |
+| `show track brief` | Objets 1 et 2 `Up` |
+| `show ip route static` | Défaut via `203.0.113.1` ; routes hôtes vers les cibles de supervision |
+| `show route-map PBR-LAN` | Compteurs *Policy routing matches* qui augmentent |
+| `trace 8.8.8.8` (PC1, PC2) | Deuxième saut `203.0.113.1` pour PC1, `198.51.100.1` pour PC2 |
+| `show ip nat translations` | Adresses globales `203.0.113.2` et `198.51.100.2` selon le chemin |
+
+## Indices
+
+<details>
+<summary>Tâche 3 : la sonde suit la table de routage</summary>
+
+La sonde suit la table de routage. Quand l'opérateur A tombe, elle part par la route par défaut… qui passe maintenant par l'opérateur B, avec l'adresse de e0/2, et réussit. Il faut épingler la cible sur l'opérateur A avec une route hôte, et fixer l'adresse source avec `source-interface`.
+</details>
+
+<details>
+<summary>Tâche 5 : une règle de NAT par sortie</summary>
+
+`route-map NAT-ISPA` avec `match ip address LAN` et `match interface Ethernet0/1`, puis `ip nat inside source route-map NAT-ISPA interface Ethernet0/1 overload`. Même chose pour l'opérateur B. N'oublie pas `ip nat outside` sur e0/2.
+</details>
+
+<details>
+<summary>Tâche 7 : PBR s'applique à tout ce qui entre</summary>
+
+Une ligne `deny` dans l'ACL d'une politique PBR ne bloque rien : elle signifie « routage normal pour ce trafic ».
+</details>
+
+## Pour aller plus loin
+
+- Remplace la sonde ICMP par une sonde HTTP ou DNS, plus représentative d'un vrai service.
+- Ajoute `ip local policy route-map` pour faire sortir le trafic Syslog de R1 par l'opérateur B.
+- Avec un EEM (lab 2.40), envoie un message Syslog personnalisé à chaque bascule.
+
+## Questions d'entretien
+
+1. Comment détecter la panne d'un opérateur quand le lien local reste *up* ?
+2. Qu'est-ce qu'une route statique flottante ?
+3. Pourquoi faut-il un NAT par *route map* avec deux opérateurs ?
+4. À quoi sert PBR ? Quelles sont ses limites ?
+5. Que fait `verify-availability` ?
+6. Pourquoi faut-il des délais sur un objet de suivi ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et la configuration de [R1](configs/solution/R1.cfg).

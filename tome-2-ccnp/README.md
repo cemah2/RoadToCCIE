@@ -24,6 +24,9 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.07](2.07-ospf-securite-filtrage/) | [OSPF : lien virtuel, authentification et filtrage](2.07-ospf-securite-filtrage/) | ★★★★☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10.b, ENARSI 1.10.c, CCIE EI 1.4 |
 | [2.08](2.08-ospfv3-af/) | [OSPFv3 avec familles d'adresses (IPv4 et IPv6)](2.08-ospfv3-af/) | ★★★☆☆ | 2 h 30 | ENCOR 3.2.b, ENARSI 1.10.a, CCIE EI 1.4 |
 | [2.09](2.09-eigrp/) | [EIGRP classique puis nommé : DUAL, partage inégal, stub et résumés](2.09-eigrp/) | ★★★☆☆ | 3 h | ENCOR 3.2.a, ENARSI 1.9, CCIE EI 1.3 |
+| [2.10](2.10-redistribution/) | [Redistribution mutuelle et contrôle des routes](2.10-redistribution/) | ★★★★☆ | 3 h | ENARSI 1.1, ENARSI 1.2, ENARSI 1.3, ENARSI 1.4, CCIE EI 1.2 |
+| [2.11](2.11-pbr-ipsla/) | [Deux opérateurs : IP SLA, routes suivies, NAT par route map et PBR](2.11-pbr-ipsla/) | ★★★☆☆ | 3 h | ENCOR 3.2.d, ENCOR 4.4, ENCOR 3.3.b, ENARSI 1.7, CCIE EI 1.2.d |
+| [2.12](2.12-vrf-lite/) | [VRF-Lite : tables de routage séparées et fuite de routes](2.12-vrf-lite/) | ★★★☆☆ | 2 h 30 | ENCOR 2.2.a, ENARSI 1.6, CCIE EI 1.2.b |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome
