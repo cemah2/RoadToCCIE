@@ -18,7 +18,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 |---|---|---|---|
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
 | [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 24 / 24 |
-| [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 8 / 42 |
+| [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 9 / 42 |
 | [Tome 3 · CCIE et au-delà](docs/roadmap.md#tome-3--ccie-enterprise-infrastructure-et-technologies-voisines) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 0 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
 | [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
@@ -95,6 +95,7 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [2.06](tome-2-ccnp/2.06-ospf-zones-speciales/) | [OSPF : zones stub, totally stubby, NSSA et résumés](tome-2-ccnp/2.06-ospf-zones-speciales/) | ★★★☆☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10.c, CCIE EI 1.4 |
 | [2.07](tome-2-ccnp/2.07-ospf-securite-filtrage/) | [OSPF : lien virtuel, authentification et filtrage](tome-2-ccnp/2.07-ospf-securite-filtrage/) | ★★★★☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10.b, ENARSI 1.10.c, CCIE EI 1.4 |
 | [2.08](tome-2-ccnp/2.08-ospfv3-af/) | [OSPFv3 avec familles d'adresses (IPv4 et IPv6)](tome-2-ccnp/2.08-ospfv3-af/) | ★★★☆☆ | 2 h 30 | ENCOR 3.2.b, ENARSI 1.10.a, CCIE EI 1.4 |
+| [2.09](tome-2-ccnp/2.09-eigrp/) | [EIGRP classique puis nommé : DUAL, partage inégal, stub et résumés](tome-2-ccnp/2.09-eigrp/) | ★★★☆☆ | 3 h | ENCOR 3.2.a, ENARSI 1.9, CCIE EI 1.3 |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 <!-- labgen:catalog:end -->

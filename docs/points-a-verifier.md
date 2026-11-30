@@ -65,6 +65,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.06 | Message `mismatched Stub/Transit area option bit` ; `summary-address` sur l'ABR traducteur NSSA | ⏳ |
 | 2.07 | `ip ospf authentication key-chain` en HMAC-SHA-256 sur IOL-XE ; comportement RFC 3509 de R3 sans zone 0 | ⏳ |
 | 2.08 | Authentification IPsec d'OSPFv3 sur IOL ; `distance` dans la famille IPv4 ; métrique 0 des loopbacks OSPFv3 | ⏳ |
+| 2.09 | Métriques larges EIGRP calculées (465 305 600 et 524 288 000) ; `eigrp upgrade-cli` sans réinitialisation des voisinages | ⏳ |
 
 ## Fil rouge
 

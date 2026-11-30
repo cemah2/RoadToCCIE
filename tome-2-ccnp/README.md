@@ -23,6 +23,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.06](2.06-ospf-zones-speciales/) | [OSPF : zones stub, totally stubby, NSSA et résumés](2.06-ospf-zones-speciales/) | ★★★☆☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10.c, CCIE EI 1.4 |
 | [2.07](2.07-ospf-securite-filtrage/) | [OSPF : lien virtuel, authentification et filtrage](2.07-ospf-securite-filtrage/) | ★★★★☆ | 3 h | ENCOR 3.2.b, ENARSI 1.10.b, ENARSI 1.10.c, CCIE EI 1.4 |
 | [2.08](2.08-ospfv3-af/) | [OSPFv3 avec familles d'adresses (IPv4 et IPv6)](2.08-ospfv3-af/) | ★★★☆☆ | 2 h 30 | ENCOR 3.2.b, ENARSI 1.10.a, CCIE EI 1.4 |
+| [2.09](2.09-eigrp/) | [EIGRP classique puis nommé : DUAL, partage inégal, stub et résumés](2.09-eigrp/) | ★★★☆☆ | 3 h | ENCOR 3.2.a, ENARSI 1.9, CCIE EI 1.3 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

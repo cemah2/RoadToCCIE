@@ -58,7 +58,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.06 | OSPF : zones spéciales et résumés | ✅ |
 | 2.07 | OSPF : authentification, filtrage, liens virtuels | ✅ |
 | 2.08 | OSPFv3 avec familles d'adresses | ✅ |
-| 2.09 | EIGRP classique et nommé | ⏳ |
+| 2.09 | EIGRP classique et nommé | ✅ |
 | | **→ NetCorp NC.03 : le siège** | ⏳ |
 | 2.10 | Redistribution et contrôle des routes | ⏳ |
 | | **→ NetCorp NC.07 : le rachat** (peut se faire plus tard) | ⏳ |
