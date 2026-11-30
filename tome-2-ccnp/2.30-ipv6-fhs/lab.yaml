@@ -1,0 +1,17 @@
+id: "2.30"
+title: "IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard"
+short: "IPv6-FHS"
+level: 4
+duration: "3 h"
+certifications: [ENARSI 3.4]
+nodes:
+  R1: {kind: iol-l3, x: 470, y: 100, role: "Passerelle légitime", label_pos: right, addresses: [{if: e0/0, ipv6: "fe80::1", desc: "Lien local (passerelle annoncée)"}, {if: lo1, ipv6: "2001:db8:ffff::1/128", desc: "« Internet » (cible de test)"}]}
+  SW1: {kind: iol-l2, x: 470, y: 290, role: "Switch d'accès · VLAN 10", label_pos: left}
+  PC1: {kind: iol-server, x: 160, y: 470, role: "Poste · SLAAC", label_pos: bottom}
+  PC2: {kind: iol-server, x: 470, y: 470, role: "Poste · DHCPv6", label_pos: bottom}
+  ROGUE: {kind: iol-l3, x: 780, y: 470, role: "Équipement pirate", label_pos: bottom, addresses: [{if: e0/0, ipv6: "2001:db8:bad:1::666/64", desc: "Préfixe pirate annoncé"}]}
+links:
+  - {a: "R1:e0/0", b: "SW1:e0/0", subnet: 2001:db8:1:10::/64, a_ip6: "2001:db8:1:10::1/64", label: "Liaison montante"}
+  - {a: "PC1:e0/0", b: "SW1:e0/1", a_ip6: slaac}
+  - {a: "PC2:e0/0", b: "SW1:e0/2", a_ip6: dhcpv6}
+  - {a: "ROGUE:e0/0", b: "SW1:e0/3"}

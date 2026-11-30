@@ -44,6 +44,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.27](2.27-gestion-securisee/) | [Gestion sécurisée : VRF de gestion, SSH, NTP authentifié, Syslog et SNMPv3 avancés](2.27-gestion-securisee/) | ★★★★☆ | 4 h | ENCOR 3.3.a, ENCOR 4.1, ENCOR 5.1.a |
 | [2.28](2.28-aaa-tacacs-radius/) | [AAA avancé : TACACS+ et RADIUS avec des serveurs Linux](2.28-aaa-tacacs-radius/) | ★★★★☆ | 3 h 30 | ENCOR 5.1.b |
 | [2.29](2.29-acl-urpf-copp/) | [Protéger l'infrastructure : ACL avancées, uRPF et CoPP](2.29-acl-urpf-copp/) | ★★★★☆ | 3 h 30 | ENCOR 5.2.a, ENCOR 5.2.b |
+| [2.30](2.30-ipv6-fhs/) | [IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard](2.30-ipv6-fhs/) | ★★★★☆ | 3 h | ENARSI 3.4 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome
