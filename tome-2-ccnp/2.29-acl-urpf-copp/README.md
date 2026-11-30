@@ -153,7 +153,7 @@ Par défaut, uRPF ne considère **pas** la route par défaut comme une preuve qu
 ## Pour aller plus loin
 
 - Ajoute `ip verify unicast source reachable-via rx allow-default 100` avec une ACL qui journalise les paquets rejetés.
-- Remplace l'ACL par un pare-feu à zones (ZBFW, Tome 3) et compare le traitement des retours.
+- Remplace l'ACL par un pare-feu à zones (ZBFW, lab 2.33) et compare le traitement des retours.
 - Ajoute une classe CoPP pour BGP, et limite ARP avec `match protocol arp`.
 
 ## Questions d'entretien

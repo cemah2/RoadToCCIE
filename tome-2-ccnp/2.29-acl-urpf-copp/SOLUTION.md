@@ -80,7 +80,7 @@ Le refus est silencieux pour ATT (*timed out*) : sans ACL, SRV aurait répondu p
 
 - `established` laisse passer tout segment TCP qui porte le bit ACK ou RST. Le routeur ne garde **aucun état** : un attaquant peut fabriquer des segments avec ACK, qui traversent l'ACL (pour sonder le réseau, par exemple).
 - `permit udp any eq domain host 203.0.113.2` laisse entrer **tout** paquet UDP dont le port source est 53, que le poste ait posé une question DNS ou non. N'importe qui peut choisir son port source.
-- Un pare-feu **à états** (ZBFW sur IOS-XE, FortiGate, ASA) n'autorise que les réponses aux sessions réellement ouvertes de l'intérieur (Tome 3).
+- Un pare-feu **à états** n'autorise que les réponses aux sessions réellement ouvertes de l'intérieur : le pare-feu à zones d'IOS-XE (ZBFW, lab 2.33), FortiGate ou ASA (Tome 3).
 
 ### Tâche 3
 

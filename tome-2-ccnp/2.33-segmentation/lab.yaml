@@ -1,0 +1,47 @@
+id: "2.33"
+title: "Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones"
+short: "Segmentation"
+level: 4
+duration: "4 h"
+certifications: [ENCOR 2.2.a, ENCOR 5.4]
+networks:
+  SERVEURS: {x: 700, y: 480, width: 380, label: "Serveurs", subnet: 10.1.50.0/24}
+nodes:
+  PC-EMP: {kind: vpcs, x: 110, y: 210, role: "Employé · VLAN 10"}
+  CAM: {kind: vpcs, x: 110, y: 330, role: "Caméra · VLAN 30"}
+  GUEST: {kind: vpcs, x: 110, y: 450, role: "Invité · VLAN 40"}
+  DIST:
+    kind: iol-l3sw
+    x: 380
+    y: 330
+    role: "Distribution · VRF"
+    label_pos: bottom
+    addresses:
+      - {if: vl10, ipv4: 10.1.10.254/24, desc: "VRF EMPLOYES"}
+      - {if: vl30, ipv4: 10.1.30.254/24, desc: "VRF IOT"}
+      - {if: vl40, ipv4: 10.1.40.254/24, desc: "VRF INVITES"}
+      - {if: vl101, ipv4: 172.16.1.1/30, desc: "VRF EMPLOYES → FUSION"}
+      - {if: vl102, ipv4: 172.16.1.5/30, desc: "VRF IOT → FUSION"}
+      - {if: vl103, ipv4: 172.16.1.9/30, desc: "VRF INVITES → FUSION"}
+  FUSION:
+    kind: c8000v
+    x: 700
+    y: 330
+    role: "Routeur de fusion · ZBFW"
+    label_pos: right
+    addresses:
+      - {if: Gi1.101, ipv4: 172.16.1.2/30, desc: "Zone EMPLOYES"}
+      - {if: Gi1.102, ipv4: 172.16.1.6/30, desc: "Zone IOT"}
+      - {if: Gi1.103, ipv4: 172.16.1.10/30, desc: "Zone INVITES"}
+  ISP: {kind: iol-isp, x: 700, y: 120, role: "Internet", label_pos: right, addresses: [{if: lo0, ipv4: 8.8.8.8/32, desc: "Serveur Internet"}]}
+  SRV: {kind: iol-server, x: 600, y: 590, role: "Intranet (web)", label_pos: bottom}
+  NVR: {kind: iol-server, x: 800, y: 590, role: "Enregistreur vidéo", label_pos: bottom}
+links:
+  - {a: "PC-EMP:eth0", b: "DIST:e0/1", label: "VLAN 10"}
+  - {a: "CAM:eth0", b: "DIST:e0/2", label: "VLAN 30"}
+  - {a: "GUEST:eth0", b: "DIST:e0/3", label: "VLAN 40", b_side: -1}
+  - {a: "DIST:e0/0", b: "FUSION:Gi1", style: trunk, label: "Trunk 101, 102, 103"}
+  - {a: "FUSION:Gi3", b: "ISP:e0/0", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "FUSION:Gi2", b: "net:SERVEURS", subnet: 10.1.50.0/24, a_ip: ".254", show_subnet: false}
+  - {a: "SRV:e0/0", b: "net:SERVEURS", subnet: 10.1.50.0/24, a_ip: ".10", show_subnet: false}
+  - {a: "NVR:e0/0", b: "net:SERVEURS", subnet: 10.1.50.0/24, a_ip: ".20", show_subnet: false}

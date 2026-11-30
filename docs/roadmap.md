@@ -89,7 +89,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.30 | IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard | ✅ |
 | 2.31 | Cisco ISE : déploiement et administration des équipements (TACACS+) | ✅ |
 | 2.32 | Contrôle d'accès au réseau : 802.1X, MAB et VLAN dynamiques avec ISE | ✅ |
-| 2.33 | Segmentation et sécurité de bout en bout | ⏳ |
+| 2.33 | Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones | ✅ |
 | | **→ NetCorp NC.06 : la sécurisation** | ⏳ |
 | **Sans-fil et architectures** | | |
 | 2.34 | Sans-fil : WLAN, sécurité et itinérance sur 9800-CL (hors ENCOR v1.2, utile au métier) | ⏳ |

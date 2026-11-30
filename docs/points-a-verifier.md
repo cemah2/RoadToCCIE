@@ -87,6 +87,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.30 | **Prise en charge de SISF sur IOL-L2** (`device-tracking`, `ipv6 nd raguard`, `ipv6 dhcp guard`, `ipv6 source-guard`) : sinon prévoir un Catalyst virtuel ou garder ces tâches sur papier ; choix de la passerelle par un hôte IOS selon la préférence RA ; `ipv6 nd autoconfig default-route` ; message `%SISF-4-IP_THEFT` ; numéro de la section ENARSI v1.2 | ⏳ |
 | 2.31 | Nœud `ise` ajouté à `tools/eve-images.yaml` (modèle EVE `ise`, 4 vCPU, 16 Go, console VNC, nom de dossier `ise-3.4.0.608`) : à valider à l'import ; dnsmasq à côté de systemd-resolved sur Lubuntu ; chemin du dépôt SFTP d'ISE (absolu ou relatif au compte) ; libellé exact du motif de refus d'une commande dans les *Live Logs* | ⏳ |
 | 2.32 | **Passage des trames EAPOL dans EVE-NG Pro 7** (`group_fwd_mask` des ponts, ou autre mécanisme) ; 802.1X et MAB (commandes `authentication …` historiques) sur IOL-L2 ; NetworkManager PEAP sans certificat d'autorité sur Lubuntu 20.04 ; comportement après échec 802.1X (MAB ou non) ; port CoA (1700) ; chemin *Context Visibility > Endpoints* pour l'ajout statique | ⏳ |
+| 2.33 | ZBFW sur c8000v 17.9 sans licence (niveau `network-advantage` nécessaire ?) ; `match protocol icmp` et `dns` dans une `class-map type inspect` ; NAT et zones sur le même routeur ; réponse de VPCS à `ping -P 6` (SYN-ACK ou RST) ; VRF sur les SVI d'un IOL-L2 en mode L3 | ⏳ |
 
 ## Fil rouge
 

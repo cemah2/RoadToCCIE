@@ -47,6 +47,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.30](2.30-ipv6-fhs/) | [IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard](2.30-ipv6-fhs/) | ★★★★☆ | 3 h | ENARSI 3.4 |
 | [2.31](2.31-ise-premiers-pas/) | [Cisco ISE : déploiement et administration des équipements (TACACS+)](2.31-ise-premiers-pas/) | ★★★★☆ | 4 h (dont 1 h d'installation) | ENCOR 5.1.b |
 | [2.32](2.32-dot1x-mab-ise/) | [Contrôle d'accès au réseau : 802.1X, MAB et VLAN dynamiques avec ISE](2.32-dot1x-mab-ise/) | ★★★★☆ | 4 h | ENCOR 5.1.b |
+| [2.33](2.33-segmentation/) | [Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones](2.33-segmentation/) | ★★★★☆ | 4 h | ENCOR 2.2.a, ENCOR 5.4 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome
