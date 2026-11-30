@@ -43,6 +43,12 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 1.17 | Comportement du VLAN voix avec un « téléphone » simulé par un routeur IOL | ⏳ |
 | 1.18 | Nom du modèle EVE (`c9800cl`), installation depuis l'ISO, accès à l'interface web | ⏳ |
 | 1.18 | Ordre des commandes de sécurité des WLAN sur 9800 (clé PSK avant `akm psk`) | ⏳ |
+| 1.19 | Noms des interfaces et ponts d'EVE-NG Pro 7 (`vunl…`, `vnet…`) | ⏳ |
+| 1.20 | `crypto key generate rsa` dans la configuration de démarrage (génération des clés au premier démarrage) | ⏳ |
+| 1.20 | Ansible 2.9 (paquet Ubuntu 20.04) : modules `ios_facts`, `ios_command`, `ios_config`, `ios_banner` | ⏳ |
+| 1.20 | RESTCONF sur Catalyst 8000V 17.9 (`restconf`, PATCH sur `ietf-interfaces`) | ⏳ |
+| 1.22 | Messages `NATIVE_VLAN_MISMATCH` et blocage PVID sur IOL-L2 | ⏳ |
+| 1.23 | Panne OSPF par désaccord de minuteries, relais DHCP vers l'adresse du lien | ⏳ |
 
 ## Fil rouge
 

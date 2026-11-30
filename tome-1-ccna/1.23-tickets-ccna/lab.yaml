@@ -1,0 +1,54 @@
+id: "1.23"
+title: "Tickets de dépannage CCNA"
+short: "Tickets-CCNA"
+level: 3
+duration: "3 h"
+certifications: [CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7]
+nodes:
+  ISP:
+    kind: iol-isp
+    x: 830
+    y: 90
+    role: "Opérateur : Internet, DNS, NTP"
+    addresses:
+      - {if: lo1, ipv4: 198.51.100.1/24, desc: "Internet (www.example.lab)"}
+      - {if: lo2, ipv4: 198.51.100.53/32, desc: "DNS de l'opérateur"}
+      - {if: lo3, ipv4: 198.51.100.123/32, desc: "NTP de l'opérateur"}
+  R1:
+    kind: iol-l3
+    x: 500
+    y: 90
+    role: "Bordure : NAT, DHCP, ACL"
+    label_pos: top
+    addresses: [{if: lo0, ipv4: 10.1.255.1/32, desc: "Loopback, NTP interne"}]
+  SW1:
+    kind: iol-l3sw
+    x: 500
+    y: 290
+    role: "Cœur L3"
+    label_pos: left
+    addresses:
+      - {if: lo0, ipv4: 10.1.255.2/32, desc: "Loopback"}
+      - {if: vl10, ipv4: 10.1.10.254/24, desc: "VLAN 10 COMPTA"}
+      - {if: vl20, ipv4: 10.1.20.254/24, desc: "VLAN 20 RH"}
+      - {if: vl30, ipv4: 10.1.30.254/24, desc: "VLAN 30 SERVEURS"}
+      - {if: vl99, ipv4: 10.1.99.254/24, desc: "VLAN 99 MGMT"}
+  SRV1: {kind: iol-server, x: 800, y: 290, role: "Serveur · VLAN 30", label_pos: right}
+  SW2:
+    kind: iol-l2
+    x: 300
+    y: 460
+    role: "Accès"
+    label_pos: left
+    addresses: [{if: vl99, ipv4: 10.1.99.12/24, desc: "Management"}]
+  PC1: {kind: vpcs, x: 100, y: 640, role: "COMPTA · admin"}
+  PC2: {kind: vpcs, x: 300, y: 640, role: "RH"}
+  PC3: {kind: vpcs, x: 500, y: 640, role: "COMPTA"}
+links:
+  - {a: "R1:e0/1", b: "ISP:e0/1", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "R1:e0/0", b: "SW1:e0/0", style: routed, subnet: 10.1.0.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "SW1:e1/0", b: "SRV1:e0/0", label: "VLAN 30", subnet: 10.1.30.0/24, b_ip: ".10", show_subnet: false}
+  - {a: "SW1:e0/1", b: "SW2:e0/1", style: trunk, label: "Trunk 10,20,99"}
+  - {a: "SW2:e1/0", b: "PC1:eth0", label: "VLAN 10"}
+  - {a: "SW2:e1/1", b: "PC2:eth0", label: "VLAN 20"}
+  - {a: "SW2:e1/2", b: "PC3:eth0", label: "VLAN 10"}

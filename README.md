@@ -17,7 +17,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | Tome | Contenu | Certification | Labs |
 |---|---|---|---|
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
-| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 18 / 24 |
+| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 24 / 24 |
 | [Tome 2 · CCNP Enterprise](docs/roadmap.md#tome-2--ccnp-enterprise-encor-et-enarsi) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR + ENARSI | 0 / 42 |
 | [Tome 3 · CCIE et au-delà](docs/roadmap.md#tome-3--ccie-enterprise-infrastructure-et-technologies-voisines) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 0 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
@@ -81,6 +81,12 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [1.16](tome-1-ccna/1.16-supervision/) | [Supervision : Syslog, SNMP et sauvegarde des configurations](tome-1-ccna/1.16-supervision/) | ★★★☆☆ | 3 h | CCNA 5.6, CCNA 5.4, CCNA 4.2 |
 | [1.17](tome-1-ccna/1.17-ports-telephonie/) | [Ports d'extrémité et téléphonie IP](tome-1-ccna/1.17-ports-telephonie/) | ★★☆☆☆ | 2 h | CCNA 2.2, CCNA 2.3, CCNA 1.7 |
 | [1.18](tome-1-ccna/1.18-sans-fil/) | [Réseaux sans fil : notions RF et contrôleur 9800-CL](tome-1-ccna/1.18-sans-fil/) | ★★★☆☆ | 3 h | CCNA Sans-fil |
+| [1.19](tome-1-ccna/1.19-virtualisation/) | [Virtualisation et conteneurs : VM, Docker et réseaux virtuels](tome-1-ccna/1.19-virtualisation/) | ★★☆☆☆ | 2 h 30 | CCNA 1.2 |
+| [1.20](tome-1-ccna/1.20-automatisation/) | [Gestion du réseau : JSON, API REST et Ansible](tome-1-ccna/1.20-automatisation/) | ★★★☆☆ | 3 h 30 | CCNA 5.3, CCNA 5.5 |
+| [1.21](tome-1-ccna/1.21-ia-ingenieur-reseau/) | [L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger](tome-1-ccna/1.21-ia-ingenieur-reseau/) | ★★☆☆☆ | 2 h | CCNA 5.1, CCNA 5.2 |
+| [1.22](tome-1-ccna/1.22-depannage-l2/) | [Dépannage des interfaces et de la couche 2](tome-1-ccna/1.22-depannage-l2/) | ★★☆☆☆ | 2 h | CCNA 2.4, CCNA 2.1, CCNA 4.7 |
+| [1.23](tome-1-ccna/1.23-tickets-ccna/) | [Tickets de dépannage CCNA](tome-1-ccna/1.23-tickets-ccna/) | ★★★☆☆ | 3 h | CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7 |
+| [1.24](tome-1-ccna/1.24-examen-blanc-ccna/) | [Examen blanc pratique CCNA : l'agence de Bordeaux](tome-1-ccna/1.24-examen-blanc-ccna/) | ★★★☆☆ | 3 h | CCNA (tout le blueprint) |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 <!-- labgen:catalog:end -->

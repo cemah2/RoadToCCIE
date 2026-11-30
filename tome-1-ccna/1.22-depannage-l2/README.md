@@ -1,0 +1,188 @@
+# Lab 1.22 · Dépannage des interfaces et de la couche 2
+
+| | |
+|---|---|
+| **Niveau** | ★★☆☆☆ |
+| **Durée estimée** | 2 h |
+| **Blueprint** | CCNA v2.0 : 2.4 (dépannage), 2.1 (VLAN et trunks), 4.7 (port-security) ; interfaces et câblage |
+| **Prérequis** | Labs 1.01, 1.02 et 1.11 |
+| **Technologies** | Méthode de dépannage par couches, états des interfaces, err-disabled, base VLAN, trunks (VLAN autorisés, VLAN natif), encapsulation 802.1Q, compteurs d'erreurs, câblage cuivre et fibre |
+
+## Contexte
+
+Lundi matin, cinq tickets attendent l'équipe réseau, tous sur le même site de deux étages. Ce lab ne demande **aucune configuration nouvelle** : le réseau a été construit, puis abîmé. Tu vas appliquer une **méthode** de dépannage, ticket par ticket, et rédiger une fiche de résolution pour chacun. La seconde partie te fait lire des compteurs d'interface et raisonner sur le câblage, ce qu'EVE-NG ne peut pas simuler.
+
+## Objectifs
+
+- Dépanner du bas vers le haut : physique, liaison, réseau.
+- Choisir la bonne commande `show` pour chaque hypothèse.
+- Reconnaître les pannes classiques de couche 2 : err-disabled, VLAN absent, trunk incomplet, VLAN natif, encapsulation.
+- Interpréter les compteurs d'erreurs d'une interface.
+- Choisir le bon câble ou le bon module optique.
+- Rédiger une fiche de résolution claire.
+
+## Topologie
+
+![Topologie du lab 1.22](topology.svg)
+
+<!-- labgen:resources:start -->
+**7 nœuds** : 1 × Routeur IOL-XE 17.15, 2 × Switch IOL-L2-XE 17.15, 4 × PC virtuel (VPCS)  
+**RAM estimée** : ~1.8 Go · Fichier EVE : [`eve/Lab-1-22-Depannage-L2.zip`](eve/Lab-1-22-Depannage-L2.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **R1** | Ethernet0/0 | - | SW1 e0/0 |
+| **R1** | Ethernet0/0.10 | `192.168.10.254/24` | VLAN 10 COMPTA |
+| **R1** | Ethernet0/0.20 | `192.168.20.254/24` | VLAN 20 RH |
+| **SW1** | Ethernet0/0 | - | R1 e0/0 |
+| **SW1** | Ethernet0/1 | - | SW2 e0/1 |
+| **SW1** | Ethernet1/0 | - | PC1 eth0 |
+| **SW1** | Ethernet1/1 | - | PC2 eth0 |
+| **SW2** | Ethernet0/1 | - | SW1 e0/1 |
+| **SW2** | Ethernet1/0 | - | PC3 eth0 |
+| **SW2** | Ethernet1/1 | - | PC4 eth0 |
+| **PC1** | eth0 | `192.168.10.1/24` | SW1 e1/0 |
+| **PC2** | eth0 | `192.168.20.2/24` | SW1 e1/1 |
+| **PC3** | eth0 | `192.168.10.3/24` | SW2 e1/0 |
+| **PC4** | eth0 | `192.168.20.4/24` | SW2 e1/1 |
+<!-- labgen:addressing:end -->
+
+**Ce qui devrait fonctionner** : VLAN 10 COMPTA et 20 RH présents sur les deux switchs, transportés par les trunks (VLAN natif 999 partout), routés par R1. Chaque PC joint sa passerelle `.254` et tous les autres PC.
+
+## Mise en place
+
+1. Importe `eve/Lab-1-22-Depannage-L2.zip` et démarre tous les nœuds.
+2. Les pannes sont **dans les configurations de démarrage**. Ne les cherche pas en lisant les configurations complètes : pars des symptômes, comme en production.
+3. Pour chaque ticket, remplis une fiche :
+
+| Rubrique | Contenu |
+|---|---|
+| Symptôme | Ce que constate l'utilisateur, reproduit par toi |
+| Hypothèses | Les causes possibles, de la couche la plus basse à la plus haute |
+| Diagnostic | Les commandes passées et ce qu'elles montrent |
+| Cause | La cause réelle |
+| Correction | Les commandes appliquées |
+| Vérification | La preuve que le problème est résolu, sans effet de bord |
+
+## Règles
+
+- Une correction ne doit pas casser autre chose : vérifie aussi ce qui fonctionnait.
+- Ne réécris pas les configurations : corrige seulement ce qui est en cause.
+
+## Partie 1 : les tickets
+
+**Ticket 1.** « PC1, à la comptabilité au 1ᵉʳ étage, n'a plus de réseau depuis ce matin. Il a pourtant redémarré son poste. »
+
+**Ticket 2.** « Tout le service RH est coupé : aucun poste RH ne joint la passerelle, aux deux étages. »
+
+**Ticket 3.** « PC3, le nouveau poste de la comptabilité au 2ᵉ étage, ne joint même pas PC1, qui est dans le même service. »
+
+**Ticket 4.** « Le ticket 2 est résolu pour PC2, mais PC4, aux RH du 2ᵉ étage, ne marche toujours pas. »
+
+**Ticket 5.** « La supervision reçoit des messages d'erreur réguliers de SW1 et SW2. Les utilisateurs ne se plaignent de rien. »
+
+## Partie 2 : compteurs et câblage (papier)
+
+**Tâche 6.** Pour chacun de ces extraits de `show interfaces`, donne la cause la plus probable et la première action à mener.
+
+```
+(A) GigabitEthernet1/0/5 is up, line protocol is up
+      Full-duplex, 1000Mb/s
+      5 minute input rate 18000000 bits/sec
+      124557 input errors, 124310 CRC, 0 frame, 0 overrun, 0 ignored
+      0 runts, 0 giants
+```
+
+```
+(B) FastEthernet0/12 is up, line protocol is up
+      Half-duplex, 100Mb/s
+      0 input errors, 0 CRC
+      18234 collisions, 2210 late collision, 0 deferred
+```
+
+```
+(C) GigabitEthernet1/0/48 is up, line protocol is up
+      Full-duplex, 1000Mb/s
+      reliability 255/255, txload 251/255, rxload 12/255
+      Input queue: 0/375/0/0 (size/max/drops/flushes); Total output drops: 4486211
+```
+
+```
+(D) TenGigabitEthernet1/1/1 is up, line protocol is up
+      Full-duplex, 10Gb/s
+      0 input errors, 0 CRC
+      0 runts, 25890 giants
+```
+
+**Tâche 7.** Choisis le support pour chaque liaison et justifie :
+1. un poste à 80 m du local technique, en 1 Gbit/s ;
+2. une borne Wi-Fi 6 à 70 m, en 2,5 Gbit/s et alimentée en PoE+ ;
+3. deux switchs dans deux bâtiments distants de 3 km, en 10 Gbit/s ;
+4. deux switchs dans la même baie, en 10 Gbit/s ;
+5. un serveur à 40 m, en 10 Gbit/s, avec le câblage cuivre existant de catégorie 6.
+
+**Tâche 8.** Un collègue branche deux switchs anciens avec un câble droit, et le lien ne monte pas. Il le remplace par un câble croisé, et le lien monte. Explique. Pourquoi ce problème n'existe-t-il presque plus aujourd'hui ?
+
+## Vérifications et résultats attendus
+
+| Vérification | Résultat attendu |
+|---|---|
+| `show interfaces status` sur SW1 et SW2 | Tous les ports utilisés `connected`, aucun `err-disabled` |
+| `show vlan brief` sur SW2 | VLAN 10 et 20 actifs, avec leurs ports |
+| `show interfaces trunk` sur SW1 et SW2 | Natif 999 ; VLAN 10, 20 et 999 autorisés et actifs des deux côtés |
+| `show vlans` sur R1 | Sous-interfaces en VLAN 10 et 20 |
+| Depuis chaque PC : ping des trois autres PC | Succès |
+| Journaux de SW1 et SW2 | Plus de message `NATIVE_VLAN_MISMATCH` ni `PVID` |
+
+## Indices
+
+<details>
+<summary>La méthode</summary>
+
+1. **Reproduis** le symptôme toi-même.
+2. **Physique et liaison** : `show interfaces status`, `show interfaces <if>` (état, compteurs), `show cdp neighbors`.
+3. **VLAN et trunks** : `show vlan brief`, `show interfaces <if> switchport`, `show interfaces trunk`, `show mac address-table`.
+4. **Réseau** : adresse et passerelle du PC, `show ip interface brief` et `show vlans` sur le routeur, ping de proche en proche.
+5. Change **une seule chose** à la fois, et vérifie.
+</details>
+
+<details>
+<summary>Ticket 1 : un port qui ne s'allume plus</summary>
+
+`show interfaces status err-disabled`, puis `show port-security interface …`. Quelle adresse MAC le port attend-il, et laquelle a-t-il vue ?
+</details>
+
+<details>
+<summary>Tickets 3 et 4 : regarder les deux côtés</summary>
+
+Un trunk a deux extrémités, et un VLAN doit exister **sur chaque switch** qu'il traverse. Compare `show interfaces trunk` sur SW1 et SW2, colonne par colonne.
+</details>
+
+<details>
+<summary>Tâche 6 : les compteurs</summary>
+
+**CRC** : trames abîmées (câble, connecteur, interférences, duplex). **Late collisions** : presque toujours un **désaccord de duplex**. **Output drops** : l'interface ne peut pas envoyer tout ce qu'on lui confie (congestion). **Giants** : trames plus grandes que la MTU (*jumbo frames* d'un côté seulement).
+</details>
+
+## Pour aller plus loin
+
+- Recrée ces pannes dans un autre lab pour un collègue, et chronomètre sa résolution.
+- Sur un switch physique, `test cable-diagnostics tdr interface …` mesure la longueur d'un câble et localise une coupure.
+- Une fibre se dépanne avec la puissance optique : `show interfaces transceiver detail` donne les puissances émise et reçue (en dBm), à comparer aux seuils du module.
+
+## Questions d'entretien
+
+1. Décrivez votre méthode de dépannage quand un utilisateur n'a « plus de réseau ».
+2. Qu'est-ce qu'un port err-disabled ? Citez trois causes.
+3. Que se passe-t-il quand le VLAN natif diffère aux deux extrémités d'un trunk ?
+4. Un lien montre des collisions tardives : quelle est la cause probable ?
+5. Quelle distance maximale pour du cuivre en Ethernet ? Et pour de la fibre multimode et monomode ?
+6. Qu'est-ce que l'auto-MDIX ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et les configurations corrigées de [R1](configs/solution/R1.cfg), [SW1](configs/solution/SW1.cfg) et [SW2](configs/solution/SW2.cfg).

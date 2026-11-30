@@ -1,0 +1,12 @@
+---
+- name: Inventaire du parc
+  hosts: reseau
+  gather_facts: no
+  tasks:
+    - name: Collecter les informations de base
+      ios_facts:
+        gather_subset: min
+
+    - name: Afficher modele et version
+      debug:
+        msg: "{{ inventory_hostname }} : {{ ansible_net_model | default('?') }}, IOS {{ ansible_net_version }}"

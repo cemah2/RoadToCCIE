@@ -37,12 +37,12 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 1.16 | Supervision : Syslog, SNMP et sauvegarde des configurations | 4.2, 5.4, 5.6 | ✅ |
 | 1.17 | Ports d'extrémité et téléphonie IP | 2.2 | ✅ |
 | 1.18 | Réseaux sans fil : notions RF et contrôleur 9800-CL | Sans-fil | ✅ |
-| 1.19 | Virtualisation et conteneurs : VM, Docker | 1.2 | ⏳ |
-| 1.20 | Gestion du réseau : API REST, JSON, Ansible | 5.3, 5.5 | ⏳ |
-| 1.21 | L'IA au service de l'ingénieur réseau | 5.1, 5.2 | ⏳ |
-| 1.22 | Dépannage physique : câbles, interfaces, duplex | 2.4 | ⏳ |
-| 1.23 | Tickets de dépannage CCNA | Tout | ⏳ |
-| 1.24 | Examen blanc pratique CCNA | Tout | ⏳ |
+| 1.19 | Virtualisation et conteneurs : VM, Docker et réseaux virtuels | 1.2 | ✅ |
+| 1.20 | Gestion du réseau : JSON, API REST et Ansible | 5.3, 5.5 | ✅ |
+| 1.21 | L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger | 5.1, 5.2 | ✅ |
+| 1.22 | Dépannage des interfaces et de la couche 2 | 2.4 | ✅ |
+| 1.23 | Tickets de dépannage CCNA | Tout | ✅ |
+| 1.24 | Examen blanc pratique CCNA : l'agence de Bordeaux | Tout | ✅ |
 
 ## Tome 2 · CCNP Enterprise (ENCOR et ENARSI)
 

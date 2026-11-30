@@ -1,0 +1,2 @@
+interfaces:
+  - { name: Ethernet0/0, description: "Uplink - vers R2 e0/0" }

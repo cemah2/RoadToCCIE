@@ -1,0 +1,24 @@
+---
+- name: Socle de configuration commun
+  hosts: reseau
+  gather_facts: no
+  tasks:
+    - name: Journalisation et NTP
+      ios_config:
+        lines:
+          - ntp server 192.168.100.10
+          - logging host 192.168.100.10
+          - logging trap informational
+          - service timestamps log datetime msec
+
+    - name: Banniere de connexion
+      ios_banner:
+        banner: login
+        text: |
+          Equipement NetCorp - configuration geree par Ansible.
+          Toute modification manuelle sera ecrasee.
+        state: present
+
+    - name: Sauvegarder la configuration si elle a change
+      ios_config:
+        save_when: modified

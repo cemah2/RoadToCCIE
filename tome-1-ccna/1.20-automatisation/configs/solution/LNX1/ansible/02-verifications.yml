@@ -1,0 +1,21 @@
+---
+- name: Verifications courantes
+  hosts: reseau
+  gather_facts: no
+  tasks:
+    - name: Lancer des commandes show
+      ios_command:
+        commands:
+          - show ip interface brief
+          - show clock
+      register: resultat
+
+    - name: Afficher le resultat
+      debug:
+        var: resultat.stdout_lines
+
+    - name: Verifier que la Loopback0 est active sur les routeurs
+      ios_command:
+        commands: show ip interface brief | include Loopback0
+        wait_for: result[0] contains up
+      when: "'routeurs' in group_names"

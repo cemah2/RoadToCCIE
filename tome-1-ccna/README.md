@@ -8,7 +8,7 @@ Ce tome couvre la partie pratique du **CCNA 200-301 v2.0** : commutation, routag
 2. Après le lab 1.08, attaque l'étape [NetCorp NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/) : c'est le premier examen de synthèse, sans indices pas à pas. Après le lab 1.13, enchaîne avec [NetCorp NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/).
 3. Pour chaque lab, essaie de répondre aux **questions d'entretien** à voix haute, sans notes. C'est exactement ce qu'on te demandera pour un premier poste.
 
-Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Les labs 1.10, 1.15, 1.16 et 1.18 ont besoin d'un accès Internet pour leur serveur Linux (réseau Cloud0 d'EVE). Le lab 1.14 (IPsec) utilise deux Catalyst 8000V (8 Go au total), et le lab 1.18 un Catalyst 9800-CL (8 Go, image à récupérer).
+Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Les labs 1.10, 1.15, 1.16, 1.18, 1.19 et 1.20 ont besoin d'un accès Internet pour leur poste Linux (réseau Cloud0 d'EVE). Les labs 1.14 (IPsec) et 1.20 (RESTCONF) utilisent des Catalyst 8000V (4 Go chacun), et le lab 1.18 un Catalyst 9800-CL (8 Go, image à récupérer).
 
 ## Labs disponibles
 
@@ -33,8 +33,14 @@ Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Les lab
 | [1.16](1.16-supervision/) | [Supervision : Syslog, SNMP et sauvegarde des configurations](1.16-supervision/) | ★★★☆☆ | 3 h | CCNA 5.6, CCNA 5.4, CCNA 4.2 |
 | [1.17](1.17-ports-telephonie/) | [Ports d'extrémité et téléphonie IP](1.17-ports-telephonie/) | ★★☆☆☆ | 2 h | CCNA 2.2, CCNA 2.3, CCNA 1.7 |
 | [1.18](1.18-sans-fil/) | [Réseaux sans fil : notions RF et contrôleur 9800-CL](1.18-sans-fil/) | ★★★☆☆ | 3 h | CCNA Sans-fil |
+| [1.19](1.19-virtualisation/) | [Virtualisation et conteneurs : VM, Docker et réseaux virtuels](1.19-virtualisation/) | ★★☆☆☆ | 2 h 30 | CCNA 1.2 |
+| [1.20](1.20-automatisation/) | [Gestion du réseau : JSON, API REST et Ansible](1.20-automatisation/) | ★★★☆☆ | 3 h 30 | CCNA 5.3, CCNA 5.5 |
+| [1.21](1.21-ia-ingenieur-reseau/) | [L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger](1.21-ia-ingenieur-reseau/) | ★★☆☆☆ | 2 h | CCNA 5.1, CCNA 5.2 |
+| [1.22](1.22-depannage-l2/) | [Dépannage des interfaces et de la couche 2](1.22-depannage-l2/) | ★★☆☆☆ | 2 h | CCNA 2.4, CCNA 2.1, CCNA 4.7 |
+| [1.23](1.23-tickets-ccna/) | [Tickets de dépannage CCNA](1.23-tickets-ccna/) | ★★★☆☆ | 3 h | CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7 |
+| [1.24](1.24-examen-blanc-ccna/) | [Examen blanc pratique CCNA : l'agence de Bordeaux](1.24-examen-blanc-ccna/) | ★★★☆☆ | 3 h | CCNA (tout le blueprint) |
 <!-- labgen:catalog:end -->
 
-## À venir
+## Et ensuite ?
 
-Labs 1.19 à 1.24 : virtualisation et conteneurs, automatisation, IA, dépannage et examen blanc. Voir la [feuille de route](../docs/roadmap.md#tome-1--ccna).
+Le tome se termine par deux labs de dépannage (1.22, 1.23) et un **examen blanc** chronométré (1.24). Si tu y obtiens 80 points, tu es prêt pour l'examen CCNA et pour un premier poste. La suite : le Tome 2 (CCNP Enterprise), voir la [feuille de route](../docs/roadmap.md#tome-2--ccnp-enterprise-encor-et-enarsi).

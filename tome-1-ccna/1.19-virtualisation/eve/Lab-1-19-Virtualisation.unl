@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-1-19-Virtualisation" id="915122d5-6fe3-5e01-ab7a-7c42e02d3e9a" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 1.19 - Virtualisation et conteneurs : VM, Docker et réseaux virtuels</description>
+  <topology>
+    <nodes>
+      <node id="1" name="LNX1" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="d1b3f98f-6bd0-5651-9cff-22f2164259a6" delay="0" icon="Server.png" config="0" left="221" top="304">
+        <interface id="0" name="e0" type="ethernet" network_id="2"/>
+        <interface id="1" name="e1" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="R1" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="566" top="304">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="3"/>
+      </node>
+      <node id="3" name="PC1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="910" top="304">
+        <interface id="0" name="eth0" type="ethernet" network_id="3"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="pnet0" name="INTERNET" left="221" top="546" visibility="1"/>
+      <network id="2" type="bridge" name="Net-LNX1-e0" left="393" top="304" visibility="0"/>
+      <network id="3" type="bridge" name="Net-R1-e0_1" left="738" top="304" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="2">aG9zdG5hbWUgUjEKIQpubyBpcCBkb21haW4gbG9va3VwCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBIb3RlIERvY2tlciAoTE5YMSkKIGlwIGFkZHJlc3MgMTkyLjE2OC4xMDAuMjU0IDI1NS4yNTUuMjU1LjAKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBMQU4gY2xpZW50IChQQzEpCiBpcCBhZGRyZXNzIDE5Mi4xNjguMS4yNTQgMjU1LjI1NS4yNTUuMAogbm8gc2h1dGRvd24KIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="3">c2V0IHBjbmFtZSBQQzEKaXAgMTkyLjE2OC4xLjEwLzI0IDE5Mi4xNjguMS4yNTQK</config>
+    </configs>
+  </objects>
+</lab>

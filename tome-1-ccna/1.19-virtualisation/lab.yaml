@@ -1,0 +1,16 @@
+id: "1.19"
+title: "Virtualisation et conteneurs : VM, Docker et réseaux virtuels"
+short: "Virtualisation"
+level: 2
+duration: "2 h 30"
+certifications: [CCNA 1.2]
+networks:
+  INTERNET: {x: 140, y: 440, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  LNX1: {kind: linux-desktop, x: 140, y: 230, role: "Hôte Docker", label_pos: top}
+  R1: {kind: iol-l3, x: 440, y: 230, role: "Routeur", label_pos: top}
+  PC1: {kind: vpcs, x: 740, y: 230, role: "Client", label_pos: top}
+links:
+  - {a: "LNX1:e0", b: "R1:e0/0", subnet: 192.168.100.0/24, a_ip: ".10", b_ip: ".254"}
+  - {a: "LNX1:e1", b: "net:INTERNET", style: wan, label: "DHCP (accès Internet)"}
+  - {a: "R1:e0/1", b: "PC1:eth0", subnet: 192.168.1.0/24, a_ip: ".254", b_ip: ".10"}

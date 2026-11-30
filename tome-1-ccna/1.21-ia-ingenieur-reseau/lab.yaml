@@ -1,0 +1,35 @@
+id: "1.21"
+title: "L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger"
+short: "IA"
+level: 2
+duration: "2 h"
+certifications: [CCNA 5.1, CCNA 5.2]
+nodes:
+  PC1: {kind: vpcs, x: 60, y: 220, role: "Client", label_pos: top}
+  R1:
+    kind: iol-l3
+    x: 270
+    y: 220
+    role: "Site"
+    label_pos: top
+    addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID"}]
+  R2:
+    kind: iol-l3
+    x: 520
+    y: 220
+    role: "Cœur"
+    label_pos: top
+    addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID"}]
+  R3:
+    kind: iol-l3
+    x: 770
+    y: 220
+    role: "Routeur des serveurs (à configurer)"
+    label_pos: top
+    addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router-ID"}]
+  SRV1: {kind: iol-server, x: 1000, y: 220, role: "Serveur web", label_pos: top}
+links:
+  - {a: "PC1:eth0", b: "R1:e0/0", subnet: 192.168.1.0/24, a_ip: ".10", b_ip: ".254"}
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/2", b: "R3:e0/1", style: routed, subnet: 10.2.3.0/24, a_ip: ".2", b_ip: ".3"}
+  - {a: "R3:e0/0", b: "SRV1:e0/0", subnet: 192.168.3.0/24, a_ip: ".254", b_ip: ".10"}

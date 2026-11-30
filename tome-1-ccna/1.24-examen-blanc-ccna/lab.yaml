@@ -1,0 +1,50 @@
+id: "1.24"
+title: "Examen blanc pratique CCNA : l'agence de Bordeaux"
+short: "Examen-CCNA"
+level: 3
+duration: "3 h"
+certifications: [CCNA (tout le blueprint)]
+nodes:
+  ISP:
+    kind: iol-isp
+    x: 820
+    y: 90
+    role: "Opérateur (configuré)"
+    addresses:
+      - {if: lo1, ipv4: 198.51.100.1/24, ipv6: "2001:db8:cafe::1/64", desc: "Internet (www.example.lab)"}
+      - {if: lo2, ipv4: 198.51.100.53/32, desc: "DNS de l'opérateur"}
+      - {if: lo3, ipv4: 198.51.100.123/32, desc: "NTP de l'opérateur"}
+  BDX-RTR1:
+    kind: iol-l3
+    x: 470
+    y: 90
+    role: "Routeur de l'agence"
+    label_pos: top
+    addresses: [{if: lo0, ipv4: 10.3.255.1/32, desc: "Router-ID, serveur DHCP et NTP"}]
+  BDX-CORE:
+    kind: iol-l3sw
+    x: 470
+    y: 290
+    role: "Switch de niveau 3"
+    label_pos: right
+    addresses:
+      - {if: lo0, ipv4: 10.3.255.2/32, desc: "Router-ID"}
+      - {if: vl10, ipv4: 10.3.10.254/24, ipv6: "2001:db8:3:10::254/64", desc: "VLAN 10 VENTES"}
+      - {if: vl20, ipv4: 10.3.20.254/24, desc: "VLAN 20 LOGISTIQUE"}
+      - {if: vl99, ipv4: 10.3.99.254/24, desc: "VLAN 99 MGMT"}
+  BDX-SW1:
+    kind: iol-l2
+    x: 470
+    y: 480
+    role: "Switch d'accès"
+    label_pos: right
+    addresses: [{if: vl99, ipv4: 10.3.99.11/24, desc: "Management"}]
+  PC1: {kind: vpcs, x: 300, y: 660, role: "VENTES"}
+  PC2: {kind: vpcs, x: 640, y: 660, role: "LOGISTIQUE"}
+links:
+  - {a: "BDX-RTR1:e0/1", b: "ISP:e0/1", style: wan, subnet: 203.0.113.8/30, a_ip: ".2", b_ip: ".1", ipv6: "2001:db8:cafe:3::/64", a_ip6: "::2", b_ip6: "::1", show_ipv6: false}
+  - {a: "BDX-RTR1:e0/0", b: "BDX-CORE:e0/0", style: routed, subnet: 10.3.0.0/30, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:3:f1::/64", a_ip6: "::1", b_ip6: "::2", show_ipv6: false}
+  - {a: "BDX-CORE:e0/1", b: "BDX-SW1:e0/1", style: trunk, bundle: "Po1", a_dist: -14}
+  - {a: "BDX-CORE:e0/2", b: "BDX-SW1:e0/2", style: trunk, bundle: "Po1", label: "LACP", a_dist: -14}
+  - {a: "BDX-SW1:e1/0", b: "PC1:eth0", label: "VLAN 10"}
+  - {a: "BDX-SW1:e1/1", b: "PC2:eth0", label: "VLAN 20"}

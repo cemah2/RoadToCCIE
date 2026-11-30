@@ -1,0 +1,3 @@
+interfaces:
+  - { name: Ethernet0/0, description: "LAN management - vers SW1 e0/0" }
+  - { name: Ethernet0/1, description: "WAN interne - vers R1 Gi2" }

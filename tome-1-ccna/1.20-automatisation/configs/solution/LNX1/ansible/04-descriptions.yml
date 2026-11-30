@@ -1,0 +1,12 @@
+---
+- name: Descriptions des interfaces a partir des variables
+  hosts: reseau
+  gather_facts: no
+  tasks:
+    - name: Appliquer la description de chaque interface
+      ios_config:
+        parents: "interface {{ item.name }}"
+        lines: "description {{ item.description }}"
+      loop: "{{ interfaces }}"
+      loop_control:
+        label: "{{ item.name }}"
