@@ -1,0 +1,17 @@
+id: "2.20"
+title: "Tunnels GRE : routage par-dessus, routage récursif et MTU"
+short: "GRE"
+level: 3
+duration: "2 h"
+certifications: [ENCOR 2.2.b, ENARSI 2.3]
+nodes:
+  ISP: {kind: iol-isp, x: 470, y: 90, role: "Internet", label_pos: top, addresses: [{if: lo1, ipv4: 8.8.8.8/32, desc: "Service Internet"}]}
+  R1: {kind: iol-l3, x: 200, y: 280, role: "Siège", label_pos: left, addresses: [{if: tu0, ipv4: 172.16.12.1/30, desc: "Tunnel GRE vers R2"}]}
+  R2: {kind: iol-l3, x: 740, y: 280, role: "Agence", label_pos: right, addresses: [{if: tu0, ipv4: 172.16.12.2/30, desc: "Tunnel GRE vers R1"}]}
+  PC1: {kind: vpcs, x: 200, y: 460, role: "LAN du siège"}
+  PC2: {kind: vpcs, x: 740, y: 460, role: "LAN de l'agence"}
+links:
+  - {a: "R1:e0/1", b: "ISP:e0/0", style: wan, subnet: 203.0.113.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "R2:e0/1", b: "ISP:e0/1", style: wan, subnet: 198.51.100.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "R1:e0/0", b: "PC1:eth0", subnet: 192.168.1.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "R2:e0/0", b: "PC2:eth0", subnet: 192.168.2.0/24, a_ip: ".254", b_ip: ".10"}
