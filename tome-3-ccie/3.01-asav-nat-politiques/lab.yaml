@@ -1,0 +1,19 @@
+id: "3.01"
+title: "ASAv : interfaces, niveaux de sécurité, NAT et politiques"
+short: "ASAv-NAT"
+level: 4
+duration: "4 h"
+certifications: [Hors CCIE EI · sécurité périmétrique]
+nodes:
+  INET: {kind: iol-isp, x: 470, y: 80, role: "Internet", label_pos: right, addresses: [{if: lo1, ipv4: 198.51.100.1/24, desc: "Client et site Internet"}]}
+  ASA: {kind: asav, x: 470, y: 260, role: "Pare-feu de bordure", label_pos: left}
+  WEB: {kind: iol-server, x: 800, y: 260, role: "Serveur web de la DMZ", label_pos: top}
+  IN-RTR: {kind: iol-l3, x: 470, y: 470, role: "Routeur interne · NTP", label_pos: left}
+  PC-IN: {kind: vpcs, x: 280, y: 630, role: "Poste · 10.1.10.10"}
+  ADM: {kind: iol-server, x: 660, y: 630, role: "Administration · 10.1.20.20", label_pos: bottom}
+links:
+  - {a: "INET:e0/0", b: "ASA:Gi0/0", style: wan, subnet: 203.0.113.0/29, a_ip: ".1", b_ip: ".2", label: "outside (0)"}
+  - {a: "ASA:Gi0/2", b: "WEB:e0/0", subnet: 172.16.50.0/24, a_ip: ".254", b_ip: ".10", label: "dmz (50)"}
+  - {a: "ASA:Gi0/1", b: "IN-RTR:e0/0", subnet: 10.1.1.0/24, a_ip: ".254", b_ip: ".1", label: "inside (100)"}
+  - {a: "IN-RTR:e0/1", b: "PC-IN:eth0", subnet: 10.1.10.0/24, a_ip: ".254", b_ip: ".10", a_dist: 30}
+  - {a: "IN-RTR:e0/2", b: "ADM:e0/0", subnet: 10.1.20.0/24, a_ip: ".254", b_ip: ".20", a_dist: 30}

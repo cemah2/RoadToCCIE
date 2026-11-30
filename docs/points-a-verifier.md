@@ -98,6 +98,12 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.41 | IOL ajoute-t-il `subnets` automatiquement à `redistribute eigrp` (le ticket 2 disparaîtrait) ? Messages exacts (`K-value mismatch`, `mismatched Stub/Transit area option bit`, `has larger interface MTU`) | ⏳ |
 | 2.42 | Authentification OSPF par chaîne de clés HMAC-SHA-256 sur IOL ; HSRPv2 IPv6 (`standby 16 ipv6 autoconfig`) sur IOL-L2 en mode L3 ; `spanning-tree mst 0-1 priority` ; mots-clés `non500-isakmp` et `esp` dans une ACL de CoPP ; temps total réaliste de l'examen (6 h) | ⏳ |
 
+## Tome 3
+
+| Lab | Point | Statut |
+|---|---|---|
+| 3.01 | Import d'une configuration de démarrage dans un ASAv par EVE ; noms `GigabitEthernet0/x` de l'ASAv 9.22 ; limite de débit sans licence ; `copy /pcap capture:` ; format exact des sorties de `packet-tracer` | ⏳ |
+
 ## Fil rouge
 
 | Étape | Point | État |

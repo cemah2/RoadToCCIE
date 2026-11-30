@@ -1,0 +1,19 @@
+# Tome 3 · CCIE Enterprise Infrastructure et technologies voisines
+
+Ce tome prépare au **CCIE Enterprise Infrastructure v1.1** et ouvre sur ce qu'un ingénieur réseau rencontre en entreprise en dehors des examens Cisco : pare-feu de plusieurs constructeurs (ASA, FortiGate), centre de données (NX-OS, VXLAN EVPN), SD-WAN, réseau d'opérateur (MPLS, Segment Routing) et automatisation à l'échelle (NetBox, intégration continue, télémétrie).
+
+## Comment travailler ce tome
+
+1. Les blocs sont indépendants : tu peux commencer par celui dont tu as besoin au travail. Dans un bloc, fais les labs dans l'ordre.
+2. Les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) reprennent ici : NC.05 après le lab 3.03, puis NC.06 et NC.07 ; NC.08 après le lab 3.16, NC.09 après le lab 3.10, NC.10 après le lab 3.26.
+3. Les énoncés donnent moins d'indices : comme au CCIE, c'est à toi de trouver la commande de vérification qui prouve qu'une exigence est remplie.
+
+Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données 8 à 16 Go par Nexus 9000v, et le SD-WAN complet 24 Go ou plus (budget « L » de [l'installation](../docs/installation-eve.md)).
+
+## Labs disponibles
+
+<!-- labgen:catalog:start -->
+| Lab | Titre | Niveau | Durée | Certifications |
+|---|---|---|---|---|
+| [3.01](3.01-asav-nat-politiques/) | [ASAv : interfaces, niveaux de sécurité, NAT et politiques](3.01-asav-nat-politiques/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
+<!-- labgen:catalog:end -->
