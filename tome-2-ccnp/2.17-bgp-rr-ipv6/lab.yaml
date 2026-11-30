@@ -1,0 +1,26 @@
+id: "2.17"
+title: "BGP : réflecteurs de routes et MP-BGP IPv6"
+short: "BGP-RR-IPv6"
+level: 4
+duration: "3 h"
+certifications: [ENARSI 1.11, CCIE EI 1.5]
+nodes:
+  EXT1: {kind: iol-isp, x: 110, y: 110, role: "AS 65100", label_pos: top, addresses: [{if: lo1, ipv4: 100.100.1.1/24, ipv6: "2001:db8:a::1/48", desc: "Préfixes de l'AS 65100"}]}
+  EXT2: {kind: iol-isp, x: 830, y: 110, role: "AS 65200", label_pos: top, addresses: [{if: lo1, ipv4: 100.200.1.1/24, ipv6: "2001:db8:b::1/48", desc: "Préfixes de l'AS 65200"}]}
+  C1: {kind: iol-l3, x: 110, y: 430, role: "Client, bordure", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.11/32, ipv6: "2001:db8:ffff::11/128", desc: "iBGP"}]}
+  C2: {kind: iol-l3, x: 470, y: 600, role: "Client, datacenter", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.12/32, ipv6: "2001:db8:ffff::12/128", desc: "iBGP"}, {if: lo1, ipv4: 203.0.113.1/24, ipv6: "2001:db8:100::1/48", desc: "Préfixes publics de l'AS 65001"}]}
+  C3: {kind: iol-l3, x: 830, y: 430, role: "Client, bordure", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.13/32, ipv6: "2001:db8:ffff::13/128", desc: "iBGP"}]}
+  RR1: {kind: iol-l3, x: 340, y: 260, role: "Réflecteur 1", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, ipv6: "2001:db8:ffff::1/128", desc: "iBGP"}]}
+  RR2: {kind: iol-l3, x: 600, y: 260, role: "Réflecteur 2", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, ipv6: "2001:db8:ffff::2/128", desc: "iBGP"}]}
+groups:
+  - {name: "AS 65001", nodes: [C1, C2, C3, RR1, RR2], color: green, pad: 85}
+links:
+  - {a: "C1:e0/1", b: "EXT1:e0/0", style: wan, subnet: 100.64.1.0/30, a_ip: ".2", b_ip: ".1", ipv6: "2001:db8:64:1::/64", a_ip6: "::2", b_ip6: "::1", show_ipv6: false}
+  - {a: "C3:e0/1", b: "EXT2:e0/0", style: wan, subnet: 100.64.2.0/30, a_ip: ".2", b_ip: ".1", ipv6: "2001:db8:64:2::/64", a_ip6: "::2", b_ip6: "::1", show_ipv6: false}
+  - {a: "C1:e0/0", b: "RR1:e0/0", style: routed, subnet: 10.1.11.0/24, a_ip: ".11", b_ip: ".1"}
+  - {a: "C1:e0/2", b: "RR2:e0/2", style: routed, subnet: 10.2.11.0/24, a_ip: ".11", b_ip: ".2", a_dist: 30, b_dist: 40}
+  - {a: "C3:e0/0", b: "RR2:e0/0", style: routed, subnet: 10.2.13.0/24, a_ip: ".13", b_ip: ".2"}
+  - {a: "C3:e0/2", b: "RR1:e0/2", style: routed, subnet: 10.1.13.0/24, a_ip: ".13", b_ip: ".1", a_dist: 30, b_dist: 40}
+  - {a: "C2:e0/0", b: "RR1:e0/1", style: routed, subnet: 10.1.12.0/24, a_ip: ".12", b_ip: ".1"}
+  - {a: "C2:e0/1", b: "RR2:e0/1", style: routed, subnet: 10.2.12.0/24, a_ip: ".12", b_ip: ".2"}
+  - {a: "RR1:e0/3", b: "RR2:e0/3", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2", show_subnet: false}

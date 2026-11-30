@@ -70,7 +70,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.15 | BGP : filtrage, prefix-lists, AS-path, communautés | ✅ |
 | 2.16 | BGP : double raccordement Internet | ✅ |
 | | **→ NetCorp NC.04 : deux opérateurs** | ✅ |
-| 2.17 | BGP : route reflectors et MP-BGP IPv6 | ⏳ |
+| 2.17 | BGP : route reflectors et MP-BGP IPv6 | ✅ |
 | **Services IP et tunnels** | | |
 | 2.18 | NAT avancée : NVI, NAT et VRF, NAT64 | ⏳ |
 | 2.19 | IPv6 avancé : DHCPv6, préfixes délégués, transition | ⏳ |

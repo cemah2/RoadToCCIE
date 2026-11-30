@@ -71,6 +71,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.12 | Routes statiques entre VRF avec une interface de sortie d'une autre VRF | ⏳ |
 | 2.13 à 2.15 | Choix du meilleur chemin sur R3 et chez les opérateurs (départage par identifiant ou ancienneté) ; fuite de transit visible chez ISPB | ⏳ |
 | 2.16 | BFD pour les voisins BGP IPv6 sur IOL ; statut de l'`advertise-map` ; passerelle IPv6 de VPCS apprise par les annonces de routeur | ⏳ |
+| 2.17 | Prochain saut `::FFFF:a.b.c.d` affiché pour IPv6 sur session IPv4 ; OSPFv3 sur liens en *link-local* seulement | ⏳ |
 
 ## Fil rouge
 
