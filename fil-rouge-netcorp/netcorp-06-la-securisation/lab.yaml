@@ -1,0 +1,757 @@
+id: NC.06
+title: 'NetCorp 06 : la sécurisation'
+short: NetCorp-06
+level: 4
+duration: 8 h
+certifications:
+- ENCOR 5.1.b
+- ENCOR 5.2.b
+- ENCOR 2.2.a
+- ENCOR 5.4.b
+- CCIE EI 5.1
+networks:
+  DMVPN:
+    x: 1300
+    y: 70
+    shape: cloud
+    overlay: true
+    label: DMVPN 10.0.100.0/24
+nodes:
+  ISP1:
+    kind: iol-isp
+    x: 760
+    y: 320
+    role: AS 65100 · DNS, NTP
+    label_pos: bottom
+    addresses:
+    - if: lo1
+      ipv4: 198.51.100.1/24
+      ipv6: 2001:db8:cafe::1/64
+      desc: Internet (www.example.lab)
+    - if: lo2
+      ipv4: 198.51.100.53/32
+      desc: DNS de l'opérateur
+    - if: lo3
+      ipv4: 198.51.100.123/32
+      desc: NTP de l'opérateur
+    portgroups: 2
+  LYO-SRV1:
+    kind: linux-desktop
+    x: 70
+    y: 510
+    role: Serveur · 10.1.30.10
+    label_pos: top
+  LYO-RTR1:
+    kind: iol-l3
+    x: 500
+    y: 440
+    role: ABR 0/1
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.1/32
+      ipv6: 2001:db8:1:ffff::1/128
+      desc: Loopback (zone 1), DHCP et NTP de Lyon
+  LYO-CORE1:
+    kind: iol-l3sw
+    x: 230
+    y: 660
+    role: Cœur Lyon
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.2/32
+      ipv6: 2001:db8:1:ffff::2/128
+      desc: Loopback (zone 1)
+    - if: vl10
+      ipv4: 10.1.10.252/24
+      ipv6: 2001:db8:1:10::252/64
+      desc: VLAN 10 (VIP .254)
+    - if: vl20
+      ipv4: 10.1.20.252/24
+      ipv6: 2001:db8:1:20::252/64
+      desc: VLAN 20 (VIP .254)
+    - if: vl30
+      ipv4: 10.1.30.252/24
+      ipv6: 2001:db8:1:30::252/64
+      desc: VLAN 30 (VIP .254)
+    - if: vl40
+      ipv4: 10.1.40.252/24
+      ipv6: 2001:db8:1:40::252/64
+      desc: VLAN 40 (VIP .254)
+    - if: vl99
+      ipv4: 10.1.99.252/24
+      desc: VLAN 99 (VIP .254)
+    portgroups: 3
+  LYO-CORE2:
+    kind: iol-l3sw
+    x: 770
+    y: 660
+    role: Cœur Lyon
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.3/32
+      ipv6: 2001:db8:1:ffff::3/128
+      desc: Loopback (zone 1)
+    - if: vl10
+      ipv4: 10.1.10.253/24
+      ipv6: 2001:db8:1:10::253/64
+      desc: VLAN 10 (VIP .254)
+    - if: vl20
+      ipv4: 10.1.20.253/24
+      ipv6: 2001:db8:1:20::253/64
+      desc: VLAN 20 (VIP .254)
+    - if: vl30
+      ipv4: 10.1.30.253/24
+      ipv6: 2001:db8:1:30::253/64
+      desc: VLAN 30 (VIP .254)
+    - if: vl40
+      ipv4: 10.1.40.253/24
+      ipv6: 2001:db8:1:40::253/64
+      desc: VLAN 40 (VIP .254)
+    - if: vl99
+      ipv4: 10.1.99.253/24
+      desc: VLAN 99 (VIP .254)
+  LYO-SW2:
+    kind: iol-l2
+    x: 230
+    y: 870
+    role: Accès Lyon
+    label_pos: left
+    addresses:
+    - if: vl99
+      ipv4: 10.1.99.12/24
+      desc: Management
+  LYO-SW3:
+    kind: iol-l2
+    x: 770
+    y: 870
+    role: Accès Lyon
+    label_pos: right
+    addresses:
+    - if: vl99
+      ipv4: 10.1.99.13/24
+      desc: Management
+  PC-ADM1:
+    kind: vpcs
+    x: 110
+    y: 1040
+    role: VLAN 10
+  PC-USR1:
+    kind: vpcs
+    x: 350
+    y: 1040
+    role: VLAN 20
+  PC-USR2:
+    kind: vpcs
+    x: 770
+    y: 1040
+    role: VLAN 20
+  PAR-RTR1:
+    kind: iol-l3
+    x: 1170
+    y: 440
+    role: Bordure ISP1
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.1/32
+      ipv6: 2001:db8:2:ffff::1/128
+      desc: Loopback (zone 0), DHCP et NTP de Paris
+  PAR-RTR2:
+    kind: iol-l3
+    x: 1550
+    y: 440
+    role: Bordure ISP2
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.6/32
+      ipv6: 2001:db8:2:ffff::6/128
+      desc: Loopback (zone 0), iBGP
+  ISP2:
+    kind: iol-isp
+    x: 1550
+    y: 310
+    role: AS 65200 · ISP2
+    label_pos: right
+    addresses:
+    - if: lo1
+      ipv4: 100.200.1.1/24
+      desc: Clients d'ISP2
+  PAR-WEB:
+    kind: iol-server
+    x: 1000
+    y: 730
+    role: DMZ · 192.0.2.10
+    label_pos: left
+  PAR-CORE1:
+    kind: iol-l3sw
+    x: 1170
+    y: 630
+    role: Cœur Paris
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.2/32
+      ipv6: 2001:db8:2:ffff::2/128
+      desc: Loopback (zone 0)
+  PAR-CORE2:
+    kind: iol-l3sw
+    x: 1550
+    y: 630
+    role: Cœur Paris
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.3/32
+      ipv6: 2001:db8:2:ffff::3/128
+      desc: Loopback (zone 0)
+  PAR-DIST1:
+    kind: iol-l3sw
+    x: 1170
+    y: 830
+    role: Distribution (ABR 0/2)
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.4/32
+      ipv6: 2001:db8:2:ffff::4/128
+      desc: Loopback (zone 0)
+    - if: vl10
+      ipv4: 10.2.10.252/24
+      ipv6: 2001:db8:2:10::252/64
+      desc: VLAN 10 (VIP .254)
+    - if: vl20
+      ipv4: 10.2.20.252/24
+      ipv6: 2001:db8:2:20::252/64
+      desc: VLAN 20 (VIP .254)
+    - if: vl40
+      ipv4: 10.2.40.252/24
+      ipv6: 2001:db8:2:40::252/64
+      desc: VLAN 40 (VIP .254)
+    - if: vl99
+      ipv4: 10.2.99.252/24
+      desc: VLAN 99 (VIP .254)
+  PAR-DIST2:
+    kind: iol-l3sw
+    x: 1550
+    y: 830
+    role: Distribution (ABR 0/2)
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.5/32
+      ipv6: 2001:db8:2:ffff::5/128
+      desc: Loopback (zone 0)
+    - if: vl10
+      ipv4: 10.2.10.253/24
+      ipv6: 2001:db8:2:10::253/64
+      desc: VLAN 10 (VIP .254)
+    - if: vl20
+      ipv4: 10.2.20.253/24
+      ipv6: 2001:db8:2:20::253/64
+      desc: VLAN 20 (VIP .254)
+    - if: vl40
+      ipv4: 10.2.40.253/24
+      ipv6: 2001:db8:2:40::253/64
+      desc: VLAN 40 (VIP .254)
+    - if: vl99
+      ipv4: 10.2.99.253/24
+      desc: VLAN 99 (VIP .254)
+  PAR-ACC1:
+    kind: iol-l2
+    x: 1170
+    y: 1040
+    role: Accès Paris
+    label_pos: left
+    addresses:
+    - if: vl99
+      ipv4: 10.2.99.11/24
+      desc: Management
+  PAR-ACC2:
+    kind: iol-l2
+    x: 1550
+    y: 1040
+    role: Accès Paris
+    label_pos: right
+    addresses:
+    - if: vl99
+      ipv4: 10.2.99.12/24
+      desc: Management
+  PC-PAR1:
+    kind: vpcs
+    x: 1170
+    y: 1200
+    role: VLAN 10
+  PC-PAR2:
+    kind: vpcs
+    x: 1550
+    y: 1200
+    role: VLAN 20
+  PAR-FW1:
+    kind: asav
+    x: 1000
+    y: 545
+    role: Pare-feu de la DMZ
+    label_pos: top
+  BDX-RTR1:
+    kind: iol-l3
+    x: 420
+    y: 170
+    role: Agence · ISP1
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.11.255.1/32
+      desc: 'Loopback0 : EIGRP, services'
+  PC-BDX:
+    kind: vpcs
+    x: 230
+    y: 170
+    role: 10.11.20.0/24 (DHCP)
+    label_pos: bottom
+  NTE-RTR1:
+    kind: iol-l3
+    x: 900
+    y: 170
+    role: Agence · ISP1
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.13.255.1/32
+      desc: 'Loopback0 : EIGRP, services'
+  PC-NTE:
+    kind: vpcs
+    x: 700
+    y: 170
+    role: 10.13.20.0/24 (DHCP)
+    label_pos: bottom
+  LIL-RTR1:
+    kind: iol-l3
+    x: 1710
+    y: 170
+    role: Agence · ISP2
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.12.255.1/32
+      desc: 'Loopback0 : EIGRP, services'
+  PC-LIL:
+    kind: vpcs
+    x: 1890
+    y: 170
+    role: 10.12.20.0/24 (DHCP)
+    label_pos: bottom
+  ISE:
+    kind: ise
+    x: 250
+    y: 470
+    role: ise.netcorp.lab · 10.1.30.20
+    label_pos: right
+  LYO-PC3:
+    kind: linux-desktop
+    x: 600
+    y: 1040
+    role: Portable 802.1X
+  PC-INV:
+    kind: vpcs
+    x: 1880
+    y: 330
+    role: Invité · 10.12.50.0/24 (DHCP)
+    label_pos: bottom
+groups:
+- name: Lyon · zone 1
+  nodes:
+  - LYO-CORE1
+  - LYO-CORE2
+  - LYO-SW2
+  - LYO-SW3
+  - PC-ADM1
+  - PC-USR1
+  - PC-USR2
+  - LYO-PC3
+  color: green
+  pad: 70
+- name: Paris · zone 0
+  nodes:
+  - PAR-CORE1
+  - PAR-CORE2
+  color: blue
+  pad: 70
+- name: Paris · zone 2
+  nodes:
+  - PAR-ACC1
+  - PAR-ACC2
+  - PC-PAR1
+  - PC-PAR2
+  color: orange
+  pad: 70
+- name: Agences de Bordeaux et de Nantes
+  nodes:
+  - BDX-RTR1
+  - NTE-RTR1
+  - PC-BDX
+  - PC-NTE
+  color: teal
+  pad: 78
+- name: Agence de Lille
+  nodes:
+  - LIL-RTR1
+  - PC-LIL
+  - PC-INV
+  color: teal
+  pad: 78
+links:
+- a: LYO-RTR1:e0/1
+  b: ISP1:e0/1
+  a_dist: 30
+  style: wan
+  subnet: 203.0.113.0/30
+  a_ip: '.2'
+  b_ip: '.1'
+  ipv6: 2001:db8:cafe:1::/64
+  a_ip6: ::2
+  b_ip6: ::1
+  show_ipv6: false
+  label_offset: 16
+- a: PAR-RTR1:e0/1
+  b: ISP1:e0/2
+  a_dist: 30
+  style: wan
+  subnet: 203.0.113.4/30
+  a_ip: '.2'
+  b_ip: '.1'
+  ipv6: 2001:db8:cafe:2::/64
+  a_ip6: ::2
+  b_ip6: ::1
+  show_ipv6: false
+- a: LYO-RTR1:e0/3
+  b: PAR-RTR1:e0/3
+  style: wan
+  subnet: 10.0.12.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f012::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  label: Liaison louée Lyon–Paris
+  show_ipv6: false
+- a: LYO-RTR1:e0/0
+  b: LYO-CORE1:e0/0
+  b_dist: 50
+  style: routed
+  subnet: 10.1.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:1:f1::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+- a: LYO-RTR1:e0/2
+  b: LYO-CORE2:e0/0
+  b_dist: 22
+  style: routed
+  subnet: 10.1.0.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:1:f2::/64
+  a_ip6: ::1
+  b_ip6: ::3
+  show_ipv6: false
+  show_subnet: false
+- a: LYO-CORE1:e0/3
+  b: LYO-CORE2:e0/3
+  style: trunk
+  bundle: Po3
+- a: LYO-CORE1:e1/3
+  b: LYO-CORE2:e1/3
+  style: trunk
+  bundle: Po3
+- a: LYO-CORE1:e0/1
+  b: LYO-SW2:e0/1
+  style: trunk
+  bundle: Po1
+- a: LYO-CORE1:e0/2
+  b: LYO-SW2:e0/2
+  style: trunk
+  bundle: Po1
+- a: LYO-CORE1:e1/1
+  b: LYO-SW3:e0/1
+  style: trunk
+  bundle: Po2
+  a_dist: 50
+  b_dist: 40
+- a: LYO-CORE1:e1/2
+  b: LYO-SW3:e0/2
+  style: trunk
+  bundle: Po2
+  a_dist: 50
+  b_dist: 40
+- a: LYO-CORE2:e0/1
+  b: LYO-SW2:e1/2
+  style: trunk
+  a_dist: 40
+  b_dist: 40
+- a: LYO-CORE2:e0/2
+  b: LYO-SW3:e1/2
+  style: trunk
+- a: LYO-CORE1:e1/0
+  b: LYO-SRV1:e0
+  subnet: 10.1.30.0/24
+  b_ip: '.10'
+  ipv6: 2001:db8:1:30::/64
+  b_ip6: ::10
+  show_subnet: false
+  show_ipv6: false
+- a: LYO-SW2:e1/0
+  b: PC-ADM1:eth0
+- a: LYO-SW2:e1/1
+  b: PC-USR1:eth0
+- a: LYO-SW3:e1/0
+  b: PC-USR2:eth0
+- a: PAR-RTR1:e0/0
+  b: PAR-CORE1:e0/0
+  b_dist: 50
+  style: routed
+  subnet: 10.2.250.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f001::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+- a: PAR-RTR1:e0/2
+  b: PAR-CORE2:e0/0
+  b_dist: 30
+  style: routed
+  subnet: 10.2.250.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f002::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+  a_dist: 58
+- a: PAR-CORE1:e0/1
+  b: PAR-CORE2:e0/1
+  style: routed
+  subnet: 10.2.250.8/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f003::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+- a: PAR-CORE1:e0/2
+  b: PAR-DIST1:e0/0
+  style: routed
+  subnet: 10.2.250.12/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f004::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+- a: PAR-CORE1:e0/3
+  b: PAR-DIST2:e0/0
+  style: routed
+  subnet: 10.2.250.16/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f005::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+  a_dist: 30
+  b_dist: 45
+- a: PAR-CORE2:e0/2
+  b: PAR-DIST1:e0/1
+  style: routed
+  subnet: 10.2.250.20/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f006::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+  a_dist: 30
+- a: PAR-CORE2:e0/3
+  b: PAR-DIST2:e0/1
+  style: routed
+  subnet: 10.2.250.24/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f007::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+- a: PAR-DIST1:e0/2
+  b: PAR-DIST2:e0/2
+  style: trunk
+  bundle: Po1
+- a: PAR-DIST1:e0/3
+  b: PAR-DIST2:e0/3
+  style: trunk
+  bundle: Po1
+- a: PAR-DIST1:e1/0
+  b: PAR-ACC1:e0/1
+  style: trunk
+  b_side: 1
+- a: PAR-DIST2:e1/0
+  b: PAR-ACC1:e0/2
+  style: trunk
+  a_dist: 40
+  b_dist: 40
+- a: PAR-DIST1:e1/1
+  b: PAR-ACC2:e0/1
+  style: trunk
+  a_dist: 40
+  b_dist: 40
+- a: PAR-DIST2:e1/1
+  b: PAR-ACC2:e0/2
+  style: trunk
+- a: PAR-ACC1:e1/0
+  b: PC-PAR1:eth0
+- a: PAR-ACC2:e1/0
+  b: PC-PAR2:eth0
+- a: PAR-RTR2:e0/1
+  b: ISP2:e0/0
+  style: wan
+  subnet: 100.64.2.0/30
+  a_ip: '.2'
+  b_ip: '.1'
+- a: ISP1:e0/3
+  b: ISP2:e0/3
+  style: wan
+  subnet: 100.66.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  a_dist: 60
+- a: PAR-RTR2:e0/0
+  b: PAR-CORE1:e1/0
+  style: routed
+  subnet: 10.2.250.28/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f008::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+  b_dist: 75
+- a: PAR-RTR2:e0/2
+  b: PAR-CORE2:e1/0
+  style: routed
+  subnet: 10.2.250.32/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:2:f009::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+  show_subnet: false
+- a: PAR-CORE1:e1/1
+  b: PAR-FW1:Gi0/0
+  style: routed
+  subnet: 10.2.250.36/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: PAR-FW1:Gi0/1
+  b: PAR-WEB:e0/0
+  subnet: 192.0.2.0/26
+  a_ip: '.1'
+  b_ip: '.10'
+- a: BDX-RTR1:e0/0
+  b: ISP1:e0/0
+  style: wan
+  subnet: 203.0.113.8/30
+  a_ip: '.2'
+  b_ip: '.1'
+- a: NTE-RTR1:e0/0
+  b: ISP1:e1/0
+  style: wan
+  subnet: 203.0.113.12/30
+  a_ip: '.2'
+  b_ip: '.1'
+  b_dist: 44
+- a: LIL-RTR1:e0/0
+  b: ISP2:e0/1
+  style: wan
+  subnet: 100.64.12.0/30
+  a_ip: '.2'
+  b_ip: '.1'
+  b_dist: 46
+- a: BDX-RTR1:e0/1
+  b: PC-BDX:eth0
+  subnet: 10.11.20.0/24
+  a_ip: '.254'
+  show_subnet: false
+- a: NTE-RTR1:e0/1
+  b: PC-NTE:eth0
+  subnet: 10.13.20.0/24
+  a_ip: '.254'
+  show_subnet: false
+- a: LIL-RTR1:e0/1
+  b: PC-LIL:eth0
+  subnet: 10.12.20.0/24
+  a_ip: '.254'
+  show_subnet: false
+- a: PAR-RTR1:tu100
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.100.0/24
+  a_ip: '.1'
+  show_subnet: false
+  a_dist: 48
+- a: PAR-RTR2:tu100
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.100.0/24
+  a_ip: '.2'
+  show_subnet: false
+  a_dist: 48
+- a: BDX-RTR1:tu100
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.100.0/24
+  a_ip: '.11'
+  show_subnet: false
+  a_dist: 48
+- a: NTE-RTR1:tu100
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.100.0/24
+  a_ip: '.13'
+  show_subnet: false
+  a_dist: 48
+- a: LIL-RTR1:tu100
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.100.0/24
+  a_ip: '.12'
+  show_subnet: false
+  a_dist: 48
+- a: LYO-CORE1:e2/0
+  b: ISE:Gi0
+  subnet: 10.1.30.0/24
+  b_ip: '.20'
+  show_subnet: false
+- a: LYO-SW3:e1/1
+  b: LYO-PC3:e0
+  a_dist: 42
+- a: LIL-RTR1:e0/2
+  b: PC-INV:eth0
+  subnet: 10.12.50.0/24
+  a_ip: '.254'
+  show_subnet: false

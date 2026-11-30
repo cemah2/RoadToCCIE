@@ -90,7 +90,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.31 | Cisco ISE : déploiement et administration des équipements (TACACS+) | ✅ |
 | 2.32 | Contrôle d'accès au réseau : 802.1X, MAB et VLAN dynamiques avec ISE | ✅ |
 | 2.33 | Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones | ✅ |
-| | **→ NetCorp NC.06 : la sécurisation** | ⏳ |
+| | **→ NetCorp NC.06 : la sécurisation** | ✅ |
 | **Sans-fil et architectures** | | |
 | 2.34 | Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect (hors ENCOR v1.2) | ✅ |
 | 2.35 | Architectures : conception, SD-Access, SD-WAN et raccordement au cloud | ✅ |

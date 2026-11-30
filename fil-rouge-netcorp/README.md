@@ -15,7 +15,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | NC.03 | Le siège | Second site, campus à trois niveaux, OSPF multizone, résumés, liaison inter-sites | Lab 2.09 | ✅ Disponible |
 | NC.04 | Deux opérateurs | Second opérateur, AS et préfixe indépendant, BGP, DMZ, secours croisé entre sites | Lab 2.16 | ✅ Disponible |
 | NC.05 | Les agences | Trois agences en DMVPN phase 3 protégé par IPsec, deux hubs, EIGRP redistribué dans OSPF ; pare-feu ASA devant la DMZ | Labs 2.21 et 3.03 | ✅ Disponible |
-| NC.06 | La sécurisation | AAA TACACS+/RADIUS, 802.1X/MAB avec ISE, CoPP, segmentation VRF | Lab 2.33 | ⏳ |
+| NC.06 | La sécurisation | ISE : TACACS+ pour les administrateurs, 802.1X et MAB (Lyon fermé, Paris en surveillance) ; CoPP ; réseau invité en VRF | Lab 2.33 | ✅ Disponible |
 | NC.07 | Le rachat | Intégration d'une société sous EIGRP, adresses en conflit, redistribution, NAT | Lab 2.10 | ⏳ |
 | NC.08 | Le WAN opérateur | MPLS L3VPN fourni par TransitNet, puis migration vers le SD-WAN | Lab 3.16 | ⏳ |
 | NC.09 | Le datacenter | Fabric VXLAN EVPN, services centralisés, supervision | Lab 3.10 | ⏳ |
@@ -25,7 +25,8 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 
 - **Nommage** : `<SITE>-<RÔLE><n°>`, par exemple `LYO-RTR1`, `LYO-SW2` ou `PAR-CORE1`. Codes de site : LYO (Lyon), PAR (Paris, siège à partir de l'étape 3), agences BDX, LIL, NTE.
 - **Adressage** : `10.<site>.<vlan>.0/24` (Lyon = 1, Paris = 2…), passerelle `.254`. Loopbacks en `10.<site>.255.<n>/32`.
-- **VLAN** : 10 ADMIN, 20 USERS, 30 SERVEURS, 40 VOIX (à partir de l'étape 2), 99 MGMT, 666 PARKING, 999 NATIF.
+- **VLAN** : 10 ADMIN, 20 USERS, 30 SERVEURS, 40 VOIX (à partir de l'étape 2), 50 INVITES (à partir de l'étape 6), 99 MGMT, 666 PARKING, 999 NATIF.
+- **Agences** (à partir de l'étape 5) : sites 11 (Bordeaux), 12 (Lille) et 13 (Nantes), dans `10.8.0.0/13` ; DMVPN en `10.0.100.0/24`.
 
 ## Catalogue
 
@@ -37,4 +38,5 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | [NC.03](netcorp-03-le-siege/) | [NetCorp 03 : le siège de Paris](netcorp-03-le-siege/) | ★★★★☆ | 8 h | ENCOR 3.2.b, ENCOR 3.3.c, ENCOR 1.1.a, ENCOR 4.4, ENARSI 1.10 |
 | [NC.04](netcorp-04-deux-operateurs/) | [NetCorp 04 : deux opérateurs](netcorp-04-deux-operateurs/) | ★★★★☆ | 8 h | ENARSI 1.11, ENARSI 1.8, ENCOR 3.2.c, CCIE EI 1.5 |
 | [NC.05](netcorp-05-les-agences/) | [NetCorp 05 : les agences](netcorp-05-les-agences/) | ★★★★☆ | 8 h | ENARSI 2.3, ENARSI 1.2, ENCOR 2.2.b, CCIE EI 3.2 |
+| [NC.06](netcorp-06-la-securisation/) | [NetCorp 06 : la sécurisation](netcorp-06-la-securisation/) | ★★★★☆ | 8 h | ENCOR 5.1.b, ENCOR 5.2.b, ENCOR 2.2.a, ENCOR 5.4.b, CCIE EI 5.1 |
 <!-- labgen:catalog:end -->
