@@ -1,0 +1,123 @@
+id: '3.05'
+title: 'Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS'
+short: Interop-IPsec-BGP
+level: 4
+duration: 4 h
+certifications:
+- CCIE EI 3.2
+- Hors CCIE EI · multi-constructeur
+networks:
+  CLOUD:
+    x: 660
+    y: 340
+    shape: cloud
+    eve_type: pnet0
+    label: Cloud0
+nodes:
+  INET:
+    kind: iol-isp
+    x: 450
+    y: 340
+    role: Internet
+    label_pos: top
+  HUB-C:
+    kind: iol-l3
+    x: 130
+    y: 200
+    role: Cisco IOS-XE · AS 65010
+    label_pos: left
+    addresses:
+    - if: tu1
+      ipv4: 169.254.10.1/30
+      desc: VTI vers FGT
+    - if: tu2
+      ipv4: 169.254.20.1/30
+      desc: VTI vers VYOS
+  FGT:
+    kind: fortigate
+    x: 450
+    y: 540
+    role: FortiGate · AS 65020
+    label_pos: right
+    ethernet: 2
+    no_config: true
+  VYOS:
+    kind: vyos
+    x: 770
+    y: 200
+    role: VyOS · AS 65030
+    label_pos: right
+    no_config: true
+    addresses:
+    - if: vti1
+      ipv4: 169.254.20.2/30
+      desc: VTI vers HUB-C
+  PC-C:
+    kind: vpcs
+    x: 130
+    y: 400
+    role: 10.10.0.10
+  ADM-F:
+    kind: linux-desktop
+    x: 450
+    y: 740
+    role: Poste d'admin · 10.20.0.10
+  PC-V:
+    kind: vpcs
+    x: 770
+    y: 400
+    role: 10.30.0.10
+links:
+- a: INET:e0/3
+  b: net:CLOUD
+  style: wan
+- a: INET:e0/0
+  b: HUB-C:e0/0
+  style: wan
+  subnet: 203.0.113.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: INET:e0/1
+  b: FGT:port1
+  style: wan
+  subnet: 198.51.100.0/29
+  a_ip: '.1'
+  b_ip: '.2'
+- a: INET:e0/2
+  b: VYOS:eth0
+  style: wan
+  subnet: 100.64.30.0/29
+  a_ip: '.1'
+  b_ip: '.2'
+- a: HUB-C:e0/1
+  b: PC-C:eth0
+  subnet: 10.10.0.0/24
+  a_ip: '.254'
+  b_ip: '.10'
+- a: FGT:port2
+  b: ADM-F:e0
+  subnet: 10.20.0.0/24
+  a_ip: '.254'
+  b_ip: '.10'
+- a: VYOS:eth1
+  b: PC-V:eth0
+  subnet: 10.30.0.0/24
+  a_ip: '.254'
+  b_ip: '.10'
+- a: HUB-C:tu1
+  b: FGT:HUB-C
+  style: tunnel
+  subnet: 169.254.10.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: IKEv2 · DES (licence d'essai)
+  a_dist: 45
+- a: HUB-C:tu2
+  b: VYOS:vti1
+  style: tunnel
+  subnet: 169.254.20.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: IKEv2 · AES-256
+  a_dist: 62
+  b_dist: 62

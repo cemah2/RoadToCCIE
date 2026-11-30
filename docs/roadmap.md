@@ -114,7 +114,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.03 | FortiGate : politiques, NAT, publication et VPN IPsec vers IOS-XE | ✅ |
 | | **→ NetCorp NC.05 : les agences** (après 2.21 et 3.03) | ✅ |
 | 3.04 | FortiGate : SD-WAN à deux opérateurs et profils de sécurité | ✅ |
-| 3.05 | Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS | ⏳ |
+| 3.05 | Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS | ✅ |
 | **Data center** | | |
 | 3.06 | NX-OS : bases et vPC | ⏳ |
 | 3.07 | NX-OS : routage OSPF et BGP | ⏳ |

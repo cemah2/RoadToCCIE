@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-3-05-Interop-IPsec-BGP" id="36c019f3-b44a-54e3-8955-40135028b3cb" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 3.05 - Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS</description>
+  <topology>
+    <nodes>
+      <node id="1" name="INET" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="577" top="430">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="3"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="4"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="HUB-C" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="209" top="270">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="5"/>
+      </node>
+      <node id="3" name="FGT" type="qemu" template="fortinet" image="fortinet-FGT-v7.6.8" console="telnet" cpu="1" ram="2048" ethernet="2" uuid="89808921-472d-51ec-aa5b-dc692a65793e" delay="0" icon="Firewall.png" config="0" left="577" top="661">
+        <interface id="0" name="port1" type="ethernet" network_id="3"/>
+        <interface id="1" name="port2" type="ethernet" network_id="6"/>
+      </node>
+      <node id="4" name="VYOS" type="qemu" template="vyos" image="vyos-2026.03" console="telnet" cpu="1" ram="1024" ethernet="4" uuid="5dd4d3ca-a1db-5e8d-a4e4-b06b4c547287" delay="0" icon="Router.png" config="0" left="945" top="270">
+        <interface id="0" name="eth0" type="ethernet" network_id="4"/>
+        <interface id="1" name="eth1" type="ethernet" network_id="7"/>
+      </node>
+      <node id="5" name="PC-C" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="209" top="499">
+        <interface id="0" name="eth0" type="ethernet" network_id="5"/>
+      </node>
+      <node id="6" name="ADM-F" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="402e84da-14fb-5b67-a574-9816fe6e4927" delay="0" icon="Server.png" config="0" left="577" top="890">
+        <interface id="0" name="e0" type="ethernet" network_id="6"/>
+      </node>
+      <node id="7" name="PC-V" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="945" top="499">
+        <interface id="0" name="eth0" type="ethernet" network_id="7"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="pnet0" name="CLOUD" left="818" top="430" visibility="1"/>
+      <network id="2" type="bridge" name="Net-INET-e0_0" left="393" top="350" visibility="0"/>
+      <network id="3" type="bridge" name="Net-INET-e0_1" left="577" top="546" visibility="0"/>
+      <network id="4" type="bridge" name="Net-INET-e0_2" left="761" top="350" visibility="0"/>
+      <network id="5" type="bridge" name="Net-HUB-C-e0_1" left="209" top="385" visibility="0"/>
+      <network id="6" type="bridge" name="Net-FGT-port2" left="577" top="776" visibility="0"/>
+      <network id="7" type="bridge" name="Net-VYOS-eth1" left="945" top="385" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgSU5FVAohCm5vIGlwIGRvbWFpbiBsb29rdXAKIQppbnRlcmZhY2UgRXRoZXJuZXQwLzAKIGRlc2NyaXB0aW9uIEhVQi1DIChDaXNjbykKIGlwIGFkZHJlc3MgMjAzLjAuMTEzLjEgMjU1LjI1NS4yNTUuMjUyCiBpcCBuYXQgaW5zaWRlCiBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDAvMQogZGVzY3JpcHRpb24gRkdUIChGb3J0aUdhdGUpCiBpcCBhZGRyZXNzIDE5OC41MS4xMDAuMSAyNTUuMjU1LjI1NS4yNDgKIGlwIG5hdCBpbnNpZGUKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8yCiBkZXNjcmlwdGlvbiBWWU9TCiBpcCBhZGRyZXNzIDEwMC42NC4zMC4xIDI1NS4yNTUuMjU1LjI0OAogaXAgbmF0IGluc2lkZQogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzMKIGRlc2NyaXB0aW9uIENsb3VkMCA6IGFjY2VzIHJlZWwgYSBJbnRlcm5ldCAobGljZW5jZSBGb3J0aUdhdGUpCiBpcCBhZGRyZXNzIGRoY3AKIGlwIG5hdCBvdXRzaWRlCiBubyBzaHV0ZG93bgohCmlwIGFjY2Vzcy1saXN0IHN0YW5kYXJkIE5BVC1WRVJTLUNMT1VEMAogcGVybWl0IDE5OC41MS4xMDAuMCAwLjAuMC4yNTUKIHBlcm1pdCAyMDMuMC4xMTMuMCAwLjAuMC4yNTUKIHBlcm1pdCAxMDAuNjQuMzAuMCAwLjAuMC4yNTUKaXAgbmF0IGluc2lkZSBzb3VyY2UgbGlzdCBOQVQtVkVSUy1DTE9VRDAgaW50ZXJmYWNlIEV0aGVybmV0MC8zIG92ZXJsb2FkCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="2">aG9zdG5hbWUgSFVCLUMKIQpubyBpcCBkb21haW4gbG9va3VwCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBJbnRlcm5ldAogaXAgYWRkcmVzcyAyMDMuMC4xMTMuMiAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBMQU4gQ2lzY28KIGlwIGFkZHJlc3MgMTAuMTAuMC4yNTQgMjU1LjI1NS4yNTUuMAogbm8gc2h1dGRvd24KIQppcCByb3V0ZSAwLjAuMC4wIDAuMC4wLjAgMjAzLjAuMTEzLjEKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="5">c2V0IHBjbmFtZSBQQy1DCmlwIDEwLjEwLjAuMTAvMjQgMTAuMTAuMC4yNTQK</config>
+      <config id="7">c2V0IHBjbmFtZSBQQy1WCmlwIDEwLjMwLjAuMTAvMjQgMTAuMzAuMC4yNTQK</config>
+    </configs>
+  </objects>
+</lab>
