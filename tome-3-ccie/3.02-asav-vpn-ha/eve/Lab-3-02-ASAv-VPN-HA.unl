@@ -7,15 +7,15 @@
         <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
         <interface id="16" name="e0/1" type="ethernet" network_id="5"/>
       </node>
-      <node id="2" name="ASA1" type="qemu" template="asav" image="asav-922-11" console="telnet" cpu="1" ram="2048" ethernet="4" uuid="abd9a609-4db4-545d-bc2b-4c9857fa07ee" delay="0" icon="ASA.png" config="1" left="336" top="425">
-        <interface id="0" name="Gi0/0" type="ethernet" network_id="1"/>
-        <interface id="1" name="Gi0/1" type="ethernet" network_id="2"/>
-        <interface id="3" name="Gi0/3" type="ethernet" network_id="3"/>
+      <node id="2" name="ASA1" type="qemu" template="asav" image="asav-922-11" console="telnet" cpu="1" ram="2048" ethernet="5" uuid="abd9a609-4db4-545d-bc2b-4c9857fa07ee" delay="0" icon="ASA.png" config="1" left="336" top="425">
+        <interface id="1" name="Gi0/0" type="ethernet" network_id="1"/>
+        <interface id="2" name="Gi0/1" type="ethernet" network_id="2"/>
+        <interface id="4" name="Gi0/3" type="ethernet" network_id="3"/>
       </node>
-      <node id="3" name="ASA2" type="qemu" template="asav" image="asav-922-11" console="telnet" cpu="1" ram="2048" ethernet="4" uuid="82bbb205-a62f-574b-95fa-ad6b122c452f" delay="0" icon="ASA.png" config="1" left="704" top="425">
-        <interface id="0" name="Gi0/0" type="ethernet" network_id="1"/>
-        <interface id="1" name="Gi0/1" type="ethernet" network_id="2"/>
-        <interface id="3" name="Gi0/3" type="ethernet" network_id="3"/>
+      <node id="3" name="ASA2" type="qemu" template="asav" image="asav-922-11" console="telnet" cpu="1" ram="2048" ethernet="5" uuid="82bbb205-a62f-574b-95fa-ad6b122c452f" delay="0" icon="ASA.png" config="1" left="704" top="425">
+        <interface id="1" name="Gi0/0" type="ethernet" network_id="1"/>
+        <interface id="2" name="Gi0/1" type="ethernet" network_id="2"/>
+        <interface id="4" name="Gi0/3" type="ethernet" network_id="3"/>
       </node>
       <node id="4" name="IN-RTR" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="520" top="718">
         <interface id="0" name="e0/0" type="ethernet" network_id="2"/>

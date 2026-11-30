@@ -7,9 +7,9 @@
         <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
       </node>
       <node id="2" name="ASA" type="qemu" template="asav" image="asav-922-11" console="telnet" cpu="1" ram="2048" ethernet="4" uuid="1c6d39d1-2756-5dad-8dbd-b93e7fd0c6cf" delay="0" icon="ASA.png" config="1" left="600" top="339">
-        <interface id="0" name="Gi0/0" type="ethernet" network_id="1"/>
-        <interface id="1" name="Gi0/1" type="ethernet" network_id="3"/>
-        <interface id="2" name="Gi0/2" type="ethernet" network_id="2"/>
+        <interface id="1" name="Gi0/0" type="ethernet" network_id="1"/>
+        <interface id="2" name="Gi0/1" type="ethernet" network_id="3"/>
+        <interface id="3" name="Gi0/2" type="ethernet" network_id="2"/>
       </node>
       <node id="3" name="WEB" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Server.png" config="1" left="979" top="339">
         <interface id="0" name="e0/0" type="ethernet" network_id="2"/>

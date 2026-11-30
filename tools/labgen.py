@@ -46,6 +46,7 @@ LINK_STYLES = {
     "wan":      ("#ef6c00", 2.4, "8 5", "Lien WAN / opérateur"),
     "oob":      ("#8e24aa", 1.6, "4 4", "Management hors bande (OOB)"),
     "disabled": ("#bdbdbd", 2.0, "2 4", "Lien désactivé (shutdown)"),
+    "tunnel":   ("#00897b", 2.0, "3 4", "Tunnel (logique, non câblé dans EVE)"),
 }
 
 GROUP_COLORS = {
@@ -580,12 +581,16 @@ def render_unl(lab: Lab) -> str:
     nets: list[dict] = []
     net_ids: dict[str, int] = {}
     for name, n in lab.networks.items():
+        if n.get("overlay"):  # réseau logique (DMVPN…) : dessiné, jamais câblé
+            continue
         net_ids["net:" + name] = len(nets) + 1
         nets.append({"id": len(nets) + 1, "type": n.get("eve_type", "bridge"), "name": name,
                      "left": int(float(n["x"]) * 1.15 + 60), "top": int(float(n["y"]) * 1.15 + 40), "visibility": 1})
     ifaces: dict[str, list] = {name: [] for name in lab.nodes}
     used: dict[tuple, str] = {}
     for l in lab.links:
+        if l["style"] == "tunnel":  # tunnel logique : pas de câble dans EVE
+            continue
         ends = [(l["a_node"], l["a_if"]), (l["b_node"], l["b_if"])]
         net_ref = next((e[0] for e in ends if e[0].startswith("net:")), None)
         if net_ref:

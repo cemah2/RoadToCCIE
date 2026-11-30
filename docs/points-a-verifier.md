@@ -116,3 +116,4 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | NC.03 | Port LACP passif des deux côtés affiché `(I)` ; blocage PVID sur le défaut de VLAN natif | ⏳ |
 | NC.03 | Perte de la route par défaut de Lyon si la zone 1 passe en *stub* avant la liaison louée | ⏳ |
 | NC.04 | 22 nœuds simultanés ; MED comparé par ISP1 ; `default-information originate` non déclenché par un défaut appris d'OSPF | ⏳ |
+| NC.05 | 29 nœuds simultanés ; câblage EVE de l'ASAv (index 0 = `Management0/0`, donc `Gi0/0` = 2e carte : vaut aussi pour 3.01 et 3.02) ; adjacence OSPF ASA–IOL en *broadcast* ; résumé EIGRP `10.0.0.0/8` créé à partir du seul réseau du tunnel ; `offset-list` appliquée au résumé ; ACL `WAN-ENTRANT` sans `permit gre` avec la protection IPsec sur IOS-XE ; raccourcis NHRP entre ISP1 et ISP2 ; délai de bascule de R11 | ⏳ |

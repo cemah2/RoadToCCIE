@@ -169,7 +169,8 @@ asav:
   ram: 2048
   ethernet: 4
   console: telnet
-  iface: {format: "Gi0/{n}", first: 0}
+  # 1re carte de l'ASAv = Management0/0 : Gi0/0 est la 2e carte (index EVE 1)
+  iface: {format: "Gi0/{n}", first: -1}
   icon: ASA.png
   symbol: firewall
   ram_estimate_mb: 2048

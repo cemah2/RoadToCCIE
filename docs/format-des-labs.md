@@ -101,7 +101,7 @@ groups:                            # zones colorées sur le schéma
 | Champ de lien | Rôle |
 |---|---|
 | `a`, `b` | Extrémités `NŒUD:interface`, ou `net:NOM` pour un segment déclaré dans `networks` |
-| `style` | `access`, `trunk`, `routed`, `wan`, `oob`, `disabled` |
+| `style` | `access`, `trunk`, `routed`, `wan`, `oob`, `disabled`, `tunnel` (tunnel logique, dessiné mais pas câblé dans EVE ; l'autre extrémité est souvent un réseau `overlay: true`, par exemple un nuage DMVPN) |
 | `subnet`, `a_ip`, `b_ip` | Sous-réseau et parties hôtes (entre guillemets : `".1"`) |
 | `ipv6`, `a_ip6`, `b_ip6` | Équivalent IPv6 (`"::1"`) |
 | `label` | Texte de la bulle à la place du sous-réseau |
