@@ -1,0 +1,34 @@
+id: "2.32"
+title: "Contrôle d'accès au réseau : 802.1X, MAB et VLAN dynamiques avec ISE"
+short: "Dot1X-MAB"
+level: 4
+duration: "4 h"
+certifications: [ENCOR 5.1.b]
+networks:
+  INTERNET: {x: 110, y: 110, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  LNX2: {kind: linux-desktop, x: 930, y: 170, role: "Poste de claire · 802.1X", label_pos: right}
+  PRN1: {kind: vpcs, x: 930, y: 300, role: "Imprimante · MAB"}
+  PC3: {kind: vpcs, x: 930, y: 440, role: "Équipement inconnu"}
+  LNX1: {kind: linux-desktop, x: 360, y: 110, role: "Poste d'admin · DNS · NTP · SFTP", label_pos: top}
+  ISE1: {kind: ise, x: 760, y: 110, role: "ise1.netcorp.lab", label_pos: top}
+  SW1: {kind: iol-l2, x: 560, y: 300, role: "Switch d'accès", label_pos: left, addresses: [{if: vl99, ipv4: 10.0.99.11/24, desc: "Gestion"}]}
+  R1:
+    kind: iol-l3
+    x: 560
+    y: 480
+    role: "Passerelle des VLAN"
+    label_pos: right
+    addresses:
+      - {if: e0/0.10, ipv4: 10.1.10.254/24, desc: "VLAN 10 UTILISATEURS"}
+      - {if: e0/0.20, ipv4: 10.1.20.254/24, desc: "VLAN 20 IMPRIMANTES"}
+      - {if: e0/0.66, ipv4: 10.1.66.254/24, desc: "VLAN 66 QUARANTAINE"}
+      - {if: e0/0.99, ipv4: 10.0.99.1/24, desc: "VLAN 99 GESTION"}
+links:
+  - {a: "LNX1:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "LNX1:e0", b: "SW1:e0/2", subnet: 10.0.99.0/24, a_ip: ".20", label: "VLAN 99"}
+  - {a: "ISE1:Gi0", b: "SW1:e0/1", subnet: 10.0.99.0/24, a_ip: ".30", label: "VLAN 99"}
+  - {a: "SW1:e0/0", b: "R1:e0/0", style: trunk, label: "Trunk 10, 20, 66, 99"}
+  - {a: "LNX2:e0", b: "SW1:e1/0", label: "802.1X", b_dist: 70}
+  - {a: "PRN1:eth0", b: "SW1:e1/1", label: "MAB", b_dist: 70}
+  - {a: "PC3:eth0", b: "SW1:e1/2", b_dist: 70}
