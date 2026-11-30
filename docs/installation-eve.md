@@ -95,6 +95,17 @@ La console HTML5 d'EVE-NG envoie les **caractères** tapés, et QEMU les retradu
 
 Une VM en French sans `-k fr` donne des lettres inversées (`a` devient `q`). Les consoles texte (Telnet, IOL, VPCS) ne sont pas concernées.
 
+### Préparer l'image Lubuntu une fois pour toutes
+
+[`tools/prepare-lubuntu.sh`](../tools/prepare-lubuntu.sh), lancé en root sur le serveur EVE, modifie l'image de base : clavier en disposition US (la solution simple ci-dessus) et mot de passe connu pour l'utilisateur de la session (nécessaire pour `sudo` et le verrouillage d'écran).
+
+```bash
+./prepare-lubuntu.sh                                   # image linux-lubuntu-20.04, utilisateur jud, mot de passe lubuntu
+./prepare-lubuntu.sh <dossier-image> <utilisateur> <mot-de-passe>
+```
+
+Avant de le lancer, arrête et fais un **Wipe** de tous les nœuds qui utilisent cette image : le script refuse de travailler tant qu'un nœud déjà créé s'appuie dessus. Une copie de l'image d'origine est conservée (`.orig`).
+
 ## 4. Budgets de ressources
 
 Chaque lab indique sa consommation estimée sous son schéma.
