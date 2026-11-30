@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-2-35-Architectures-cloud" id="4a3ef6d1-5726-5eef-85b6-b1630585ce95" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 2.35 - Architectures : conception, SD-Access, SD-WAN et raccordement au cloud</description>
+  <topology>
+    <nodes>
+      <node id="1" name="PC-HQ" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="163" top="362">
+        <interface id="0" name="eth0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="EDGE" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="405" top="362">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="2"/>
+      </node>
+      <node id="3" name="INET" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="681" top="362">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="3"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="4"/>
+      </node>
+      <node id="4" name="CLOUD" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="1026" top="362">
+        <interface id="0" name="e0/0" type="ethernet" network_id="3"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="4"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="5"/>
+      </node>
+      <node id="5" name="VM1" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Server.png" config="1" left="1279" top="362">
+        <interface id="0" name="e0/0" type="ethernet" network_id="5"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-PC-HQ-eth0" left="284" top="362" visibility="0"/>
+      <network id="2" type="bridge" name="Net-EDGE-e0_1" left="543" top="362" visibility="0"/>
+      <network id="3" type="bridge" name="Net-INET-e0_1" left="853" top="362" visibility="0"/>
+      <network id="4" type="bridge" name="Net-INET-e0_2" left="853" top="362" visibility="0"/>
+      <network id="5" type="bridge" name="Net-CLOUD-e0_2" left="1152" top="362" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">c2V0IHBjbmFtZSBQQy1IUQppcCAxMC4yLjIwLjEwLzI0IDEwLjIuMjAuMjU0Cg==</config>
+      <config id="2">aG9zdG5hbWUgRURHRQohCm5vIGlwIGRvbWFpbiBsb29rdXAKIQppbnRlcmZhY2UgTG9vcGJhY2swCiBpcCBhZGRyZXNzIDEwLjIuMjU1LjEwIDI1NS4yNTUuMjU1LjI1NQohCmludGVyZmFjZSBFdGhlcm5ldDAvMAogZGVzY3JpcHRpb24gTEFOIGR1IHNpZWdlCiBpcCBhZGRyZXNzIDEwLjIuMjAuMjU0IDI1NS4yNTUuMjU1LjAKIGlwIG5hdCBpbnNpZGUKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBJbnRlcm5ldAogaXAgYWRkcmVzcyAyMDMuMC4xMTMuNiAyNTUuMjU1LjI1NS4yNTIKIGlwIG5hdCBvdXRzaWRlCiBubyBzaHV0ZG93bgohCmlwIGFjY2Vzcy1saXN0IHN0YW5kYXJkIE5BVC1MQU4KIHBlcm1pdCAxMC4yLjAuMCAwLjAuMjU1LjI1NQppcCBuYXQgaW5zaWRlIHNvdXJjZSBsaXN0IE5BVC1MQU4gaW50ZXJmYWNlIEV0aGVybmV0MC8xIG92ZXJsb2FkCiEKaXAgcm91dGUgMC4wLjAuMCAwLjAuMC4wIDIwMy4wLjExMy41CiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="3">aG9zdG5hbWUgSU5FVAohCm5vIGlwIGRvbWFpbiBsb29rdXAKIQppbnRlcmZhY2UgTG9vcGJhY2swCiBkZXNjcmlwdGlvbiBJbnRlcm5ldAogaXAgYWRkcmVzcyA4LjguOC44IDI1NS4yNTUuMjU1LjI1NQohCmludGVyZmFjZSBFdGhlcm5ldDAvMAogZGVzY3JpcHRpb24gTmV0Q29ycAogaXAgYWRkcmVzcyAyMDMuMC4xMTMuNSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8xCiBkZXNjcmlwdGlvbiBGb3Vybmlzc2V1ciBjbG91ZCAoZXh0cmVtaXRlIDEpCiBpcCBhZGRyZXNzIDE5OC41MS4xMDAuMSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8yCiBkZXNjcmlwdGlvbiBGb3Vybmlzc2V1ciBjbG91ZCAoZXh0cmVtaXRlIDIpCiBpcCBhZGRyZXNzIDE5OC41MS4xMDAuNSAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="4">aG9zdG5hbWUgQ0xPVUQKIQpubyBpcCBkb21haW4gbG9va3VwCiEKISBDb25maWd1cmF0aW9uIGR1IGZvdXJuaXNzZXVyIGNsb3VkIDogbmUgcGFzIG1vZGlmaWVyIChzYXVmIHBvdXIgc2ltdWxlciB1bmUgcGFubmUpCmNyeXB0byBpa2V2MiBwcm9wb3NhbCBQUk9QLUNMT1VECiBlbmNyeXB0aW9uIGFlcy1jYmMtMjU2CiBpbnRlZ3JpdHkgc2hhMjU2CiBncm91cCAxNApjcnlwdG8gaWtldjIgcG9saWN5IFBPTC1DTE9VRAogcHJvcG9zYWwgUFJPUC1DTE9VRAohCmNyeXB0byBpa2V2MiBrZXlyaW5nIEtSLVQxCiBwZWVyIE5FVENPUlAKICBhZGRyZXNzIDIwMy4wLjExMy42CiAgcHJlLXNoYXJlZC1rZXkgQ2xvdWQhVHVubmVsMQpjcnlwdG8gaWtldjIga2V5cmluZyBLUi1UMgogcGVlciBORVRDT1JQCiAgYWRkcmVzcyAyMDMuMC4xMTMuNgogIHByZS1zaGFyZWQta2V5IENsb3VkIVR1bm5lbDIKIQpjcnlwdG8gaWtldjIgcHJvZmlsZSBQUk9GLVQxCiBtYXRjaCBhZGRyZXNzIGxvY2FsIDE5OC41MS4xMDAuMgogbWF0Y2ggaWRlbnRpdHkgcmVtb3RlIGFkZHJlc3MgMjAzLjAuMTEzLjYgMjU1LjI1NS4yNTUuMjU1CiBhdXRoZW50aWNhdGlvbiByZW1vdGUgcHJlLXNoYXJlCiBhdXRoZW50aWNhdGlvbiBsb2NhbCBwcmUtc2hhcmUKIGtleXJpbmcgbG9jYWwgS1ItVDEKIGRwZCAxMCAzIG9uLWRlbWFuZApjcnlwdG8gaWtldjIgcHJvZmlsZSBQUk9GLVQyCiBtYXRjaCBhZGRyZXNzIGxvY2FsIDE5OC41MS4xMDAuNgogbWF0Y2ggaWRlbnRpdHkgcmVtb3RlIGFkZHJlc3MgMjAzLjAuMTEzLjYgMjU1LjI1NS4yNTUuMjU1CiBhdXRoZW50aWNhdGlvbiByZW1vdGUgcHJlLXNoYXJlCiBhdXRoZW50aWNhdGlvbiBsb2NhbCBwcmUtc2hhcmUKIGtleXJpbmcgbG9jYWwgS1ItVDIKIGRwZCAxMCAzIG9uLWRlbWFuZAohCmNyeXB0byBpcHNlYyB0cmFuc2Zvcm0tc2V0IFRTLUNMT1VEIGVzcC1hZXMgMjU2IGVzcC1zaGEyNTYtaG1hYwogbW9kZSB0dW5uZWwKY3J5cHRvIGlwc2VjIHByb2ZpbGUgSVBTRUMtVDEKIHNldCB0cmFuc2Zvcm0tc2V0IFRTLUNMT1VECiBzZXQgcGZzIGdyb3VwMTQKIHNldCBzZWN1cml0eS1hc3NvY2lhdGlvbiBsaWZldGltZSBzZWNvbmRzIDM2MDAKIHNldCBpa2V2Mi1wcm9maWxlIFBST0YtVDEKY3J5cHRvIGlwc2VjIHByb2ZpbGUgSVBTRUMtVDIKIHNldCB0cmFuc2Zvcm0tc2V0IFRTLUNMT1VECiBzZXQgcGZzIGdyb3VwMTQKIHNldCBzZWN1cml0eS1hc3NvY2lhdGlvbiBsaWZldGltZSBzZWNvbmRzIDM2MDAKIHNldCBpa2V2Mi1wcm9maWxlIFBST0YtVDIKIQppbnRlcmZhY2UgVHVubmVsMQogZGVzY3JpcHRpb24gVHVubmVsIDEgdmVycyBOZXRDb3JwCiBpcCBhZGRyZXNzIDE2OS4yNTQuMTAuMSAyNTUuMjU1LjI1NS4yNTIKIGlwIG10dSAxNDAwCiBpcCB0Y3AgYWRqdXN0LW1zcyAxMzYwCiB0dW5uZWwgc291cmNlIEV0aGVybmV0MC8wCiB0dW5uZWwgbW9kZSBpcHNlYyBpcHY0CiB0dW5uZWwgZGVzdGluYXRpb24gMjAzLjAuMTEzLjYKIHR1bm5lbCBwcm90ZWN0aW9uIGlwc2VjIHByb2ZpbGUgSVBTRUMtVDEKIQppbnRlcmZhY2UgVHVubmVsMgogZGVzY3JpcHRpb24gVHVubmVsIDIgdmVycyBOZXRDb3JwCiBpcCBhZGRyZXNzIDE2OS4yNTQuMTEuMSAyNTUuMjU1LjI1NS4yNTIKIGlwIG10dSAxNDAwCiBpcCB0Y3AgYWRqdXN0LW1zcyAxMzYwCiB0dW5uZWwgc291cmNlIEV0aGVybmV0MC8xCiB0dW5uZWwgbW9kZSBpcHNlYyBpcHY0CiB0dW5uZWwgZGVzdGluYXRpb24gMjAzLjAuMTEzLjYKIHR1bm5lbCByb3V0ZS12aWEgRXRoZXJuZXQwLzEgbWFuZGF0b3J5CiB0dW5uZWwgcHJvdGVjdGlvbiBpcHNlYyBwcm9maWxlIElQU0VDLVQyCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBFeHRyZW1pdGUgMQogaXAgYWRkcmVzcyAxOTguNTEuMTAwLjIgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDAvMQogZGVzY3JpcHRpb24gRXh0cmVtaXRlIDIKIGlwIGFkZHJlc3MgMTk4LjUxLjEwMC42IDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzIKIGRlc2NyaXB0aW9uIFZQQwogaXAgYWRkcmVzcyAxNzIuMzEuMC4xIDI1NS4yNTUuMjU1LjAKIG5vIHNodXRkb3duCiEKcm91dGVyIGJncCA2NDUxMgogYmdwIHJvdXRlci1pZCAxNjkuMjU0LjI1NS4xCiBiZ3AgbG9nLW5laWdoYm9yLWNoYW5nZXMKIG5laWdoYm9yIDE2OS4yNTQuMTAuMiByZW1vdGUtYXMgNjUwMDEKIG5laWdoYm9yIDE2OS4yNTQuMTAuMiB0aW1lcnMgMTAgMzAKIG5laWdoYm9yIDE2OS4yNTQuMTEuMiByZW1vdGUtYXMgNjUwMDEKIG5laWdoYm9yIDE2OS4yNTQuMTEuMiB0aW1lcnMgMTAgMzAKICEKIGFkZHJlc3MtZmFtaWx5IGlwdjQKICBuZXR3b3JrIDE3Mi4zMS4wLjAgbWFzayAyNTUuMjU1LjAuMAogIG5laWdoYm9yIDE2OS4yNTQuMTAuMiBhY3RpdmF0ZQogIG5laWdoYm9yIDE2OS4yNTQuMTAuMiBtYXhpbXVtLXByZWZpeCAxMDAKICBuZWlnaGJvciAxNjkuMjU0LjExLjIgYWN0aXZhdGUKICBuZWlnaGJvciAxNjkuMjU0LjExLjIgbWF4aW11bS1wcmVmaXggMTAwCiBleGl0LWFkZHJlc3MtZmFtaWx5CiEKaXAgcm91dGUgMC4wLjAuMCAwLjAuMC4wIDE5OC41MS4xMDAuMQppcCByb3V0ZSAwLjAuMC4wIDAuMC4wLjAgMTk4LjUxLjEwMC41IDEwCmlwIHJvdXRlIDE3Mi4zMS4wLjAgMjU1LjI1NS4wLjAgTnVsbDAKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="5">aG9zdG5hbWUgVk0xCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmludGVyZmFjZSBFdGhlcm5ldDAvMAogZGVzY3JpcHRpb24gVlBDCiBpcCBhZGRyZXNzIDE3Mi4zMS4wLjEwIDI1NS4yNTUuMjU1LjAKIG5vIHNodXRkb3duCiEKaXAgcm91dGUgMC4wLjAuMCAwLjAuMC4wIDE3Mi4zMS4wLjEKIQppcCBodHRwIHNlcnZlcgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+    </configs>
+  </objects>
+</lab>

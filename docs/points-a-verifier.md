@@ -89,6 +89,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.32 | **Passage des trames EAPOL dans EVE-NG Pro 7** (`group_fwd_mask` des ponts, ou autre mécanisme) ; 802.1X et MAB (commandes `authentication …` historiques) sur IOL-L2 ; NetworkManager PEAP sans certificat d'autorité sur Lubuntu 20.04 ; comportement après échec 802.1X (MAB ou non) ; port CoA (1700) ; chemin *Context Visibility > Endpoints* pour l'ajout statique | ⏳ |
 | 2.33 | ZBFW sur c8000v 17.9 sans licence (niveau `network-advantage` nécessaire ?) ; `match protocol icmp` et `dns` dans une `class-map type inspect` ; NAT et zones sur le même routeur ; réponse de VPCS à `ping -P 6` (SYN-ACK ou RST) ; VRF sur les SVI d'un IOL-L2 en mode L3 | ⏳ |
 | 2.34 | Syntaxe 9800 17.9 : `security ft` + `akm ft dot1x`, transition PSK + SAE, OWE, `mobility anchor`, `wireless mobility mac-address`, profil *flex* (`vlan-name` / `vlan-id`), `no central-dhcp` ; certificat `vwlc-ssc` nécessaire au tunnel de mobilité ; tunnel de mobilité entre deux 9800-CL dans EVE ; attributs VLAN de FreeRADIUS renvoyés en PEAP sans `use_tunneled_reply` | ⏳ |
+| 2.35 | `tunnel route-via … mandatory` sur IOL ; deux tunnels VTI de même source vers deux pairs avec un seul profil IKEv2 ; temps de bascule réel (DPD ou *hold time*) ; `ping -t` de VPCS | ⏳ |
 
 ## Fil rouge
 

@@ -1,0 +1,24 @@
+id: "2.35"
+title: "Architectures : conception, SD-Access, SD-WAN et raccordement au cloud"
+short: "Architectures-cloud"
+level: 3
+duration: "4 h (2 h de conception, 2 h de pratique)"
+certifications: [ENCOR 1.1, ENCOR 1.2, ENCOR 1.3, ENCOR 4.5, ENCOR 2.2.b]
+nodes:
+  PC-HQ: {kind: vpcs, x: 90, y: 280, role: "Poste du siège"}
+  EDGE: {kind: iol-l3, x: 300, y: 280, role: "Bordure de NetCorp · AS 65001", label_pos: top, addresses: [{if: lo0, ipv4: 10.2.255.10/32, desc: "Router-ID"}, {if: tu1, ipv4: 169.254.10.2/30, desc: "Tunnel 1 (actif)"}, {if: tu2, ipv4: 169.254.11.2/30, desc: "Tunnel 2 (secours)"}]}
+  INET: {kind: iol-isp, x: 540, y: 280, role: "Internet", label_pos: top}
+  CLOUD:
+    kind: iol-l3
+    x: 840
+    y: 280
+    role: "Passerelle VPN du cloud · AS 64512"
+    label_pos: bottom
+    addresses: [{if: tu1, ipv4: 169.254.10.1/30, desc: "Tunnel 1"}, {if: tu2, ipv4: 169.254.11.1/30, desc: "Tunnel 2"}]
+  VM1: {kind: iol-server, x: 1060, y: 280, role: "Machine virtuelle du VPC", label_pos: top}
+links:
+  - {a: "PC-HQ:eth0", b: "EDGE:e0/0", subnet: 10.2.20.0/24, a_ip: ".10", b_ip: ".254"}
+  - {a: "EDGE:e0/1", b: "INET:e0/0", style: wan, subnet: 203.0.113.4/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "INET:e0/1", b: "CLOUD:e0/0", style: wan, subnet: 198.51.100.0/30, a_ip: ".1", b_ip: ".2", label: "Extrémité 1", label_offset: -26}
+  - {a: "INET:e0/2", b: "CLOUD:e0/1", style: wan, subnet: 198.51.100.4/30, a_ip: ".1", b_ip: ".2", label: "Extrémité 2", label_offset: 26}
+  - {a: "CLOUD:e0/2", b: "VM1:e0/0", subnet: 172.31.0.0/24, a_ip: ".1", b_ip: ".10", label: "VPC"}
