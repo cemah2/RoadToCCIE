@@ -1,0 +1,173 @@
+# Lab 2.34 · Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect
+
+| | |
+|---|---|
+| **Niveau** | ★★★★☆ |
+| **Durée estimée** | 4 h |
+| **Blueprint** | Hors ENCOR v1.2 (le sans-fil est passé dans la filière CCNP Wireless), mais indispensable en entreprise |
+| **Prérequis** | Lab 1.18 (notions RF, premier WLAN sur 9800-CL), lab 2.32 (802.1X) |
+| **Technologies** | Catalyst 9800-CL, WPA2-Entreprise et 802.11r (FT), PMF (802.11w), WPA3-Personnel (SAE) en transition, WPA3 Enhanced Open (OWE), surcharge AAA (*aaa-override*) et VLAN par RADIUS, groupes de mobilité, itinérance L2 et L3, ancre invités, FlexConnect (profil *flex*, commutation locale), étiquettes et association des bornes |
+
+## Contexte
+
+NetCorp déploie le Wi-Fi sur ses deux sièges, avec un contrôleur par site, et dans sa future agence de Bordeaux. L'architecte a fixé les règles :
+
+- le personnel se connecte avec son compte (802.1X), et la direction est placée dans son propre VLAN par le serveur RADIUS ;
+- les objets connectés (Lyon) utilisent une clé partagée, en WPA3 quand ils le savent ;
+- les invités ont un réseau chiffré sans mot de passe, et **tout** leur trafic, quel que soit le site, sort à Lyon (contrôleur d'ancrage) ;
+- les deux contrôleurs forment un groupe de mobilité ;
+- à Bordeaux, il n'y aura pas de contrôleur : les bornes seront pilotées depuis Lyon, mais le trafic restera local (FlexConnect).
+
+> **Limite du lab** : comme au lab 1.18, EVE-NG n'émule ni bornes ni clients Wi-Fi. Tu prépares et vérifies les contrôleurs, le tunnel de mobilité et le serveur RADIUS ; le comportement des clients se raisonne sur papier.
+
+## Objectifs
+
+- Choisir et configurer le bon niveau de sécurité pour chaque population (WPA2, WPA3, OWE, PMF, FT).
+- Faire attribuer un VLAN par le serveur RADIUS.
+- Monter un groupe de mobilité entre deux contrôleurs et comprendre l'itinérance L2 et L3.
+- Ancrer les invités sur un contrôleur.
+- Préparer une agence en FlexConnect.
+
+## Topologie
+
+![Topologie du lab 2.34](topology.svg)
+
+<!-- labgen:resources:start -->
+**4 nœuds** : 1 × Linux Lubuntu 20.04 (bureau), 1 × Routeur IOL-XE 17.15, 2 × Catalyst 9800-CL (contrôleur Wi-Fi)  
+**RAM estimée** : ~18.1 Go · Fichier EVE : [`eve/Lab-2-34-Sans-fil-9800.zip`](eve/Lab-2-34-Sans-fil-9800.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **LNX1** | e0 | `10.1.30.20/24` | R1 e0/2 |
+| **LNX1** | e1 | - | INTERNET (réseau) |
+| **R1** | Ethernet0/0 | - | WLC1 Gi2 |
+| **R1** | Ethernet0/0.20 | `10.1.20.254/24` | Lyon VLAN 20 USERS |
+| **R1** | Ethernet0/0.21 | `10.1.21.254/24` | Lyon VLAN 21 DIRECTION |
+| **R1** | Ethernet0/0.50 | `10.1.50.254/24` | Lyon VLAN 50 INVITES (ancre) |
+| **R1** | Ethernet0/0.60 | `10.1.60.254/24` | Lyon VLAN 60 IOT |
+| **R1** | Ethernet0/0.99 | `10.1.99.254/24` | Lyon VLAN 99 MGMT |
+| **R1** | Ethernet0/1 | - | WLC2 Gi2 |
+| **R1** | Ethernet0/1.20 | `10.2.20.254/24` | Paris VLAN 20 USERS |
+| **R1** | Ethernet0/1.21 | `10.2.21.254/24` | Paris VLAN 21 DIRECTION |
+| **R1** | Ethernet0/1.99 | `10.2.99.254/24` | Paris VLAN 99 MGMT |
+| **R1** | Ethernet0/2 | `10.1.30.254/24` | LNX1 e0 |
+| **WLC1** | GigabitEthernet2 | - | R1 e0/0 |
+| **WLC1** | Vlan99 | `10.1.99.10/24` | Gestion sans fil (Lyon) |
+| **WLC2** | GigabitEthernet2 | - | R1 e0/1 |
+| **WLC2** | Vlan99 | `10.2.99.10/24` | Gestion sans fil (Paris) |
+<!-- labgen:addressing:end -->
+
+## Mise en place
+
+1. Il faut l'image du 9800-CL (voir le lab 1.18) et environ **20 Go de RAM** libres (deux contrôleurs de 8 Go).
+2. Importe `eve/Lab-2-34-Sans-fil-9800.zip` et démarre tous les nœuds. Les contrôleurs s'installent au premier démarrage (10 à 15 minutes).
+3. Sur chaque contrôleur, refuse l'assistant initial (`no`), puis colle son socle : [`WLC1.cfg`](configs/initial/WLC1.cfg) et [`WLC2.cfg`](configs/initial/WLC2.cfg). Tape ensuite la commande de certificat indiquée dans le socle.
+4. Prépare LNX1 avec le script [`preparation-lnx1.sh`](configs/solution/LNX1/preparation-lnx1.sh) (réseau, FreeRADIUS, comptes `alice` / `Alice!Wifi` et `diane` / `Diane!Wifi`).
+
+## Règles
+
+| WLAN | ID | SSID | Sécurité | Profil de politique | Contrôleurs |
+|---|---|---|---|---|---|
+| Personnel | 1 | `NETCORP-STAFF` | WPA2-Entreprise, 802.11r, PMF facultatif | VLAN 20, VLAN RADIUS accepté | WLC1 et WLC2 |
+| Objets | 2 | `NETCORP-IOT` | WPA2/WPA3-Personnel (PSK + SAE), clé `Objets!Connectes2026`, PMF facultatif | VLAN 60 | WLC1 |
+| Invités | 3 | `NETCORP-INVITES` | WPA3 Enhanced Open (OWE), PMF obligatoire | Ancré sur WLC1, VLAN 50 | WLC1 (ancre) et WLC2 |
+
+| Élément | Valeur |
+|---|---|
+| RADIUS | LNX1 `10.1.30.20`, clé `Radius!2026`, groupe `RAD-WIFI`, liste 802.1X `AUTH-WIFI`, source `Vlan99` |
+| Groupe de mobilité | `NETCORP` ; adresses MAC de mobilité : WLC1 `001e.bd01.0001`, WLC2 `001e.bd02.0002` |
+| Étiquettes | Lyon : `PT-LYON`, `ST-LYON` ; Paris : `PT-PARIS`, `ST-PARIS` ; Bordeaux : `PT-BORDEAUX`, `ST-BORDEAUX` |
+| Bornes attendues | `00a2.eeb1.0001` (Lyon), `00a2.eeb1.0201` (Paris), `00a2.eeb1.0101` (Bordeaux) |
+| Bordeaux | FlexConnect, VLAN natif 99, personnel dans le VLAN local `USERS` (20), DHCP local |
+
+## Tâches
+
+### Partie 1 : socle et RADIUS
+
+**Tâche 1.** Vérifie sur chaque contrôleur l'interface de gestion sans fil (`show wireless interface summary`) et le certificat (`show wireless management trustpoint`). Pourquoi un 9800-CL a-t-il besoin d'un certificat auto-signé, alors qu'un 9800 matériel en a un d'usine ?
+
+**Tâche 2.** Sur les deux contrôleurs, déclare le serveur RADIUS, le groupe et la liste 802.1X. Teste `alice` puis `diane` avec `test aaa`. Quels attributs reçois-tu pour `diane` ?
+
+### Partie 2 : la sécurité des WLAN
+
+**Tâche 3.** Crée le WLAN du personnel sur les deux contrôleurs, avec 802.11r. Pourquoi son nom, son SSID, son numéro et sa sécurité doivent-ils être identiques sur les deux contrôleurs ?
+
+**Tâche 4.** Crée le WLAN des objets sur WLC1, en mode de transition WPA2/WPA3. Pourquoi la transition ? Quel risque garde-t-on ?
+
+**Tâche 5.** Crée le WLAN des invités sur les deux contrôleurs, en OWE. Qu'apporte OWE par rapport à un réseau ouvert ? Et par rapport à une clé affichée à l'accueil ?
+
+**Tâche 6.** *(Papier)* Complète : SAE, OWE, PMF, 802.11r, 802.11k, 802.11v, WPA3-Entreprise 192 bits. Pour chacun, que protège-t-il ou qu'améliore-t-il ?
+
+### Partie 3 : politiques et VLAN dynamiques
+
+**Tâche 7.** Crée les profils de politique et les étiquettes de Lyon et de Paris (sans les invités pour l'instant). Associe les bornes attendues. Pour `diane`, dans quel VLAN arrivera-t-elle ? Que faut-il pour que cela fonctionne aussi à Paris ?
+
+### Partie 4 : la mobilité
+
+**Tâche 8.** Configure le groupe de mobilité sur les deux contrôleurs. Vérifie avec `show wireless mobility summary`. Quels ports et protocoles le tunnel de mobilité utilise-t-il ?
+
+**Tâche 9.** *(Papier)* Un employé connecté à une borne de WLC1 passe sur une borne de WLC2. Ses deux VLAN 20 sont des sous-réseaux différents (`10.1.20.0/24` et `10.2.20.0/24`). Que se passe-t-il ? Quels rôles jouent WLC1 et WLC2 ? Qu'apporte 802.11r ?
+
+### Partie 5 : l'ancre invités
+
+**Tâche 10.** Sur WLC1, crée le profil `PP-INVITES-ANCRE` (WLC1 est sa propre ancre, VLAN 50) et ajoute-le à `PT-LYON`. Sur WLC2, crée `PP-INVITES` ancré sur WLC1, et ajoute-le à `PT-PARIS`. Vérifie la configuration d'ancrage des deux côtés.
+
+**Tâche 11.** *(Papier)* Pourquoi ancrer les invités ? Comment circule le trafic d'un invité de Paris ? Que doit-on filtrer sur le VLAN 50 ?
+
+### Partie 6 : l'agence en FlexConnect
+
+**Tâche 12.** Sur WLC1, crée le profil *flex* `FP-BORDEAUX`, le profil de politique `PP-STAFF-FLEX` (commutation et DHCP locaux), l'étiquette de site `ST-BORDEAUX` (pas un site local) et l'étiquette de politique `PT-BORDEAUX`. Associe la borne de Bordeaux.
+
+**Tâche 13.** *(Papier)* La liaison WAN entre Bordeaux et Lyon tombe. Que deviennent les clients déjà connectés ? Les nouveaux ? Que faudrait-il pour que les nouveaux puissent encore s'authentifier ?
+
+### Partie 7 : pour aller plus loin sur papier
+
+**Tâche 14.** *(Papier)* Explique comment une borne trouve son contrôleur (option DHCP 43, DNS `CISCO-CAPWAP-CONTROLLER`, diffusion). Que font DCA, TPC et CHD (RRM) ? Différence entre la redondance N+1 et la haute disponibilité SSO ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `test aaa group RAD-WIFI diane Diane!Wifi new-code` (WLC1) | Authentifiée, avec `tunnel-private-group-id` 21 |
+| `show wlan summary` (WLC1) | Trois WLAN `UP` : STAFF (`[WPA2][802.1x + FT]`), IOT (`[WPA2][WPA3][PSK][SAE]`), INVITES (`[WPA3][OWE]`) |
+| `show wireless mobility summary` (WLC1) | WLC2 `10.2.99.10`, groupe `NETCORP`, état `Up` |
+| `show wireless profile policy detailed PP-INVITES` (WLC2) | Ancre `10.1.99.10`, priorité 1 |
+| `show wireless tag site detailed ST-BORDEAUX` (WLC1) | Profil *flex* `FP-BORDEAUX`, site non local |
+| `show ap tag summary` (WLC1) | Aucune borne connectée (normal dans EVE) ; les associations statiques sont dans la configuration |
+
+## Indices
+
+<details>
+<summary>Tâche 3 : la syntaxe de 802.11r</summary>
+
+`security ft` active 802.11r ; l'AKM correspondante pour 802.1X est `security wpa akm ft dot1x`. On peut garder `security wpa akm dot1x` en plus pour les clients qui ne connaissent pas 802.11r (mode adaptatif selon les versions).
+</details>
+
+<details>
+<summary>Tâche 10 : l'ancre</summary>
+
+Dans le profil de politique : `mobility anchor <adresse> priority <n>` sur le contrôleur étranger, `mobility anchor` seul sur l'ancre. Le WLAN doit être configuré à l'identique sur les deux.
+</details>
+
+## Pour aller plus loin
+
+- Avec une vraie borne Cisco (série 9100) reliée à EVE par un pont, rejoins WLC1 et observe un client.
+- Remplace FreeRADIUS par ISE (lab 2.32) et attribue aussi une SGT aux employés.
+- Ajoute un portail captif (authentification web centrale avec ISE) sur le WLAN invités.
+
+## Questions d'entretien
+
+1. Qu'est-ce que CAPWAP ? Quels ports ?
+2. Différence entre itinérance L2 et L3 ?
+3. Qu'apporte WPA3 par rapport à WPA2 ?
+4. À quoi sert un contrôleur d'ancrage ?
+5. Quand choisir FlexConnect plutôt que le mode local ?
+6. Pourquoi le profil de politique est-il séparé du WLAN sur le 9800 ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et les configurations de [WLC1](configs/solution/WLC1.cfg) et [WLC2](configs/solution/WLC2.cfg).

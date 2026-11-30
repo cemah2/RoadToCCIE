@@ -48,6 +48,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.31](2.31-ise-premiers-pas/) | [Cisco ISE : déploiement et administration des équipements (TACACS+)](2.31-ise-premiers-pas/) | ★★★★☆ | 4 h (dont 1 h d'installation) | ENCOR 5.1.b |
 | [2.32](2.32-dot1x-mab-ise/) | [Contrôle d'accès au réseau : 802.1X, MAB et VLAN dynamiques avec ISE](2.32-dot1x-mab-ise/) | ★★★★☆ | 4 h | ENCOR 5.1.b |
 | [2.33](2.33-segmentation/) | [Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones](2.33-segmentation/) | ★★★★☆ | 4 h | ENCOR 2.2.a, ENCOR 5.4 |
+| [2.34](2.34-sans-fil-9800/) | [Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect](2.34-sans-fil-9800/) | ★★★★☆ | 4 h | CCNP Wireless (hors ENCOR v1.2) |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

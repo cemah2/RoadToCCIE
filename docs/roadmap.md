@@ -92,7 +92,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.33 | Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones | ✅ |
 | | **→ NetCorp NC.06 : la sécurisation** | ⏳ |
 | **Sans-fil et architectures** | | |
-| 2.34 | Sans-fil : WLAN, sécurité et itinérance sur 9800-CL (hors ENCOR v1.2, utile au métier) | ⏳ |
+| 2.34 | Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect (hors ENCOR v1.2) | ✅ |
 | 2.35 | Architectures : SD-Access, SD-WAN, cloud (atelier de conception) | ⏳ |
 | 2.36 | Virtualisation réseau : LISP et VXLAN | ⏳ |
 | **Automatisation** | | |

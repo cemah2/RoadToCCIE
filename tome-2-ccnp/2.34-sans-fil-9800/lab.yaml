@@ -1,0 +1,32 @@
+id: "2.34"
+title: "Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect"
+short: "Sans-fil-9800"
+level: 4
+duration: "4 h"
+certifications: [CCNP Wireless (hors ENCOR v1.2)]
+networks:
+  INTERNET: {x: 150, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  LNX1: {kind: linux-desktop, x: 150, y: 280, role: "FreeRADIUS · navigateur", label_pos: top}
+  R1:
+    kind: iol-l3
+    x: 460
+    y: 280
+    role: "Cœur (Lyon et Paris)"
+    label_pos: bottom
+    addresses:
+      - {if: e0/0.20, ipv4: 10.1.20.254/24, desc: "Lyon VLAN 20 USERS"}
+      - {if: e0/0.21, ipv4: 10.1.21.254/24, desc: "Lyon VLAN 21 DIRECTION"}
+      - {if: e0/0.50, ipv4: 10.1.50.254/24, desc: "Lyon VLAN 50 INVITES (ancre)"}
+      - {if: e0/0.60, ipv4: 10.1.60.254/24, desc: "Lyon VLAN 60 IOT"}
+      - {if: e0/0.99, ipv4: 10.1.99.254/24, desc: "Lyon VLAN 99 MGMT"}
+      - {if: e0/1.20, ipv4: 10.2.20.254/24, desc: "Paris VLAN 20 USERS"}
+      - {if: e0/1.21, ipv4: 10.2.21.254/24, desc: "Paris VLAN 21 DIRECTION"}
+      - {if: e0/1.99, ipv4: 10.2.99.254/24, desc: "Paris VLAN 99 MGMT"}
+  WLC1: {kind: c9800cl, x: 760, y: 140, role: "Contrôleur de Lyon · ancre", label_pos: right, no_config: true, addresses: [{if: vl99, ipv4: 10.1.99.10/24, desc: "Gestion sans fil (Lyon)"}]}
+  WLC2: {kind: c9800cl, x: 760, y: 420, role: "Contrôleur de Paris", label_pos: right, no_config: true, addresses: [{if: vl99, ipv4: 10.2.99.10/24, desc: "Gestion sans fil (Paris)"}]}
+links:
+  - {a: "LNX1:e0", b: "R1:e0/2", subnet: 10.1.30.0/24, a_ip: ".20", b_ip: ".254", label: "Serveurs"}
+  - {a: "LNX1:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "R1:e0/0", b: "WLC1:Gi2", style: trunk, label: "Trunk 20, 21, 50, 60, 99"}
+  - {a: "R1:e0/1", b: "WLC2:Gi2", style: trunk, label: "Trunk 20, 21, 99"}
