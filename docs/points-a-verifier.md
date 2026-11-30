@@ -79,6 +79,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.22 | FlexVPN sur IOL-XE (autorisation IKEv2 locale, routes poussées, `Virtual-Access`) ; ESP AES-GCM avec PFS groupe 19 | ⏳ |
 | 2.23 | `nat force-encap` (IKEv2) suffit-il d'un seul côté pour forcer UDP 4500 entre agences ? Messages exacts de `debug nhrp` (« Authentication string mismatch ») et de `debug crypto ikev2` (`AUTHENTICATION_FAILED`) ; ACL ESP sur l'IOL ISP | ⏳ |
 | 2.24 | QoS sur IOL-XE : HQoS (`shape average` + politique fille LLQ), `fair-queue` avec `bandwidth remaining`, `random-detect dscp-based`, *policer* en sortie sur PE ; débit réel d'un `ping … timeout 0` (doit dépasser 1 Mbit/s) ; format exact de `show ip sla statistics` (codec) | ⏳ |
+| 2.25 | `ip multicast-routing` ou `… distributed` sur IOL-XE ; état (S,G) de R3 quand l'interface RPF n'a pas PIM (interface entrante `Null` ou `Ethernet0/1`) ; `ip igmp version 3` et `join-group … source` sur un IOL sans routage multicast (RCV2) ; réponses des IOL à un *ping* multicast | ⏳ |
 
 ## Fil rouge
 

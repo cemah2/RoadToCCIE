@@ -1,0 +1,22 @@
+id: "2.25"
+title: "Multicast : IGMP, PIM-SM, RPF et SSM"
+short: "Multicast"
+level: 4
+duration: "3 h"
+certifications: [ENCOR 3.3.d]
+nodes:
+  SRC: {kind: iol-server, x: 100, y: 250, role: "Source du flux", label_pos: top}
+  R1: {kind: iol-l3, x: 320, y: 250, role: "Premier routeur (FHR)", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID"}]}
+  R2: {kind: iol-l3, x: 560, y: 110, role: "Cœur · RP", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Router-ID, adresse du RP"}]}
+  R3: {kind: iol-l3, x: 560, y: 400, role: "Routeur d'accès", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Router-ID"}]}
+  R4: {kind: iol-l3, x: 820, y: 110, role: "Routeur d'accès", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.4/32, desc: "Router-ID"}]}
+  RCV2: {kind: iol-server, x: 1020, y: 110, role: "Récepteur 2", label_pos: top}
+  RCV1: {kind: iol-server, x: 820, y: 400, role: "Récepteur 1", label_pos: bottom}
+links:
+  - {a: "SRC:e0/0", b: "R1:e0/0", subnet: 10.1.10.0/24, a_ip: ".10", b_ip: ".254"}
+  - {a: "R1:e0/1", b: "R2:e0/1", style: routed, subnet: 10.0.12.0/24, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/2", b: "R3:e0/1", style: routed, subnet: 10.0.13.0/24, a_ip: ".1", b_ip: ".3", label: "Sans multicast"}
+  - {a: "R2:e0/2", b: "R3:e0/2", style: routed, subnet: 10.0.23.0/24, a_ip: ".2", b_ip: ".3"}
+  - {a: "R2:e0/3", b: "R4:e0/1", style: routed, subnet: 10.0.24.0/24, a_ip: ".2", b_ip: ".4"}
+  - {a: "R4:e0/0", b: "RCV2:e0/0", subnet: 10.4.10.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "R3:e0/0", b: "RCV1:e0/0", subnet: 10.3.10.0/24, a_ip: ".254", b_ip: ".10"}

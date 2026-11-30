@@ -80,7 +80,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.23 | Dépannage des VPN : DMVPN, NHRP, IKEv2 et IPsec | ✅ |
 | **QoS, multicast et supervision** | | |
 | 2.24 | QoS : classification, marquage, files d'attente et lissage | ✅ |
-| 2.25 | Multicast : IGMP et PIM-SM | ⏳ |
+| 2.25 | Multicast : IGMP, PIM-SM, RPF et SSM | ✅ |
 | 2.26 | SPAN, RSPAN, ERSPAN, Flexible NetFlow, debug conditionnel | ⏳ |
 | 2.27 | Gestion sécurisée : SNMPv3, Syslog, NTP authentifié | ⏳ |
 | **Sécurité de l'infrastructure** | | |
