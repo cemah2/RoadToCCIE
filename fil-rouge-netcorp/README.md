@@ -13,7 +13,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | NC.01 | Le premier bureau de Lyon | 1 routeur, 3 switchs, VLAN, EtherChannel, Rapid PVST+, DHCP, PAT, NTP, Syslog, SSH | Lab 1.08 | ✅ Disponible |
 | NC.02 | La croissance | Switchs de cœur L3 redondants, HSRP, OSPF interne, IPv6 en double pile, sécurité d'accès, plan de migration | Lab 1.13 | ✅ Disponible |
 | NC.03 | Le siège | Second site, campus à trois niveaux, OSPF multizone, résumés, liaison inter-sites | Lab 2.09 | ✅ Disponible |
-| NC.04 | Deux opérateurs | Double raccordement BGP, politiques d'entrée et de sortie | Lab 2.16 | ⏳ |
+| NC.04 | Deux opérateurs | Second opérateur, AS et préfixe indépendant, BGP, DMZ, secours croisé entre sites | Lab 2.16 | ✅ Disponible |
 | NC.05 | Les agences | Agences en DMVPN et IPsec, pare-feu (FortiGate ou ASA) en périmètre, DMZ | Labs 2.21 et 3.03 | ⏳ |
 | NC.06 | La sécurisation | AAA TACACS+/RADIUS, 802.1X/MAB avec ISE, CoPP, segmentation VRF | Lab 2.33 | ⏳ |
 | NC.07 | Le rachat | Intégration d'une société sous EIGRP, adresses en conflit, redistribution, NAT | Lab 2.10 | ⏳ |
@@ -35,4 +35,5 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | [NC.01](netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 | [NC.03](netcorp-03-le-siege/) | [NetCorp 03 : le siège de Paris](netcorp-03-le-siege/) | ★★★★☆ | 8 h | ENCOR 3.2.b, ENCOR 3.3.c, ENCOR 1.1.a, ENCOR 4.4, ENARSI 1.10 |
+| [NC.04](netcorp-04-deux-operateurs/) | [NetCorp 04 : deux opérateurs](netcorp-04-deux-operateurs/) | ★★★★☆ | 8 h | ENARSI 1.11, ENARSI 1.8, ENCOR 3.2.c, CCIE EI 1.5 |
 <!-- labgen:catalog:end -->

@@ -81,3 +81,4 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | NC.03 | 19 nœuds simultanés sur le serveur (RAM, CPU) | ⏳ |
 | NC.03 | Port LACP passif des deux côtés affiché `(I)` ; blocage PVID sur le défaut de VLAN natif | ⏳ |
 | NC.03 | Perte de la route par défaut de Lyon si la zone 1 passe en *stub* avant la liaison louée | ⏳ |
+| NC.04 | 22 nœuds simultanés ; MED comparé par ISP1 ; `default-information originate` non déclenché par un défaut appris d'OSPF | ⏳ |
