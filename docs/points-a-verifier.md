@@ -78,6 +78,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.21 | DMVPN phase 3 et IPsec IKEv2 sur IOL-XE (`ip nhrp nhs … nbma … multicast`, routes `H`) | ⏳ |
 | 2.22 | FlexVPN sur IOL-XE (autorisation IKEv2 locale, routes poussées, `Virtual-Access`) ; ESP AES-GCM avec PFS groupe 19 | ⏳ |
 | 2.23 | `nat force-encap` (IKEv2) suffit-il d'un seul côté pour forcer UDP 4500 entre agences ? Messages exacts de `debug nhrp` (« Authentication string mismatch ») et de `debug crypto ikev2` (`AUTHENTICATION_FAILED`) ; ACL ESP sur l'IOL ISP | ⏳ |
+| 2.24 | QoS sur IOL-XE : HQoS (`shape average` + politique fille LLQ), `fair-queue` avec `bandwidth remaining`, `random-detect dscp-based`, *policer* en sortie sur PE ; débit réel d'un `ping … timeout 0` (doit dépasser 1 Mbit/s) ; format exact de `show ip sla statistics` (codec) | ⏳ |
 
 ## Fil rouge
 

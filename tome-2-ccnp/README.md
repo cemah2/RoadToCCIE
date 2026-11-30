@@ -38,6 +38,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.21](2.21-dmvpn/) | [DMVPN : phases 1, 2 et 3, protégé par IPsec](2.21-dmvpn/) | ★★★★☆ | 4 h | ENARSI 2.3, ENCOR 2.2.b, CCIE EI 3.2 |
 | [2.22](2.22-ipsec-flexvpn/) | [IPsec avancé : VTI, IKEv2 et FlexVPN](2.22-ipsec-flexvpn/) | ★★★★☆ | 3 h 30 | ENCOR 2.2.b |
 | [2.23](2.23-depannage-vpn/) | [Dépannage des VPN : DMVPN, NHRP, IKEv2 et IPsec](2.23-depannage-vpn/) | ★★★★☆ | 3 h | ENARSI 2.3, ENCOR 2.2.b, CCIE EI 3.2 |
+| [2.24](2.24-qos/) | [QoS : classification, marquage, files d'attente et lissage](2.24-qos/) | ★★★★☆ | 3 h 30 | ENCOR 1.4 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome

@@ -1,0 +1,19 @@
+id: "2.24"
+title: "QoS : classification, marquage, files d'attente et lissage"
+short: "QoS"
+level: 4
+duration: "3 h 30"
+certifications: [ENCOR 1.4]
+nodes:
+  VOIP-BR: {kind: iol-server, x: 110, y: 150, role: "Téléphone simulé (IP SLA)", label_pos: top}
+  PC-BR: {kind: iol-server, x: 110, y: 420, role: "Poste de l'agence", label_pos: bottom}
+  BR: {kind: iol-l3, x: 340, y: 285, role: "Agence · AS 65010", label_pos: bottom}
+  PE: {kind: iol-isp, x: 570, y: 285, role: "Opérateur · AS 64500", label_pos: top}
+  HQ: {kind: iol-l3, x: 800, y: 285, role: "Siège · AS 65000", label_pos: top}
+  SRV: {kind: iol-server, x: 1000, y: 285, role: "Serveur du siège", label_pos: top, addresses: [{if: lo1, ipv4: 10.0.1.20/32, desc: "Service de sauvegarde"}]}
+links:
+  - {a: "VOIP-BR:e0/0", b: "BR:e0/0", subnet: 192.168.10.0/24, a_ip: ".10", b_ip: ".254", label: "LAN voix"}
+  - {a: "PC-BR:e0/0", b: "BR:e0/1", subnet: 192.168.20.0/24, a_ip: ".10", b_ip: ".254", label: "LAN données"}
+  - {a: "BR:e0/2", b: "PE:e0/0", style: wan, subnet: 100.64.10.0/30, a_ip: ".2", b_ip: ".1", label: "Contrat 1 Mbit/s"}
+  - {a: "HQ:e0/2", b: "PE:e0/1", style: wan, subnet: 100.64.0.0/30, a_ip: ".2", b_ip: ".1", label: "Accès du siège"}
+  - {a: "HQ:e0/0", b: "SRV:e0/0", subnet: 10.0.0.0/24, a_ip: ".254", b_ip: ".10"}
