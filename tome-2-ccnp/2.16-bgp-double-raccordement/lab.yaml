@@ -1,0 +1,25 @@
+id: "2.16"
+title: "BGP : double raccordement Internet en double pile"
+short: "BGP-Double-Raccordement"
+level: 4
+duration: "4 h"
+certifications: [ENARSI 1.11, ENARSI 1.8, CCIE EI 1.5]
+nodes:
+  INET: {kind: iol-isp, x: 470, y: 80, role: "AS 65300 · Internet", label_pos: top, addresses: [{if: lo1, ipv4: 8.8.8.8/24, ipv6: "2001:db8:8888::8/48", desc: "Service Internet"}]}
+  ISPA: {kind: iol-isp, x: 220, y: 230, role: "AS 65100 · opérateur A", label_pos: left, addresses: [{if: lo1, ipv4: 100.100.1.1/24, ipv6: "2001:db8:a::1/48", desc: "Clients de l'opérateur A"}]}
+  ISPB: {kind: iol-isp, x: 720, y: 230, role: "AS 65200 · opérateur B", label_pos: right, addresses: [{if: lo1, ipv4: 100.200.1.1/24, ipv6: "2001:db8:b::1/48", desc: "Clients de l'opérateur B"}]}
+  R1: {kind: iol-l3, x: 220, y: 420, role: "Bordure (principale)", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.1/32, ipv6: "2001:db8:100:ffff::1/128", desc: "iBGP, OSPF"}]}
+  R2: {kind: iol-l3, x: 720, y: 420, role: "Bordure (secours)", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.2/32, ipv6: "2001:db8:100:ffff::2/128", desc: "iBGP, OSPF"}]}
+  CORE: {kind: iol-l3, x: 470, y: 560, role: "Cœur", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.3/32, ipv6: "2001:db8:100:ffff::3/128", desc: "OSPF"}]}
+  SRV: {kind: vpcs, x: 470, y: 720, role: "Serveur web (DMZ)"}
+groups:
+  - {name: "AS 65001 · NetCorp", nodes: [R1, R2, CORE, SRV], color: green, pad: 70}
+links:
+  - {a: "ISPA:e0/1", b: "INET:e0/1", style: wan, subnet: 100.65.1.0/30, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:65:1::/64", a_ip6: "::1", b_ip6: "::2", show_ipv6: false}
+  - {a: "ISPB:e0/1", b: "INET:e0/2", style: wan, subnet: 100.65.2.0/30, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:65:2::/64", a_ip6: "::1", b_ip6: "::2", show_ipv6: false}
+  - {a: "R1:e0/1", b: "ISPA:e0/0", style: wan, subnet: 100.64.1.0/30, a_ip: ".2", b_ip: ".1", ipv6: "2001:db8:64:1::/64", a_ip6: "::2", b_ip6: "::1", show_ipv6: false, show_subnet: false, a_dist: 45}
+  - {a: "R2:e0/1", b: "ISPB:e0/0", style: wan, subnet: 100.64.2.0/30, a_ip: ".2", b_ip: ".1", ipv6: "2001:db8:64:2::/64", a_ip6: "::2", b_ip6: "::1", show_ipv6: false, show_subnet: false, a_dist: 45}
+  - {a: "R1:e0/2", b: "R2:e0/2", style: routed, subnet: 10.1.2.0/24, a_ip: ".1", b_ip: ".2", ipv6: "2001:db8:100:12::/64", a_ip6: "::1", b_ip6: "::2", show_ipv6: false}
+  - {a: "R1:e0/0", b: "CORE:e0/0", style: routed, subnet: 10.1.3.0/24, a_ip: ".1", b_ip: ".3", ipv6: "2001:db8:100:13::/64", a_ip6: "::1", b_ip6: "::3", show_ipv6: false, a_dist: 30, b_dist: 30}
+  - {a: "R2:e0/0", b: "CORE:e0/1", style: routed, subnet: 10.2.3.0/24, a_ip: ".2", b_ip: ".3", ipv6: "2001:db8:100:23::/64", a_ip6: "::2", b_ip6: "::3", show_ipv6: false, a_dist: 25}
+  - {a: "CORE:e0/2", b: "SRV:eth0", subnet: 203.0.113.0/26, a_ip: ".1", b_ip: ".10", ipv6: "2001:db8:100:10::/64", a_ip6: "::1", b_ip6: "::10", label: "DMZ"}

@@ -30,6 +30,7 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 | [2.13](2.13-bgp-sessions/) | [BGP : sessions eBGP et iBGP](2.13-bgp-sessions/) | ★★★☆☆ | 3 h | ENCOR 3.2.c, ENARSI 1.11, CCIE EI 1.5 |
 | [2.14](2.14-bgp-attributs/) | [BGP : attributs et choix du meilleur chemin](2.14-bgp-attributs/) | ★★★★☆ | 3 h | ENARSI 1.11, CCIE EI 1.5 |
 | [2.15](2.15-bgp-filtrage/) | [BGP : filtrage, listes de préfixes, AS-path et communautés](2.15-bgp-filtrage/) | ★★★★☆ | 3 h | ENARSI 1.11, ENARSI 1.2, CCIE EI 1.5 |
+| [2.16](2.16-bgp-double-raccordement/) | [BGP : double raccordement Internet en double pile](2.16-bgp-double-raccordement/) | ★★★★☆ | 4 h | ENARSI 1.11, ENARSI 1.8, CCIE EI 1.5 |
 <!-- labgen:catalog:end -->
 
 ## Plan du tome
