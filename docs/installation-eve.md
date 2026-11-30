@@ -53,7 +53,7 @@ Après chaque ajout : `/opt/unetlab/wrappers/unl_wrapper -a fixpermissions`.
 | Poste Linux graphique | `linux-lubuntu-20.04` | Tome 0 |
 | Serveur Linux | `linux-ubuntu-24.04-server` (créé par le script) | Tome 1 |
 | Routeur Catalyst 8000V | `c8000v-17-09-04a` | Tome 1 (IPsec), Tome 2, SD-WAN |
-| Pare-feu FortiGate | `fortinet-FGT-v7.6.8` | Tome 2 |
+| Pare-feu FortiGate | `fortinet-FGT-v7.6.8` | Tome 3 |
 | Pare-feu ASAv | `asav-922-11` | Tome 2 |
 | Routeur VyOS | `vyos-2026.03` (créé par le script) | Tomes 2 et 3 (multi-constructeur) |
 | Contrôleur Wi-Fi Catalyst 9800-CL | `c9800cl-<version>` (à récupérer, ISO) | Tome 1 (lab 1.18) |
@@ -85,7 +85,7 @@ Pour une image installée depuis un ISO (Ubuntu, VyOS, ISE, Windows), le script 
 
 ### Licences
 
-Le workbook n'utilise que des **licences d'essai ou d'évaluation** : FortiGate en mode évaluation (limité mais suffisant pour les labs), ISE en évaluation de 90 jours, c8000v sans licence (débit limité), Windows en évaluation. Pense à exporter tes configurations avant expiration d'une période d'essai.
+Le workbook n'utilise que des **licences d'essai ou d'évaluation** : FortiGate en licence d'essai permanente (3 interfaces, 3 politiques, 3 routes, DES seulement : voir [FortiGate-VM en licence d'essai](fortigate-essai.md)), ISE en évaluation de 90 jours, c8000v sans licence (débit limité), Windows en évaluation. Pense à exporter tes configurations avant expiration d'une période d'essai.
 
 ### Clavier AZERTY dans les consoles graphiques (VNC)
 

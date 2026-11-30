@@ -154,7 +154,7 @@ Avec une clé différente, l'échange IKE_SA_INIT (algorithmes, Diffie-Hellman) 
 
 - Ajoute un troisième site et compare : combien de crypto maps et de VTI faudrait-il en maillage complet ? C'est le problème que résout **DMVPN** (lab 2.21).
 - Remplace la clé prépartagée par des certificats (lab 2.22).
-- **VPN d'accès distant** : un utilisateur nomade se connecte avec un client (Cisco Secure Client, FortiClient) en IPsec ou en TLS. Le lab 3.03 en met un en place sur le FortiGate.
+- **VPN d'accès distant** : un utilisateur nomade se connecte avec un client (Cisco Secure Client, FortiClient) en IPsec ou en TLS. Le lab 3.03 le propose en option sur le FortiGate.
 - Fais passer de l'IPv6 dans la VTI (`tunnel mode ipsec ipv6` ou double pile dans le tunnel).
 
 ## Questions d'entretien

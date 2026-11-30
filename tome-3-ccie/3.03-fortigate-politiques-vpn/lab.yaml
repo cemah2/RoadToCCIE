@@ -1,0 +1,24 @@
+id: "3.03"
+title: "FortiGate : politiques, NAT, publication et VPN IPsec vers IOS-XE"
+short: "FortiGate"
+level: 4
+duration: "4 h"
+certifications: [Hors CCIE EI · sécurité périmétrique]
+networks:
+  CLOUD: {x: 120, y: 90, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+  LAN-BX: {x: 760, y: 470, width: 380, label: "LAN Bordeaux", subnet: 10.9.0.0/24}
+nodes:
+  INET: {kind: iol-isp, x: 450, y: 90, role: "Internet · NAT vers Cloud0", label_pos: top, addresses: [{if: lo1, ipv4: 192.0.2.1/24, desc: "Serveur web « Internet » simulé"}]}
+  SIEGE: {kind: iol-l3, x: 180, y: 300, role: "Siège (IOS-XE)", label_pos: left, addresses: [{if: Tunnel0, ipv4: 169.254.100.1/30, desc: "VTI vers Bordeaux"}]}
+  PC-SIEGE: {kind: vpcs, x: 180, y: 520, role: "Siège · 10.1.10.10"}
+  FGT-BX: {kind: fortigate, x: 760, y: 300, role: "Agence de Bordeaux", label_pos: right, ethernet: 2, no_config: true}
+  ADM-BX: {kind: linux-desktop, x: 640, y: 620, role: "Poste d'admin · 10.9.0.10"}
+  SRV-BX: {kind: iol-server, x: 880, y: 620, role: "Serveur web · 10.9.0.20"}
+links:
+  - {a: "INET:e0/2", b: "net:CLOUD", style: wan, label: "Internet réel (DHCP)"}
+  - {a: "INET:e0/1", b: "SIEGE:e0/0", style: wan, subnet: 203.0.113.0/30, a_ip: ".1", b_ip: ".2", a_dist: 55}
+  - {a: "INET:e0/0", b: "FGT-BX:port1", style: wan, subnet: 198.51.100.0/29, a_ip: ".1", b_ip: ".2"}
+  - {a: "SIEGE:e0/1", b: "PC-SIEGE:eth0", subnet: 10.1.10.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "FGT-BX:port2", b: "net:LAN-BX", subnet: 10.9.0.0/24, a_ip: ".254", show_subnet: false}
+  - {a: "ADM-BX:e0", b: "net:LAN-BX", subnet: 10.9.0.0/24, a_ip: ".10", show_subnet: false}
+  - {a: "SRV-BX:e0/0", b: "net:LAN-BX", subnet: 10.9.0.0/24, a_ip: ".20", show_subnet: false}

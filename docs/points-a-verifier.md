@@ -104,6 +104,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 |---|---|---|
 | 3.01 | Import d'une configuration de démarrage dans un ASAv par EVE ; noms `GigabitEthernet0/x` de l'ASAv 9.22 ; limite de débit sans licence ; `copy /pcap capture:` ; format exact des sorties de `packet-tracer` | ⏳ |
 | 3.02 | Failover entre deux ASAv dans EVE (lien `Gi0/3` sur un pont EVE, licence) ; réplication des SA IKEv2 sans renégociation ; comportement du Ticket B (rétrécissement des sélecteurs par l'ASA répondeur) ; délai réel de bascule à l'arrêt d'ASA1 | ⏳ |
+| 3.03 | Activation de la licence d'essai à travers la NAT d'INET vers `Cloud0` ; refus d'une seconde VM par FortiCloud et décommission ; l'interface de tunnel compte-t-elle dans les 3 interfaces (VM à 2 cartes) ; groupe DH 14 accepté en mode DES ; message exact au-delà de 3 politiques ; politique à interfaces multiples acceptée en CLI ; `encryption des` en IKEv2 sur IOL 17.15 après `crypto engine compliance shield disable` et `reload` d'un IOL dans EVE ; syntaxe `diagnose vpn ike log filter rem-addr4` en 7.6 ; licence toujours valide sans accès à FortiCloud | ⏳ |
 
 ## Fil rouge
 

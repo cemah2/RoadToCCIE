@@ -8,6 +8,8 @@ Ce tome prépare au **CCIE Enterprise Infrastructure v1.1** et ouvre sur ce qu'u
 2. Les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) reprennent ici : NC.05 après le lab 3.03, puis NC.06 et NC.07 ; NC.08 après le lab 3.16, NC.09 après le lab 3.10, NC.10 après le lab 3.26.
 3. Les énoncés donnent moins d'indices : comme au CCIE, c'est à toi de trouver la commande de vérification qui prouve qu'une exigence est remplie.
 
+Licences : le FortiGate tourne en licence d'essai gratuite, très limitée (3 interfaces, 3 politiques, 3 routes, DES) ; lis [FortiGate-VM en licence d'essai](../docs/fortigate-essai.md) avant le lab 3.03. L'ASAv sans licence est limité en débit, ce qui ne gêne pas les labs.
+
 Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données 8 à 16 Go par Nexus 9000v, et le SD-WAN complet 24 Go ou plus (budget « L » de [l'installation](../docs/installation-eve.md)).
 
 ## Labs disponibles
@@ -17,4 +19,5 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 |---|---|---|---|---|
 | [3.01](3.01-asav-nat-politiques/) | [ASAv : interfaces, niveaux de sécurité, NAT et politiques](3.01-asav-nat-politiques/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
 | [3.02](3.02-asav-vpn-ha/) | [ASAv : VPN site à site IKEv2 et haute disponibilité (failover)](3.02-asav-vpn-ha/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
+| [3.03](3.03-fortigate-politiques-vpn/) | [FortiGate : politiques, NAT, publication et VPN IPsec vers IOS-XE](3.03-fortigate-politiques-vpn/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
 <!-- labgen:catalog:end -->
