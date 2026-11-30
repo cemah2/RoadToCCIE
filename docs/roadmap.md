@@ -94,7 +94,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | **Sans-fil et architectures** | | |
 | 2.34 | Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect (hors ENCOR v1.2) | ✅ |
 | 2.35 | Architectures : conception, SD-Access, SD-WAN et raccordement au cloud | ✅ |
-| 2.36 | Virtualisation réseau : LISP et VXLAN | ⏳ |
+| 2.36 | Virtualisation du réseau : LISP et VXLAN | ✅ |
 | **Automatisation** | | |
 | 2.37 | Python et Netmiko | ⏳ |
 | 2.38 | NETCONF, RESTCONF et YANG | ⏳ |

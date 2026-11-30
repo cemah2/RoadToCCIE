@@ -1,0 +1,23 @@
+id: "2.36"
+title: "Virtualisation du réseau : LISP et VXLAN"
+short: "LISP-VXLAN"
+level: 4
+duration: "3 h 30"
+certifications: [ENCOR 2.3.a, ENCOR 2.3.b]
+nodes:
+  H1: {kind: vpcs, x: 90, y: 150, role: "EID site A"}
+  H3: {kind: vpcs, x: 90, y: 400, role: "Segment L2 · site A"}
+  XTR1: {kind: c8000v, x: 300, y: 280, role: "xTR et VTEP · site A", label_pos: top, addresses: [{if: lo0, ipv4: 192.168.255.1/32, desc: "RLOC, source VTEP"}]}
+  CORE: {kind: iol-l3, x: 560, y: 280, role: "Underlay", label_pos: bottom, addresses: [{if: lo0, ipv4: 192.168.255.254/32, desc: "Router-ID"}]}
+  MSMR: {kind: c8000v, x: 560, y: 90, role: "Map-Server / Map-Resolver", label_pos: right, addresses: [{if: lo0, ipv4: 192.168.255.3/32, desc: "MS/MR"}]}
+  XTR2: {kind: c8000v, x: 820, y: 280, role: "xTR et VTEP · site B", label_pos: bottom, addresses: [{if: lo0, ipv4: 192.168.255.2/32, desc: "RLOC, source VTEP"}]}
+  H2: {kind: vpcs, x: 1030, y: 150, role: "EID site B"}
+  H4: {kind: vpcs, x: 1030, y: 400, role: "Segment L2 · site B"}
+links:
+  - {a: "XTR1:Gi1", b: "CORE:e0/0", style: routed, subnet: 192.168.1.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "XTR2:Gi1", b: "CORE:e0/1", style: routed, subnet: 192.168.2.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "MSMR:Gi1", b: "CORE:e0/2", style: routed, subnet: 192.168.3.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "H1:eth0", b: "XTR1:Gi2", subnet: 10.10.1.0/24, a_ip: ".10", b_ip: ".254", label: "EID"}
+  - {a: "H2:eth0", b: "XTR2:Gi2", subnet: 10.10.2.0/24, a_ip: ".10", b_ip: ".254", label: "EID"}
+  - {a: "H3:eth0", b: "XTR1:Gi3", subnet: 10.20.0.0/24, a_ip: ".3", label: "VNI 10100"}
+  - {a: "H4:eth0", b: "XTR2:Gi3", subnet: 10.20.0.0/24, a_ip: ".4", label: "VNI 10100"}
