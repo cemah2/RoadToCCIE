@@ -1,0 +1,26 @@
+id: "2.41"
+title: "Tickets de dépannage ENARSI"
+short: "Tickets-ENARSI"
+level: 4
+duration: "4 h"
+certifications: [ENARSI 1.x, ENARSI 3.x, ENARSI 4.x]
+nodes:
+  ISP: {kind: iol-isp, x: 110, y: 110, role: "Opérateur · AS 65100", label_pos: top, addresses: [{if: lo1, ipv4: 198.51.100.1/24, desc: "Internet"}]}
+  R1: {kind: iol-l3, x: 360, y: 110, role: "Bordure · AS 65001", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "OSPF, iBGP"}]}
+  R2: {kind: iol-l3, x: 640, y: 110, role: "Cœur · DHCP", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "OSPF, iBGP, serveur DHCP"}]}
+  SRV: {kind: iol-server, x: 900, y: 110, role: "Intranet", label_pos: top}
+  R3: {kind: iol-l3, x: 500, y: 300, role: "ABR et ASBR", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Zone 0"}]}
+  R4: {kind: iol-l3, x: 300, y: 470, role: "Agence A · zone 1 stub", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.4/32, desc: "Zone 1"}]}
+  R5: {kind: iol-l3, x: 700, y: 470, role: "Agence B · EIGRP 100", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.5/32, desc: "EIGRP"}]}
+  PC-A: {kind: vpcs, x: 300, y: 630, role: "DHCP"}
+  PC-B: {kind: vpcs, x: 700, y: 630, role: "10.5.10.10"}
+links:
+  - {a: "ISP:e0/0", b: "R1:e0/0", style: wan, subnet: 203.0.113.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/1", b: "R2:e0/0", style: routed, subnet: 10.0.12.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/2", b: "R3:e0/0", style: routed, subnet: 10.0.13.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/1", b: "R3:e0/1", style: routed, subnet: 10.0.23.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R2:e0/2", b: "SRV:e0/0", subnet: 10.2.30.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "R3:e0/2", b: "R4:e0/0", style: routed, subnet: 10.0.34.0/30, a_ip: ".1", b_ip: ".2", label: "Zone 1"}
+  - {a: "R3:e0/3", b: "R5:e0/0", style: routed, subnet: 10.0.35.0/30, a_ip: ".1", b_ip: ".2", label: "EIGRP 100"}
+  - {a: "R4:e0/1", b: "PC-A:eth0", subnet: 10.4.10.0/24, a_ip: ".254"}
+  - {a: "R5:e0/1", b: "PC-B:eth0", subnet: 10.5.10.0/24, a_ip: ".254", b_ip: ".10"}

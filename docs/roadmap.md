@@ -101,7 +101,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.39 | Ansible pour le réseau : inventaire, coffre-fort, modules de ressources et idempotence | ✅ |
 | 2.40 | Automatisation embarquée : EEM, Guest Shell et télémétrie | ✅ |
 | **Synthèse** | | |
-| 2.41 | Tickets de dépannage ENARSI | ⏳ |
+| 2.41 | Tickets de dépannage ENARSI | ✅ |
 | 2.42 | Examen blanc pratique CCNP | ⏳ |
 
 ## Tome 3 · CCIE Enterprise Infrastructure et technologies voisines
