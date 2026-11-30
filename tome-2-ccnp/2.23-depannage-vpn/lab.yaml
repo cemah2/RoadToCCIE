@@ -1,0 +1,17 @@
+id: "2.23"
+title: "Dépannage des VPN : DMVPN, NHRP, IKEv2 et IPsec"
+short: "Depannage-VPN"
+level: 4
+duration: "3 h"
+certifications: [ENARSI 2.3, ENCOR 2.2.b, CCIE EI 3.2]
+nodes:
+  HUB: {kind: iol-l3, x: 470, y: 110, role: "Hub · siège", label_pos: top, addresses: [{if: lo1, ipv4: 192.168.0.1/24, desc: "LAN du siège"}, {if: tu0, ipv4: 10.100.0.1/24, desc: "DMVPN (NHS)"}]}
+  INET: {kind: iol-isp, x: 470, y: 300, role: "Internet", label_pos: right}
+  SP1: {kind: iol-l3, x: 150, y: 500, role: "Agence 1", label_pos: bottom, addresses: [{if: lo1, ipv4: 192.168.1.1/24, desc: "LAN de l'agence 1"}, {if: tu0, ipv4: 10.100.0.11/24, desc: "DMVPN"}]}
+  SP2: {kind: iol-l3, x: 470, y: 520, role: "Agence 2", label_pos: bottom, addresses: [{if: lo1, ipv4: 192.168.2.1/24, desc: "LAN de l'agence 2"}, {if: tu0, ipv4: 10.100.0.12/24, desc: "DMVPN"}]}
+  SP3: {kind: iol-l3, x: 790, y: 500, role: "Agence 3", label_pos: bottom, addresses: [{if: lo1, ipv4: 192.168.3.1/24, desc: "LAN de l'agence 3"}, {if: tu0, ipv4: 10.100.0.13/24, desc: "DMVPN"}]}
+links:
+  - {a: "HUB:e0/1", b: "INET:e0/0", style: wan, subnet: 100.64.0.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "SP1:e0/1", b: "INET:e0/1", style: wan, subnet: 100.64.1.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "SP2:e0/1", b: "INET:e0/2", style: wan, subnet: 100.64.2.0/30, a_ip: ".2", b_ip: ".1"}
+  - {a: "SP3:e0/1", b: "INET:e0/3", style: wan, subnet: 100.64.3.0/30, a_ip: ".2", b_ip: ".1"}

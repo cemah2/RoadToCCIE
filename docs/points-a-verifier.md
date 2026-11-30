@@ -77,6 +77,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.20 | Message `RECURDOWN`, MTU IP 1476 par défaut et option `-D` de VPCS | ⏳ |
 | 2.21 | DMVPN phase 3 et IPsec IKEv2 sur IOL-XE (`ip nhrp nhs … nbma … multicast`, routes `H`) | ⏳ |
 | 2.22 | FlexVPN sur IOL-XE (autorisation IKEv2 locale, routes poussées, `Virtual-Access`) ; ESP AES-GCM avec PFS groupe 19 | ⏳ |
+| 2.23 | `nat force-encap` (IKEv2) suffit-il d'un seul côté pour forcer UDP 4500 entre agences ? Messages exacts de `debug nhrp` (« Authentication string mismatch ») et de `debug crypto ikev2` (`AUTHENTICATION_FAILED`) ; ACL ESP sur l'IOL ISP | ⏳ |
 
 ## Fil rouge
 
