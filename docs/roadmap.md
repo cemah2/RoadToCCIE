@@ -110,7 +110,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 |---|---|---|
 | **Sécurité périmétrique multi-constructeur** | | |
 | 3.01 | ASAv : interfaces, niveaux de sécurité, NAT et politiques | ✅ |
-| 3.02 | ASAv : VPN et haute disponibilité | ⏳ |
+| 3.02 | ASAv : VPN site à site IKEv2 et haute disponibilité (failover) | ✅ |
 | 3.03 | FortiGate : politiques, NAT et VPN IPsec | ⏳ |
 | | **→ NetCorp NC.05 : les agences** (après 2.21 et 3.03) | ⏳ |
 | 3.04 | FortiGate avancé : SD-WAN Fortinet, profils de sécurité | ⏳ |

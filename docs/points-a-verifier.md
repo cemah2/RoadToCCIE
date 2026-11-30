@@ -100,9 +100,10 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 
 ## Tome 3
 
-| Lab | Point | Statut |
+| Lab | Point | État |
 |---|---|---|
 | 3.01 | Import d'une configuration de démarrage dans un ASAv par EVE ; noms `GigabitEthernet0/x` de l'ASAv 9.22 ; limite de débit sans licence ; `copy /pcap capture:` ; format exact des sorties de `packet-tracer` | ⏳ |
+| 3.02 | Failover entre deux ASAv dans EVE (lien `Gi0/3` sur un pont EVE, licence) ; réplication des SA IKEv2 sans renégociation ; comportement du Ticket B (rétrécissement des sélecteurs par l'ASA répondeur) ; délai réel de bascule à l'arrêt d'ASA1 | ⏳ |
 
 ## Fil rouge
 

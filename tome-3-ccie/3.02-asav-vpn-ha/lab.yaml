@@ -1,0 +1,28 @@
+id: "3.02"
+title: "ASAv : VPN site à site IKEv2 et haute disponibilité (failover)"
+short: "ASAv-VPN-HA"
+level: 4
+duration: "4 h"
+certifications: [Hors CCIE EI · sécurité périmétrique]
+networks:
+  OUTSIDE: {x: 400, y: 200, width: 440, label: "outside", subnet: 203.0.113.0/29}
+  INSIDE: {x: 400, y: 470, width: 440, label: "inside", subnet: 10.1.1.0/24}
+nodes:
+  INET: {kind: iol-isp, x: 400, y: 70, role: "Internet", label_pos: left, addresses: [{if: lo0, ipv4: 8.8.8.8/32, desc: "Internet"}]}
+  ASA1: {kind: asav, x: 240, y: 335, role: "Primaire", label_pos: left}
+  ASA2: {kind: asav, x: 560, y: 335, role: "Secondaire", label_pos: right}
+  IN-RTR: {kind: iol-l3, x: 400, y: 590, role: "Routeur interne", label_pos: right}
+  PC-IN: {kind: vpcs, x: 400, y: 740, role: "Siège · 10.1.10.10"}
+  BR: {kind: iol-l3, x: 800, y: 200, role: "Agence (IOS)", label_pos: right}
+  PC-BR: {kind: vpcs, x: 800, y: 400, role: "Agence · 10.9.0.10"}
+links:
+  - {a: "INET:e0/0", b: "net:OUTSIDE", subnet: 203.0.113.0/29, a_ip: ".1", show_subnet: false}
+  - {a: "ASA1:Gi0/0", b: "net:OUTSIDE", subnet: 203.0.113.0/29, a_ip: ".2", show_subnet: false}
+  - {a: "ASA2:Gi0/0", b: "net:OUTSIDE", show_subnet: false}
+  - {a: "ASA1:Gi0/1", b: "net:INSIDE", subnet: 10.1.1.0/24, a_ip: ".254", show_subnet: false}
+  - {a: "ASA2:Gi0/1", b: "net:INSIDE", show_subnet: false}
+  - {a: "IN-RTR:e0/0", b: "net:INSIDE", subnet: 10.1.1.0/24, a_ip: ".1", show_subnet: false}
+  - {a: "ASA1:Gi0/3", b: "ASA2:Gi0/3", label: "Failover et état", subnet: 10.255.255.0/30}
+  - {a: "IN-RTR:e0/1", b: "PC-IN:eth0", subnet: 10.1.10.0/24, a_ip: ".254", b_ip: ".10"}
+  - {a: "INET:e0/1", b: "BR:e0/0", style: wan, subnet: 198.51.100.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "BR:e0/1", b: "PC-BR:eth0", subnet: 10.9.0.0/24, a_ip: ".254", b_ip: ".10"}
