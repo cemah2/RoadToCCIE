@@ -18,7 +18,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 |---|---|---|---|
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
 | [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 24 / 24 |
-| [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 30 / 42 |
+| [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 31 / 42 |
 | [Tome 3 · CCIE et au-delà](docs/roadmap.md#tome-3--ccie-enterprise-infrastructure-et-technologies-voisines) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 0 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
 | [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
@@ -117,6 +117,7 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [2.28](tome-2-ccnp/2.28-aaa-tacacs-radius/) | [AAA avancé : TACACS+ et RADIUS avec des serveurs Linux](tome-2-ccnp/2.28-aaa-tacacs-radius/) | ★★★★☆ | 3 h 30 | ENCOR 5.1.b |
 | [2.29](tome-2-ccnp/2.29-acl-urpf-copp/) | [Protéger l'infrastructure : ACL avancées, uRPF et CoPP](tome-2-ccnp/2.29-acl-urpf-copp/) | ★★★★☆ | 3 h 30 | ENCOR 5.2.a, ENCOR 5.2.b |
 | [2.30](tome-2-ccnp/2.30-ipv6-fhs/) | [IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard](tome-2-ccnp/2.30-ipv6-fhs/) | ★★★★☆ | 3 h | ENARSI 3.4 |
+| [2.31](tome-2-ccnp/2.31-ise-premiers-pas/) | [Cisco ISE : déploiement et administration des équipements (TACACS+)](tome-2-ccnp/2.31-ise-premiers-pas/) | ★★★★☆ | 4 h (dont 1 h d'installation) | ENCOR 5.1.b |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 | [NC.03](fil-rouge-netcorp/netcorp-03-le-siege/) | [NetCorp 03 : le siège de Paris](fil-rouge-netcorp/netcorp-03-le-siege/) | ★★★★☆ | 8 h | ENCOR 3.2.b, ENCOR 3.3.c, ENCOR 1.1.a, ENCOR 4.4, ENARSI 1.10 |

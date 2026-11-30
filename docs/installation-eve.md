@@ -57,7 +57,7 @@ Après chaque ajout : `/opt/unetlab/wrappers/unl_wrapper -a fixpermissions`.
 | Pare-feu ASAv | `asav-922-11` | Tome 2 |
 | Routeur VyOS | `vyos-2026.03` (créé par le script) | Tomes 2 et 3 (multi-constructeur) |
 | Contrôleur Wi-Fi Catalyst 9800-CL | `c9800cl-<version>` (à récupérer, ISO) | Tome 1 (lab 1.18) |
-| Cisco ISE | `ise-3.4.0.608a` | Tome 2 (802.1X), Tome 3 |
+| Cisco ISE | `ise-3.4.0.608` (créé par le script à partir de `ise-3.4.0.608a.SPA.x86_64.iso`) | Tome 2 (802.1X), Tome 3 |
 | Nexus 9000v | `nxosv9k-10.5.1-f` | Tome 3 (data center) |
 | IOS XR 9000v | `xrv9k-fullk9-24.3.1` | Tome 3 (opérateur) |
 | Catalyst 9000v | `cat9kv-*` | Tome 3 |

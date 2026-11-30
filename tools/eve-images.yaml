@@ -187,3 +187,17 @@ vyos:
   icon: Router.png
   symbol: isp
   ram_estimate_mb: 600
+
+ise:
+  label: "Cisco ISE 3.4 (évaluation)"
+  type: qemu
+  template: ise
+  image: ise-3.4.0.608
+  cpu: 4
+  ram: 16384
+  ethernet: 1
+  console: vnc
+  iface: {format: "Gi{n}", first: 0}
+  icon: Server.png
+  symbol: server
+  ram_estimate_mb: 16384

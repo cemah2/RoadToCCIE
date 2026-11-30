@@ -85,6 +85,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 2.28 | Paquet `tacacs+` (service `tacacs_plus`) sur Lubuntu 20.04 et syntaxe des règles `cmd` ; format de `/var/log/tac_plus.acct` ; message `Invalid AUTHEN packet (check keys)` et bascule en local sur IOL ; sortie de `test aaa … new-code` ; chemin du fichier *detail* de FreeRADIUS | ⏳ |
 | 2.29 | `permit object-group <service> any object-group <réseau>` sur IOL ; coupure d'une session SSH établie quand le `time-range` expire ; CoPP logiciel sur IOL (`police cir … exceed-action transmit`) ; compteurs uRPF (`show ip traffic`) ; libellés des journaux `%SEC-6-IPACCESSLOGDP` | ⏳ |
 | 2.30 | **Prise en charge de SISF sur IOL-L2** (`device-tracking`, `ipv6 nd raguard`, `ipv6 dhcp guard`, `ipv6 source-guard`) : sinon prévoir un Catalyst virtuel ou garder ces tâches sur papier ; choix de la passerelle par un hôte IOS selon la préférence RA ; `ipv6 nd autoconfig default-route` ; message `%SISF-4-IP_THEFT` ; numéro de la section ENARSI v1.2 | ⏳ |
+| 2.31 | Nœud `ise` ajouté à `tools/eve-images.yaml` (modèle EVE `ise`, 4 vCPU, 16 Go, console VNC, nom de dossier `ise-3.4.0.608`) : à valider à l'import ; dnsmasq à côté de systemd-resolved sur Lubuntu ; chemin du dépôt SFTP d'ISE (absolu ou relatif au compte) ; libellé exact du motif de refus d'une commande dans les *Live Logs* | ⏳ |
 
 ## Fil rouge
 

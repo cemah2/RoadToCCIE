@@ -1,0 +1,163 @@
+# Lab 2.31 · Cisco ISE : déploiement et administration des équipements (TACACS+)
+
+| | |
+|---|---|
+| **Niveau** | ★★★★☆ |
+| **Durée estimée** | 4 h, dont environ 1 h d'installation d'ISE |
+| **Blueprint** | ENCOR v1.2 5.1.b (AAA) ; base des labs 2.32, 2.33 et du Tome 3 |
+| **Prérequis** | Lab 2.28 (TACACS+ et RADIUS) |
+| **Technologies** | Cisco ISE 3.4 en licence d'évaluation, assistant d'installation, prérequis DNS et NTP, *personas* (PAN, MnT, PSN), service *Device Admin*, groupes et équipements réseau (NAD), groupes et utilisateurs internes, *command sets*, profils TACACS+, *policy sets*, *Live Logs*, dépôt SFTP et sauvegarde de la configuration |
+
+## Contexte
+
+Les serveurs tac_plus et FreeRADIUS du lab 2.28 ont rendu service, mais NetCorp grandit : il faut une interface graphique, des politiques lisibles par l'équipe sécurité, des journaux consultables et, bientôt, le contrôle d'accès des postes (802.1X, lab 2.32). L'entreprise déploie **Cisco ISE**.
+
+Dans ce premier lab, tu installes ISE et tu lui confies l'**administration des équipements** (TACACS+) de R1 et SW1, en reprenant les règles du lab 2.28.
+
+## Objectifs
+
+- Préparer les prérequis d'ISE (DNS, NTP) et l'installer.
+- Comprendre les *personas* et activer le service *Device Admin*.
+- Déclarer les équipements réseau, les groupes et les utilisateurs.
+- Construire une politique d'administration TACACS+ avec autorisation des commandes.
+- Lire les journaux d'ISE et sauvegarder sa configuration.
+
+## Topologie
+
+![Topologie du lab 2.31](topology.svg)
+
+<!-- labgen:resources:start -->
+**4 nœuds** : 1 × Linux Lubuntu 20.04 (bureau), 1 × Cisco ISE 3.4 (évaluation), 1 × Switch IOL-L2-XE 17.15, 1 × Routeur IOL-XE 17.15  
+**RAM estimée** : ~18.6 Go · Fichier EVE : [`eve/Lab-2-31-ISE.zip`](eve/Lab-2-31-ISE.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **LNX1** | e0 | `10.0.99.20/24` | SW1 e0/2 |
+| **LNX1** | e1 | - | INTERNET (réseau) |
+| **ISE1** | GigabitEthernet0 | `10.0.99.30/24` | SW1 e0/1 |
+| **SW1** | Ethernet0/0 | - | R1 e0/0 |
+| **SW1** | Ethernet0/1 | - | ISE1 Gi0 |
+| **SW1** | Ethernet0/2 | - | LNX1 e0 |
+| **SW1** | Vlan99 | `10.0.99.11/24` | Gestion |
+| **R1** | Ethernet0/0 | - | SW1 e0/0 |
+| **R1** | Ethernet0/0.10 | `10.1.10.254/24` | VLAN 10 UTILISATEURS |
+| **R1** | Ethernet0/0.20 | `10.1.20.254/24` | VLAN 20 IMPRIMANTES |
+| **R1** | Ethernet0/0.66 | `10.1.66.254/24` | VLAN 66 QUARANTAINE |
+| **R1** | Ethernet0/0.99 | `10.0.99.1/24` | VLAN 99 GESTION |
+<!-- labgen:addressing:end -->
+
+| Nom | Adresse |
+|---|---|
+| `ise1.netcorp.lab` | `10.0.99.30` |
+| `lnx1.netcorp.lab` (DNS, NTP, SFTP) | `10.0.99.20` |
+| `r1.netcorp.lab` | `10.0.99.1` |
+| `sw1.netcorp.lab` | `10.0.99.11` |
+
+Les VLAN 10, 20 et 66 servent au lab 2.32.
+
+## Mise en place
+
+1. Il faut l'image ISE (voir [l'installation d'EVE](../../docs/installation-eve.md)) et **16 Go de RAM libres** pour ISE.
+2. Importe `eve/Lab-2-31-ISE.zip` et démarre LNX1, SW1 et R1. Ne démarre pas encore ISE1.
+3. Prépare LNX1 avec le script [`preparation-lnx1.sh`](configs/solution/LNX1/preparation-lnx1.sh) : réseau, DNS (dnsmasq), NTP (chrony) et compte SFTP `sauvegarde` / `Sauvegarde!2026`.
+4. Sur R1 et SW1, génère la clé SSH : `crypto key generate rsa general-keys modulus 2048`.
+
+## Règles
+
+| Élément | Valeur |
+|---|---|
+| Installation d'ISE | Nom `ise1`, `10.0.99.30/24`, passerelle `10.0.99.1`, domaine `netcorp.lab`, DNS et NTP `10.0.99.20`, fuseau `Europe/Paris`, SSH activé, compte `admin` / `NetCorp!2026` |
+| Groupes d'équipements | Type : `Routeurs`, `Switchs` ; emplacement : `Lyon` |
+| Clés | TACACS+ `Tacacs!2026` ; RADIUS `Radius!2026` (SW1 seulement, pour le lab 2.32) |
+| Groupes d'utilisateurs | `ADMINS-RESEAU` : `alice` / `Alice!2026` ; `OPERATEURS` : `bob` / `Bob!2026` |
+| Droits | Administrateurs : niveau 15, toutes les commandes. Opérateurs : niveau 15, seulement `show` (sauf la configuration), `ping`, `traceroute`, `terminal length`, `exit` |
+| Équipements | R1 et SW1 : TACACS+ vers ISE (groupe `ISE-TAC`, source dans le VLAN 99), secours local, console locale, autorisation et traçabilité des commandes de niveau 1 et 15 |
+
+## Tâches
+
+### Partie 1 : déployer ISE
+
+**Tâche 1.** Depuis LNX1, vérifie les prérequis : `dig @10.0.99.20 ise1.netcorp.lab`, `dig @10.0.99.20 -x 10.0.99.30` et `chronyc tracking`. Pourquoi ISE a-t-il besoin d'une résolution **inverse** et d'une heure fiable ?
+
+**Tâche 2.** Démarre ISE1 et ouvre sa console. Au premier démarrage, tape `setup` et réponds avec les valeurs des règles. L'installation dure de 30 à 60 minutes. Quand la console redonne la main, connecte-toi en CLI et attends que `show application status ise` affiche *Application Server: running*. Vérifie `show ntp`.
+
+**Tâche 3.** Depuis Firefox sur LNX1, ouvre `https://ise1.netcorp.lab` et connecte-toi. Vérifie la licence (*Administration > System > Licensing*) : quels niveaux sont disponibles, et pour combien de temps ?
+
+**Tâche 4.** Dans *Administration > System > Deployment*, ouvre le nœud `ise1`. Quelles *personas* assure-t-il ? Active le service **Device Admin** (*Enable Device Admin Service*) et enregistre.
+
+**Tâche 5.** *(Papier)* Que font les *personas* PAN, MnT, PSN et pxGrid ? Comment répartirais-tu deux, puis six nœuds ISE pour un réseau de 20 000 postes sur deux sites ?
+
+### Partie 2 : l'administration des équipements par ISE
+
+**Tâche 6.** Crée les groupes d'équipements (*Administration > Network Resources > Network Device Groups*), puis déclare R1 et SW1 (*Network Devices*), avec leur adresse, leurs groupes et leurs clés.
+
+**Tâche 7.** Crée les groupes d'utilisateurs et les deux utilisateurs internes (*Administration > Identity Management*).
+
+**Tâche 8.** Dans *Work Centers > Device Administration > Policy Elements > Results*, crée :
+
+- le profil TACACS+ `PROFIL-NIVEAU15` (*Shell*, privilège par défaut et maximal 15) ;
+- le *command set* `CMD-TOUT` (toute commande autorisée) ;
+- le *command set* `CMD-LECTURE`, qui applique la règle des opérateurs.
+
+**Tâche 9.** Dans *Device Admin Policy Sets*, crée la politique `NetCorp-Equipements` pour les équipements de Lyon : authentification par les utilisateurs internes ; autorisation : administrateurs avec `CMD-TOUT`, opérateurs avec `CMD-LECTURE`, tous les autres refusés.
+
+**Tâche 10.** Configure AAA sur R1 et SW1 selon les règles. Teste avec `test aaa group ISE-TAC alice Alice!2026 new-code`, puis connecte-toi depuis LNX1 avec `alice` puis `bob` (`ssh bob@r1.netcorp.lab`). Essaie `show ip interface brief`, `show running-config` et `configure terminal` avec chacun.
+
+**Tâche 11.** Ouvre *Operations > TACACS > Live Logs*. Retrouve, pour `bob`, l'authentification, l'autorisation de la session et chaque commande refusée. Ouvre le détail d'un refus : quelle règle, quel *command set* ?
+
+### Partie 3 : RADIUS et exploitation
+
+**Tâche 12.** Sur SW1, déclare ISE comme serveur RADIUS (groupe `ISE-RAD`, source `Vlan99`) et teste `test aaa group ISE-RAD alice Alice!2026 new-code`. Quelle politique RADIUS d'ISE a répondu ? Où le vois-tu ?
+
+**Tâche 13.** Sauvegarde la configuration d'ISE vers LNX1 : en CLI, fais confiance à la clé SSH du serveur (`crypto host_key add host lnx1.netcorp.lab`), crée un dépôt SFTP (*Administration > System > Maintenance > Repository*), puis lance une sauvegarde de configuration (*Backup & Restore*), avec une clé de chiffrement. Vérifie le fichier sur LNX1. Pourquoi est-ce indispensable avec une licence d'évaluation ?
+
+**Tâche 14.** *(Papier)* Compare ISE avec tac_plus et FreeRADIUS du lab 2.28 : qu'apporte ISE ? À quel prix ?
+
+## Vérifications et résultats attendus
+
+| Commande ou écran | Résultat attendu |
+|---|---|
+| `show application status ise` (ISE) | *Application Server* : `running` |
+| *Administration > System > Deployment* | `ise1` : *Administration*, *Monitoring*, *Policy Service*, avec *Device Admin* activé |
+| `test aaa group ISE-TAC alice Alice!2026 new-code` (R1) | `User successfully authenticated` |
+| `show running-config` (R1, `bob`) | `Command authorization failed.` |
+| *Operations > TACACS > Live Logs* | Authentifications et autorisations de commandes de `alice` et `bob` |
+| `test aaa group ISE-RAD alice Alice!2026 new-code` (SW1) | Accepté ; visible dans *Operations > RADIUS > Live Logs* |
+| `ls ~sauvegarde/ise` (LNX1) | Un fichier `*.tar.gpg` |
+
+## Indices
+
+<details>
+<summary>Tâche 2 : l'installation échoue ou s'éternise</summary>
+
+Les causes classiques : pas assez de RAM ou de CPU (ISE vérifie les ressources), DNS qui ne résout pas `ise1.netcorp.lab` dans les deux sens, NTP injoignable. En CLI, `show logging application ise-psc.log tail` et `show application status ise` aident à suivre le démarrage.
+</details>
+
+<details>
+<summary>Tâche 8 : ordre des règles d'un command set</summary>
+
+Les lignes sont évaluées dans l'ordre : mets le refus de `show running-config` **avant** l'autorisation générale de `show`.
+</details>
+
+## Pour aller plus loin
+
+- Ajoute un second nœud ISE et répartis les *personas*.
+- Joins ISE à un Active Directory (Windows Server en évaluation) et utilise les groupes AD dans les politiques.
+- Remplace le certificat auto-signé de l'interface d'administration par un certificat signé par une autorité interne.
+
+## Questions d'entretien
+
+1. Quelles sont les *personas* d'ISE ?
+2. Pourquoi ISE exige-t-il DNS et NTP dès l'installation ?
+3. Qu'est-ce qu'un *policy set* ? Comment est-il choisi ?
+4. Différence entre un *command set* et un profil TACACS+ (*shell profile*) ?
+5. Où chercher quand un administrateur ne peut pas se connecter ?
+6. Quelles licences ISE existent, et à quoi servent-elles ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md), les configurations de [R1](configs/solution/R1.cfg) et [SW1](configs/solution/SW1.cfg), et le script de [LNX1](configs/solution/LNX1/preparation-lnx1.sh).

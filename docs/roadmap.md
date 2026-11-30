@@ -87,7 +87,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 2.28 | AAA avancé : TACACS+ et RADIUS avec des serveurs Linux | ✅ |
 | 2.29 | Protéger l'infrastructure : ACL avancées, uRPF et CoPP | ✅ |
 | 2.30 | IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard | ✅ |
-| 2.31 | Cisco ISE : déploiement et premiers pas | ⏳ |
+| 2.31 | Cisco ISE : déploiement et administration des équipements (TACACS+) | ✅ |
 | 2.32 | 802.1X et MAB avec ISE | ⏳ |
 | 2.33 | Segmentation et sécurité de bout en bout | ⏳ |
 | | **→ NetCorp NC.06 : la sécurisation** | ⏳ |
