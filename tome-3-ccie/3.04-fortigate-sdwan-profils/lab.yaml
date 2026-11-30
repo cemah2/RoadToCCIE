@@ -1,0 +1,21 @@
+id: "3.04"
+title: "FortiGate : SD-WAN à deux opérateurs et profils de sécurité"
+short: "FortiGate-SDWAN"
+level: 4
+duration: "4 h"
+certifications: [Hors CCIE EI · SD-WAN et sécurité Fortinet]
+networks:
+  CLOUD: {x: 160, y: 80, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+  LAN-BX: {x: 470, y: 600, width: 300, label: "LAN Bordeaux", subnet: 10.9.0.0/24}
+nodes:
+  INET: {kind: iol-isp, x: 470, y: 180, role: "Internet · opérateurs A et B", label_pos: top, addresses: [{if: lo1, ipv4: 198.51.100.1/24, desc: "Site web public (simulé)"}]}
+  SRV-EXT: {kind: linux-server, x: 820, y: 180, role: "Serveur web externe · 192.0.2.80", label_pos: top}
+  FGT-BX: {kind: fortigate, x: 470, y: 430, role: "Agence de Bordeaux", label_pos: right, ethernet: 3, no_config: true}
+  ADM-BX: {kind: linux-desktop, x: 470, y: 740, role: "Poste d'admin · 10.9.0.10"}
+links:
+  - {a: "INET:e0/2", b: "net:CLOUD", style: wan, label: "Internet réel (DHCP)"}
+  - {a: "INET:e0/3", b: "SRV-EXT:e0", subnet: 192.0.2.0/24, a_ip: ".1", b_ip: ".80"}
+  - {a: "INET:e0/0", b: "FGT-BX:port1", style: wan, subnet: 100.64.1.0/29, a_ip: ".1", b_ip: ".2", label: "WAN1 · opérateur A", label_offset: -85}
+  - {a: "INET:e0/1", b: "FGT-BX:port2", style: wan, subnet: 100.64.2.0/29, a_ip: ".1", b_ip: ".2", label: "WAN2 · opérateur B", label_offset: 85}
+  - {a: "FGT-BX:port3", b: "net:LAN-BX", subnet: 10.9.0.0/24, a_ip: ".254", show_subnet: false}
+  - {a: "ADM-BX:e0", b: "net:LAN-BX", subnet: 10.9.0.0/24, a_ip: ".10", show_subnet: false}

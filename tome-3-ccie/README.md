@@ -20,4 +20,5 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 | [3.01](3.01-asav-nat-politiques/) | [ASAv : interfaces, niveaux de sécurité, NAT et politiques](3.01-asav-nat-politiques/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
 | [3.02](3.02-asav-vpn-ha/) | [ASAv : VPN site à site IKEv2 et haute disponibilité (failover)](3.02-asav-vpn-ha/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
 | [3.03](3.03-fortigate-politiques-vpn/) | [FortiGate : politiques, NAT, publication et VPN IPsec vers IOS-XE](3.03-fortigate-politiques-vpn/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
+| [3.04](3.04-fortigate-sdwan-profils/) | [FortiGate : SD-WAN à deux opérateurs et profils de sécurité](3.04-fortigate-sdwan-profils/) | ★★★★☆ | 4 h | Hors CCIE EI · SD-WAN et sécurité Fortinet |
 <!-- labgen:catalog:end -->
