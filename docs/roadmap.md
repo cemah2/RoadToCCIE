@@ -170,7 +170,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 4.16 | Session de dépannage 2 (Helios) : Internet, MPLS et services | ✅ |
 | 4.17 | Session de dépannage 3 (Helios) : pannes croisées | ✅ |
 | **Examens blancs** | | |
-| 4.18 | Examen blanc : module Design | ⏳ |
+| 4.18 | Examen blanc : module Design (3 h) · le groupe Altis | ✅ |
 | 4.19 | Examen blanc : Deploy, partie 1 | ⏳ |
 | 4.20 | Examen blanc : Deploy, partie 2 | ⏳ |
 | 4.21 | Examen blanc complet (8 h) | ⏳ |

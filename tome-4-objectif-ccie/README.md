@@ -44,4 +44,5 @@ Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switch
 | [4.15](4.15-depannage-1/) | [Session de dépannage 1 (Helios) : campus, OSPF et agences](4.15-depannage-1/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
 | [4.16](4.16-depannage-2/) | [Session de dépannage 2 (Helios) : Internet, MPLS et services](4.16-depannage-2/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
 | [4.17](4.17-depannage-3/) | [Session de dépannage 3 (Helios) : pannes croisées](4.17-depannage-3/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
+| [4.18](4.18-examen-blanc-design/) | [Examen blanc : module Design (3 h) · le groupe Altis](4.18-examen-blanc-design/) | ★★★★★ | 3 h | CCIE EI 1.1, CCIE EI 1.5, CCIE EI 2.1, CCIE EI 3.1, CCIE EI 4.6, CCIE EI 5.1 |
 <!-- labgen:catalog:end -->

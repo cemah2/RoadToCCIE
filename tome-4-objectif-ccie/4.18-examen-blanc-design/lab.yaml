@@ -1,0 +1,114 @@
+id: '4.18'
+title: 'Examen blanc : module Design (3 h) · le groupe Altis'
+short: Examen-Design
+level: 5
+duration: 3 h
+certifications:
+- CCIE EI 1.1
+- CCIE EI 1.5
+- CCIE EI 2.1
+- CCIE EI 3.1
+- CCIE EI 4.6
+- CCIE EI 5.1
+nodes:
+  INTERNET:
+    kind: iol-isp
+    x: 640
+    y: 80
+    role: Internet (deux opérateurs au siège)
+    label_pos: right
+  CLOUD:
+    kind: iol-isp
+    x: 1080
+    y: 80
+    role: Cloud public (ERP en migration)
+    label_pos: right
+  SIEGE-LYS:
+    kind: iol-l3
+    x: 400
+    y: 250
+    role: Siège de Lyon · 300 personnes
+    label_pos: left
+  DC-LYS:
+    kind: nxos
+    x: 640
+    y: 320
+    role: Datacenter de Lyon
+    label_pos: top
+  DC-MRS:
+    kind: nxos
+    x: 880
+    y: 320
+    role: Datacenter de Marseille
+    label_pos: top
+  MPLS:
+    kind: iol-isp
+    x: 640
+    y: 540
+    role: MPLS (contrat jusqu'en 2028)
+    label_pos: right
+  ENT-1:
+    kind: iol-l3
+    x: 380
+    y: 720
+    role: Entrepôt de Saint-Priest
+    label_pos: bottom
+  ENT-2:
+    kind: iol-l3
+    x: 640
+    y: 720
+    role: Entrepôt de Fos-sur-Mer
+    label_pos: bottom
+  ENT-3:
+    kind: iol-l3
+    x: 900
+    y: 720
+    role: Entrepôt de Dijon (ouverture)
+    label_pos: bottom
+links:
+- a: SIEGE-LYS:e0/0
+  b: INTERNET:e0/0
+  style: wan
+- a: SIEGE-LYS:e0/1
+  b: DC-LYS:Eth1/1
+  style: routed
+  label: Fibre 10 Gb/s
+- a: DC-LYS:Eth1/2
+  b: DC-MRS:Eth1/2
+  style: routed
+  label: Fibre noire 2 × 10 Gb/s (DCI)
+- a: DC-LYS:Eth1/3
+  b: MPLS:e0/0
+  style: wan
+- a: DC-MRS:Eth1/3
+  b: MPLS:e0/1
+  style: wan
+- a: DC-MRS:Eth1/4
+  b: CLOUD:e0/0
+  style: wan
+  label: Interconnexion privée 1 Gb/s
+- a: ENT-1:e0/0
+  b: MPLS:e0/2
+  style: wan
+- a: ENT-2:e0/0
+  b: MPLS:e0/3
+  style: wan
+- a: ENT-3:e0/0
+  b: MPLS:e1/0
+  style: wan
+  label: À raccorder
+groups:
+- name: Lyon
+  nodes:
+  - SIEGE-LYS
+  - DC-LYS
+  color: blue
+  pad: 50
+- name: Entrepôts
+  nodes:
+  - ENT-1
+  - ENT-2
+  - ENT-3
+  color: orange
+  pad: 45
+paper: true
