@@ -1,0 +1,16 @@
+id: "3.24"
+title: "Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana"
+short: "Telemetrie"
+level: 4
+duration: "4 h"
+certifications: [ENCOR 4.1, ENCOR 6.3, "Hors CCIE EI · automatisation (ENAUTO)"]
+networks:
+  INTERNET: {x: 120, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  AUTO: {kind: linux-server, x: 120, y: 260, role: "Telegraf, InfluxDB, Grafana · 10.0.99.20", label_pos: top, ram: 6144, cpu: 2}
+  R1: {kind: c8000v, x: 440, y: 260, role: "Cœur · gNMI, MDT", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Administration, gNMI"}]}
+  R2: {kind: c8000v, x: 760, y: 260, role: "Agence · gNMI, MDT", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Administration, gNMI"}]}
+links:
+  - {a: "AUTO:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "AUTO:e0", b: "R1:Gi1", subnet: 10.0.99.0/24, a_ip: ".20", b_ip: ".1", label: "Administration"}
+  - {a: "R1:Gi2", b: "R2:Gi1", style: routed, subnet: 10.0.12.0/30, a_ip: ".1", b_ip: ".2"}

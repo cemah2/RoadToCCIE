@@ -1,0 +1,15 @@
+# Lab 3.24 - source de donnees Grafana, creee au demarrage
+apiVersion: 1
+datasources:
+  - name: InfluxDB NetCorp
+    uid: influx-netcorp
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    isDefault: true
+    jsonData:
+      version: Flux
+      organization: netcorp
+      defaultBucket: telemetrie
+    secureJsonData:
+      token: jeton-telemetrie-netcorp

@@ -1,0 +1,43 @@
+# Lab 3.24 - pile de telemetrie sur AUTO : Telegraf (collecte), InfluxDB 2 (series), Grafana (tableaux)
+#   cd ~/telemetrie && sudo docker compose up -d
+services:
+  influxdb:
+    image: influxdb:2
+    restart: unless-stopped
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: "NetCorp!2026"
+      DOCKER_INFLUXDB_INIT_ORG: netcorp
+      DOCKER_INFLUXDB_INIT_BUCKET: telemetrie
+      DOCKER_INFLUXDB_INIT_RETENTION: 7d
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: jeton-telemetrie-netcorp
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb:/var/lib/influxdb2
+
+  telegraf:
+    image: telegraf:latest
+    restart: unless-stopped
+    # Reseau de l'hote : Telegraf joint les routeurs et ecoute le port 57000 (MDT) directement
+    network_mode: host
+    depends_on: [influxdb]
+    volumes:
+      - ./telegraf.conf:/etc/telegraf/telegraf.conf:ro
+
+  grafana:
+    image: grafana/grafana:latest
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "NetCorp!2026"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/tableaux:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+
+volumes:
+  influxdb: {}
+  grafana: {}

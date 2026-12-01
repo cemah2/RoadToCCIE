@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-3-24-Telemetrie" id="220e666a-d654-5fc1-b777-57d1e013b9b5" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 3.24 - Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana</description>
+  <topology>
+    <nodes>
+      <node id="1" name="AUTO" type="qemu" template="linux" image="linux-ubuntu-24.04-server" console="telnet" cpu="2" ram="6144" ethernet="2" uuid="55678257-f641-574a-836c-88858d50f712" delay="0" icon="Server.png" config="0" left="198" top="339">
+        <interface id="0" name="e0" type="ethernet" network_id="2"/>
+        <interface id="1" name="e1" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="R1" type="qemu" template="c8000v" image="c8000v-17-09-04a" console="telnet" cpu="1" ram="4096" ethernet="4" uuid="72c87555-23b5-55ee-88a0-f26c2f19d2f0" delay="0" icon="CSRv1000.png" config="1" left="566" top="339">
+        <interface id="0" name="Gi1" type="ethernet" network_id="2"/>
+        <interface id="1" name="Gi2" type="ethernet" network_id="3"/>
+      </node>
+      <node id="3" name="R2" type="qemu" template="c8000v" image="c8000v-17-09-04a" console="telnet" cpu="1" ram="4096" ethernet="4" uuid="50772867-bc36-52d3-ba00-b290e0337e4b" delay="0" icon="CSRv1000.png" config="1" left="933" top="339">
+        <interface id="0" name="Gi1" type="ethernet" network_id="3"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="pnet0" name="INTERNET" left="198" top="580" visibility="1"/>
+      <network id="2" type="bridge" name="Net-AUTO-e0" left="382" top="339" visibility="0"/>
+      <network id="3" type="bridge" name="Net-R1-Gi2" left="750" top="339" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="2">ISBMYWIgMy4yNCAtIFIxLCBldGF0IGluaXRpYWwKaG9zdG5hbWUgUjEKIQpubyBpcCBkb21haW4gbG9va3VwCmlwIGRvbWFpbiBuYW1lIG5ldGNvcnAubGFiCnVzZXJuYW1lIGFkbWluIHByaXZpbGVnZSAxNSBhbGdvcml0aG0tdHlwZSBzY3J5cHQgc2VjcmV0IE5ldENvcnAhMjAyNgohCmludGVyZmFjZSBMb29wYmFjazAKIGRlc2NyaXB0aW9uIEFkbWluaXN0cmF0aW9uLCBnTk1JCiBpcCBhZGRyZXNzIDEwLjI1NS4wLjEgMjU1LjI1NS4yNTUuMjU1CiEKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEKIGRlc2NyaXB0aW9uIEFkbWluaXN0cmF0aW9uIChBVVRPKQogaXAgYWRkcmVzcyAxMC4wLjk5LjEgMjU1LjI1NS4yNTUuMAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MgogZGVzY3JpcHRpb24gVmVycyBSMgogaXAgYWRkcmVzcyAxMC4wLjEyLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgohCnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCAxMC4yNTUuMC4xCiBuZXR3b3JrIDEwLjAuMC4wIDAuMjU1LjI1NS4yNTUgYXJlYSAwCiEKaXAgc3NoIHZlcnNpb24gMgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKbGluZSB2dHkgMCA0CiBsb2dpbiBsb2NhbAogdHJhbnNwb3J0IGlucHV0IHNzaAohCmVuZAo=</config>
+      <config id="3">ISBMYWIgMy4yNCAtIFIyLCBldGF0IGluaXRpYWwKaG9zdG5hbWUgUjIKIQpubyBpcCBkb21haW4gbG9va3VwCmlwIGRvbWFpbiBuYW1lIG5ldGNvcnAubGFiCnVzZXJuYW1lIGFkbWluIHByaXZpbGVnZSAxNSBhbGdvcml0aG0tdHlwZSBzY3J5cHQgc2VjcmV0IE5ldENvcnAhMjAyNgohCmludGVyZmFjZSBMb29wYmFjazAKIGRlc2NyaXB0aW9uIEFkbWluaXN0cmF0aW9uLCBnTk1JCiBpcCBhZGRyZXNzIDEwLjI1NS4wLjIgMjU1LjI1NS4yNTUuMjU1CiEKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEKIGRlc2NyaXB0aW9uIFZlcnMgUjEKIGlwIGFkZHJlc3MgMTAuMC4xMi4yIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQpyb3V0ZXIgb3NwZiAxCiByb3V0ZXItaWQgMTAuMjU1LjAuMgogbmV0d29yayAxMC4wLjAuMCAwLjI1NS4yNTUuMjU1IGFyZWEgMAohCmlwIHNzaCB2ZXJzaW9uIDIKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCmxpbmUgdnR5IDAgNAogbG9naW4gbG9jYWwKIHRyYW5zcG9ydCBpbnB1dCBzc2gKIQplbmQK</config>
+    </configs>
+  </objects>
+</lab>

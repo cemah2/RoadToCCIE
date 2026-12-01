@@ -1,0 +1,9 @@
+# Lab 3.24 - les tableaux poses dans grafana/tableaux/ sont charges automatiquement
+apiVersion: 1
+providers:
+  - name: netcorp
+    folder: NetCorp
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
