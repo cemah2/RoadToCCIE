@@ -136,7 +136,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.19 | Segment Routing et TI-LFA sur le cœur de TransitNet | ✅ |
 | 3.20 | BGP opérateur : réflecteurs hiérarchiques, communautés et RPKI | ✅ |
 | **Automatisation et supervision** | | |
-| 3.21 | NetBox, source de vérité | ⏳ |
+| 3.21 | NetBox, source de vérité du réseau | ✅ |
 | 3.22 | Ansible piloté par NetBox | ⏳ |
 | 3.23 | Intégration continue réseau : Git, pyATS, Batfish | ⏳ |
 | 3.24 | Télémétrie : gNMI, Telegraf, InfluxDB, Grafana | ⏳ |
