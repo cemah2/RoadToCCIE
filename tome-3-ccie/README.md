@@ -41,4 +41,5 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 | [3.22](3.22-ansible-netbox/) | [Ansible piloté par NetBox](3.22-ansible-netbox/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
 | [3.23](3.23-ci-reseau/) | [Intégration continue réseau : Git, Batfish et pyATS](3.23-ci-reseau/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
 | [3.24](3.24-telemetrie-gnmi/) | [Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana](3.24-telemetrie-gnmi/) | ★★★★☆ | 4 h | ENCOR 4.1, ENCOR 6.3, Hors CCIE EI · automatisation (ENAUTO) |
+| [3.25](3.25-netconf-restconf-echelle/) | [Programmabilité à l'échelle : transactions NETCONF et RESTCONF en parallèle](3.25-netconf-restconf-echelle/) | ★★★★★ | 4 h | ENCOR 6.2, ENCOR 6.4, ENCOR 6.5, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
 <!-- labgen:catalog:end -->

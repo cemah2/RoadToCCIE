@@ -1,0 +1,18 @@
+id: "3.25"
+title: "Programmabilité à l'échelle : transactions NETCONF et RESTCONF en parallèle"
+short: "NETCONF-Echelle"
+level: 5
+duration: "4 h"
+certifications: [ENCOR 6.2, ENCOR 6.4, ENCOR 6.5, "Hors CCIE EI · automatisation (DEVCOR, ENAUTO)"]
+networks:
+  INTERNET: {x: 120, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  AUTO: {kind: linux-server, x: 120, y: 280, role: "Python : ncclient, requests · 10.0.99.20", label_pos: top}
+  R1: {kind: c8000v, x: 440, y: 280, role: "Cœur", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Administration"}]}
+  R2: {kind: c8000v, x: 760, y: 150, role: "Agence 2", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Administration"}]}
+  R3: {kind: c8000v, x: 760, y: 410, role: "Agence 3", label_pos: bottom, addresses: [{if: lo0, ipv4: 10.255.0.3/32, desc: "Administration"}]}
+links:
+  - {a: "AUTO:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "AUTO:e0", b: "R1:Gi1", subnet: 10.0.99.0/24, a_ip: ".20", b_ip: ".1", label: "Administration"}
+  - {a: "R1:Gi2", b: "R2:Gi1", style: routed, subnet: 10.0.12.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:Gi3", b: "R3:Gi1", style: routed, subnet: 10.0.13.0/30, a_ip: ".1", b_ip: ".2"}

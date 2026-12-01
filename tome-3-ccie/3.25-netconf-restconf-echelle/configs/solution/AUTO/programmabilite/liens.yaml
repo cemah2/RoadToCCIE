@@ -1,0 +1,8 @@
+# Lab 3.25 - descriptions normalisees des liens, poussees en RESTCONF (04_restconf_descriptions.py)
+R1:
+  GigabitEthernet2: Lien vers R2 Gi1
+  GigabitEthernet3: Lien vers R3 Gi1
+R2:
+  GigabitEthernet1: Lien vers R1 Gi2
+R3:
+  GigabitEthernet1: Lien vers R1 Gi3
