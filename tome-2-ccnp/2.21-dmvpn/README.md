@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.09 (EIGRP), lab 2.20 (GRE) |
 | **Technologies** | mGRE, NHRP (enregistrement, résolution, redirection, raccourci), EIGRP dans le DMVPN (*split horizon*, prochain saut), phases 1, 2 et 3, résumé sur le hub, IPsec en mode transport avec IKEv2 et clé partagée générique |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : mGRE · NHRP (enregistrement, résolution, redirection, raccourci) · EIGRP dans le DMVPN (*split horizon*, prochain saut) · phases 1 · 2 et 3 · résumé sur le hub · IPsec en mode transport avec IKEv2 et clé partagée générique
+> - **Points du blueprint** : ENARSI v1.2 2.3 (DMVPN à un hub : mGRE, NHRP, IPsec, communications entre agences) ; ENCOR v1.2 2.2.b ; CCIE EI 3.3 (DMVPN)
+> - **Avant de commencer** : Lab 2.09 (EIGRP), lab 2.20 (GRE)
+> - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp ouvre trois agences, chacune avec un simple accès Internet. Un tunnel GRE par agence, configuré à la main sur le siège, ne passe pas à l'échelle : on veut un **DMVPN**. Le siège (hub) n'a qu'une interface tunnel, chaque agence (spoke) s'enregistre dynamiquement, et les agences doivent pouvoir se parler **directement** (pour la voix entre agences), sans passer par le siège.
@@ -105,6 +115,26 @@ Réseau DMVPN (Tunnel0, non dessiné) : `10.100.0.0/24`. Le hub est le serveur N
 | `traceroute 192.168.2.1 source Loopback1` (SP1, 2e essai) | Un seul saut : `10.100.0.12` |
 | `show crypto ikev2 sa` (SP1) | SA avec `100.64.0.2` (hub), et avec `100.64.2.2` ou `100.64.3.2` après un échange |
 | `show crypto ipsec sa \| include pkts` | Compteurs qui augmentent |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show dmvpn` (HUB) → Trois agences `UP`, entrées dynamiques (`D`)
+> - [ ] `show ip route eigrp` (SP1, phase 3) → `D 192.168.0.0/22` via `10.100.0.1`
+> - [ ] `show ip route nhrp` (SP1, après un échange avec SP2) → `H 192.168.2.0/24` via `10.100.0.12`
+> - [ ] `traceroute 192.168.2.1 source Loopback1` (SP1, 2e essai) → Un seul saut : `10.100.0.12`
+> - [ ] `show crypto ikev2 sa` (SP1) → SA avec `100.64.0.2` (hub), et avec `100.64.2.2` ou `100.64.3.2` après un échange
+> - [ ] include pkts` → Compteurs qui augmentent
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : mGRE · NHRP (enregistrement, résolution, redirection, raccourci) · EIGRP dans le DMVPN (*split horizon*, prochain saut) · phases 1 · 2 et 3 · résumé sur le hub · IPsec en mode transport avec IKEv2 et clé partagée générique.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

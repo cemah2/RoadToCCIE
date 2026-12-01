@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.11 (IP SLA), lab 2.13 (BGP) |
 | **Technologies** | MQC (`class-map`, `policy-map`, `service-policy`), DSCP et PHB, frontière de confiance, marquage, LLQ, CBWFQ, `bandwidth remaining`, WRED, *fair-queue*, *policing*, *shaping*, QoS hiérarchique (HQoS), IP SLA `udp-jitter` avec codec |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : MQC (`class-map`, `policy-map`, `service-policy`) · DSCP et PHB · frontière de confiance · marquage · LLQ · CBWFQ · `bandwidth remaining` · WRED · *fair-queue* · *policing* · *shaping* · QoS hiérarchique (HQoS) · IP SLA `udp-jitter` avec codec
+> - **Points du blueprint** : ENCOR v1.2 1.4 (interpréter des configurations QoS) ; bases du lab 4.07 (CCIE)
+> - **Avant de commencer** : Lab 2.11 (IP SLA), lab 2.13 (BGP)
+> - **Au programme** : 13 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'agence de NetCorp est raccordée au siège par un opérateur avec un contrat de **1 Mbit/s**. Les utilisateurs se plaignent : dès qu'une sauvegarde ou un gros transfert démarre, les appels sont hachés. Le routeur de l'agence a pourtant une interface à 10 Mbit/s qui « n'est jamais saturée ».
@@ -148,6 +158,26 @@ policy-map PARENT
 | `show policy-map interface Ethernet0/2 output` (BR) | Lisseur actif, pertes dans `class-default`, aucune dans `VOIX` |
 | `show policy-map interface Ethernet0/2 output` (HQ) | Classe `AGENCE-BR` lissée, mêmes classes filles |
 | `show policy-map interface Ethernet0/0` (PE) | Le compteur `exceeded` n'augmente plus |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip sla statistics 10` (VOIP-BR), sous charge → Pertes nulles ou presque dans les deux sens, MOS supérieur à 4
+> - [ ] `show policy-map interface Ethernet0/0 input` (BR) → Paquets du téléphone dans `VOIX-RTP`
+> - [ ] `show policy-map interface Ethernet0/1 input` (BR) → *Ping* ToS 184 de PC-BR dans `class-default`, marqué 0
+> - [ ] `show policy-map interface Ethernet0/2 output` (BR) → Lisseur actif, pertes dans `class-default`, aucune dans `VOIX`
+> - [ ] `show policy-map interface Ethernet0/2 output` (HQ) → Classe `AGENCE-BR` lissée, mêmes classes filles
+> - [ ] `show policy-map interface Ethernet0/0` (PE) → Le compteur `exceeded` n'augmente plus
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : MQC (`class-map`, `policy-map`, `service-policy`) · DSCP et PHB · frontière de confiance · marquage · LLQ · CBWFQ · `bandwidth remaining` · WRED · *fair-queue* · *policing* · *shaping* · QoS hiérarchique (HQoS) · IP SLA `udp-jitter` avec codec.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

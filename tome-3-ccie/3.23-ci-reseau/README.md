@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 3.21 et 3.22 (même réseau, NetBox et Ansible) |
 | **Technologies** | Git (branches, demandes de fusion, protection de branche), Gitea et Gitea Actions (runner, image de tâches, secrets), `yamllint`, analyse de configurations avant déploiement avec Batfish (`pybatfish`, `pytest` : erreurs d'analyse, références, doublons d'adresses, sessions OSPF, `traceroute`, `testFilters`), vérification après déploiement avec pyATS et Genie (banc de test, analyseurs, `pyats learn`, `pyats diff`) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Git (branches, demandes de fusion, protection de branche) · Gitea et Gitea Actions (runner, image de tâches, secrets) · `yamllint` · analyse de configurations avant déploiement avec Batfish (`pybatfish`, `pytest` : erreurs d'analyse, références, doublons d'adresses, sessions OSPF, `traceroute`, `testFilters`) · vérification après déploiement avec pyATS et Genie (banc de test, analyseurs, `pyats learn`, `pyats diff`)
+> - **Points du blueprint** : ENCOR v1.2 6.7 ; hors CCIE EI : automatisation (DEVCOR : CI/CD, tests ; ENAUTO)
+> - **Avant de commencer** : Labs 3.21 et 3.22 (même réseau, NetBox et Ansible)
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Depuis le lab 3.22, les changements passent par NetBox et Ansible. Mais rien n'empêche encore un gabarit faux ou une donnée erronée d'atteindre le réseau : on découvre l'erreur… après. NetCorp met en place une **chaîne d'intégration continue** :
@@ -115,6 +125,26 @@ Depuis le lab 3.22, les changements passent par NetBox et Ansible. Mais rien n'e
 | `python3 tests/pyats/verifier.py` | `0 echec(s)` |
 | Demande de fusion de la tâche 9 | Tâche `verifier` en échec, fusion impossible |
 | Fusion de la tâche 10 | Tâches `verifier` puis `deployer` vertes |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `pytest -v tests/batfish` (état normal) → Tous les tests passent
+> - [ ] Tâche 4 → `test_sessions_ospf` échoue : `AREA_MISMATCH` (ou équivalent) sur les sessions R1–R2 et R1–R3
+> - [ ] Tâche 5 → `test_adresses_uniques` échoue : `10.3.20.254` sur deux interfaces de R3
+> - [ ] `python3 tests/pyats/verifier.py` → `0 echec(s)`
+> - [ ] Demande de fusion de la tâche 9 → Tâche `verifier` en échec, fusion impossible
+> - [ ] Fusion de la tâche 10 → Tâches `verifier` puis `deployer` vertes
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Git (branches, demandes de fusion, protection de branche) · Gitea et Gitea Actions (runner, image de tâches, secrets) · `yamllint` · analyse de configurations avant déploiement avec Batfish (`pybatfish`, `pytest` : erreurs d'analyse, références, doublons d'adresses, sessions OSPF, `traceroute`, `testFilters`) · vérification après déploiement avec pyATS et Genie (banc de test, analyseurs, `pyats learn`, `pyats diff`).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

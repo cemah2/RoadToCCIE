@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 04](../netcorp-04-deux-operateurs/), labs 2.10, 2.21, 3.01 et 3.02 |
 | **À faire après** | Lab 3.03. L'état final de ce lab sert de point de départ à NetCorp 06. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Les agences · Le DMVPN · Le pare-feu et la DMZ · Migration, recette et documentation
+> - **Points du blueprint** : ENARSI v1.2 : 2.3, 1.2 ; ENCOR v1.2 : 2.2.b ; CCIE EI : 3.3 ; hors blueprint : pare-feu ASA
+> - **Avant de commencer** : [NetCorp 04](../netcorp-04-deux-operateurs/), labs 2.10, 2.21, 3.01 et 3.02
+> - **Au programme** : un cahier des charges en 4 parties, noté sur 100, 12 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 NetCorp ouvre trois **agences commerciales** : Bordeaux, Nantes et Lille. Chacune a un petit routeur et un accès Internet professionnel : chez ISP1 pour Bordeaux et Nantes, chez ISP2 pour Lille. Pas de liaison louée : les agences rejoignent le réseau de l'entreprise **par Internet**, en **DMVPN** protégé par IPsec, sur les deux routeurs de bordure de Paris.
@@ -271,6 +281,31 @@ Les agences suivent la convention NetCorp (`10.<site>.<vlan>.0/24`) : les sites 
 | R10 | `show ospf neighbor` sur PAR-FW1 ; `show route ospf` | PAR-CORE1 `FULL` ; route par défaut et réseaux internes appris |
 | R11 | *Ping* continu PC-BDX → PC-PAR1, puis coupure du lien PAR-RTR1–ISP1 **côté ISP1** | Bascule par PAR-RTR2 en moins de 20 s environ ; Lyon joint toujours les agences (métrique 30) |
 | R12 | Recette de NetCorp 04 (R1 à R12) | Non-régression |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show dmvpn` sur PAR-RTR1 et PAR-RTR2, puis sur une agence → 3 agences `UP` sur chaque hub ; 2 NHS `UP` sur chaque agence
+> - [ ] `show crypto ikev2 sa` sur BDX-RTR1 → Deux SA `READY` (les deux hubs)
+> - [ ] `show ip route eigrp` sur BDX-RTR1 → `10.0.0.0/8` seulement, via `10.0.100.1`
+> - [ ] `show ip route 10.8.0.0 255.248.0.0` sur LYO-RTR1 et PAR-DIST1 → `O E2`, métrique 20, vers PAR-RTR1
+> - [ ] Deux `trace 10.12.20.<x>` successifs depuis PC-BDX ; `show dmvpn detail` sur BDX-RTR1 → Le premier passe par un hub, le second va directement à LIL-RTR1 ; entrée de raccourci vers LIL
+> - [ ] `ping 198.51.100.1` depuis PC-NTE ; `show ip nat translations` sur NTE-RTR1 → OK, traduit en `203.0.113.14`
+> - [ ] `telnet 192.0.2.10 80 /source-interface Loopback1` sur ISP1 et ISP2 → `Open`
+> - [ ] SSH vers PAR-WEB depuis LYO-SRV1, puis depuis PC-USR1 → Accepté ; refusé (journal sur PAR-FW1)
+> - [ ] Depuis PAR-WEB : `ping 10.1.30.10`, `show ntp associations` → Échec du *ping* (refus journalisé) ; synchronisé sur `10.2.255.1`
+> - [ ] `show ospf neighbor` sur PAR-FW1 ; `show route ospf` → PAR-CORE1 `FULL` ; route par défaut et réseaux internes appris
+> - [ ] *Ping* continu PC-BDX → PC-PAR1, puis coupure du lien PAR-RTR1–ISP1 côté ISP1 → Bascule par PAR-RTR2 en moins de 20 s environ ; Lyon joint toujours les agences (métrique 30)
+> - [ ] Recette de NetCorp 04 (R1 à R12) → Non-régression
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Les agences · Le DMVPN · Le pare-feu et la DMZ · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.05 et 2.06 |
 | **Technologies** | Lien virtuel à travers une zone de transit, authentification MD5 par zone, HMAC-SHA-256 par *key chain*, authentification du lien virtuel, `area filter-list`, `distribute-list in`, `passive-interface default` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Lien virtuel à travers une zone de transit · authentification MD5 par zone · HMAC-SHA-256 par *key chain* · authentification du lien virtuel · `area filter-list` · `distribute-list in` · `passive-interface default`
+> - **Points du blueprint** : ENCOR v1.2 3.2.b (filtrage) ; ENARSI v1.2 1.10.b (voisinage et authentification), 1.10.c (lien virtuel) ; CCIE EI 1.4
+> - **Avant de commencer** : Labs 2.05 et 2.06
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp a racheté une usine. Son réseau OSPF (zone 2) a été raccordé au routeur R3 du site de transit, lui-même en zone 1. Personne n'a vérifié que la zone 2 touchait la zone 0 : le siège ne voit pas l'usine. Une fois le raccordement réparé, l'équipe sécurité exige que les échanges OSPF soient authentifiés, et que le réseau du laboratoire de l'usine ne soit jamais annoncé hors de la zone 2.
@@ -98,6 +108,26 @@ NetCorp a racheté une usine. Son réseau OSPF (zone 2) a été raccordé au rou
 | `show ip route ospf` (R1) | `192.168.40.0/24` et `192.168.41.0/24` ; ni `.42` ni `.43` |
 | `show ip ospf database summary 192.168.42.0` (R1) | LSA présent |
 | `show ip ospf database summary 192.168.43.0` (R1, R2) | Aucun LSA |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf virtual-links` (R2) → `Virtual Link OSPF_VL0 to router 10.255.0.3 is up`, `Message digest authentication enabled`
+> - [ ] `show ip ospf neighbor` (R2) → R1, R3 (sur Et0/1) et R3 (sur `OSPF_VL0`), tous `FULL`
+> - [ ] `show ip ospf interface Ethernet0/1` (R2) → `Cryptographic authentication enabled`, `HMAC-SHA-256`, key chain `OSPF-ZONE1`
+> - [ ] `show ip route ospf` (R1) → `192.168.40.0/24` et `192.168.41.0/24` ; ni `.42` ni `.43`
+> - [ ] `show ip ospf database summary 192.168.42.0` (R1) → LSA présent
+> - [ ] `show ip ospf database summary 192.168.43.0` (R1, R2) → Aucun LSA
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Lien virtuel à travers une zone de transit · authentification MD5 par zone · HMAC-SHA-256 par *key chain* · authentification du lien virtuel · `area filter-list` · `distribute-list in` · `passive-interface default`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

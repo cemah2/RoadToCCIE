@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.38 (NETCONF, RESTCONF, YANG), lab 2.37 (Python) |
 | **Technologies** | NETCONF sur IOS-XE : base candidate (`netconf-yang feature candidate-datastore`), `lock`, `edit-config`, `validate`, `discard-changes`, `commit` confirmé avec `persist`, `cancel-commit` ; transaction sur plusieurs équipements en tout ou rien ; `ncclient` et exécution en parallèle (`ThreadPoolExecutor`) ; RESTCONF avec `requests` (sessions, `PATCH` ciblé, idempotence, nouvel essai) ; modèles natifs et IETF ; gabarits XML Jinja2 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : NETCONF sur IOS-XE : base candidate (`netconf-yang feature candidate-datastore`) · `lock` · `edit-config` · `validate` · `discard-changes` · `commit` confirmé avec `persist` · `cancel-commit` ; transaction sur plusieurs équipements en tout ou rien ; `ncclient` et exécution en parallèle (`ThreadPoolExecutor`) ; RESTCONF avec `requests` (sessions, `PATCH` ciblé, idempotence, nouvel essai) ; modèles natifs et IETF ; gabarits XML Jinja2
+> - **Points du blueprint** : ENCOR v1.2 6.2 (Python), 6.4 (NETCONF, RESTCONF), 6.5 (YANG) ; hors CCIE EI : automatisation (DEVCOR, ENAUTO)
+> - **Avant de commencer** : Lab 2.38 (NETCONF, RESTCONF, YANG), lab 2.37 (Python)
+> - **Au programme** : 10 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les scripts du lab 2.38 configurent un routeur à la fois, et rien ne garantit que tout le parc finit dans le même état : si le troisième routeur refuse une modification, les deux premiers l'ont déjà appliquée. NetCorp veut des changements **transactionnels** : appliqués partout ou nulle part, et retirés automatiquement si le réseau ne fonctionne plus après coup. Et pour un parc de centaines de routeurs, les opérations doivent tourner **en parallèle**.
@@ -94,6 +104,25 @@ Les scripts du lab 2.38 configurent un routeur à la fois, et rien ne garantit q
 | `03_transaction.py` | Préparation, *commit* confirmé, *ping*, confirmation : OK partout |
 | `--sans-confirmer` | `Loopback100` présente, puis retirée seule au bout de 60 s |
 | Seconde exécution de `04_restconf_descriptions.py` | `rien a changer` sur les trois routeurs |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `01_capacites.py` après la tâche 1 → `candidate`, `validate`, `confirmed-commit` à `oui` sur les trois routeurs
+> - [ ] `03_transaction.py --erreur R3` → Échec à la préparation sur R3, abandon partout, aucune `Loopback100`
+> - [ ] `03_transaction.py` → Préparation, *commit* confirmé, *ping*, confirmation : OK partout
+> - [ ] `--sans-confirmer` → `Loopback100` présente, puis retirée seule au bout de 60 s
+> - [ ] Seconde exécution de `04_restconf_descriptions.py` → `rien a changer` sur les trois routeurs
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : NETCONF sur IOS-XE : base candidate (`netconf-yang feature candidate-datastore`) · `lock` · `edit-config` · `validate` · `discard-changes` · `commit` confirmé avec `persist` · `cancel-commit` ; transaction sur plusieurs équipements en tout ou rien ; `ncclient` et exécution en parallèle (`ThreadPoolExecutor`) ; RESTCONF avec `requests` (sessions, `PATCH` ciblé, idempotence, nouvel essai) ; modèles natifs et IETF ; gabarits XML Jinja2.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

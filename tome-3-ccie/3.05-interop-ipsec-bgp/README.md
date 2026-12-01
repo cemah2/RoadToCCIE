@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.22 (IPsec), 3.03 (FortiGate), 2.13 (BGP) |
 | **Technologies** | IKEv2 et ESP entre trois constructeurs, VPN par routage (VTI Cisco, `phase1-interface` FortiGate, `vti` VyOS), identités IKE, PFS, MTU et MSS, eBGP dans les tunnels, transit par le hub, VyOS (CLI `set` / `commit` / `save`, FRR), dépannage croisé |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : IKEv2 et ESP entre trois constructeurs · VPN par routage (VTI Cisco, `phase1-interface` FortiGate, `vti` VyOS) · identités IKE · PFS · MTU et MSS · eBGP dans les tunnels · transit par le hub · VyOS (CLI `set` / `commit` / `save`, FRR) · dépannage croisé
+> - **Points du blueprint** : CCIE EI v1.1 3.3 (VPN IPsec) ; 1.5 (BGP) ; hors blueprint : multi-constructeur
+> - **Avant de commencer** : Labs 2.22 (IPsec), 3.03 (FortiGate), 2.13 (BGP)
+> - **Au programme** : 6 tâches, 5 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Un partenaire de NetCorp a un FortiGate, un autre un routeur VyOS ; NetCorp les relie à son routeur Cisco. Chaque constructeur nomme et présente les mêmes paramètres à sa façon : le travail consiste à **traduire** un même accord (algorithmes, identités, sélecteurs) dans trois syntaxes, puis à faire passer BGP dans les tunnels.
@@ -117,6 +127,25 @@ Traite chaque ticket séparément, en partant de la solution, et **diagnostique 
 | `get vpn ipsec tunnel summary` (FGT) | `'HUB-C' 203.0.113.2:0 selectors(total,up): 1/1` |
 | `show ip bgp` (HUB-C) | `10.20.0.0/24` via `169.254.10.2`, `10.30.0.0/24` via `169.254.20.2` |
 | `ping 10.20.0.10` (PC-V) | OK, à travers HUB-C |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show crypto ikev2 sa` (HUB-C) → Deux SA `READY`, une en DES, une en AES-256
+> - [ ] `show vpn ike sa` (VYOS) → Pair `203.0.113.2` `up`
+> - [ ] `get vpn ipsec tunnel summary` (FGT) → `'HUB-C' 203.0.113.2:0 selectors(total,up): 1/1`
+> - [ ] `show ip bgp` (HUB-C) → `10.20.0.0/24` via `169.254.10.2`, `10.30.0.0/24` via `169.254.20.2`
+> - [ ] `ping 10.20.0.10` (PC-V) → OK, à travers HUB-C
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IKEv2 et ESP entre trois constructeurs · VPN par routage (VTI Cisco, `phase1-interface` FortiGate, `vti` VyOS) · identités IKE · PFS · MTU et MSS · eBGP dans les tunnels · transit par le hub · VyOS (CLI `set` / `commit` / `save`, FRR) · dépannage croisé.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

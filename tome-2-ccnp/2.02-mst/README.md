@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.05 (Rapid PVST+), lab 2.01 |
 | **Technologies** | MST (802.1s) : région, nom, révision, instances, IST et CIST, priorités par instance, coûts par instance, ports de frontière, simulation PVST, incohérence `PVST_Inc` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : MST (802.1s) : région · nom · révision · instances · IST et CIST · priorités par instance · coûts par instance · ports de frontière · simulation PVST · incohérence `PVST_Inc`
+> - **Points du blueprint** : ENCOR v1.2 3.1.c (RSTP, MST et protections) ; CCIE EI 1.1.e (PVST+, Rapid PVST+, MST)
+> - **Avant de commencer** : Lab 1.05 (Rapid PVST+), lab 2.01
+> - **Au programme** : 12 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le campus de Lyon compte six VLAN, bientôt une trentaine. Avec Rapid PVST+, chaque VLAN fait tourner sa propre instance de spanning tree : autant de calculs, de BPDU et de ressources processeur. L'équipe veut passer en **MST** avec deux instances, une par switch de distribution, pour garder le partage de charge. Un vieux switch d'un prestataire, **LEGACY**, ne peut pas être migré : il restera en Rapid PVST+, et il faudra cohabiter avec lui.
@@ -125,6 +135,28 @@ Le campus de Lyon compte six VLAN, bientôt une trentaine. Avec Rapid PVST+, cha
 | `show spanning-tree mst` (DS2) | e0/3 de type `P2p Bound(PVST)` |
 | `show spanning-tree mst 0` (AS2) | Racine par e0/2, e0/1 en `Altn` |
 | PC1 → PC3, PC2 → PC4 | Ping OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show spanning-tree mst configuration` (4 switchs de la région) → `Name [NETCORP]`, `Revision 1`, instances 1 et 2 identiques
+> - [ ] `show spanning-tree mst configuration digest` → Le même condensé partout
+> - [ ] `show spanning-tree mst 1` (DS1) → `This bridge is the root`
+> - [ ] `show spanning-tree mst 2` (DS2) → `This bridge is the root`
+> - [ ] `show spanning-tree mst 2` (AS1) → Racine par e0/2, e0/1 en `Altn BLK`
+> - [ ] `show spanning-tree mst` (DS2) → e0/3 de type `P2p Bound(PVST)`
+> - [ ] `show spanning-tree mst 0` (AS2) → Racine par e0/2, e0/1 en `Altn`
+> - [ ] PC1 → PC3, PC2 → PC4 → Ping OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : MST (802.1s) : région · nom · révision · instances · IST et CIST · priorités par instance · coûts par instance · ports de frontière · simulation PVST · incohérence `PVST_Inc`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

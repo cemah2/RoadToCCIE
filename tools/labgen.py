@@ -730,6 +730,147 @@ def resources_block(lab: Lab) -> str:
             f"  \n**RAM estimée** : ~{ram/1024:.1f} Go · Fichier EVE : [`eve/{lab.slug}.zip`](eve/{lab.slug}.zip)")
 
 
+# --------------------------------------------------------------------------- encadrés de synthèse
+
+def _split_top(s: str) -> list[str]:
+    """Coupe une énumération sur les virgules hors parenthèses et hors `code`."""
+    out, cur, depth, code = [], "", 0, False
+    for ch in s:
+        if ch == "`":
+            code = not code
+        if not code:
+            depth += ch in "(["
+            depth -= ch in ")]"
+        if ch == "," and depth <= 0 and not code:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return [x for x in out if x]
+
+
+def _header_row(t: str, label: str) -> str:
+    m = re.search(rf"^\| \*\*{re.escape(label)}\*\* \| (.*?) \|$", t, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def _table_after(t: str, heading_re: str) -> list[list[str]]:
+    sec = re.search(rf"^## (?:{heading_re})[^\n]*\n(.*?)(?=^## |\Z)", t, re.M | re.S)
+    m = re.search(r"((?:^\|[^\n]*\n)+)", sec.group(1), re.M) if sec else None
+    if not m:
+        return []
+    rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in m.group(1).strip().splitlines()]
+    return [r for r in rows[2:] if r and not all(set(c) <= set("-: ") for c in r)]
+
+
+def _plain(s: str) -> str:
+    return re.sub(r"\*\*([^*]+)\*\*", r"\1", s).replace("\\|", "|").strip()
+
+
+def recap_blocks(t: str, lab: Lab) -> tuple[str, str]:
+    """Rend (encadré « en un coup d'œil », section « avant de clore »)."""
+    techs = _split_top(_header_row(t, "Technologies"))
+    blueprint = _header_row(t, "Blueprint")
+    prereq = _header_row(t, "Prérequis")
+    n_tasks = len(re.findall(r"^\*\*Tâche \d+", t, re.M))
+    n_livr = len(re.findall(r"^\*\*Livrable \d+", t, re.M))
+    n_qex = len(re.findall(r"^\*\*Q\d+ \(", t, re.M))
+    themes = re.findall(r"^### [A-Z]\. (.*?) \(\d+ points\)", t, re.M)
+    n_q = len(re.findall(r"^\d+\. ", section_of(t, "Questions d'entretien"), re.M))
+    verifs = _table_after(t, "Vérifications|Recette")
+    tickets = _table_after(t, "Les tickets") if not verifs else []
+    cahier = len(re.findall(r"^### [A-Z]\. .*\(\d+ points\)", t, re.M))
+    paper = bool(lab.y.get("paper"))
+
+    if not techs and themes:
+        techs = themes
+    top = ["> [!NOTE]", "> **En un coup d'œil**"]
+    if techs:
+        top.append(("> - **Technologies travaillées** : " if not themes else "> - **Parties du cahier des charges** : ") + " · ".join(techs))
+    if blueprint:
+        top.append("> - **Points du blueprint** : " + blueprint)
+    if prereq:
+        top.append("> - **Avant de commencer** : " + prereq)
+    parts = []
+    if n_tasks:
+        parts.append(f"{n_tasks} tâches")
+    if n_livr:
+        parts.append(f"{n_livr} livrables à rédiger")
+    if n_qex:
+        parts.append(f"{n_qex} questions de type examen")
+    if cahier:
+        parts.append(f"un cahier des charges en {cahier} parties, noté sur 100")
+    if tickets:
+        parts.append(f"{len(tickets)} tickets")
+    if verifs:
+        parts.append(f"{len(verifs)} tests de validation")
+    if n_q:
+        parts.append(f"{n_q} questions d'entretien")
+    if parts:
+        top.append("> - **Au programme** : " + ", ".join(parts) + (" · étude sur papier, sans lab EVE" if paper else ""))
+    top.append("> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))")
+
+    bot = ["## Avant de clore ce lab", "", "> [!IMPORTANT]", "> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe."]
+    for r in verifs:
+        if len(r) >= 2:
+            test, attendu = _plain(r[-2]), _plain(r[-1])
+            bot.append(f"> - [ ] {test} → {attendu}")
+    for r in tickets:
+        if len(r) >= 3:
+            bot.append(f"> - [ ] Ticket {r[0]} ({r[1]} pts) résolu et vérifié : {_plain(r[2])}")
+        elif len(r) == 2:
+            bot.append(f"> - [ ] Ticket {r[0]} résolu et vérifié : {_plain(r[1])}")
+    if not verifs and not tickets and not paper:
+        bot.append("> - [ ] Chaque tâche vérifiée avec les commandes `show` indiquées dans l'énoncé")
+    if not paper:
+        bot.append("> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)")
+    if n_q:
+        bot.append(f"> - [ ] Les {n_q} questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution")
+    bot.append("> - [ ] Configuration comparée à `configs/solution/`, différences comprises" if not paper
+               else "> - [ ] Réponses rédigées **avant** d'ouvrir la solution, puis comparées")
+    bot.append("> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir")
+    bot.append("> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))")
+    if techs and not themes:
+        bot += [">", "> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : " + " · ".join(techs) + "."]
+    elif themes:
+        bot += [">", "> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (" + " · ".join(themes) + ") ; en dessous de 80, refais les parties faibles avant de passer à la suite."]
+    return "\n".join(top), "\n".join(bot)
+
+
+def section_of(t: str, title: str) -> str:
+    m = re.search(rf"^## {re.escape(title)}[^\n]*\n(.*?)(?=^## |\Z)", t, re.M | re.S)
+    return m.group(1) if m else ""
+
+
+def place_recap_markers(t: str) -> str:
+    """Ajoute les marqueurs des encadrés s'ils n'existent pas encore."""
+    if "<!-- labgen:apercu:start -->" not in t:
+        m = re.search(r"^# [^\n]+\n\n(?:\|[^\n]*\n)+", t, re.M)  # titre + tableau d'en-tête
+        if m:
+            t = t[:m.end()] + "\n<!-- labgen:apercu:start -->\n<!-- labgen:apercu:end -->\n" + t[m.end():]
+    if "<!-- labgen:bilan:start -->" not in t:
+        for h in ("## Indices", "## Conseils", "## Pour aller plus loin", "## Questions d'entretien", "## Méthode conseillée", "## Solution"):
+            i = t.find("\n" + h + "\n")
+            if i == -1:
+                i = t.find("\n" + h)
+            if i != -1:
+                t = t[:i].rstrip("\n") + "\n\n<!-- labgen:bilan:start -->\n<!-- labgen:bilan:end -->\n\n" + t[i:].lstrip("\n")
+                break
+    return t
+
+
+def apply_recap(readme: Path, lab: Lab) -> None:
+    t = place_recap_markers(readme.read_text(encoding="utf-8"))
+    top, bot = recap_blocks(t, lab)
+    t = replace_block(t, "apercu", top)
+    t = replace_block(t, "bilan", bot)
+    t = re.sub(r"\n{3,}<!-- labgen:bilan:start -->", "\n\n<!-- labgen:bilan:start -->", t)
+    t = re.sub(r"<!-- labgen:bilan:end -->\n(?!\n)", "<!-- labgen:bilan:end -->\n\n", t)
+    readme.write_text(t, encoding="utf-8")
+
+
 # --------------------------------------------------------------------------- commandes
 
 def build(lab_dir: Path, catalog: dict) -> None:
@@ -741,6 +882,7 @@ def build(lab_dir: Path, catalog: dict) -> None:
             t = readme.read_text(encoding="utf-8")
             t = replace_block(t, "resources", "> Étude sur papier : le schéma décrit le réseau du scénario, il n'y a pas de lab EVE à importer.")
             readme.write_text(t, encoding="utf-8")
+            apply_recap(readme, lab)
         print(f"[labgen] Lab {lab.id} : topology.svg (étude sur papier)")
         return
     created = ensure_initial_configs(lab)
@@ -756,6 +898,7 @@ def build(lab_dir: Path, catalog: dict) -> None:
         t = replace_block(t, "addressing", addressing_table(lab))
         t = replace_block(t, "resources", resources_block(lab))
         readme.write_text(t, encoding="utf-8")
+        apply_recap(readme, lab)
     msg = f"[labgen] Lab {lab.id} : topology.svg, eve/{lab.slug}.unl/.zip"
     if created:
         msg += f" (+ {len(created)} config(s) de base)"

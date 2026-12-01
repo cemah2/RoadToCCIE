@@ -9,6 +9,16 @@
 | **Prérequis** | Labs 1.01 à 1.08 |
 | **À faire après** | Lab 1.08. L'état final de ce lab sert de point de départ à NetCorp 02. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Commutation · EtherChannel et Spanning Tree · Routage et NAT · Services · Sécurité de base · Recette et documentation
+> - **Points du blueprint** : CCNA v2.0 : 1.7, 2.1, 2.2, 2.3, 2.5, 4.1, 4.3, 5.6
+> - **Avant de commencer** : Labs 1.01 à 1.08
+> - **Au programme** : un cahier des charges en 6 parties, noté sur 100, 10 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 **NetCorp** est une PME de 40 personnes qui vient d'emménager dans son premier bureau, à Lyon, sur deux étages. Tu es l'ingénieur réseau de l'intégrateur qui a remporté le marché. Le matériel est câblé et chaque équipement n'a que son nom d'hôte : à toi de livrer un réseau opérationnel, sécurisé et documenté, conforme au cahier des charges ci-dessous.
@@ -154,6 +164,29 @@ Ce lab est noté sur **100 points**, comme une recette client. Une exigence non 
 | R8 | Depuis LYO-SRV1 : `ssh admin@10.1.99.12` | Connexion OK. Le même test en telnet échoue. |
 | R9 | Ping continu PC-USR1 → PC-USR2, puis coupure d'un membre de Po1 (des deux côtés) | 0 ou 1 perte |
 | R10 | Ping continu PC-USR1 → LYO-SRV1, puis coupure complète de Po1 (tous les membres, des deux côtés) | Bascule par le trunk de secours en moins de 3 s |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ip dhcp` sur chaque PC → PC-ADM1 en 10.1.10.x, les PC-USR en 10.1.20.x, avec la passerelle .254 et le DNS 198.51.100.53
+> - [ ] PC-USR1 → PC-USR2 → Ping OK (même VLAN, à travers les EtherChannel)
+> - [ ] PC-ADM1 → PC-USR1, PC-ADM1 → LYO-SRV1 → Ping OK (inter-VLAN)
+> - [ ] Chaque PC → `www.example.lab` → Résolution DNS et ping OK
+> - [ ] LYO-SW1 → `198.51.100.1` (source Vlan99) → Échec attendu (C4)
+> - [ ] Sur LYO-SRV1, `tail -f /var/log/syslog` pendant un `shutdown`/`no shutdown` d'un port inutilisé → Messages de LYO-RTR1 et des switchs, horodatés en CET/CEST
+> - [ ] `show ntp status` sur les switchs → `Clock is synchronized, stratum 4, reference is 10.1.99.254`
+> - [ ] Depuis LYO-SRV1 : `ssh admin@10.1.99.12` → Connexion OK. Le même test en telnet échoue.
+> - [ ] Ping continu PC-USR1 → PC-USR2, puis coupure d'un membre de Po1 (des deux côtés) → 0 ou 1 perte
+> - [ ] Ping continu PC-USR1 → LYO-SRV1, puis coupure complète de Po1 (tous les membres, des deux côtés) → Bascule par le trunk de secours en moins de 3 s
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Commutation · EtherChannel et Spanning Tree · Routage et NAT · Services · Sécurité de base · Recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

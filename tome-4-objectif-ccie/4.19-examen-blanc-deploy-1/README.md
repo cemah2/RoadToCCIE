@@ -8,6 +8,15 @@
 | **Blueprint** | CCIE EI v1.1, module 2 : 1.1 (commutation), 1.2 à 1.4 (routage, redistribution), 3.3 (DMVPN, IPsec), 4.5 (redondance de passerelle) |
 | **Prérequis** | [La description d'Helios](../helios.md) ; labs 4.01 à 4.10 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1, module 2 : 1.1 (commutation), 1.2 à 1.4 (routage, redistribution), 3.3 (DMVPN, IPsec), 4.5 (redondance de passerelle)
+> - **Avant de commencer** : [La description d'Helios](../helios.md) ; labs 4.01 à 4.10
+> - **Au programme** : 9 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Les règles de l'épreuve
 
 - Le réseau ne contient que son **socle** : adresses, VRF Internet des agences, opérateurs configurés. Tout le reste est à construire.
@@ -179,6 +188,26 @@ Importe `eve/Lab-4-19-Deploy-1.zip` et démarre tout. L'état initial (le socle)
 | `show ip route 10.41.10.0` (SW1) | `O E2`, métrique 100, par R1, étiquette 100 |
 | `ping 10.30.10.10` (PC1) | OK (par le DMVPN, le MPLS n'est pas encore là) |
 | `traceroute 10.42.10.1 source Loopback1` deux fois (BR1) | Direct au second essai |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show etherchannel summary` (SW1) → `Po1(SU)`, deux ports `(P)`
+> - [ ] `show spanning-tree mst 2` (SW4) → Racine SW2, `Ethernet0/0` port racine
+> - [ ] `show standby brief` (SW1, SW2) → SW1 actif pour 10 et 99, SW2 pour 20
+> - [ ] `show ip ospf neighbor` (SW1) → R1, R2, R3 `FULL/ -`
+> - [ ] `show dmvpn` (R1, R2) → BR1, BR2, DC1 `UP`
+> - [ ] `show ip route` (BR1) → `10.0.0.0/8` par R1 (et R2 en secours), rien de plus précis
+> - [ ] `show ip route 10.41.10.0` (SW1) → `O E2`, métrique 100, par R1, étiquette 100
+> - [ ] `ping 10.30.10.10` (PC1) → OK (par le DMVPN, le MPLS n'est pas encore là)
+> - [ ] `traceroute 10.42.10.1 source Loopback1` deux fois (BR1) → Direct au second essai
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Solution
 

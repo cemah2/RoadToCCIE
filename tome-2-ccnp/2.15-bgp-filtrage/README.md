@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.14 (même topologie : son état final est l'état initial de ce lab) |
 | **Technologies** | Listes de préfixes (`ge`, `le`), listes d'accès AS-path et expressions régulières, communautés (`set community`, `send-community`, communautés bien connues), `maximum-prefix`, rafraîchissement des routes |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Listes de préfixes (`ge`, `le`) · listes d'accès AS-path et expressions régulières · communautés (`set community`, `send-community`, communautés bien connues) · `maximum-prefix` · rafraîchissement des routes
+> - **Points du blueprint** : ENARSI v1.2 1.11 (BGP), 1.2 (*route maps*) ; CCIE EI 1.5
+> - **Avant de commencer** : Lab 2.14 (même topologie : son état final est l'état initial de ce lab)
+> - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 La politique de routage de NetCorp fonctionne, mais un audit de sécurité BGP a relevé trois problèmes :
@@ -115,6 +125,26 @@ L'opérateur B propose un service : un client qui marque sa route avec la commun
 | `show ip bgp 203.0.113.0` (TRANSIT) | Meilleur chemin `65100 65001` |
 | `show ip bgp neighbors 100.64.1.1 \| include prefixes` (R1) | `Maximum prefixes allowed 1000`, seuil 80 % |
 | `traceroute 100.100.1.1 source Loopback1` (ISPB, transitaire coupé) | Échec : NetCorp ne transite plus |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip bgp neighbors 100.64.1.2 routes` (ISPA) → `203.0.113.0/24` seulement
+> - [ ] `show ip bgp neighbors 100.64.2.2 routes` (ISPB) → `203.0.113.0/24` seulement
+> - [ ] `show ip bgp 203.0.113.0` (ISPB) → Chemin via R2 avec `localpref 80` et `Community: 65200:80` ; meilleur chemin via le transitaire
+> - [ ] `show ip bgp 203.0.113.0` (TRANSIT) → Meilleur chemin `65100 65001`
+> - [ ] include prefixes` (R1) → `Maximum prefixes allowed 1000`, seuil 80 %
+> - [ ] `traceroute 100.100.1.1 source Loopback1` (ISPB, transitaire coupé) → Échec : NetCorp ne transite plus
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Listes de préfixes (`ge`, `le`) · listes d'accès AS-path et expressions régulières · communautés (`set community`, `send-community`, communautés bien connues) · `maximum-prefix` · rafraîchissement des routes.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

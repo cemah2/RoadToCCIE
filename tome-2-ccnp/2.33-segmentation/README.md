@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.12 (VRF-Lite), lab 2.29 (ACL), lab 2.32 (ISE) |
 | **Technologies** | Macro-segmentation par VRF-Lite, VLAN de transit, routeur de fusion, pare-feu à zones d'IOS-XE (ZBFW : `zone security`, `zone-pair`, `class-map type inspect`, `inspect`, `drop log`), NAT avec zones, micro-segmentation (TrustSec : SGT, SGACL, SXP), MACsec |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Macro-segmentation par VRF-Lite · VLAN de transit · routeur de fusion · pare-feu à zones d'IOS-XE (ZBFW : `zone security`, `zone-pair`, `class-map type inspect`, `inspect`, `drop log`) · NAT avec zones · micro-segmentation (TrustSec : SGT, SGACL, SXP) · MACsec
+> - **Points du blueprint** : ENCOR v1.2 2.2.a (VRF), 5.4 (conception de la sécurité : défense contre les menaces, sécurité des terminaux, NGFW, TrustSec, MACsec)
+> - **Avant de commencer** : Lab 2.12 (VRF-Lite), lab 2.29 (ACL), lab 2.32 (ISE)
+> - **Au programme** : 12 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Au siège de NetCorp, le switch de distribution route tous les VLAN entre eux : une caméra de surveillance (souvent mal mise à jour) peut joindre les postes des employés, et un invité peut atteindre l'intranet. L'équipe sécurité impose une segmentation en deux niveaux :
@@ -142,6 +152,25 @@ Tout refus est journalisé. Les réponses aux flux autorisés passent automatiqu
 | `show zone-pair security` (FUSION) | Quatre paires : EMP→SRV, EMP→NET, IOT→SRV, INV→NET |
 | `show policy-map type inspect zone-pair sessions` (FUSION) | Sessions établies pendant les tests autorisés |
 | Tableau de tests | Colonne « Après » conforme à la matrice de flux |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip route vrf IOT` (DIST) → Le réseau `10.1.30.0/24`, le transit et la route par défaut, rien d'autre
+> - [ ] `show zone security` (FUSION) → Cinq zones, chacune avec son interface
+> - [ ] `show zone-pair security` (FUSION) → Quatre paires : EMP→SRV, EMP→NET, IOT→SRV, INV→NET
+> - [ ] `show policy-map type inspect zone-pair sessions` (FUSION) → Sessions établies pendant les tests autorisés
+> - [ ] Tableau de tests → Colonne « Après » conforme à la matrice de flux
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Macro-segmentation par VRF-Lite · VLAN de transit · routeur de fusion · pare-feu à zones d'IOS-XE (ZBFW : `zone security`, `zone-pair`, `class-map type inspect`, `inspect`, `drop log`) · NAT avec zones · micro-segmentation (TrustSec : SGT, SGACL, SXP) · MACsec.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

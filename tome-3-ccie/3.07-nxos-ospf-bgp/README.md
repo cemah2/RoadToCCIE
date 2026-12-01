@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.06 (NX-OS), labs 2.05 (OSPF) et 2.13 (BGP) |
 | **Technologies** | Architecture spine-leaf (Clos), liens routés en `/31`, MTU 9216, OSPF nommé en *point-to-point*, ECMP, BFD, SVI de leaf, *leaf* de bordure, eBGP avec *route-maps* obligatoires de NX-OS, agrégat, route par défaut injectée dans OSPF ; papier : underlay eBGP (RFC 7938) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Architecture spine-leaf (Clos) · liens routés en `/31` · MTU 9216 · OSPF nommé en *point-to-point* · ECMP · BFD · SVI de leaf · *leaf* de bordure · eBGP avec *route-maps* obligatoires de NX-OS · agrégat · route par défaut injectée dans OSPF ; papier : underlay eBGP (RFC 7938)
+> - **Points du blueprint** : Hors CCIE EI : data center (Cisco DCCOR) ; ENCOR v1.2 1.1 (architectures)
+> - **Avant de commencer** : Lab 3.06 (NX-OS), labs 2.05 (OSPF) et 2.13 (BGP)
+> - **Au programme** : 7 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le centre de données de NetCorp ne sera pas un « cœur et distribution » comme les campus, mais une **fabric spine-leaf** : chaque *leaf* (switch des serveurs) est relié à **chaque** *spine*, aucun lien n'est bloqué, et tout serveur est à deux sauts de n'importe quel autre. Ce lab construit le réseau de transport (*underlay*) de la fabric, que les labs 3.08 à 3.10 réutiliseront pour VXLAN. LEAF2 sert aussi de *leaf* de bordure vers l'extérieur.
@@ -102,6 +112,27 @@ Le centre de données de NetCorp ne sera pas un « cœur et distribution » comm
 | `show ip bgp summary` (LEAF2) | EXT établi, 1 préfixe reçu |
 | `show ip bgp neighbors 10.70.20.2 routes` (EXT) | `10.70.0.0/16` seulement |
 | `ping 198.51.100.1` (H1) | OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbors` (LEAF1) → SPINE1 et SPINE2 `FULL`
+> - [ ] `show ip route 10.70.0.12` (LEAF1) → Deux chemins égaux, par Eth1/1 et Eth1/2
+> - [ ] `show bfd neighbors` (SPINE1) → Deux sessions `Up`
+> - [ ] `ping 10.70.102.10` (H1) → OK
+> - [ ] `show ip bgp summary` (LEAF2) → EXT établi, 1 préfixe reçu
+> - [ ] `show ip bgp neighbors 10.70.20.2 routes` (EXT) → `10.70.0.0/16` seulement
+> - [ ] `ping 198.51.100.1` (H1) → OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Architecture spine-leaf (Clos) · liens routés en `/31` · MTU 9216 · OSPF nommé en *point-to-point* · ECMP · BFD · SVI de leaf · *leaf* de bordure · eBGP avec *route-maps* obligatoires de NX-OS · agrégat · route par défaut injectée dans OSPF ; papier : underlay eBGP (RFC 7938).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

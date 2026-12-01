@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.04 (EtherChannel), lab 2.04 (HSRP), lab 1.06 (OSPF) |
 | **Technologies** | Nexus 9000v, NX-OS 10.5 : `feature`, VRF de gestion, *checkpoint* et *rollback* ; vPC : domaine, *peer-keepalive* dans une VRF, *peer-link*, ports vPC, ports orphelins, cohérence de type 1 et 2, `peer-switch`, `peer-gateway`, `auto-recovery`, `delay restore`, `ip arp synchronize` ; HSRP actif/actif ; SVI de routage entre les deux Nexus |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Nexus 9000v · NX-OS 10.5 : `feature` · VRF de gestion · *checkpoint* et *rollback* ; vPC : domaine · *peer-keepalive* dans une VRF · *peer-link* · ports vPC · ports orphelins · cohérence de type 1 et 2 · `peer-switch` · `peer-gateway` · `auto-recovery` · `delay restore` · `ip arp synchronize` ; HSRP actif/actif ; SVI de routage entre les deux Nexus
+> - **Points du blueprint** : Hors CCIE EI : data center (Cisco DCCOR) ; à rapprocher d'ENCOR v1.2 3.1.c (EtherChannel) et 1.1 (conception)
+> - **Avant de commencer** : Lab 1.04 (EtherChannel), lab 2.04 (HSRP), lab 1.06 (OSPF)
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp prépare son premier vrai **centre de données**, qui accueillera les serveurs aujourd'hui dispersés à Lyon et à Paris (NetCorp 09). Le standard du secteur est Cisco Nexus sous **NX-OS**, et la brique de base de la redondance d'accès est le **vPC** : deux Nexus qui se présentent comme un seul switch aux équipements raccordés, sans spanning tree qui bloque la moitié des liens.
@@ -128,6 +138,26 @@ Pour chaque panne, prévois d'abord le résultat, puis vérifie, puis rétablis.
 | `show hsrp brief` | Groupes 10 et 20 : N9K-1 `Active`, N9K-2 `Standby` |
 | `ping 10.60.200.1` (SRV10) | OK |
 | `show ip ospf neighbors` (N9K-1) | CORE et N9K-2 (par Vlan3999) en `FULL` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show vpc` (N9K-1) → *Peer status* : `peer adjacency formed ok` ; *keepalive* : `peer is alive` ; vPC 20 `up`, `success`
+> - [ ] `show vpc role` → N9K-1 `primary`, N9K-2 `secondary`
+> - [ ] `show etherchannel summary` (ACC1) → `Po1(SU)`, deux membres `P`
+> - [ ] `show hsrp brief` → Groupes 10 et 20 : N9K-1 `Active`, N9K-2 `Standby`
+> - [ ] `ping 10.60.200.1` (SRV10) → OK
+> - [ ] `show ip ospf neighbors` (N9K-1) → CORE et N9K-2 (par Vlan3999) en `FULL`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Nexus 9000v · NX-OS 10.5 : `feature` · VRF de gestion · *checkpoint* et *rollback* ; vPC : domaine · *peer-keepalive* dans une VRF · *peer-link* · ports vPC · ports orphelins · cohérence de type 1 et 2 · `peer-switch` · `peer-gateway` · `auto-recovery` · `delay restore` · `ip arp synchronize` ; HSRP actif/actif ; SVI de routage entre les deux Nexus.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

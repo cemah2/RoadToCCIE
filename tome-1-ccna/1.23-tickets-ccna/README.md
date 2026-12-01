@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.01 à 1.22, en particulier 1.07, 1.08, 1.09 et 1.22 |
 | **Technologies** | DHCP et relais, routage inter-VLAN sur switch L3, OSPF, NAT/PAT, ACL, DNS, NTP, management des switchs, VLAN |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : DHCP et relais · routage inter-VLAN sur switch L3 · OSPF · NAT/PAT · ACL · DNS · NTP · management des switchs · VLAN
+> - **Points du blueprint** : CCNA v2.0 : 2.4, 3.3, 4.3, 4.6, 1.7, 5.6 (dépannage transverse)
+> - **Avant de commencer** : Labs 1.01 à 1.22, en particulier 1.07, 1.08, 1.09 et 1.22
+> - **Au programme** : 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Tu prends ta première astreinte chez NetCorp. Le réseau du site a été modifié par plusieurs personnes ces derniers mois, sans documentation. Huit tickets sont ouverts. Comme en production, chaque ticket décrit un **symptôme vu par un utilisateur**, pas une panne : à toi de trouver la cause, de la corriger sans rien casser, et de documenter.
@@ -104,6 +114,27 @@ Tu prends ta première astreinte chez NetCorp. Le réseau du site a été modifi
 | SW2 : `show ntp status` | `Clock is synchronized, stratum 5, reference is 10.1.99.254` |
 | PC1 : `ping 10.1.99.12` | Succès |
 | SW2 : `ping 198.51.100.1` | **Échec** : le VLAN 99 ne sort pas sur Internet |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ip dhcp` puis `show ip` sur chaque PC → PC1 et PC3 en `10.1.10.x`, PC2 en `10.1.20.x`, passerelle `.254`, DNS `198.51.100.53`
+> - [ ] Chaque PC : `ping 10.1.30.10`, `ping www.example.lab` → Succès
+> - [ ] SRV1 : `ping 198.51.100.1` → Succès
+> - [ ] SW1 : `show ip ospf neighbor` ; `show ip route 0.0.0.0` → R1 en `FULL` ; `O*E2 0.0.0.0/0 via 10.1.0.1`
+> - [ ] SW2 : `show ntp status` → `Clock is synchronized, stratum 5, reference is 10.1.99.254`
+> - [ ] PC1 : `ping 10.1.99.12` → Succès
+> - [ ] SW2 : `ping 198.51.100.1` → Échec : le VLAN 99 ne sort pas sur Internet
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCP et relais · routage inter-VLAN sur switch L3 · OSPF · NAT/PAT · ACL · DNS · NTP · management des switchs · VLAN.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

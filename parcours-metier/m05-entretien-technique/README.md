@@ -8,6 +8,16 @@
 | **Prérequis** | Les modules M.01 à M.04 ; tout lab du workbook peut servir d'exemple |
 | **Technologies** | Déroulé d'un recrutement, lecture d'une annonce, méthode STAR, portfolio, banque de questions techniques, présentation d'un réseau au tableau, exercice de conception, dépannage à voix haute, questions au recruteur |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Déroulé d'un recrutement · lecture d'une annonce · méthode STAR · portfolio · banque de questions techniques · présentation d'un réseau au tableau · exercice de conception · dépannage à voix haute · questions au recruteur
+> - **Points du blueprint** : Métier
+> - **Avant de commencer** : Les modules M.01 à M.04 ; tout lab du workbook peut servir d'exemple
+> - **Au programme** : 11 tâches · étude sur papier, sans lab EVE
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Deux ans ont passé. Le réseau du cabinet Durand tourne sans toi : documenté, supervisé, sauvegardé, audité. Tu as envie d'autre chose, et cette annonce t'a fait signe :
@@ -130,6 +140,18 @@ C'est le réseau des modules M.01 à M.04, dans son état final. Si tu as géré
 **Tâche 10.** Prépare cinq questions à poser aux ingénieurs et au responsable, et la liste des réponses qui seraient pour toi des signaux d'alerte.
 
 **Tâche 11.** Après chaque entretien, remplis la dernière section du gabarit (les questions posées, ta réponse, ce que tu aurais dû répondre). Que fais-tu de ce tableau d'un entretien à l'autre ?
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Réponses rédigées **avant** d'ouvrir la solution, puis comparées
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Déroulé d'un recrutement · lecture d'une annonce · méthode STAR · portfolio · banque de questions techniques · présentation d'un réseau au tableau · exercice de conception · dépannage à voix haute · questions au recruteur.
+<!-- labgen:bilan:end -->
 
 ## Pour aller plus loin
 

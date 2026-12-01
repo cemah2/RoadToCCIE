@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.37 (Python) |
 | **Technologies** | YANG (modules, conteneurs, listes, feuilles, modèles IETF et natifs Cisco), `pyang`, NETCONF (SSH 830, `<hello>`, capacités, `<get-config>`, `<edit-config>`, bases *running* et *candidate*, verrou, `<validate>`, `<commit>`), `ncclient`, `xmltodict`, RESTCONF (HTTPS, URI, `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, codes 2xx et 4xx), `curl`, `jq`, données opérationnelles |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : YANG (modules, conteneurs, listes, feuilles, modèles IETF et natifs Cisco) · `pyang` · NETCONF (SSH 830, `<hello>`, capacités, `<get-config>`, `<edit-config>`, bases *running* et *candidate*, verrou, `<validate>`, `<commit>`) · `ncclient` · `xmltodict` · RESTCONF (HTTPS, URI, `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, codes 2xx et 4xx) · `curl` · `jq` · données opérationnelles
+> - **Points du blueprint** : ENCOR v1.2 4.6 (NETCONF et RESTCONF), 6.2 (JSON), 6.3 (modélisation YANG), 6.4 (API de Catalyst Center et de SD-WAN Manager), 6.5 (codes de réponse et contenus REST)
+> - **Avant de commencer** : Lab 2.37 (Python)
+> - **Au programme** : 15 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les scripts du lab 2.37 « tapent » des commandes et analysent du texte : c'est fragile, car une nouvelle version peut changer l'affichage. Les équipements récents offrent des **API structurées** : les données sont décrites par des modèles **YANG**, et échangées par **NETCONF** (XML sur SSH) ou **RESTCONF** (JSON ou XML sur HTTPS). Tu les découvres sur un Catalyst 8000V.
@@ -122,6 +132,26 @@ GET  https://catc.netcorp.lab/dna/intent/api/v1/network-device     (en-tête X-A
 | `show running-config interface Loopback100` (R1) | Créée par NETCONF, adresse `10.100.0.1` |
 | `PATCH` puis `PUT` RESTCONF | `204 No Content` |
 | Interface inexistante, `POST` en double, mauvais mot de passe | `404`, `409`, `401` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show netconf-yang status` (R1) → `netconf-yang: enabled`, `netconf-yang candidate-datastore: enabled`
+> - [ ] `python 01_netconf_capacites.py` → Plusieurs centaines de modèles annoncés
+> - [ ] `pyang -f tree ietf-interfaces.yang` → Conteneur `interfaces`, liste `interface*` avec la clé `name`
+> - [ ] `show running-config interface Loopback100` (R1) → Créée par NETCONF, adresse `10.100.0.1`
+> - [ ] `PATCH` puis `PUT` RESTCONF → `204 No Content`
+> - [ ] Interface inexistante, `POST` en double, mauvais mot de passe → `404`, `409`, `401`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : YANG (modules, conteneurs, listes, feuilles, modèles IETF et natifs Cisco) · `pyang` · NETCONF (SSH 830, `<hello>`, capacités, `<get-config>`, `<edit-config>`, bases *running* et *candidate*, verrou, `<validate>`, `<commit>`) · `ncclient` · `xmltodict` · RESTCONF (HTTPS, URI, `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, codes 2xx et 4xx) · `curl` · `jq` · données opérationnelles.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

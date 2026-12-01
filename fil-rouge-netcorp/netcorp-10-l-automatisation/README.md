@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 09](../netcorp-09-le-wan-operateur/), labs 3.21 à 3.26 (NetBox, Ansible, intégration continue, télémétrie, supervision) |
 | **À faire après** | Lab 3.26. C'est la dernière étape du fil rouge. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : La plateforme d'automatisation · Migration, recette et documentation
+> - **Points du blueprint** : ENCOR v1.2 : 4.1 (supervision), 6.7 (automatisation) ; CCIE EI v1.1 : 5.x (automatisation, Python, Ansible), 1.5 (BGP), 3.2 (L3VPN) ; dépannage de style CCIE sur l'ensemble du réseau
+> - **Avant de commencer** : [NetCorp 09](../netcorp-09-le-wan-operateur/), labs 3.21 à 3.26 (NetBox, Ansible, intégration continue, télémétrie, supervision)
+> - **Au programme** : un cahier des charges en 2 parties, noté sur 100, 9 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 Dix étapes plus tard, NetCorp compte un siège, un site historique, trois agences, une société rachetée, un datacenter et un WAN d'opérateur. L'équipe réseau ne peut plus tout faire à la main, et la direction veut deux choses avant de valider ton poste d'architecte :
@@ -295,6 +305,28 @@ Chaque signalement vaut 8 points : 6 pour la correction (sans contourner le prob
 | R7 | Tableau Grafana, coupure de LYO-RTR1 e1/1 | Le lien MPLS de Lyon passe à « down », le trafic bascule sur la liaison louée |
 | R8 | B1 à B5 | Chaque signalement résolu, vérifié du point de vue de l'utilisateur |
 | R9 | Recette de NetCorp 09 | Non-régression |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Seconde exécution du chargement de NetBox → Aucune création, aucune modification
+> - [ ] `ansible-inventory --graph` → Six routeurs, groupés par site et par rôle
+> - [ ] Seconde exécution de `supervision.yml` → `changed=0`
+> - [ ] `conformite.yml` → Rapport : toutes les règles à « oui » pour les six routeurs
+> - [ ] `snmpwalk` v3 `authPriv` depuis PAR-SUP1 vers `10.13.255.1` → `sysName` de NTE-RTR1
+> - [ ] Journal reçu sur PAR-SUP1 après un `send log` sur LIL-RTR1 → Présent, avec le nom du routeur
+> - [ ] Tableau Grafana, coupure de LYO-RTR1 e1/1 → Le lien MPLS de Lyon passe à « down », le trafic bascule sur la liaison louée
+> - [ ] B1 à B5 → Chaque signalement résolu, vérifié du point de vue de l'utilisateur
+> - [ ] Recette de NetCorp 09 → Non-régression
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (La plateforme d'automatisation · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

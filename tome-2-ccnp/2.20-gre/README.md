@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.14 (VPN IPsec), lab 2.05 (OSPF) |
 | **Technologies** | Tunnel GRE point à point, OSPF dans un tunnel, routage récursif (`%TUN-5-RECURDOWN`), *underlay* et *overlay*, MTU et MSS (`ip mtu`, `ip tcp adjust-mss`), *keepalives* GRE |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Tunnel GRE point à point · OSPF dans un tunnel · routage récursif (`%TUN-5-RECURDOWN`) · *underlay* et *overlay* · MTU et MSS (`ip mtu`, `ip tcp adjust-mss`) · *keepalives* GRE
+> - **Points du blueprint** : ENCOR v1.2 2.2.b (tunnels GRE et IPsec) ; ENARSI v1.2 2.3 (GRE et mGRE, base du DMVPN)
+> - **Avant de commencer** : Lab 1.14 (VPN IPsec), lab 2.05 (OSPF)
+> - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le siège et une agence sont reliés par un tunnel GRE à travers Internet, monté par un ancien administrateur. Les utilisateurs se plaignent : la liaison « tombe toutes les dix secondes », et certains sites web ne s'affichent qu'à moitié. Tu dois comprendre ce qui se passe, réparer, et rendre le tunnel robuste.
@@ -94,6 +104,25 @@ Le tunnel GRE (non dessiné) relie R1 et R2 entre leurs adresses publiques, avec
 | `show ip route 198.51.100.2` (R1) | Route par défaut statique via `203.0.113.1` |
 | `show interfaces Tunnel0 \| include MTU\|Keepalive` | `ip mtu 1400` visible dans `show ip interface Tunnel0`, `Keepalive set (5 sec), retries 3` |
 | `ping 192.168.2.10 -l 1372 -D` (PC1) | OK ; `-l 1373` : réponse *fragmentation needed* |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbor` (R1) → R2 `FULL` sur `Tunnel0` uniquement
+> - [ ] `show ip route 192.168.2.0` (R1) → `O` via `172.16.12.2`, Tunnel0
+> - [ ] `show ip route 198.51.100.2` (R1) → Route par défaut statique via `203.0.113.1`
+> - [ ] Keepalive` → `ip mtu 1400` visible dans `show ip interface Tunnel0`, `Keepalive set (5 sec), retries 3`
+> - [ ] `ping 192.168.2.10 -l 1372 -D` (PC1) → OK ; `-l 1373` : réponse *fragmentation needed*
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Tunnel GRE point à point · OSPF dans un tunnel · routage récursif (`%TUN-5-RECURDOWN`) · *underlay* et *overlay* · MTU et MSS (`ip mtu`, `ip tcp adjust-mss`) · *keepalives* GRE.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

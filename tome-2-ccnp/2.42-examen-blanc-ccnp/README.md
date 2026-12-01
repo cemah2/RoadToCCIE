@@ -8,6 +8,16 @@
 | **Blueprint** | ENCOR v1.2 et ENARSI v1.2, programme pratique |
 | **Prérequis** | Tout le Tome 2 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Commutation · Passerelles redondantes · OSPF · VPN entre les sites · Redistribution · BGP et Internet · Services et administration · Sécurité · IPv6
+> - **Points du blueprint** : ENCOR v1.2 et ENARSI v1.2, programme pratique
+> - **Avant de commencer** : Tout le Tome 2
+> - **Au programme** : un cahier des charges en 9 parties, noté sur 100, 13 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Les conditions de l'examen
 
 - **Chronomètre** : 5 h 30 pour la configuration (parties A à I), 30 min pour les questions écrites (partie J). Lance le chronomètre à l'import du lab.
@@ -186,6 +196,32 @@ Tu es consultant chez un intégrateur. La clinique Saint-Éloi déménage son r�
 | R11 | `show ntp associations` (AS1) | Synchronisé sur `10.10.255.1` |
 | R12 | `show policy-map control-plane` (R1) | Compteurs dans les classes ROUTAGE, GESTION, ICMP |
 | R13 | `show ospfv3 neighbor` (R1) | DS1 et DS2 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show etherchannel summary` (DS1) → `Po1(SU)`, deux ports `(P)`
+> - [ ] `show spanning-tree mst` (DS1, DS2) → DS1 racine de MST0 et MST1, DS2 de MST2
+> - [ ] `show standby brief` (DS1) → Actif pour les groupes 10, 16 et 99, en attente pour 20
+> - [ ] `shutdown` de `Ethernet0/0` de DS1 → DS2 devient actif pour le VLAN 10
+> - [ ] `show ip ospf neighbor` (R1) → DS1, DS2 et R2 `FULL`
+> - [ ] `show ip route ospf` (DS1) → `O IA 10.20.0.0/16`, `O E1 10.20.60.0/24`, `O*E2 0.0.0.0/0`
+> - [ ] `show ip route` (LEG1) → Une seule route EIGRP externe : `0.0.0.0/0`
+> - [ ] `show ip bgp neighbors 203.0.113.1 advertised-routes` (R1) → `192.0.2.0/24` seulement
+> - [ ] `ip dhcp` (PC10, PC20) → Adresses dans `10.10.10.0/24` et `10.10.20.0/24`
+> - [ ] `ping 198.51.100.1` (PC10, PC-S2) → OK
+> - [ ] `show ntp associations` (AS1) → Synchronisé sur `10.10.255.1`
+> - [ ] `show policy-map control-plane` (R1) → Compteurs dans les classes ROUTAGE, GESTION, ICMP
+> - [ ] `show ospfv3 neighbor` (R1) → DS1 et DS2
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Commutation · Passerelles redondantes · OSPF · VPN entre les sites · Redistribution · BGP et Internet · Services et administration · Sécurité · IPv6) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Solution
 

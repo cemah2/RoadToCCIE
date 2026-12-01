@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.37 (Python), 2.39 (Ansible) : même réseau, dans l'état final du lab 2.39 |
 | **Technologies** | NetBox (déployé avec Docker), modèle de données DCIM et IPAM (sites, fabricants, types et gabarits, rôles, plateformes, équipements, interfaces, câbles, VLAN, préfixes, adresses), API REST et jetons, `pynetbox`, chargement idempotent depuis YAML, contextes de configuration, contrôle des écarts entre la source de vérité et le réseau |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : NetBox (déployé avec Docker) · modèle de données DCIM et IPAM (sites, fabricants, types et gabarits, rôles, plateformes, équipements, interfaces, câbles, VLAN, préfixes, adresses) · API REST et jetons · `pynetbox` · chargement idempotent depuis YAML · contextes de configuration · contrôle des écarts entre la source de vérité et le réseau
+> - **Points du blueprint** : ENCOR v1.2 6.7 (outils d'automatisation) ; hors CCIE EI : automatisation (DEVCOR, ENAUTO)
+> - **Avant de commencer** : Labs 2.37 (Python), 2.39 (Ansible) : même réseau, dans l'état final du lab 2.39
+> - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le réseau de l'équipe automatisation est décrit… dans les configurations elles-mêmes, dans un tableur et dans la tête de deux personnes. Chaque script du lab 2.37 et chaque inventaire Ansible du lab 2.39 contient sa propre copie des adresses. Avant d'automatiser davantage, NetCorp veut une **source de vérité** : un endroit unique qui décrit le réseau tel qu'il **doit** être, d'où les outils tirent leurs données (lab 3.22) et contre lequel on contrôle le réseau réel.
@@ -99,6 +109,25 @@ Le choix s'est porté sur **NetBox**, installé sur la plateforme AUTO.
 | NetBox, SW1 Ethernet0/0 | Câblée vers R3 Ethernet0/1 ; mode `tagged`, VLAN natif 99, VLAN 10 et 20 |
 | `controle_ecarts.py` avant correction | Deux écarts : `Loopback1` de R2 non documentée, description de R3 `Ethernet0/1.20` |
 | `controle_ecarts.py` après correction | `Total : 0 ecart(s)` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Seconde exécution de `peupler_netbox.py` → `0 cree(s), 0 modifie(s)`
+> - [ ] NetBox, R3 → 4 interfaces physiques, `Loopback0`, `Ethernet0/1.10` et `.20` (enfants de `Ethernet0/1`), adresse principale `10.255.0.3/32`
+> - [ ] NetBox, SW1 Ethernet0/0 → Câblée vers R3 Ethernet0/1 ; mode `tagged`, VLAN natif 99, VLAN 10 et 20
+> - [ ] `controle_ecarts.py` avant correction → Deux écarts : `Loopback1` de R2 non documentée, description de R3 `Ethernet0/1.20`
+> - [ ] `controle_ecarts.py` après correction → `Total : 0 ecart(s)`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : NetBox (déployé avec Docker) · modèle de données DCIM et IPAM (sites, fabricants, types et gabarits, rôles, plateformes, équipements, interfaces, câbles, VLAN, préfixes, adresses) · API REST et jetons · `pynetbox` · chargement idempotent depuis YAML · contextes de configuration · contrôle des écarts entre la source de vérité et le réseau.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

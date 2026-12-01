@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.04, 4.01, 4.03 |
 | **Technologies** | Mesure de la convergence (IP SLA `udp-jitter` à 50 paquets/s), HSRP en millisecondes et délai de préemption, suivi d'objets (liste booléenne), BFD pour OSPF et eBGP, temporisations SPF et LSA, LFA (*IP FRR*) par préfixe, BGP PIC Edge (`additional-paths install`, `advertise-best-external`), redémarrage gracieux (papier) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Mesure de la convergence (IP SLA `udp-jitter` à 50 paquets/s) · HSRP en millisecondes et délai de préemption · suivi d'objets (liste booléenne) · BFD pour OSPF et eBGP · temporisations SPF et LSA · LFA (*IP FRR*) par préfixe · BGP PIC Edge (`additional-paths install`, `advertise-best-external`) · redémarrage gracieux (papier)
+> - **Points du blueprint** : CCIE EI v1.1 1.4, 1.5 (convergence BGP), 4.5 (redondance de passerelle), ENARSI 1.10, ENCOR 3.3.c
+> - **Avant de commencer** : Labs 2.04, 4.01, 4.03
+> - **Au programme** : 8 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'application métier, hébergée chez un hébergeur (H2), coupe ses sessions après deux secondes sans réponse. Le réseau de l'agence est redondant partout : deux passerelles, deux routeurs de cœur, deux liens vers l'hébergeur. Et pourtant, chaque panne coupe l'application, parfois plusieurs minutes. Objectif : **moins d'une seconde d'interruption** pour toute panne simple.
@@ -124,6 +134,26 @@ Importe `eve/Lab-4-13-HA-Convergence.zip` et démarre tout. L'état initial (con
 | `show ip route repair-paths 0.0.0.0` (G1) | Chemin de secours par l'autre routeur de cœur |
 | `show ip bgp 10.99.0.0` (C1) | Meilleur chemin par ISP, chemin `backup/repair` par C2 |
 | Mesures des pannes (a), (b), (c) | Moins d'une seconde chacune |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show standby brief` (G1) → Actif, minuteurs 250/750 ms
+> - [ ] `show bfd neighbors` (G1, C1) → Sessions `Up` vers chaque voisin OSPF (et ISP pour C1)
+> - [ ] `show ip ospf fast-reroute prefix-summary` (G1) → Préfixes protégés
+> - [ ] `show ip route repair-paths 0.0.0.0` (G1) → Chemin de secours par l'autre routeur de cœur
+> - [ ] `show ip bgp 10.99.0.0` (C1) → Meilleur chemin par ISP, chemin `backup/repair` par C2
+> - [ ] Mesures des pannes (a), (b), (c) → Moins d'une seconde chacune
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Mesure de la convergence (IP SLA `udp-jitter` à 50 paquets/s) · HSRP en millisecondes et délai de préemption · suivi d'objets (liste booléenne) · BFD pour OSPF et eBGP · temporisations SPF et LSA · LFA (*IP FRR*) par préfixe · BGP PIC Edge (`additional-paths install`, `advertise-best-external`) · redémarrage gracieux (papier).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

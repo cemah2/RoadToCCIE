@@ -8,6 +8,16 @@
 | **Prérequis** | Tome 0 (EVE-NG, CLI IOS-XE) |
 | **Technologies** | VLAN, VTP transparent, ports d'accès, trunk 802.1Q, VLAN natif, DTP, SVI de management, CDP, LLDP |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : VLAN · VTP transparent · ports d'accès · trunk 802.1Q · VLAN natif · DTP · SVI de management · CDP · LLDP
+> - **Points du blueprint** : CCNA v2.0 : 2.1.b (trunks 802.1Q), 2.2.a (ports d'extrémité pour hôtes), 2.3 (CDP/LLDP)
+> - **Avant de commencer** : Tome 0 (EVE-NG, CLI IOS-XE)
+> - **Au programme** : 13 tâches, 10 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Une agence occupe deux étages. Chaque étage a son switch d'accès, et les deux switchs sont reliés par un seul câble. La comptabilité et les RH sont présentes aux deux étages et doivent être isolées l'une de l'autre. On te demande de segmenter le réseau en VLAN, de relier les étages par un trunk propre et sécurisé, et de vérifier le câblage réel avec les protocoles de découverte.
@@ -132,6 +142,30 @@ Explique en une phrase pourquoi le dernier test échoue, puis ce qu'il faudrait 
 | `show mac address-table dynamic` | Les adresses MAC de PC1 et PC3 dans le VLAN 10, celles de PC2 et PC4 dans le VLAN 20, apprises sur e1/x (local) ou e0/0 (distant). |
 | Depuis PC1 : `ping 192.168.10.3` | Succès. |
 | Depuis PC1 : `ping 192.168.20.2` | Échec : `host (192.168.20.2) not reachable`. |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show vlan brief` → Les VLAN 10, 20, 99, 666 et 999 avec leurs noms. e1/0 dans le VLAN 10, e1/1 dans le 20, les ports inutilisés dans le 666. e0/0 n'apparaît dans aucun VLAN : un port trunk n'est pas listé.
+> - [ ] `show interfaces trunk` → e0/0 en mode `on`, encapsulation `802.1q`, statut `trunking`, VLAN natif 999. Autorisés : `10,20,99`. Actifs et en forwarding : `10,20,99`.
+> - [ ] `show interfaces e0/0 switchport` → `Negotiation of Trunking: Off`, `Trunking Native Mode VLAN: 999 (NATIF)`.
+> - [ ] `show interfaces status` → Les ports inutilisés en `disabled`.
+> - [ ] `show vtp status` → `VTP Operating Mode : Transparent`.
+> - [ ] `show cdp neighbors` → SW2 vu via `Eth 0/0`, port distant `Eth 0/0`. Aucun voisin sur les ports des PC (VPCS ne parle pas CDP).
+> - [ ] `show lldp neighbors` → SW2 vu via `Et0/0`.
+> - [ ] `show mac address-table dynamic` → Les adresses MAC de PC1 et PC3 dans le VLAN 10, celles de PC2 et PC4 dans le VLAN 20, apprises sur e1/x (local) ou e0/0 (distant).
+> - [ ] Depuis PC1 : `ping 192.168.10.3` → Succès.
+> - [ ] Depuis PC1 : `ping 192.168.20.2` → Échec : `host (192.168.20.2) not reachable`.
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VLAN · VTP transparent · ports d'accès · trunk 802.1Q · VLAN natif · DTP · SVI de management · CDP · LLDP.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

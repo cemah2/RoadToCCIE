@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.11, 2.27 à 2.29 |
 | **Technologies** | DHCP snooping (ports de confiance, option 82, limitation), Dynamic ARP Inspection et ACL ARP, IP Source Guard et liaisons statiques, port-security, storm-control, AAA local, `scrypt`, SSH v2 restreint, `login block-for`, vues CLI (*parser views*), CoPP, ACL d'infrastructure (iACL), uRPF strict, VACL, PACL, IPv6 : RA Guard, DHCPv6 Guard, table de liaison et suivi des équipements, source guard |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : DHCP snooping (ports de confiance, option 82, limitation) · Dynamic ARP Inspection et ACL ARP · IP Source Guard et liaisons statiques · port-security · storm-control · AAA local · `scrypt` · SSH v2 restreint · `login block-for` · vues CLI (*parser views*) · CoPP · ACL d'infrastructure (iACL) · uRPF strict · VACL · PACL · IPv6 : RA Guard · DHCPv6 Guard · table de liaison et suivi des équipements · source guard
+> - **Points du blueprint** : CCIE EI v1.1 4.1 (sécurité des équipements : CoPP, AAA), 4.2 (sécurité du réseau : commutation, routeurs, IPv6), ENCOR 5.1, ENARSI 3.1, ENARSI 3.3
+> - **Avant de commencer** : Labs 1.11, 2.27 à 2.29
+> - **Au programme** : 12 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Un audit vient de passer sur ce petit site : mots de passe en clair, Telnet ouvert depuis Internet, aucune protection du plan de contrôle. L'équipe a commencé à durcir la couche 2… et plus aucun poste n'obtient d'adresse. Tu reprends le chantier : remettre le service, puis protéger les trois plans de l'infrastructure.
@@ -119,6 +129,30 @@ Importe `eve/Lab-4-10-Securite-Infrastructure.zip` et démarre tout. Sur PC1 : `
 | `show ip access-lists ACL-PACL-ATK` (ACC) | Compteurs sur les entrées `deny` après les tests depuis ATK |
 | `show ipv6 neighbors binding` (ACC) | Les adresses IPv6 de PC1 (lien local et globale) liées à `Et0/1` |
 | `show ipv6 nd raguard` (ACC) | Politique `host` sur `Et0/1-3`, `router` sur `Et0/0` ; RA d'ATK comptés comme jetés |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip dhcp snooping binding` (ACC) → PC1 avec une adresse de `203.0.113.160` et plus
+> - [ ] `show ip arp inspection statistics vlan 10` (ACC) → Paquets de PRN autorisés par l'ACL, ceux d'ATK rejetés
+> - [ ] `ssh -l superviseur 10.99.0.1` (ADMIN) puis `configure terminal` → Commande refusée
+> - [ ] `telnet 203.0.113.1` (ISP) → Refusé par l'iACL
+> - [ ] `show policy-map control-plane` (EDGE) → Pertes dans la classe ICMP pendant le flot, BGP établi
+> - [ ] `show ip interface Ethernet0/1.10` (CORE) → Paquets rejetés par la vérification de la source
+> - [ ] `show vlan filter` et `show vlan access-map` (ACC) → `VACL-UTILISATEURS` appliquée au VLAN 10, trois entrées ; `telnet 203.0.113.200` depuis ATK échoue, `ping` réussit
+> - [ ] `show ip access-lists ACL-PACL-ATK` (ACC) → Compteurs sur les entrées `deny` après les tests depuis ATK
+> - [ ] `show ipv6 neighbors binding` (ACC) → Les adresses IPv6 de PC1 (lien local et globale) liées à `Et0/1`
+> - [ ] `show ipv6 nd raguard` (ACC) → Politique `host` sur `Et0/1-3`, `router` sur `Et0/0` ; RA d'ATK comptés comme jetés
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCP snooping (ports de confiance, option 82, limitation) · Dynamic ARP Inspection et ACL ARP · IP Source Guard et liaisons statiques · port-security · storm-control · AAA local · `scrypt` · SSH v2 restreint · `login block-for` · vues CLI (*parser views*) · CoPP · ACL d'infrastructure (iACL) · uRPF strict · VACL · PACL · IPv6 : RA Guard · DHCPv6 Guard · table de liaison et suivi des équipements · source guard.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

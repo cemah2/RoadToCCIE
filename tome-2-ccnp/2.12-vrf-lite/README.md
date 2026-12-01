@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.02 (sous-interfaces), 2.05 |
 | **Technologies** | `vrf definition`, `vrf forwarding`, sous-interfaces 802.1Q par VRF, OSPF par VRF, adresses qui se chevauchent, commandes `vrf` (`ping`, `show ip route`, `show ip arp`), fuite de routes par routes statiques entre VRF |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : `vrf definition` · `vrf forwarding` · sous-interfaces 802.1Q par VRF · OSPF par VRF · adresses qui se chevauchent · commandes `vrf` (`ping`, `show ip route`, `show ip arp`) · fuite de routes par routes statiques entre VRF
+> - **Points du blueprint** : ENCOR v1.2 2.2.a (VRF) ; ENARSI v1.2 1.7 (VRF-Lite) ; CCIE EI 1.2.d (VRF-Lite)
+> - **Avant de commencer** : Labs 1.02 (sous-interfaces), 2.05
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp héberge sur son réseau étendu la filiale rachetée au lab 2.10. Problème : la filiale utilise **exactement les mêmes adresses** que NetCorp (`10.1.1.0/24` et `10.1.2.0/24`), et la direction exige que les deux réseaux restent étanches. Plutôt que de doubler les routeurs et les liens, on va découper chaque routeur en plusieurs routeurs virtuels : les **VRF**. La production NetCorp (VRF ROUGE) devra en plus accéder à des services partagés (VRF SERVICES), mais pas la filiale (VRF BLEU).
@@ -112,6 +122,26 @@ NetCorp héberge sur son réseau étendu la filiale rachetée au lab 2.10. Probl
 | `show ip route` (R1, globale) | Loopback0 de R2 et lien `10.0.99.0/30` seulement |
 | PC-R1 → `10.99.0.10` ; PC-B1 → `10.99.0.10` | OK ; échec |
 | `show ip arp vrf ROUGE` et `show ip arp vrf BLEU` (R2) | Deux adresses MAC différentes pour `10.1.2.10` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show vrf` (R1) → ROUGE : Et0/0.10, Et0/1 ; BLEU : Et0/0.20, Et0/2
+> - [ ] `show ip route vrf ROUGE` (R1) → `C 10.1.1.0/24`, `O 10.1.2.0/24`, `O E2 10.99.0.0/24`
+> - [ ] `show ip route vrf BLEU` (R1) → `C 10.1.1.0/24`, `O 10.1.2.0/24`, pas de `10.99.0.0`
+> - [ ] `show ip route` (R1, globale) → Loopback0 de R2 et lien `10.0.99.0/30` seulement
+> - [ ] PC-R1 → `10.99.0.10` ; PC-B1 → `10.99.0.10` → OK ; échec
+> - [ ] `show ip arp vrf ROUGE` et `show ip arp vrf BLEU` (R2) → Deux adresses MAC différentes pour `10.1.2.10`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `vrf definition` · `vrf forwarding` · sous-interfaces 802.1Q par VRF · OSPF par VRF · adresses qui se chevauchent · commandes `vrf` (`ping`, `show ip route`, `show ip arp`) · fuite de routes par routes statiques entre VRF.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

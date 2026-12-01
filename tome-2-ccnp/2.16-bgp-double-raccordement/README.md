@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.13 à 2.15, lab 2.08 (OSPFv3) |
 | **Technologies** | eBGP IPv4 et IPv6 (MP-BGP), réception d'une route par défaut et de routes partielles, routes d'ancrage vers `Null0`, route par défaut conditionnelle dans OSPF, filtrage iBGP, BFD, annonce conditionnelle (`advertise-map`, `non-exist-map`) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : eBGP IPv4 et IPv6 (MP-BGP) · réception d'une route par défaut et de routes partielles · routes d'ancrage vers `Null0` · route par défaut conditionnelle dans OSPF · filtrage iBGP · BFD · annonce conditionnelle (`advertise-map`, `non-exist-map`)
+> - **Points du blueprint** : ENARSI v1.2 1.11 (BGP), 1.8 (BFD) ; CCIE EI 1.5 (BGP), 1.2 (BFD)
+> - **Avant de commencer** : Labs 2.13 à 2.15, lab 2.08 (OSPFv3)
+> - **Au programme** : 9 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 C'est la configuration Internet la plus répandue dans les entreprises de taille moyenne : deux routeurs de bordure, deux opérateurs, un préfixe public indépendant (PI) en IPv4 et en IPv6, et des opérateurs qui n'envoient **pas** la table complète, seulement une route par défaut et leurs propres préfixes. NetCorp veut :
@@ -122,6 +132,28 @@ C'est la configuration Internet la plus répandue dans les entreprises de taille
 | `show bgp ipv6 unicast 2001:db8:100::/48` (INET) | Meilleur chemin `65100 65001` ; l'autre `65200 65001 65001 65001 65001` |
 | `ping 8.8.8.8` et `ping 2001:db8:8888::8` (SRV) | OK |
 | Après la coupure de l'opérateur A | CORE : défaut via R2 ; INET : `203.0.113.0/24` via `65200 65001` ; bascule en moins d'une seconde avec BFD (plus l'annonce conditionnelle, voir la solution) |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show bgp ipv4 unicast summary` et `show bgp ipv6 unicast summary` (R1) → Opérateur A : 2 préfixes ; R2 : établi
+> - [ ] `show bfd neighbors` (R1) → Voisin `100.64.1.1` (et IPv6) `Up`
+> - [ ] `show ip route ospf` (CORE) → `O*E2 0.0.0.0/0 [110/10]` via R1
+> - [ ] `show ipv6 route ospf` (CORE) → `OE2 ::/0 [110/10]` via R1
+> - [ ] `show ip bgp 203.0.113.0` (INET) → Un seul chemin : `65100 65001`
+> - [ ] `show bgp ipv6 unicast 2001:db8:100::/48` (INET) → Meilleur chemin `65100 65001` ; l'autre `65200 65001 65001 65001 65001`
+> - [ ] `ping 8.8.8.8` et `ping 2001:db8:8888::8` (SRV) → OK
+> - [ ] Après la coupure de l'opérateur A → CORE : défaut via R2 ; INET : `203.0.113.0/24` via `65200 65001` ; bascule en moins d'une seconde avec BFD (plus l'annonce conditionnelle, voir la solution)
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : eBGP IPv4 et IPv6 (MP-BGP) · réception d'une route par défaut et de routes partielles · routes d'ancrage vers `Null0` · route par défaut conditionnelle dans OSPF · filtrage iBGP · BFD · annonce conditionnelle (`advertise-map`, `non-exist-map`).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

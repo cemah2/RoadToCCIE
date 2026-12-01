@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.10, 4.01 et 4.02 |
 | **Technologies** | Redistribution mutuelle en deux points, métrique d'amorçage, réinjection et boucles, conditions de course à la convergence, étiquettes de route, distance administrative par préfixe, redistribution EIGRP vers EIGRP, résumé vers un partenaire et routes de rejet, résumé d'ASBR OSPF avec étiquette, `discard-route` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Redistribution mutuelle en deux points · métrique d'amorçage · réinjection et boucles · conditions de course à la convergence · étiquettes de route · distance administrative par préfixe · redistribution EIGRP vers EIGRP · résumé vers un partenaire et routes de rejet · résumé d'ASBR OSPF avec étiquette · `discard-route`
+> - **Points du blueprint** : CCIE EI v1.1 1.2 (redistribution, filtrage, distance administrative), ENARSI 1.2, ENARSI 1.3
+> - **Avant de commencer** : Labs 2.10, 4.01 et 4.02
+> - **Au programme** : 8 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le siège tourne en OSPF, la production en EIGRP, et un partenaire en EIGRP 200. Deux routeurs, R2 et R3, redistribuent entre OSPF et EIGRP, « pour la redondance ». Depuis, certaines routes changent de chemin après chaque redémarrage, et le partenaire reçoit tout le plan d'adressage. Tu dois rendre la redistribution **déterministe**, **sans boucle** et **résiliente**.
@@ -109,6 +119,27 @@ Importe `eve/Lab-4-04-Redistribution-Multipoint.zip` et démarre tout. L'état i
 | `show ip eigrp topology 172.20.1.0/24` (R4) | Externe, étiquette 200, venue de R6 |
 | `show ip route` (PART) | Route par défaut seulement, plus les réseaux propres |
 | `traceroute 10.6.99.1` (R1) | Rejeté par R2 ou R3, pas de boucle |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip route 172.20.1.0` (R2 / R3) → `D EX`, distance 170, vers R4 / R5
+> - [ ] `show ip route 10.1.200.0` (R2 / R3) → `O E2`, distance 110, vers R1
+> - [ ] `show ip route 10.6.0.0 255.255.0.0 longer-prefixes` (R1) → `10.6.0.0/16` seul, `O E2`, par R2 et R3, étiquette 100
+> - [ ] `show ip route 10.1.1.0` (R4) → `D EX`, étiquette 110
+> - [ ] `show ip eigrp topology 172.20.1.0/24` (R4) → Externe, étiquette 200, venue de R6
+> - [ ] `show ip route` (PART) → Route par défaut seulement, plus les réseaux propres
+> - [ ] `traceroute 10.6.99.1` (R1) → Rejeté par R2 ou R3, pas de boucle
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Redistribution mutuelle en deux points · métrique d'amorçage · réinjection et boucles · conditions de course à la convergence · étiquettes de route · distance administrative par préfixe · redistribution EIGRP vers EIGRP · résumé vers un partenaire et routes de rejet · résumé d'ASBR OSPF avec étiquette · `discard-route`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

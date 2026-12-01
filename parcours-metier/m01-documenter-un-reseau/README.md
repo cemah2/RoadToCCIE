@@ -8,6 +8,16 @@
 | **Prérequis** | Tome 1 (commutation, routage, DHCP, NAT) ; le lab 3.21 (NetBox) aide pour la partie 6, sans être indispensable |
 | **Technologies** | Découverte par CDP, tables ARP et MAC, `show` de référence, conventions de nommage et de description, schémas physique et logique, plan d'adressage, NetBox (DCIM et IPAM), découverte automatique avec Netmiko |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Découverte par CDP · tables ARP et MAC · `show` de référence · conventions de nommage et de description · schémas physique et logique · plan d'adressage · NetBox (DCIM et IPAM) · découverte automatique avec Netmiko
+> - **Points du blueprint** : Métier ; CCNA 2.3 (CDP et LLDP) ; ENCOR 6.7 (outils d'automatisation)
+> - **Avant de commencer** : Tome 1 (commutation, routage, DHCP, NAT) ; le lab 3.21 (NetBox) aide pour la partie 6, sans être indispensable
+> - **Au programme** : 13 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Lundi, 9 h. Tu arrives au **cabinet Durand** pour reprendre le réseau. Marc, le prestataire qui l'a monté et entretenu pendant huit ans, est parti à la retraite ; il ne reste de lui qu'un mot de passe « qui marche partout » (`admin` / `durand`, même mot de passe pour l'enable) et un vieux schéma faux, griffonné au dos d'une facture.
@@ -112,6 +122,26 @@ Pourquoi deux schémas plutôt qu'un seul qui dirait tout ? Que mettrais-tu dans
 | `decouverte.py` avec une seule graine | 5 équipements : le routeur de l'annexe manque |
 | Après la partie 5 | `show cdp neighbors` sur chaque équipement : noms conformes à la convention ; `show interfaces description` : toutes les interfaces en service décrites |
 | Seconde exécution de `peupler_netbox.py` | `0 cree(s), 0 modifie(s)` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Équipements réseau découverts → 6 au cabinet (2 routeurs, 1 switch de cœur, 3 switchs d'accès), plus 1 voisin opérateur non visité
+> - [ ] Noms en double avant la partie 5 → Deux switchs nommés `Switch`
+> - [ ] Imprimante → Port d'accès d'un switch d'accès, VLAN 30
+> - [ ] `decouverte.py` avec une seule graine → 5 équipements : le routeur de l'annexe manque
+> - [ ] Après la partie 5 → `show cdp neighbors` sur chaque équipement : noms conformes à la convention ; `show interfaces description` : toutes les interfaces en service décrites
+> - [ ] Seconde exécution de `peupler_netbox.py` → `0 cree(s), 0 modifie(s)`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Découverte par CDP · tables ARP et MAC · `show` de référence · conventions de nommage et de description · schémas physique et logique · plan d'adressage · NetBox (DCIM et IPAM) · découverte automatique avec Netmiko.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

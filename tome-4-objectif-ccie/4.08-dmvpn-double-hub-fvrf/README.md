@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.21 à 2.23 |
 | **Technologies** | Front-door VRF (`vrf forwarding`, `tunnel vrf`), IKEv2 (porte-clés, profil, `match fvrf`), IPsec en mode transport, mGRE et NHRP (deux NHS, authentification, `redirect`, `shortcut`), BGP à voisins dynamiques (`bgp listen range`), hubs réflecteurs de routes, `default-originate`, agrégat, préférence locale sortante, redistribution de BGP dans OSPF (`bgp redistribute-internal`), bascule entre hubs |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Front-door VRF (`vrf forwarding`, `tunnel vrf`) · IKEv2 (porte-clés, profil, `match fvrf`) · IPsec en mode transport · mGRE et NHRP (deux NHS, authentification, `redirect`, `shortcut`) · BGP à voisins dynamiques (`bgp listen range`) · hubs réflecteurs de routes · `default-originate` · agrégat · préférence locale sortante · redistribution de BGP dans OSPF (`bgp redistribute-internal`) · bascule entre hubs
+> - **Points du blueprint** : CCIE EI v1.1 3.3 (DMVPN phase 3 double hub, NHRP, IPsec/IKEv2), ENARSI 2.3
+> - **Avant de commencer** : Labs 2.21 à 2.23
+> - **Au programme** : 7 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le siège a deux hubs DMVPN sur Internet : H1 en principal, H2 en secours. Pour isoler la table Internet de la table de l'entreprise, chaque routeur DMVPN place son interface Internet dans une VRF `INET` (*front-door VRF*). Le routage dans le tunnel passe par BGP : les hubs acceptent les agences sans les connaître à l'avance. Trois agences sont censées être raccordées ; une seule l'est vraiment, et encore.
@@ -109,6 +119,26 @@ Importe `eve/Lab-4-08-DMVPN-Double-Hub.zip` et démarre tout. L'état initial es
 | `show ip route 10.100.0.0` (CORE) | `O E2`, métrique 10, par H1 |
 | `show ip route nhrp` (S1, après le trafic) | `H 10.100.3.0/24` par `10.0.0.13` |
 | `show crypto session` (S1) | Une session avec S3 (`100.64.13.2`) en plus des hubs |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show dmvpn` (H1, H2) → Trois agences, état `UP`, attribut `D`
+> - [ ] `show crypto ikev2 sa` (S1) → SA `READY` avec `100.64.1.2` et `100.64.2.2`, `fvrf INET`
+> - [ ] `show ip bgp` (S1) → `0.0.0.0` et `10.100.0.0/16` par H1 (préférence 100) et H2 (50), plus son propre LAN
+> - [ ] `show ip route 10.100.0.0` (CORE) → `O E2`, métrique 10, par H1
+> - [ ] `show ip route nhrp` (S1, après le trafic) → `H 10.100.3.0/24` par `10.0.0.13`
+> - [ ] `show crypto session` (S1) → Une session avec S3 (`100.64.13.2`) en plus des hubs
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Front-door VRF (`vrf forwarding`, `tunnel vrf`) · IKEv2 (porte-clés, profil, `match fvrf`) · IPsec en mode transport · mGRE et NHRP (deux NHS, authentification, `redirect`, `shortcut`) · BGP à voisins dynamiques (`bgp listen range`) · hubs réflecteurs de routes · `default-originate` · agrégat · préférence locale sortante · redistribution de BGP dans OSPF (`bgp redistribute-internal`) · bascule entre hubs.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

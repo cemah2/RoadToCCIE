@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.28 (TACACS+ et RADIUS) |
 | **Technologies** | Cisco ISE 3.4 en licence d'évaluation, assistant d'installation, prérequis DNS et NTP, *personas* (PAN, MnT, PSN), service *Device Admin*, groupes et équipements réseau (NAD), groupes et utilisateurs internes, *command sets*, profils TACACS+, *policy sets*, *Live Logs*, dépôt SFTP et sauvegarde de la configuration |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Cisco ISE 3.4 en licence d'évaluation · assistant d'installation · prérequis DNS et NTP · *personas* (PAN, MnT, PSN) · service *Device Admin* · groupes et équipements réseau (NAD) · groupes et utilisateurs internes · *command sets* · profils TACACS+ · *policy sets* · *Live Logs* · dépôt SFTP et sauvegarde de la configuration
+> - **Points du blueprint** : ENCOR v1.2 5.1.b (AAA) ; base des labs 2.32, 2.33 et du Tome 3
+> - **Avant de commencer** : Lab 2.28 (TACACS+ et RADIUS)
+> - **Au programme** : 14 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les serveurs tac_plus et FreeRADIUS du lab 2.28 ont rendu service, mais NetCorp grandit : il faut une interface graphique, des politiques lisibles par l'équipe sécurité, des journaux consultables et, bientôt, le contrôle d'accès des postes (802.1X, lab 2.32). L'entreprise déploie **Cisco ISE**.
@@ -128,6 +138,27 @@ Les VLAN 10, 20 et 66 servent au lab 2.32.
 | *Operations > TACACS > Live Logs* | Authentifications et autorisations de commandes de `alice` et `bob` |
 | `test aaa group ISE-RAD alice Alice!2026 new-code` (SW1) | Accepté ; visible dans *Operations > RADIUS > Live Logs* |
 | `ls ~sauvegarde/ise` (LNX1) | Un fichier `*.tar.gpg` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show application status ise` (ISE) → *Application Server* : `running`
+> - [ ] *Administration > System > Deployment* → `ise1` : *Administration*, *Monitoring*, *Policy Service*, avec *Device Admin* activé
+> - [ ] `test aaa group ISE-TAC alice Alice!2026 new-code` (R1) → `User successfully authenticated`
+> - [ ] `show running-config` (R1, `bob`) → `Command authorization failed.`
+> - [ ] *Operations > TACACS > Live Logs* → Authentifications et autorisations de commandes de `alice` et `bob`
+> - [ ] `test aaa group ISE-RAD alice Alice!2026 new-code` (SW1) → Accepté ; visible dans *Operations > RADIUS > Live Logs*
+> - [ ] `ls ~sauvegarde/ise` (LNX1) → Un fichier `*.tar.gpg`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco ISE 3.4 en licence d'évaluation · assistant d'installation · prérequis DNS et NTP · *personas* (PAN, MnT, PSN) · service *Device Admin* · groupes et équipements réseau (NAD) · groupes et utilisateurs internes · *command sets* · profils TACACS+ · *policy sets* · *Live Logs* · dépôt SFTP et sauvegarde de la configuration.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

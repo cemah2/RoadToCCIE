@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 07](../netcorp-07-le-rachat/), labs 3.06 à 3.10 (NX-OS, VXLAN BGP EVPN, fabric multi-locataire) |
 | **À faire après** | Lab 3.10. L'état final de ce lab sert de point de départ à NetCorp 09. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : La fabric · Le raccordement au campus · Services centralisés et supervision · Migration, recette et documentation
+> - **Points du blueprint** : ENCOR v1.2 : 2.2.a (VRF), 2.3.b (VXLAN), 4.1 (Syslog, SNMP) ; ENARSI v1.2 : 1.2 (redistribution) ; hors CCIE EI : data center (DCCOR)
+> - **Avant de commencer** : [NetCorp 07](../netcorp-07-le-rachat/), labs 3.06 à 3.10 (NX-OS, VXLAN BGP EVPN, fabric multi-locataire)
+> - **Au programme** : un cahier des charges en 4 parties, noté sur 100, 12 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 Les serveurs de NetCorp sont dispersés : un serveur à Lyon (journaux, fichiers), ISE à Lyon, quelques applications posées sur des PC à Paris. La direction a acheté une petite salle à Paris et quatre Nexus 9000 : ce sera le **datacenter** de l'entreprise.
@@ -302,6 +312,31 @@ Ce lab est noté sur **100 points**.
 | R10 | `show ntp peer-status` sur PAR-LEAF2 | `10.2.255.1` synchronisé (`*`) |
 | R11 | Coupure de PAR-CORE1 e1/2, puis d'un lien de PAR-LEAF1 vers un spine | Trafic par PAR-CORE2 ; bascule underlay en moins d'une seconde |
 | R12 | Recette de NetCorp 07 | Non-régression |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbors` et `show bfd neighbors` sur PAR-LEAF1 → Deux spines, `FULL`, BFD `Up`
+> - [ ] `show bgp l2vpn evpn summary` sur PAR-SPINE1 ; `show nve peers` sur PAR-LEAF1 → Deux leaves établis ; pair `10.2.249.112` `Up`
+> - [ ] `ping 10.2.110.12` et `ping 10.2.120.21` depuis PAR-APP1 ; `show l2route evpn mac-ip all` sur PAR-LEAF2 → OK ; adresse de PAR-APP1 apprise par BGP
+> - [ ] `show ip route vrf PROD` sur PAR-LEAF2 → Défaut et réseaux de NetCorp via `10.2.249.111` ; aucun `10.2.96.0/19`
+> - [ ] include 10.2.1[012]` sur PAR-DIST1 → `O E2`, étiquette 65020 ; aucun `/24` du datacenter
+> - [ ] `ping 10.2.110.11` depuis PC-PAR1, PC-ADM1 (Lyon) et PC-BDX (agence) → OK
+> - [ ] `ping 198.51.100.1` depuis PAR-APP1, puis depuis PAR-BDD1 → OK ; échec
+> - [ ] `send log 6 "Recette NC08"` sur PAR-CORE1 ; `ls /var/log/reseau/` et `tail` du fichier sur PAR-SUP1 → Un fichier par équipement ; message reçu avec le nom de PAR-CORE1
+> - [ ] `snmpwalk -v3 -l authPriv …` vers `10.2.255.2` depuis PAR-SUP1 ; même commande en `authNoPriv` → `sysName` ; refus
+> - [ ] `show ntp peer-status` sur PAR-LEAF2 → `10.2.255.1` synchronisé (`*`)
+> - [ ] Coupure de PAR-CORE1 e1/2, puis d'un lien de PAR-LEAF1 vers un spine → Trafic par PAR-CORE2 ; bascule underlay en moins d'une seconde
+> - [ ] Recette de NetCorp 07 → Non-régression
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (La fabric · Le raccordement au campus · Services centralisés et supervision · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

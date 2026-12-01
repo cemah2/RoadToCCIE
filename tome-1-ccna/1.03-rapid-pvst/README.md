@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.01 et 1.02 |
 | **Technologies** | PVST+, Rapid PVST+, priorité de pont, coût et priorité de port, PortFast, BPDU Guard, Root Guard, Loop Guard, err-disable recovery |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : PVST+ · Rapid PVST+ · priorité de pont · coût et priorité de port · PortFast · BPDU Guard · Root Guard · Loop Guard · err-disable recovery
+> - **Points du blueprint** : CCNA v2.0 : 2.5.a (pont racine, noms des ports), 2.5.b (états et rôles), 2.5.c (PortFast), 2.5.d (Root Guard, Loop Guard, BPDU Guard)
+> - **Avant de commencer** : Labs 1.01 et 1.02
+> - **Au programme** : 13 tâches, 9 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le réseau du site repose sur deux switchs de distribution redondants (SW1, SW2), reliés entre eux par deux câbles, et un switch d'accès (SW3) raccordé aux deux. Cette redondance crée des boucles physiques que Spanning Tree doit gérer. Aujourd'hui, personne ne sait quel switch est racine : l'élection s'est faite au hasard des adresses MAC. Tu dois reprendre le contrôle de la topologie logique, accélérer la convergence et protéger le réseau des erreurs de branchement. Un utilisateur du bureau 12 a d'ailleurs ramené un petit switch de chez lui (SW4)…
@@ -127,6 +137,29 @@ Vérifie sur SW3 que le port racine du VLAN 10 mène à SW1 et celui du VLAN 20 
 | `show interfaces status err-disabled` | Vide en fin de lab (e1/3 est `disabled`). |
 | `show spanning-tree inconsistentports` | Vide en fin de lab. |
 | Ping continu pendant une panne du port racine | PVST+ : environ 30 s de pertes. Rapid PVST+ : 0 à 2 pings perdus. |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show spanning-tree summary` → Mode `rapid-pvst` sur les trois switchs. Sur SW3 : Loop Guard activé, BPDU Guard et PortFast selon ta méthode.
+> - [ ] `show spanning-tree vlan 10` (SW1) → `This bridge is the root`. Priorité 4106. Tous les ports *Desg FWD*.
+> - [ ] `show spanning-tree vlan 20` (SW2) → `This bridge is the root`. Priorité 4116.
+> - [ ] `show spanning-tree vlan 10` (SW2) → Port racine Et0/1 (tâche 6), Et0/0 en *Altn BLK*.
+> - [ ] `show spanning-tree vlan 10` (SW3) → Root port Et0/2, Et0/3 en *Altn BLK*. Les ports des PC en *Desg FWD … P2p Edge*.
+> - [ ] `show spanning-tree vlan 20` (SW3) → Root port Et0/3, Et0/2 en *Altn BLK*.
+> - [ ] `show interfaces status err-disabled` → Vide en fin de lab (e1/3 est `disabled`).
+> - [ ] `show spanning-tree inconsistentports` → Vide en fin de lab.
+> - [ ] Ping continu pendant une panne du port racine → PVST+ : environ 30 s de pertes. Rapid PVST+ : 0 à 2 pings perdus.
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : PVST+ · Rapid PVST+ · priorité de pont · coût et priorité de port · PortFast · BPDU Guard · Root Guard · Loop Guard · err-disable recovery.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

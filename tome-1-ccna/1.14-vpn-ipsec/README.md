@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.03, 1.06 et 1.08 |
 | **Technologies** | IKEv2 (proposition, politique, trousseau de clés, profil), ESP en mode tunnel, *transform-set*, crypto map et trafic « intéressant », exemption de NAT, interface tunnel virtuelle (VTI), OSPF dans le tunnel, dépannage IPsec |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : IKEv2 (proposition, politique, trousseau de clés, profil) · ESP en mode tunnel · *transform-set* · crypto map et trafic « intéressant » · exemption de NAT · interface tunnel virtuelle (VTI) · OSPF dans le tunnel · dépannage IPsec
+> - **Points du blueprint** : CCNA v2.0 : 4.5 (VPN IPsec site à site et accès distant), 4.3 (NAT)
+> - **Avant de commencer** : Labs 0.03, 1.06 et 1.08
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp ouvre une agence. Les deux sites ont chacun un accès Internet chez le même opérateur et naviguent déjà par PAT. Les postes de l'agence doivent maintenant joindre ceux du siège, et une liaison louée coûterait trop cher. Tu vas monter un **VPN IPsec** à travers Internet : d'abord avec une crypto map, la méthode historique, puis avec une interface tunnel, la méthode moderne qui permet de faire passer un protocole de routage.
@@ -127,6 +137,27 @@ Dans quel cas le mode **transport** est-il préférable au mode tunnel, et pourq
 | Partie 3 : `show ip ospf neighbor` | Voisin sur `Tunnel0` en `FULL` |
 | Partie 3 : `show ip route ospf` | `192.168.2.0/24` via `172.16.12.2`, `Tunnel0` |
 | Capture sur le lien ISP–R1 | Uniquement de l'IKE (UDP 500) et de l'ESP (protocole 50) entre les deux sites |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show crypto ikev2 sa` → Une SA `READY`, entre `203.0.113.2/500` et `203.0.113.6/500`, AES-CBC 256, SHA-256, DH 19
+> - [ ] `show crypto ipsec sa` → `#pkts encaps` et `#pkts decaps` qui augmentent pendant un ping entre les LAN
+> - [ ] `show crypto session` → `Session status: UP-ACTIVE`
+> - [ ] Partie 2 : `show ip nat translations` sur R1 pendant un ping vers PC2 → Aucune traduction pour ce flux
+> - [ ] Partie 3 : `show ip ospf neighbor` → Voisin sur `Tunnel0` en `FULL`
+> - [ ] Partie 3 : `show ip route ospf` → `192.168.2.0/24` via `172.16.12.2`, `Tunnel0`
+> - [ ] Capture sur le lien ISP–R1 → Uniquement de l'IKE (UDP 500) et de l'ESP (protocole 50) entre les deux sites
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IKEv2 (proposition, politique, trousseau de clés, profil) · ESP en mode tunnel · *transform-set* · crypto map et trafic « intéressant » · exemption de NAT · interface tunnel virtuelle (VTI) · OSPF dans le tunnel · dépannage IPsec.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

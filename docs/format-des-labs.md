@@ -35,6 +35,8 @@ Chaque `README.md` suit la même trame, inspirée des workbooks de préparation 
 | Questions d'entretien | Ce qu'on te demandera en entretien d'embauche sur ce sujet |
 | Solution | Lien vers `SOLUTION.md` |
 
+Deux encadrés générés complètent chaque énoncé : **« En un coup d'œil »**, sous le tableau d'en-tête (technologies travaillées, points du blueprint, prérequis, volume de travail, méthode), et **« Avant de clore ce lab »**, avant les indices : la liste à cocher des tests à faire (tirée du tableau des vérifications, de la recette ou des tickets), les gestes de fin de lab (`write memory`, questions d'entretien à voix haute, comparaison avec la solution, journal, reprise à l'aveugle) et le récapitulatif des technologies. Ils sont entre les marqueurs `labgen:apercu` et `labgen:bilan` et se régénèrent à chaque `build` : pour les modifier, modifie la source (ligne **Technologies**, tableau des vérifications), pas l'encadré.
+
 Les labs du **fil rouge NetCorp** ont un format différent : un cahier des charges noté sur 100 points, une recette (tests de validation) et un livrable à rédiger, comme pour un vrai projet.
 
 Les modules du **[Parcours Métier](../parcours-metier/)** (identifiants `M.01` à `M.05`) gardent la trame d'un énoncé, mais leurs livrables sont surtout des documents (dossier réseau, demande de changement, tickets, rapport d'audit) : la solution en contient des exemples remplis, à côté de `SOLUTION.md`, et le dossier [`parcours-metier/modeles/`](../parcours-metier/modeles/) les gabarits vierges. Les outils du poste d'administration (scripts Python, données NetBox, politique d'audit) sont rangés dans `configs/initial/ADMIN/` (ce qu'on donne au départ) et `configs/solution/ADMIN/` (ce que la solution propose).

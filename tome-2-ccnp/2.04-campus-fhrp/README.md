@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.13 (HSRP et VRRP), labs 2.02 et 2.03 |
 | **Technologies** | HSRPv2, VRRPv3, GLBP (AVG, AVF, poids, partage de charge), IP SLA `icmp-echo`, objets de suivi (*track*) avec délais, alignement de la racine spanning tree sur la passerelle active, EtherChannel LACP |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : HSRPv2 · VRRPv3 · GLBP (AVG, AVF, poids, partage de charge) · IP SLA `icmp-echo` · objets de suivi (*track*) avec délais · alignement de la racine spanning tree sur la passerelle active · EtherChannel LACP
+> - **Points du blueprint** : ENCOR v1.2 3.3.c (HSRP, VRRP), 1.1.b (haute disponibilité), 4.4 (IP SLA) ; CCIE EI 4.5.a (HSRP, GLBP, VRRP)
+> - **Avant de commencer** : Lab 1.13 (HSRP et VRRP), labs 2.02 et 2.03
+> - **Au programme** : 12 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le bâtiment principal de Lyon passe à une architecture de campus classique : un cœur, deux switchs de distribution (DIST1 et DIST2) qui portent les passerelles des VLAN, des switchs d'accès de niveau 2. Trois VLAN, trois protocoles de redondance de passerelle : l'équipe veut les comparer avant de choisir un standard pour tout le campus. Au passage, le comité d'architecture exige que la perte du lien montant d'une distribution soit détectée même quand l'interface reste *up*.
@@ -132,6 +142,29 @@ Loopback0 : DIST1 `10.255.0.1`, DIST2 `10.255.0.2`, CORE `10.255.0.3`. CORE port
 | `show spanning-tree root` (ASW1) | Racine DIST1 pour 10/30/99/999, DIST2 pour 20 |
 | Après la panne : `show standby brief` (DIST2) | `Active`, DIST1 à 90 |
 | Après la panne : `show glbp` (DIST2) | Les deux forwarders actifs sur DIST2 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip sla statistics` → `Latest operation return code: OK`
+> - [ ] `show track 1` → `Reachability is Up`, délais 5 et 10 s
+> - [ ] `show standby brief` (DIST1) → `Vl10  10  110 P Active  local  10.1.10.253  10.1.10.254`
+> - [ ] `show vrrp brief` (DIST2) → Groupe 20, `MASTER`, priorité 110
+> - [ ] `show glbp brief` (DIST1) → AVG `Active` ; deux forwarders, chacun `Active` sur un switch
+> - [ ] `arp` (PC3 et PC4) → Deux adresses `0007.b400.1e0x` différentes
+> - [ ] `show spanning-tree root` (ASW1) → Racine DIST1 pour 10/30/99/999, DIST2 pour 20
+> - [ ] Après la panne : `show standby brief` (DIST2) → `Active`, DIST1 à 90
+> - [ ] Après la panne : `show glbp` (DIST2) → Les deux forwarders actifs sur DIST2
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : HSRPv2 · VRRPv3 · GLBP (AVG, AVF, poids, partage de charge) · IP SLA `icmp-echo` · objets de suivi (*track*) avec délais · alignement de la racine spanning tree sur la passerelle active · EtherChannel LACP.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.21 (même topologie) |
 | **Technologies** | Méthode de dépannage par couches (transport, IKE, IPsec, NHRP, routage), `show dmvpn`, `show ip nhrp`, `show crypto ikev2 sa`, `show crypto ipsec sa`, `debug crypto ikev2`, `debug nhrp`, NAT-T forcé |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Méthode de dépannage par couches (transport, IKE, IPsec, NHRP, routage) · `show dmvpn` · `show ip nhrp` · `show crypto ikev2 sa` · `show crypto ipsec sa` · `debug crypto ikev2` · `debug nhrp` · NAT-T forcé
+> - **Points du blueprint** : ENARSI v1.2 2.3 (DMVPN) ; ENCOR v1.2 2.2.b ; CCIE EI 3.3
+> - **Avant de commencer** : Lab 2.21 (même topologie)
+> - **Au programme** : 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le DMVPN du lab 2.21 a été déployé par un prestataire. Le lundi matin, cinq tickets attendent l'équipe réseau. Tu dois les résoudre l'un après l'autre, en documentant pour chacun : le symptôme, la commande qui a permis d'isoler la panne, la cause et la correction.
@@ -96,6 +106,25 @@ Toujours dans cet ordre, du bas vers le haut :
 | `ping 192.168.0.1 source Loopback1` (chaque agence) | OK |
 | `traceroute 192.168.3.1 source Loopback1` (SP1, 2e essai) | Un seul saut (`10.100.0.13`) |
 | `show crypto ipsec sa \| include encaps\|decaps` (SP3) | Les deux compteurs augmentent |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show dmvpn` (HUB) → Trois agences `UP`
+> - [ ] `show ip eigrp neighbors` (HUB) → Trois voisins
+> - [ ] `ping 192.168.0.1 source Loopback1` (chaque agence) → OK
+> - [ ] `traceroute 192.168.3.1 source Loopback1` (SP1, 2e essai) → Un seul saut (`10.100.0.13`)
+> - [ ] decaps` (SP3) → Les deux compteurs augmentent
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Méthode de dépannage par couches (transport, IKE, IPsec, NHRP, routage) · `show dmvpn` · `show ip nhrp` · `show crypto ikev2 sa` · `show crypto ipsec sa` · `debug crypto ikev2` · `debug nhrp` · NAT-T forcé.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

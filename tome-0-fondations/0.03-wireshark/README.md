@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.01 et 0.02 |
 | **Technologies** | Capture dans EVE-NG, filtres d'affichage Wireshark, Ethernet, ARP, IPv4, ICMP, TTL, traceroute, poignée de main TCP, telnet en clair, CDP, Spanning Tree |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Capture dans EVE-NG · filtres d'affichage Wireshark · Ethernet · ARP · IPv4 · ICMP · TTL · traceroute · poignée de main TCP · telnet en clair · CDP · Spanning Tree
+> - **Points du blueprint** : CCNA v2.0 : 2.4 (dépannage avec ping, traceroute et capture de paquets)
+> - **Avant de commencer** : Labs 0.01 et 0.02
+> - **Au programme** : 7 tâches, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Quand deux équipements « ne se parlent pas », la capture de paquets tranche le débat : soit le paquet est sur le fil, soit il n'y est pas. Ce lab t'apprend à capturer dans EVE-NG et à lire les protocoles de base. C'est l'occasion de voir de tes propres yeux ce que tu as appris en théorie : la réécriture des adresses MAC à chaque saut, le TTL qui décroît, la diffusion ARP… et le mot de passe telnet qui circule en clair.
@@ -103,6 +113,21 @@ Utilise ensuite **Statistics › Protocol Hierarchy** et **Statistics › Conver
 ## Vérifications et résultats attendus
 
 Ce lab n'a pas de configuration à produire. Les réponses sont dans la [solution](SOLUTION.md). Tu as réussi si tu sais, sans aide, lancer une capture sur n'importe quel lien et retrouver un paquet précis grâce à un filtre.
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Chaque tâche vérifiée avec les commandes `show` indiquées dans l'énoncé
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Capture dans EVE-NG · filtres d'affichage Wireshark · Ethernet · ARP · IPv4 · ICMP · TTL · traceroute · poignée de main TCP · telnet en clair · CDP · Spanning Tree.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

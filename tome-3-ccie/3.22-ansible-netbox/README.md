@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.39 (Ansible) et 3.21 (NetBox), même réseau |
 | **Technologies** | Collection `netbox.netbox` : inventaire dynamique `nb_inventory` (groupes, `compose`, contextes de configuration en variables), recherche `nb_lookup`, modules d'écriture (`netbox_vlan`, `netbox_prefix`, `netbox_device_interface`, `netbox_ip_address`, `netbox_device`, `netbox_custom_field`) ; modules de ressources `cisco.ios` (`ios_interfaces`, `ios_l3_interfaces`, `ios_vlans`, `ios_l2_interfaces`) ; filtres `ansible.utils` ; génération de configurations par Jinja2 ; flux « NetBox d'abord, puis le réseau » |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Collection `netbox.netbox` : inventaire dynamique `nb_inventory` (groupes, `compose`, contextes de configuration en variables) · recherche `nb_lookup` · modules d'écriture (`netbox_vlan`, `netbox_prefix`, `netbox_device_interface`, `netbox_ip_address`, `netbox_device`, `netbox_custom_field`) ; modules de ressources `cisco.ios` (`ios_interfaces`, `ios_l3_interfaces`, `ios_vlans`, `ios_l2_interfaces`) ; filtres `ansible.utils` ; génération de configurations par Jinja2 ; flux « NetBox d'abord · puis le réseau »
+> - **Points du blueprint** : ENCOR v1.2 6.7 (outils d'orchestration) ; hors CCIE EI : automatisation (DEVCOR, ENAUTO)
+> - **Avant de commencer** : Labs 2.39 (Ansible) et 3.21 (NetBox), même réseau
+> - **Au programme** : 9 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetBox décrit désormais le réseau (lab 3.21), mais l'inventaire Ansible du lab 2.39 en contient toujours une copie : adresses, groupes, serveurs NTP. NetCorp veut une seule règle : **on change NetBox, et Ansible applique**. Plus aucune donnée du réseau dans les fichiers Ansible, seulement la logique.
@@ -105,6 +115,27 @@ Première demande à traiter de cette façon : un VLAN 30 VISITEURS à l'agence 
 | `show vlan brief`, `show interfaces trunk` (SW1) | VLAN 30, Ethernet0/3 dans le VLAN 30, *trunk* 10, 20, 30, 99 |
 | `ping 10.255.0.1` (PC33) | OK |
 | NetBox, R3 | Champ `version_logicielle` et numéro de série renseignés |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ansible-inventory --graph` → R1, R2, R3, SW1 rangés par site, rôle et plateforme
+> - [ ] `ansible-inventory --host R3` → `ansible_host: 10.255.0.3`, `ansible_network_os: cisco.ios.ios`, `ntp`, `syslog`, `domaine`…
+> - [ ] Seconde exécution de `02` à `04` → `changed=0` partout
+> - [ ] `show ip interface brief` (R3) → `Ethernet0/1.30` en `10.3.30.254`
+> - [ ] `show vlan brief`, `show interfaces trunk` (SW1) → VLAN 30, Ethernet0/3 dans le VLAN 30, *trunk* 10, 20, 30, 99
+> - [ ] `ping 10.255.0.1` (PC33) → OK
+> - [ ] NetBox, R3 → Champ `version_logicielle` et numéro de série renseignés
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Collection `netbox.netbox` : inventaire dynamique `nb_inventory` (groupes, `compose`, contextes de configuration en variables) · recherche `nb_lookup` · modules d'écriture (`netbox_vlan`, `netbox_prefix`, `netbox_device_interface`, `netbox_ip_address`, `netbox_device`, `netbox_custom_field`) ; modules de ressources `cisco.ios` (`ios_interfaces`, `ios_l3_interfaces`, `ios_vlans`, `ios_l2_interfaces`) ; filtres `ansible.utils` ; génération de configurations par Jinja2 ; flux « NetBox d'abord · puis le réseau ».
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.25 |
 | **Technologies** | PIM-SM, BSR (C-BSR, C-RP, priorités et plages de groupes), Auto-RP en mode *sparse* (`autorp listener`, agent de mappage), MSDP entre RP de deux domaines, filtrage des SA, MBGP (famille `ipv4 multicast`) et contrôle RPF, frontières de domaine (`bsr-border`, `ip multicast boundary … filter-autorp`), SSM et IGMPv3 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : PIM-SM · BSR (C-BSR, C-RP, priorités et plages de groupes) · Auto-RP en mode *sparse* (`autorp listener`, agent de mappage) · MSDP entre RP de deux domaines · filtrage des SA · MBGP (famille `ipv4 multicast`) et contrôle RPF · frontières de domaine (`bsr-border`, `ip multicast boundary … filter-autorp`) · SSM et IGMPv3
+> - **Points du blueprint** : CCIE EI v1.1 1.6 (multicast), ENCOR 3.3.d
+> - **Avant de commencer** : Lab 2.25
+> - **Au programme** : 8 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Deux entreprises partenaires diffusent des flux multicast : le domaine A (AS 65001) produit des flux, le domaine B (AS 65002) en reçoit une partie. Chaque domaine a choisi sa méthode de découverte du RP : BSR pour A, Auto-RP pour B. Les deux domaines sont reliés par deux liens : l'un ne transporte que de l'unicast, l'autre est prévu pour le multicast. Tu dois faire fonctionner chaque domaine, puis les relier proprement.
@@ -116,6 +126,28 @@ Importe `eve/Lab-4-05-Multicast-Avance.zip` et démarre tout. PIM-SM est actif s
 | `show ip mroute 232.1.1.1` (B3) | `(10.1.10.10, 232.1.1.1)` seulement, sans `(*,G)` |
 | `ping 239.1.1.1 repeat 10` (SRCA) | Réponses de `10.1.30.10` et `10.2.30.10` |
 | `ping 239.2.2.2 repeat 10` (SRCA) | Réponses de `10.1.30.10` seulement |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip pim bsr-router` (A1) → BSR `10.1.255.2`, priorité 100
+> - [ ] `show ip pim rp mapping` (A1) → `239.1.0.0/16` : `10.1.255.2` (priorité 10) et `10.1.254.3` (200) ; `239.2.0.0/16` : `10.1.255.3` (10) et `10.1.254.2` (200) ; aucune entrée Auto-RP
+> - [ ] `show ip pim rp mapping` (B3) → `239.0.0.0/8` : `10.2.255.2`, Auto-RP ; aucune entrée BSR
+> - [ ] `show ip msdp sa-cache` (B2) → `(10.1.10.10, 239.1.1.1)`, RP `10.1.255.2` ; rien pour `239.2.0.0/16`
+> - [ ] `show ip rpf 10.1.10.10` (B1) → Interface `Ethernet0/3`, type `multicast (bgp 65002)`
+> - [ ] `show ip mroute 232.1.1.1` (B3) → `(10.1.10.10, 232.1.1.1)` seulement, sans `(*,G)`
+> - [ ] `ping 239.1.1.1 repeat 10` (SRCA) → Réponses de `10.1.30.10` et `10.2.30.10`
+> - [ ] `ping 239.2.2.2 repeat 10` (SRCA) → Réponses de `10.1.30.10` seulement
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : PIM-SM · BSR (C-BSR, C-RP, priorités et plages de groupes) · Auto-RP en mode *sparse* (`autorp listener`, agent de mappage) · MSDP entre RP de deux domaines · filtrage des SA · MBGP (famille `ipv4 multicast`) et contrôle RPF · frontières de domaine (`bsr-border`, `ip multicast boundary … filter-autorp`) · SSM et IGMPv3.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

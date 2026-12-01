@@ -8,6 +8,16 @@
 | **Prérequis** | EVE-NG Pro installé, images préparées ([docs/installation-eve.md](../../docs/installation-eve.md)) |
 | **Technologies** | EVE-NG (nœuds IOL, QEMU, VPCS), consoles, cycle de vie des configurations, export et import, réseau de management hors bande (OOB), première configuration IOS-XE et Linux |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : EVE-NG (nœuds IOL, QEMU, VPCS) · consoles · cycle de vie des configurations · export et import · réseau de management hors bande (OOB) · première configuration IOS-XE et Linux
+> - **Points du blueprint** : CCNA v2.0 : 1.2 (hyperviseurs, machines virtuelles, conteneurs)
+> - **Avant de commencer** : EVE-NG Pro installé, images préparées ([docs/installation-eve.md](../../docs/installation-eve.md))
+> - **Au programme** : 12 tâches, 6 tests de validation, 3 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Avant de construire des réseaux, il faut maîtriser l'outil qui va les héberger. Dans ce lab, tu apprends à piloter EVE-NG au quotidien : importer un lab, démarrer des nœuds, ouvrir leurs consoles, comprendre où leurs configurations sont stockées et comment ne pas les perdre. Tu mets aussi en place un **réseau de management hors bande** (OOB), une pratique d'entreprise que l'on retrouvera dans tout le workbook.
@@ -110,6 +120,26 @@ Depuis LNX1, pingue R1, R2 et SW1.
 | Tâche 8 | Configuration conservée après Stop/Start |
 | Tâche 9 | Après un Wipe, retour à la configuration initiale du lab |
 | Tâche 10 | Après Export + Wipe, la configuration exportée est restaurée |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ping 172.31.0.1`, `.2`, `.11` depuis LNX1 → Succès
+> - [ ] `ping 10.1.2.2` depuis R1 → Succès
+> - [ ] `ping 10.1.2.1` depuis LNX1 → Échec (aucune route : c'est voulu)
+> - [ ] Tâche 8 → Configuration conservée après Stop/Start
+> - [ ] Tâche 9 → Après un Wipe, retour à la configuration initiale du lab
+> - [ ] Tâche 10 → Après Export + Wipe, la configuration exportée est restaurée
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 3 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EVE-NG (nœuds IOL, QEMU, VPCS) · consoles · cycle de vie des configurations · export et import · réseau de management hors bande (OOB) · première configuration IOS-XE et Linux.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

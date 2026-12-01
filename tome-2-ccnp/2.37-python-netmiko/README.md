@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.20 (JSON, API REST et Ansible), lab 0.04 (Linux) |
 | **Technologies** | Environnement virtuel Python, Netmiko (SSH), TextFSM et ntc-templates, YAML (inventaire), JSON et CSV, `concurrent.futures` (parallélisme), `difflib`, Jinja2, `argparse`, expressions régulières, gestion des exceptions, codes de retour |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Environnement virtuel Python · Netmiko (SSH) · TextFSM et ntc-templates · YAML (inventaire) · JSON et CSV · `concurrent.futures` (parallélisme) · `difflib` · Jinja2 · `argparse` · expressions régulières · gestion des exceptions · codes de retour
+> - **Points du blueprint** : ENCOR v1.2 6.1 (composants de base de Python et scripts), 6.2 (JSON), 6.7 (outils avec ou sans agent)
+> - **Avant de commencer** : Lab 1.20 (JSON, API REST et Ansible), lab 0.04 (Linux)
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le parc de NetCorp grossit : chaque vérification « à la main » sur tous les équipements prend une matinée, et les écarts de configuration s'accumulent. Tu construis une petite boîte à outils Python, pilotée par un inventaire YAML :
@@ -106,6 +116,26 @@ Trois écarts ont été volontairement laissés sur le parc : à toi de les trou
 | `python 04_deploiement.py` | Configuration affichée, rien n'est envoyé |
 | `python 04_deploiement.py --appliquer`, puis la conformité | `0 ecart(s)`, code 0 |
 | `python 06_sante_ospf.py` | `OK` pour R1, R2 et R3 ; `ANOMALIE` si un lien est coupé |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `python 02_inventaire.py` → Une ligne par équipement ; `inventaire.json` et `inventaire.csv` créés
+> - [ ] `python 03_sauvegarde.py` (deuxième passage) → Différences limitées aux lignes réellement modifiées
+> - [ ] `python 05_conformite.py; echo $?` (avant) → Les écarts de R2 (Telnet, chiffrement), de R3 (Syslog), et la bannière partout ; code 1
+> - [ ] `python 04_deploiement.py` → Configuration affichée, rien n'est envoyé
+> - [ ] `python 04_deploiement.py --appliquer`, puis la conformité → `0 ecart(s)`, code 0
+> - [ ] `python 06_sante_ospf.py` → `OK` pour R1, R2 et R3 ; `ANOMALIE` si un lien est coupé
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Environnement virtuel Python · Netmiko (SSH) · TextFSM et ntc-templates · YAML (inventaire) · JSON et CSV · `concurrent.futures` (parallélisme) · `difflib` · Jinja2 · `argparse` · expressions régulières · gestion des exceptions · codes de retour.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

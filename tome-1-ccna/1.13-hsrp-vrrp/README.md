@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.02 et 1.06 |
 | **Technologies** | HSRPv2 (adresse virtuelle, MAC virtuelle, priorité, préemption, délai de préemption, minuteries, authentification MD5, suivi d'objet), VRRPv3, partage de charge par VLAN, tests de bascule |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : HSRPv2 (adresse virtuelle, MAC virtuelle, priorité, préemption, délai de préemption, minuteries, authentification MD5, suivi d'objet) · VRRPv3 · partage de charge par VLAN · tests de bascule
+> - **Points du blueprint** : CCNA v2.0 : 3.4 (protocoles de redondance de premier saut)
+> - **Avant de commencer** : Labs 1.02 et 1.06
+> - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le site a deux routeurs, R1 et R2, mais les postes n'ont qu'une passerelle par défaut. Si elle tombe, tout le VLAN est coupé, même si l'autre routeur fonctionne. Tu vas mettre en place une **adresse de passerelle virtuelle** portée par l'un ou l'autre routeur : HSRP (protocole Cisco) pour le VLAN 10, VRRP (norme ouverte) pour le VLAN 20. Chaque routeur sera actif pour un VLAN, afin que les deux travaillent.
@@ -126,6 +136,28 @@ Le site a deux routeurs, R1 et R2, mais les postes n'ont qu'une passerelle par d
 | Tâche 6 : `show standby` (R1) après la panne | Priorité 90, état `Standby` ; R2 `Active` |
 | `show track` | Objets 1 (R1) et 2 (R2) : `Interface Ethernet0/1 line-protocol`, état `Up` |
 | Bascule avec minuteries réduites | 2 à 4 pings perdus |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show standby brief` (R1) → `Et0/0.10  10  110 P Active  local  192.168.10.2  192.168.10.254`
+> - [ ] `show standby brief` (R2) → `Et0/0.10  10  100 P Standby  192.168.10.1  local  192.168.10.254`
+> - [ ] `arp` sur PC1 → `192.168.10.254` → `00:00:0c:9f:f0:0a`
+> - [ ] `show vrrp brief` (R2) → Groupe 20 en `MASTER`, priorité 110
+> - [ ] `arp` sur PC2 → `192.168.20.254` → `00:00:5e:00:01:14`
+> - [ ] Tâche 6 : `show standby` (R1) après la panne → Priorité 90, état `Standby` ; R2 `Active`
+> - [ ] `show track` → Objets 1 (R1) et 2 (R2) : `Interface Ethernet0/1 line-protocol`, état `Up`
+> - [ ] Bascule avec minuteries réduites → 2 à 4 pings perdus
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : HSRPv2 (adresse virtuelle, MAC virtuelle, priorité, préemption, délai de préemption, minuteries, authentification MD5, suivi d'objet) · VRRPv3 · partage de charge par VLAN · tests de bascule.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

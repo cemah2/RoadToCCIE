@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.14 (IPsec et VTI), labs 2.20 et 2.21 |
 | **Technologies** | IKEv2 (propositions, politiques, *keyrings*, profils), *smart defaults*, AES-GCM, PFS, DPD, VTI statique, FlexVPN : *virtual-template* (VTI dynamique), identités FQDN, autorisation IKEv2 (`aaa authorization network`), attribution d'adresse et routage poussés par IKEv2 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : IKEv2 (propositions, politiques, *keyrings*, profils) · *smart defaults* · AES-GCM · PFS · DPD · VTI statique · FlexVPN : *virtual-template* (VTI dynamique) · identités FQDN · autorisation IKEv2 (`aaa authorization network`) · attribution d'adresse et routage poussés par IKEv2
+> - **Points du blueprint** : ENCOR v1.2 2.2.b (tunnels GRE et IPsec) ; thèmes IPsec du CCIE EI
+> - **Avant de commencer** : Lab 1.14 (IPsec et VTI), labs 2.20 et 2.21
+> - **Au programme** : 10 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp doit relier deux nouvelles agences et un partenaire. Pour le partenaire, un tunnel IPsec classique entre deux routeurs, avec des paramètres cryptographiques imposés par son équipe sécurité. Pour les agences, l'équipe veut tester **FlexVPN** : un seul modèle de configuration sur le siège, des agences identifiées par leur nom, et des routes distribuées par IKEv2 lui-même, sans protocole de routage.
@@ -118,6 +128,27 @@ NetCorp doit relier deux nouvelles agences et un partenaire. Pour le partenaire,
 | `show ip route static` (BR1) | `192.168.0.0/16` via Tunnel0 ; `10.200.0.1/32` via Tunnel0 |
 | `ping 172.30.0.1 source Loopback1` (HUB) | OK |
 | `ping 192.168.2.1 source Loopback1` (BR1) | OK, par le siège |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show crypto ikev2 sa detailed` (HUB) → SA avec `100.64.3.2` : `Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:19`
+> - [ ] `show crypto ipsec sa interface Tunnel1` (HUB) → `esp-gcm 256`, `PFS (Y/N): Y, DH group: group19`
+> - [ ] `show crypto session` (HUB) → Trois sessions `UP-ACTIVE` (partenaire, BR1, BR2)
+> - [ ] `show ip route static` (HUB) → `192.168.1.0/24` et `192.168.2.0/24` via `Virtual-Access…`
+> - [ ] `show ip route static` (BR1) → `192.168.0.0/16` via Tunnel0 ; `10.200.0.1/32` via Tunnel0
+> - [ ] `ping 172.30.0.1 source Loopback1` (HUB) → OK
+> - [ ] `ping 192.168.2.1 source Loopback1` (BR1) → OK, par le siège
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IKEv2 (propositions, politiques, *keyrings*, profils) · *smart defaults* · AES-GCM · PFS · DPD · VTI statique · FlexVPN : *virtual-template* (VTI dynamique) · identités FQDN · autorisation IKEv2 (`aaa authorization network`) · attribution d'adresse et routage poussés par IKEv2.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

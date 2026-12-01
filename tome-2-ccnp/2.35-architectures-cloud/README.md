@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.13 à 2.16 (BGP), lab 2.22 (IKEv2 et VTI) |
 | **Technologies** | Architectures à deux et trois niveaux, *fabric*, haute disponibilité (redondance, FHRP, SSO/NSF), SD-Access (LISP, VXLAN, SGT), SD-WAN (Manager, Controller, Validator, WAN Edge, OMP, TLOC), Catalyst Center, modèles de cloud ; en pratique : VPN IPsec double tunnel vers un fournisseur cloud, BGP sur les tunnels, actif/secours par *local preference* et *AS-path prepend* |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Architectures à deux et trois niveaux · *fabric* · haute disponibilité (redondance, FHRP, SSO/NSF) · SD-Access (LISP, VXLAN, SGT) · SD-WAN (Manager, Controller, Validator, WAN Edge, OMP, TLOC) · Catalyst Center · modèles de cloud ; en pratique : VPN IPsec double tunnel vers un fournisseur cloud · BGP sur les tunnels · actif/secours par *local preference* et *AS-path prepend*
+> - **Points du blueprint** : ENCOR v1.2 1.1 (principes de conception, haute disponibilité), 1.2 (SD-WAN), 1.3 (SD-Access), 4.5 (Catalyst Center) ; 2.2.b (IPsec) pour la partie pratique
+> - **Avant de commencer** : Labs 2.13 à 2.16 (BGP), lab 2.22 (IKEv2 et VTI)
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 La direction de NetCorp prépare son plan à cinq ans : un campus qui va tripler à Paris, une trentaine d'agences, et des applications qui partent chez un fournisseur de cloud public. On te demande deux choses :
@@ -133,6 +143,26 @@ La direction de NetCorp prépare son plan à cinq ans : un campus qui va tripler
 | `show ip bgp 10.2.0.0` (CLOUD) | Deux chemins ; meilleur par `169.254.10.2` (chemin d'AS le plus court) |
 | `ping 172.31.0.10` (PC-HQ) | OK ; `trace` par `169.254.10.1` |
 | Panne de l'extrémité 1 | Bascule sur le tunnel 2 en moins de 40 s ; retour au tunnel 1 après le rétablissement |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show crypto ikev2 sa` (EDGE) → Deux SA `READY`, vers `198.51.100.2` et `198.51.100.6`
+> - [ ] `show ip bgp summary` (EDGE) → Deux voisins établis, 1 préfixe reçu de chacun
+> - [ ] `show ip bgp 172.31.0.0` (EDGE) → Meilleur chemin par `169.254.10.1` (*local preference* 200)
+> - [ ] `show ip bgp 10.2.0.0` (CLOUD) → Deux chemins ; meilleur par `169.254.10.2` (chemin d'AS le plus court)
+> - [ ] `ping 172.31.0.10` (PC-HQ) → OK ; `trace` par `169.254.10.1`
+> - [ ] Panne de l'extrémité 1 → Bascule sur le tunnel 2 en moins de 40 s ; retour au tunnel 1 après le rétablissement
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Architectures à deux et trois niveaux · *fabric* · haute disponibilité (redondance, FHRP, SSO/NSF) · SD-Access (LISP, VXLAN, SGT) · SD-WAN (Manager, Controller, Validator, WAN Edge, OMP, TLOC) · Catalyst Center · modèles de cloud ; en pratique : VPN IPsec double tunnel vers un fournisseur cloud · BGP sur les tunnels · actif/secours par *local preference* et *AS-path prepend*.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

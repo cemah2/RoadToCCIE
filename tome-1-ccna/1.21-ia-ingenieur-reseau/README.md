@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.06 et 1.09 |
 | **Technologies** | IA, apprentissage automatique, IA générative et grands modèles de langage, AIOps, hallucinations, revue de configuration, rédaction de requêtes (*prompts*), confidentialité et anonymisation des configurations |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : IA · apprentissage automatique · IA générative et grands modèles de langage · AIOps · hallucinations · revue de configuration · rédaction de requêtes (*prompts*) · confidentialité et anonymisation des configurations
+> - **Points du blueprint** : CCNA v2.0 : 5.1 et 5.2 (intelligence artificielle et apprentissage automatique appliqués aux réseaux)
+> - **Avant de commencer** : Labs 1.06 et 1.09
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Un stagiaire a demandé à un assistant IA la configuration de R3, le routeur du LAN serveurs. La réponse est bien rédigée, sûre d'elle… et le stagiaire s'apprête à la coller telle quelle. Les assistants IA font gagner beaucoup de temps aux ingénieurs réseau, à une condition : **l'ingénieur reste responsable** de ce qu'il applique. Tu vas apprendre à relire une proposition, à la tester, à mieux formuler tes demandes, et à ne jamais exposer de données sensibles.
@@ -116,6 +126,26 @@ Un stagiaire a demandé à un assistant IA la configuration de R3, le routeur du
 | Depuis PC1 : `ping 192.168.3.10 -P 6 -p 80` | `Connect 80@192.168.3.10` |
 | Depuis PC1 : `ping 192.168.3.10 -P 6 -p 23` | Refusé par R3 (ICMP *administratively prohibited*) |
 | `show running-config \| include snmp\|enable\|ip route` sur R3 | `enable secret 9 …` uniquement |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbor` sur R3 → R2 (`10.255.0.2`) en `FULL` sur `Ethernet0/1`
+> - [ ] `show ip route ospf` sur R1 → `192.168.3.0/24` via R2
+> - [ ] Depuis PC1 : `ping 192.168.3.10` → Réponses
+> - [ ] Depuis PC1 : `ping 192.168.3.10 -P 6 -p 80` → `Connect 80@192.168.3.10`
+> - [ ] Depuis PC1 : `ping 192.168.3.10 -P 6 -p 23` → Refusé par R3 (ICMP *administratively prohibited*)
+> - [ ] ip route` sur R3 → `enable secret 9 …` uniquement
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IA · apprentissage automatique · IA générative et grands modèles de langage · AIOps · hallucinations · revue de configuration · rédaction de requêtes (*prompts*) · confidentialité et anonymisation des configurations.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

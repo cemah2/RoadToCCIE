@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.27 (SNMPv3 et Syslog avancés), lab 3.21 (même réseau) |
 | **Technologies** | LibreNMS sous Docker (base, ordonnanceur, réception Syslog et interruptions SNMP), découverte SNMPv3 `authPriv`, `lnms` en ligne de commande, cartes LLDP, ports et OSPF, journaux centralisés par équipement, interruptions (`linkDown`, OSPF, configuration), règles d'alerte et transport par courriel (Mailpit), maintenance planifiée, comparaison avec la télémétrie du lab 3.24 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : LibreNMS sous Docker (base, ordonnanceur, réception Syslog et interruptions SNMP) · découverte SNMPv3 `authPriv` · `lnms` en ligne de commande · cartes LLDP · ports et OSPF · journaux centralisés par équipement · interruptions (`linkDown`, OSPF, configuration) · règles d'alerte et transport par courriel (Mailpit) · maintenance planifiée · comparaison avec la télémétrie du lab 3.24
+> - **Points du blueprint** : ENCOR v1.2 4.1 (SNMP, Syslog), 5.1.a (sécurisation de l'accès) ; CCNA 4.4 (Syslog) ; pratique d'exploitation
+> - **Avant de commencer** : Lab 2.27 (SNMPv3 et Syslog avancés), lab 3.21 (même réseau)
+> - **Au programme** : 8 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp veut une supervision **classique**, opérationnelle tout de suite et sans développement : inventaire automatique, graphiques de trafic, journaux centralisés et alertes par courriel quand un lien ou un voisin tombe. Le choix s'est porté sur **LibreNMS**, libre, centré réseau, et capable de recevoir Syslog et les interruptions SNMP. Il est installé sur AUTO.
@@ -98,6 +108,25 @@ NetCorp veut une supervision **classique**, opérationnelle tout de suite et san
 | LibreNMS, journaux | Messages des quatre équipements, dont `%SYS-5-CONFIG_I` de R2 |
 | Coupure de R1 Ethernet0/1 | Interruption `linkDown`, journal `%LINK-3-UPDOWN`, alerte « port » et alerte OSPF dans Mailpit |
 | Maintenance sur R2 | Aucune alerte envoyée pendant la fenêtre |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `snmpwalk … authPriv` depuis AUTO → `sysDescr` du routeur ; refus en `authNoPriv` ou depuis une autre adresse
+> - [ ] LibreNMS, liste des équipements → R1, R2, R3, SW1 « up », ports et voisins découverts
+> - [ ] LibreNMS, journaux → Messages des quatre équipements, dont `%SYS-5-CONFIG_I` de R2
+> - [ ] Coupure de R1 Ethernet0/1 → Interruption `linkDown`, journal `%LINK-3-UPDOWN`, alerte « port » et alerte OSPF dans Mailpit
+> - [ ] Maintenance sur R2 → Aucune alerte envoyée pendant la fenêtre
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : LibreNMS sous Docker (base, ordonnanceur, réception Syslog et interruptions SNMP) · découverte SNMPv3 `authPriv` · `lnms` en ligne de commande · cartes LLDP · ports et OSPF · journaux centralisés par équipement · interruptions (`linkDown`, OSPF, configuration) · règles d'alerte et transport par courriel (Mailpit) · maintenance planifiée · comparaison avec la télémétrie du lab 3.24.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

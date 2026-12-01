@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.09, 2.10, 4.04 |
 | **Technologies** | Protocoles en parallèle (*ships in the night*), distance administrative par protocole et par type de route, alignement des coûts, bascule routeur par routeur, déplacement d'un point de redistribution, retrait de protocole, drainage d'un routeur (`max-metric router-lsa`), mesure de la perte par IP SLA, procédure de changement (MOP) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Protocoles en parallèle (*ships in the night*) · distance administrative par protocole et par type de route · alignement des coûts · bascule routeur par routeur · déplacement d'un point de redistribution · retrait de protocole · drainage d'un routeur (`max-metric router-lsa`) · mesure de la perte par IP SLA · procédure de changement (MOP)
+> - **Points du blueprint** : CCIE EI v1.1 1.2 (distance administrative, redistribution), 1.3, 1.4 ; ENARSI 1.2
+> - **Avant de commencer** : Labs 2.09, 2.10, 4.04
+> - **Au programme** : 7 tâches, 5 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le réseau tourne en EIGRP depuis dix ans. La nouvelle politique impose OSPF (standard, multi-constructeur), et l'ancien routeur de cœur **OLD**, en fin de support, doit être retiré. Contrainte de l'exploitation : **aucune perte de paquet visible** pendant les opérations, en heures ouvrées. Un hôte (H1) mesure en permanence la joignabilité de H2, une sonde par seconde.
@@ -111,6 +121,25 @@ Importe `eve/Lab-4-12-Migration-Sans-Coupure.zip` et démarre tout. Attends que 
 | `show ip route 172.30.0.0` (R1) | `O E2`, étiquette 3030 |
 | `traceroute 10.10.4.10` (H1), à la fin | Par l'anneau (R1, puis R2 ou R3, puis R4) |
 | `show ip interface brief` (OLD) | Interfaces arrêtées |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip sla statistics 1` (H1), à la fin → Aucun nouvel échec depuis l'état de référence
+> - [ ] `show ip protocols` (R1 à R4) → OSPF seulement
+> - [ ] `show ip route 172.30.0.0` (R1) → `O E2`, étiquette 3030
+> - [ ] `traceroute 10.10.4.10` (H1), à la fin → Par l'anneau (R1, puis R2 ou R3, puis R4)
+> - [ ] `show ip interface brief` (OLD) → Interfaces arrêtées
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Protocoles en parallèle (*ships in the night*) · distance administrative par protocole et par type de route · alignement des coûts · bascule routeur par routeur · déplacement d'un point de redistribution · retrait de protocole · drainage d'un routeur (`max-metric router-lsa`) · mesure de la perte par IP SLA · procédure de changement (MOP).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

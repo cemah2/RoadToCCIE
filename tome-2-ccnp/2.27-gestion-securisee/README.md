@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.16 (Syslog, SNMPv3 de base, SCP), lab 2.12 (VRF-Lite) |
 | **Technologies** | VRF de gestion hors bande, `access-class … vrf-also`, SSHv2, secrets `scrypt`, `login block-for`, SCP, NTP authentifié (MD5), `ntp access-group`, chrony, Syslog en TCP dans une VRF, `logging discriminator`, journal des modifications (`archive log config`), SNMPv3 avec vues restreintes et écriture limitée, traps SNMPv3 et *engine ID*, PTP (lecture de configuration) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : VRF de gestion hors bande · `access-class … vrf-also` · SSHv2 · secrets `scrypt` · `login block-for` · SCP · NTP authentifié (MD5) · `ntp access-group` · chrony · Syslog en TCP dans une VRF · `logging discriminator` · journal des modifications (`archive log config`) · SNMPv3 avec vues restreintes et écriture limitée · traps SNMPv3 et *engine ID* · PTP (lecture de configuration)
+> - **Points du blueprint** : ENCOR v1.2 3.3.a (NTP et PTP), 4.1 (SNMP, Syslog), 5.1.a (lignes et authentification locale) ; services d'infrastructure d'ENARSI
+> - **Avant de commencer** : Lab 1.16 (Syslog, SNMPv3 de base, SCP), lab 2.12 (VRF-Lite)
+> - **Au programme** : 16 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'audit de sécurité de NetCorp est sévère : Telnet ouvert, mots de passe réversibles, communauté SNMP `public`, horloges désynchronisées (impossible de corréler les journaux), aucun journal des modifications. Les équipements ont déjà une interface dans une **VRF de gestion hors bande** (`MGMT`), reliée au serveur de supervision LNX1, mais rien n'y est configuré.
@@ -152,6 +162,29 @@ Depuis LNX1 : lis la branche *system* de R2, puis la branche USM. Essaie de modi
 | `snmpwalk … 10.0.99.2 1.3.6.1.6.3.15` (LNX1) | `No Such Object` |
 | `snmpset … sysContact.0` (LNX1) | `noAccess` |
 | `journalctl -u snmptrapd` (LNX1) | Traps `linkDown`, `linkUp` et de modification de configuration |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ssh admin@10.0.99.1` (LNX1) → Connexion ; `telnet 10.0.99.1` refusé
+> - [ ] `show ip ssh` (R1) → `SSH Enabled - version 2.0`
+> - [ ] `show ntp associations` (R1) → `*~10.0.99.20`, *reach* 377
+> - [ ] `show ntp status` (R2) → `Clock is synchronized`, référence `10.255.0.1`
+> - [ ] `show logging` (R1) → Hôte `10.0.99.20`, TCP 601, VRF `MGMT`, *link up*
+> - [ ] `/var/log/reseau/10.0.99.1.log` (LNX1) → Messages `R1:` horodatés en CET, `%PARSER-5-CFGLOG_LOGGEDCMD`, `%SEC_LOGIN-…`
+> - [ ] `snmpwalk … 10.0.99.2 1.3.6.1.6.3.15` (LNX1) → `No Such Object`
+> - [ ] `snmpset … sysContact.0` (LNX1) → `noAccess`
+> - [ ] `journalctl -u snmptrapd` (LNX1) → Traps `linkDown`, `linkUp` et de modification de configuration
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VRF de gestion hors bande · `access-class … vrf-also` · SSHv2 · secrets `scrypt` · `login block-for` · SCP · NTP authentifié (MD5) · `ntp access-group` · chrony · Syslog en TCP dans une VRF · `logging discriminator` · journal des modifications (`archive log config`) · SNMPv3 avec vues restreintes et écriture limitée · traps SNMPv3 et *engine ID* · PTP (lecture de configuration).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

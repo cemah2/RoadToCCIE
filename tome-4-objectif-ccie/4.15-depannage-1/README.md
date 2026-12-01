@@ -8,6 +8,15 @@
 | **Blueprint** | CCIE EI v1.1 : partie *Operate* du module 2 (commutation, OSPF, DMVPN, EIGRP, redistribution) |
 | **Prérequis** | Lire [la description d'Helios](../helios.md) ; labs 4.01 à 4.10 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1 : partie *Operate* du module 2 (commutation, OSPF, DMVPN, EIGRP, redistribution)
+> - **Avant de commencer** : Lire [la description d'Helios](../helios.md) ; labs 4.01 à 4.10
+> - **Au programme** : 10 tickets
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le principe
 
 Le réseau d'Helios est complet, mais dix pannes y ont été introduites. Chaque ticket décrit un **symptôme**, tel qu'un utilisateur ou la supervision le rapporte, jamais la cause. Tu dois rétablir le fonctionnement décrit dans [la description d'Helios](../helios.md), en corrigeant la **cause** par la modification la plus simple.
@@ -142,6 +151,27 @@ Importe `eve/Lab-4-15-Depannage-1.zip`, démarre tout et attends trois minutes. 
 | 8 | 12 | L'agence de Rennes (BR2) ne joint plus ni le siège ni le datacenter. |
 | 9 | 12 | Nice (BR1) joint le siège, mais le siège ne joint pas le LAN de Nice (`10.41.10.1`). |
 | 10 | 12 | Depuis le siège, le trafic vers les agences passe par R2 au lieu de R1. |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Ticket 1 (8 pts) résolu et vérifié : PC1 (VLAN 10, SW3) n'obtient pas d'adresse.
+> - [ ] Ticket 2 (8 pts) résolu et vérifié : PC2 (VLAN 20, SW4) obtient une adresse, mais ne joint rien en dehors de son VLAN.
+> - [ ] Ticket 3 (10 pts) résolu et vérifié : La supervision signale qu'une adjacence OSPF manque au siège, du côté de SW2.
+> - [ ] Ticket 4 (12 pts) résolu et vérifié : Depuis SW2, un `traceroute 10.30.10.10 source Vlan20` passe par R1 ou R2 avant d'arriver à R3. Le chemin attendu est direct, de SW2 à R3.
+> - [ ] Ticket 5 (8 pts) résolu et vérifié : Le lien entre SW1 et SW2 ne fonctionne qu'à moitié : la supervision ne compte qu'un seul port actif dans l'agrégat.
+> - [ ] Ticket 6 (10 pts) résolu et vérifié : Le trafic du VLAN 20 de SW4 remonte par SW1 pour rejoindre SW2, alors que SW4 a un lien direct vers SW2.
+> - [ ] Ticket 7 (8 pts) résolu et vérifié : La passerelle active du VLAN 20 est SW1 ; la conception prévoit SW2.
+> - [ ] Ticket 8 (12 pts) résolu et vérifié : L'agence de Rennes (BR2) ne joint plus ni le siège ni le datacenter.
+> - [ ] Ticket 9 (12 pts) résolu et vérifié : Nice (BR1) joint le siège, mais le siège ne joint pas le LAN de Nice (`10.41.10.1`).
+> - [ ] Ticket 10 (12 pts) résolu et vérifié : Depuis le siège, le trafic vers les agences passe par R2 au lieu de R1.
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Méthode conseillée
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.13 (même topologie : son état final est l'état initial de ce lab) |
 | **Technologies** | Algorithme de choix du meilleur chemin, *weight*, *local preference*, AS-path et *prepend*, origine, MED, `route-map` entrante et sortante, `clear ip bgp … soft` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Algorithme de choix du meilleur chemin · *weight* · *local preference* · AS-path et *prepend* · origine · MED · `route-map` entrante et sortante · `clear ip bgp … soft`
+> - **Points du blueprint** : ENARSI v1.2 1.11 (BGP : choix du chemin, attributs) ; CCIE EI 1.5
+> - **Avant de commencer** : Lab 2.13 (même topologie : son état final est l'état initial de ce lab)
+> - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les sessions BGP de NetCorp fonctionnent (lab 2.13), mais personne ne maîtrise par où passe le trafic. La direction a fixé une politique :
@@ -110,6 +120,25 @@ Les sessions BGP de NetCorp fonctionnent (lab 2.13), mais personne ne maîtrise 
 | `show ip bgp 203.0.113.0` (TRANSIT) | Meilleur chemin `65100 65001` ; l'autre est `65200 65001 65001 65001` |
 | `traceroute 8.8.8.8 source Loopback1` (R3) | Par R1 et l'opérateur A |
 | `traceroute 9.9.9.9 source Loopback1` (R3) | Par R2 et l'opérateur B |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip bgp` (R3) → Meilleur chemin via `10.255.0.1` (R1), `LocPrf 200`, sauf `9.9.9.0/24` via `10.255.0.2`, `LocPrf 300`
+> - [ ] `show ip bgp 8.8.8.0` (R2) → Meilleur chemin interne via R1 (préférence 200), chemin eBGP présent mais non choisi
+> - [ ] `show ip bgp 203.0.113.0` (TRANSIT) → Meilleur chemin `65100 65001` ; l'autre est `65200 65001 65001 65001`
+> - [ ] `traceroute 8.8.8.8 source Loopback1` (R3) → Par R1 et l'opérateur A
+> - [ ] `traceroute 9.9.9.9 source Loopback1` (R3) → Par R2 et l'opérateur B
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Algorithme de choix du meilleur chemin · *weight* · *local preference* · AS-path et *prepend* · origine · MED · `route-map` entrante et sortante · `clear ip bgp … soft`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.01 à 1.03 |
 | **Technologies** | EtherChannel L2 et L3, LACP (active/passive), PAgP (desirable/auto), mode statique, répartition de charge, compatibilité des membres |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : EtherChannel L2 et L3 · LACP (active/passive) · PAgP (desirable/auto) · mode statique · répartition de charge · compatibilité des membres
+> - **Points du blueprint** : CCNA v2.0 : 2.1.a (interfaces L2/L3), 2.1.c (LACP/EtherChannel)
+> - **Avant de commencer** : Labs 1.01 à 1.03
+> - **Au programme** : 11 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les liens doublés entre switchs ne servent qu'à moitié : Spanning Tree bloque un câble sur deux. On te demande d'agréger ces liens pour additionner leur bande passante et rendre la perte d'un câble transparente. Le parc mélange des générations d'équipements, donc tu vas pratiquer les trois méthodes d'agrégation. Tu agrégeras aussi les deux câbles qui relient le routeur R1 au switch de distribution SW1, en niveau 3 cette fois.
@@ -128,6 +138,28 @@ PC1 doit pinguer `10.255.0.1`.
 | `show spanning-tree vlan 10` (SW3) | Les interfaces Po2 et Po3, avec un coût inférieur à celui d'un port seul. L'une est *Root*, l'autre *Altn*. |
 | `show etherchannel load-balance` | `src-dst-ip` |
 | `ping 10.255.0.1` (PC1) | Succès |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show etherchannel summary` (SW1) → `Po1(SU) LACP Et0/0(P) Et0/1(P)`, `Po2(SU) PAgP Et0/2(P) Et0/3(P)`, `Po10(RU) LACP Et1/2(P) Et1/3(P)`
+> - [ ] `show etherchannel summary` (SW3) → `Po2(SU) PAgP …`, `Po3(SU) - Et1/0(P) Et1/1(P)` (aucun protocole)
+> - [ ] `show lacp neighbor` (SW1) → Les partenaires de Po1 (SW2) et de Po10 (R1)
+> - [ ] `show pagp neighbor` (SW1) → SW3 sur Et0/2 et Et0/3
+> - [ ] `show interfaces trunk` (SW3) → `Po2` et `Po3` en trunking, natif 999, VLAN 10
+> - [ ] `show spanning-tree vlan 10` (SW3) → Les interfaces Po2 et Po3, avec un coût inférieur à celui d'un port seul. L'une est *Root*, l'autre *Altn*.
+> - [ ] `show etherchannel load-balance` → `src-dst-ip`
+> - [ ] `ping 10.255.0.1` (PC1) → Succès
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EtherChannel L2 et L3 · LACP (active/passive) · PAgP (desirable/auto) · mode statique · répartition de charge · compatibilité des membres.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

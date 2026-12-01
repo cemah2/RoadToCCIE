@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.01, 0.04 et 1.08 |
 | **Technologies** | Hyperviseurs de type 1 et 2, virtualisation imbriquée, interfaces et commutateurs virtuels (ponts Linux, *tap*, *veth*), Docker (images, conteneurs, ports publiés, réseaux), NAT de Docker, espaces de noms réseau |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Hyperviseurs de type 1 et 2 · virtualisation imbriquée · interfaces et commutateurs virtuels (ponts Linux, *tap*, *veth*) · Docker (images, conteneurs, ports publiés, réseaux) · NAT de Docker · espaces de noms réseau
+> - **Points du blueprint** : CCNA v2.0 : 1.2 (hyperviseurs, machines virtuelles et conteneurs)
+> - **Avant de commencer** : Labs 0.01, 0.04 et 1.08
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les serveurs de NetCorp sont des machines virtuelles, et les développeurs livrent leurs applications en **conteneurs**. L'équipe réseau doit comprendre où passent les paquets entre une VM, un conteneur et le réseau physique, et pourquoi « le réseau du conteneur » ne répond pas. Ton propre lab est un excellent terrain d'étude : EVE-NG est une VM qui fait elle-même tourner des VM, reliées par des commutateurs virtuels.
@@ -107,6 +117,27 @@ Les serveurs de NetCorp sont des machines virtuelles, et les développeurs livre
 | Depuis R1 : `telnet 192.168.100.10 8080` + `GET /` | `HTTP/1.1 200 OK`, `Server: nginx` |
 | `docker exec a1 ping -c 2 a2` | Réponses de `10.200.0.3` (ou `.2`) |
 | `sudo ip netns exec boite ping -c 2 10.99.0.1` | Réponses de l'hôte |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `docker ps` → `web` (nginx) `Up`, `0.0.0.0:8080->80/tcp`
+> - [ ] `ip -br addr show docker0` → `172.17.0.1/16`
+> - [ ] `sudo iptables -t nat -L -n` → `MASQUERADE` pour `172.17.0.0/16` et `DNAT tcp dpt:8080 to:172.17.0.2:80`
+> - [ ] Depuis PC1 : `ping 192.168.100.10 -P 6 -p 8080` → `Connect 8080@192.168.100.10`
+> - [ ] Depuis R1 : `telnet 192.168.100.10 8080` + `GET /` → `HTTP/1.1 200 OK`, `Server: nginx`
+> - [ ] `docker exec a1 ping -c 2 a2` → Réponses de `10.200.0.3` (ou `.2`)
+> - [ ] `sudo ip netns exec boite ping -c 2 10.99.0.1` → Réponses de l'hôte
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Hyperviseurs de type 1 et 2 · virtualisation imbriquée · interfaces et commutateurs virtuels (ponts Linux, *tap*, *veth*) · Docker (images, conteneurs, ports publiés, réseaux) · NAT de Docker · espaces de noms réseau.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

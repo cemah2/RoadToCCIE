@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.01, 1.02 et 1.11 |
 | **Technologies** | Méthode de dépannage par couches, états des interfaces, err-disabled, base VLAN, trunks (VLAN autorisés, VLAN natif), encapsulation 802.1Q, compteurs d'erreurs, câblage cuivre et fibre |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Méthode de dépannage par couches · états des interfaces · err-disabled · base VLAN · trunks (VLAN autorisés, VLAN natif) · encapsulation 802.1Q · compteurs d'erreurs · câblage cuivre et fibre
+> - **Points du blueprint** : CCNA v2.0 : 1.1 (interfaces et câbles), 1.6 (connectivité des postes Windows, macOS, Linux), 2.4 (dépannage), 2.1 (VLAN et trunks), 4.7 (port-security)
+> - **Avant de commencer** : Labs 1.01, 1.02 et 1.11
+> - **Au programme** : 5 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Lundi matin, cinq tickets attendent l'équipe réseau, tous sur le même site de deux étages. Ce lab ne demande **aucune configuration nouvelle** : le réseau a été construit, puis abîmé. Tu vas appliquer une **méthode** de dépannage, ticket par ticket, et rédiger une fiche de résolution pour chacun. La seconde partie te fait lire des compteurs d'interface et raisonner sur le câblage, ce qu'EVE-NG ne peut pas simuler.
@@ -161,6 +171,27 @@ Lundi matin, cinq tickets attendent l'équipe réseau, tous sur le même site de
 | Depuis chaque PC : ping des trois autres PC | Succès |
 | Journaux de SW1 et SW2 | Plus de message `NATIVE_VLAN_MISMATCH` ni `PVID` |
 | Tâche 9, colonne Linux | Les huit commandes exécutées sur un poste Linux et comprises |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show interfaces status` sur SW1 et SW2 → Tous les ports utilisés `connected`, aucun `err-disabled`
+> - [ ] `show vlan brief` sur SW2 → VLAN 10 et 20 actifs, avec leurs ports
+> - [ ] `show interfaces trunk` sur SW1 et SW2 → Natif 999 ; VLAN 10, 20 et 999 autorisés et actifs des deux côtés
+> - [ ] `show vlans` sur R1 → Sous-interfaces en VLAN 10 et 20
+> - [ ] Depuis chaque PC : ping des trois autres PC → Succès
+> - [ ] Journaux de SW1 et SW2 → Plus de message `NATIVE_VLAN_MISMATCH` ni `PVID`
+> - [ ] Tâche 9, colonne Linux → Les huit commandes exécutées sur un poste Linux et comprises
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Méthode de dépannage par couches · états des interfaces · err-disabled · base VLAN · trunks (VLAN autorisés, VLAN natif) · encapsulation 802.1Q · compteurs d'erreurs · câblage cuivre et fibre.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.01 à 2.03 |
 | **Technologies** | Région MST (nom, révision, table VLAN-instance, *digest*), IST et CIST, ports de frontière, simulation PVST+ et incohérence `PVST_Inc`, priorités et `sys-id-ext`, coût de chemin externe et interne, LACP et garde contre les mauvaises configurations d'EtherChannel, `errdisable`, Root Guard, BPDU Guard, Loop Guard, UDLD, élagage manuel des trunks, MTU système, table MAC (entrées statiques, vieillissement) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Région MST (nom, révision, table VLAN-instance, *digest*) · IST et CIST · ports de frontière · simulation PVST+ et incohérence `PVST_Inc` · priorités et `sys-id-ext` · coût de chemin externe et interne · LACP et garde contre les mauvaises configurations d'EtherChannel · `errdisable` · Root Guard · BPDU Guard · Loop Guard · UDLD · élagage manuel des trunks · MTU système · table MAC (entrées statiques, vieillissement)
+> - **Points du blueprint** : CCIE EI v1.1 1.1 (commutation), ENCOR 3.1.b, ENCOR 3.1.c
+> - **Avant de commencer** : Labs 2.01 à 2.03
+> - **Au programme** : 11 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le campus a été migré en MST… en partie. Le bâtiment A (SW1, SW2, SW3) est en MST, le bâtiment B (SW4, SW5) est resté en Rapid PVST+, géré par une équipe locale. Depuis la migration, le bâtiment B est coupé du reste, le lien entre les deux commutateurs de distribution ne monte pas, et la téléphonie du bâtiment A fait un détour. À toi de rétablir le service, puis de rendre la conception robuste.
@@ -116,6 +126,29 @@ Importe `eve/Lab-4-09-MST-PVST.zip` et démarre tout. L'état initial est dans [
 | `show udld neighbors` (SW1) | SW4 vu sur `Et0/3`, état `Bidirectional` |
 | `show interfaces Ethernet0/3 trunk` (SW1) | VLAN autorisés `10,20` |
 | `show mac address-table static vlan 10` (SW3) | La MAC de PC1 en `STATIC` sur `Et0/2` ; `show mac address-table aging-time` : 600 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show spanning-tree mst 0` (SW3) → Racine CIST : SW1 (priorité 0)
+> - [ ] `show spanning-tree mst 2` (SW3) → Racine : SW2 ; `Ethernet0/1` en `Root FWD`
+> - [ ] `show spanning-tree mst configuration digest` (SW1, SW2, SW3) → Même *digest*
+> - [ ] `show etherchannel summary` (SW1, SW2) → `Po1(SU)`, deux ports `(P)`
+> - [ ] `show spanning-tree inconsistentports` (SW1, SW2) → Aucun port
+> - [ ] `ping 10.10.10.1` (PC2), `ping 10.10.20.3` (PC4) → OK
+> - [ ] `show udld neighbors` (SW1) → SW4 vu sur `Et0/3`, état `Bidirectional`
+> - [ ] `show interfaces Ethernet0/3 trunk` (SW1) → VLAN autorisés `10,20`
+> - [ ] `show mac address-table static vlan 10` (SW3) → La MAC de PC1 en `STATIC` sur `Et0/2` ; `show mac address-table aging-time` : 600
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Région MST (nom, révision, table VLAN-instance, *digest*) · IST et CIST · ports de frontière · simulation PVST+ et incohérence `PVST_Inc` · priorités et `sys-id-ext` · coût de chemin externe et interne · LACP et garde contre les mauvaises configurations d'EtherChannel · `errdisable` · Root Guard · BPDU Guard · Loop Guard · UDLD · élagage manuel des trunks · MTU système · table MAC (entrées statiques, vieillissement).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.15 (même cœur), labs 2.15 et 2.16 (BGP) |
 | **Technologies** | iBGP à réflecteurs hiérarchiques (IOS XR et IOS-XE, `cluster-id`, `originator-id`, `cluster-list`), cœur sans BGP au sens du transfert (LDP), `next-hop-self` ; communautés de provenance et communautés d'action des clients, *local-preference* par type de voisin, politique de transit sans « vallée » (*valley-free*) ; RPL d'IOS XR (`prefix-set`, `community-set`, `route-policy`) ; validation d'origine RPKI (RTR, StayRTR), rejet des annonces invalides |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : iBGP à réflecteurs hiérarchiques (IOS XR et IOS-XE, `cluster-id`, `originator-id`, `cluster-list`) · cœur sans BGP au sens du transfert (LDP) · `next-hop-self` ; communautés de provenance et communautés d'action des clients · *local-preference* par type de voisin · politique de transit sans « vallée » (*valley-free*) ; RPL d'IOS XR (`prefix-set`, `community-set`, `route-policy`) ; validation d'origine RPKI (RTR, StayRTR) · rejet des annonces invalides
+> - **Points du blueprint** : CCIE EI v1.1 1.5 (BGP : réflexion de routes, communautés, politiques) ; hors CCIE EI : opérateur (SPCOR : politique de transit, RPKI)
+> - **Avant de commencer** : Lab 3.15 (même cœur), labs 2.15 et 2.16 (BGP)
+> - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 TransitNet devient un vrai opérateur Internet : il vend du transit à ses clients (NetCorp, AS 65001), achète lui-même du transit à un opérateur amont (AS 65300) et échange du trafic gratuitement avec un pair (AS 65400). Trois règles de métier s'imposent :
@@ -131,6 +141,26 @@ Le cœur n'aura pas de session iBGP complète : deux niveaux de réflecteurs de 
 | `show ip bgp` (PEER) | `198.18.0.0/15` seulement, après la tâche 7 |
 | `show ip bgp` (CE-NC) | Défaut, `198.51.100.0/24`, `203.0.113.0/24`, `100.100.0.0/16`, `198.18.0.0/15` ; pas de `192.0.2.0/25` après la partie 3 |
 | `show ip bgp rpki servers` (PE2) | Session établie, 4 ROA reçues |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show bgp ipv4 unicast summary` (P1) → PE1, PE2, P2 établis
+> - [ ] `show bgp 100.100.0.0/16` (PE1) → `Originator: 172.20.255.3`, `Cluster list: 172.20.255.11, 172.20.255.12`, *local-preference* 150
+> - [ ] `show ip bgp` (UPSTREAM) → `192.0.2.0/24` et `198.18.0.0/15` seulement
+> - [ ] `show ip bgp` (PEER) → `198.18.0.0/15` seulement, après la tâche 7
+> - [ ] `show ip bgp` (CE-NC) → Défaut, `198.51.100.0/24`, `203.0.113.0/24`, `100.100.0.0/16`, `198.18.0.0/15` ; pas de `192.0.2.0/25` après la partie 3
+> - [ ] `show ip bgp rpki servers` (PE2) → Session établie, 4 ROA reçues
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : iBGP à réflecteurs hiérarchiques (IOS XR et IOS-XE, `cluster-id`, `originator-id`, `cluster-list`) · cœur sans BGP au sens du transfert (LDP) · `next-hop-self` ; communautés de provenance et communautés d'action des clients · *local-preference* par type de voisin · politique de transit sans « vallée » (*valley-free*) ; RPL d'IOS XR (`prefix-set`, `community-set`, `route-policy`) ; validation d'origine RPKI (RTR, StayRTR) · rejet des annonces invalides.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

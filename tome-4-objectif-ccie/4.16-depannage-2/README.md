@@ -8,6 +8,15 @@
 | **Blueprint** | CCIE EI v1.1 : partie *Operate* du module 2 (BGP, NAT, MPLS L3VPN, DMVPN, multicast, IPv6, QoS, services) |
 | **Prérequis** | Lab 4.15 ; [la description d'Helios](../helios.md) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1 : partie *Operate* du module 2 (BGP, NAT, MPLS L3VPN, DMVPN, multicast, IPv6, QoS, services)
+> - **Avant de commencer** : Lab 4.15 ; [la description d'Helios](../helios.md)
+> - **Au programme** : 10 tickets
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le principe
 
 Même réseau, dix nouvelles pannes, cette fois plutôt aux bords du réseau et dans les services. Mêmes règles que la session 1 : un ticket décrit un symptôme, tu corriges la cause par la modification la plus simple, et un ticket ne rapporte ses points que s'il est entièrement résolu sans effet de bord.
@@ -136,6 +145,27 @@ Importe `eve/Lab-4-16-Depannage-2.zip`, démarre tout et attends trois minutes. 
 | 8 | 8 | Les journaux de Rennes (BR2) ne sont pas à l'heure du reste du réseau. |
 | 9 | 10 | Une alarme « ISP1 injoignable » est apparue sur R1, alors qu'Internet fonctionne normalement. |
 | 10 | 8 | Le serveur Syslog (AUTO) reçoit les journaux de tous les routeurs, sauf ceux de R3. |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Ticket 1 (12 pts) résolu et vérifié : Depuis le siège, le datacenter est joint par le MPLS ; mais depuis le datacenter, le siège est joint par Internet (DMVPN).
+> - [ ] Ticket 2 (10 pts) résolu et vérifié : Les téléphones (VLAN 20) n'accèdent plus à Internet ; le VLAN 10 fonctionne.
+> - [ ] Ticket 3 (10 pts) résolu et vérifié : ISP1 signale qu'il ne reçoit plus aucun préfixe d'Helios.
+> - [ ] Ticket 4 (10 pts) résolu et vérifié : La supervision indique que R2 n'a plus de voisins EIGRP stables : ils apparaissent, puis disparaissent.
+> - [ ] Ticket 5 (10 pts) résolu et vérifié : Les appels du siège vers le datacenter ne sont pas prioritaires : la classe voix de la politique de sortie de R3 reste à zéro.
+> - [ ] Ticket 6 (12 pts) résolu et vérifié : L'affichage dynamique de Nice ne reçoit plus le flux `239.10.10.10` (BR1 est abonné).
+> - [ ] Ticket 7 (10 pts) résolu et vérifié : Les postes du siège n'ont plus d'accès IPv6 à Internet (`2001:db8:ffff::1`).
+> - [ ] Ticket 8 (8 pts) résolu et vérifié : Les journaux de Rennes (BR2) ne sont pas à l'heure du reste du réseau.
+> - [ ] Ticket 9 (10 pts) résolu et vérifié : Une alarme « ISP1 injoignable » est apparue sur R1, alors qu'Internet fonctionne normalement.
+> - [ ] Ticket 10 (8 pts) résolu et vérifié : Le serveur Syslog (AUTO) reçoit les journaux de tous les routeurs, sauf ceux de R3.
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.11 |
 | **Technologies** | Liste des WAN Edges (portail Plug and Play), mode contrôleur du Catalyst 8000V, amorçage (`system`, interfaces de tunnel, couleurs, `restrict`), installation de la racine, activation par numéro de châssis et jeton, signature automatique des certificats des routeurs ; TLOC, BFD entre TLOC, OMP, VPN de service ; mode CLI et mode géré par SD-WAN Manager |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Liste des WAN Edges (portail Plug and Play) · mode contrôleur du Catalyst 8000V · amorçage (`system`, interfaces de tunnel, couleurs, `restrict`) · installation de la racine · activation par numéro de châssis et jeton · signature automatique des certificats des routeurs ; TLOC · BFD entre TLOC · OMP · VPN de service ; mode CLI et mode géré par SD-WAN Manager
+> - **Points du blueprint** : CCIE EI v1.1 2.2.b (déploiement des WAN Edges), 2.2.c (OMP, TLOC, BFD) ; ENCOR v1.2 1.2
+> - **Avant de commencer** : Lab 3.11
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le plan de contrôle du lab 3.11 est prêt. NetCorp raccorde trois sites : Lyon et Paris ont deux transports (Internet et MPLS), Bordeaux n'a qu'un accès Internet. Chaque routeur doit être **connu** de SD-WAN Manager avant de pouvoir rejoindre le réseau : on n'ajoute pas un routeur au SD-WAN en le branchant, il faut l'autoriser.
@@ -115,6 +125,26 @@ Les transports ne se joignent pas entre eux : un TLOC `mpls` ne peut parler qu'�
 | `show sdwan bfd sessions` (EDGE-PAR) | 3 sessions `up` : vers Lyon en `biz-internet` et en `mpls`, vers Bordeaux en `biz-internet` |
 | `show sdwan omp routes vrf 10` (EDGE-BDX) | `10.101.10.0/24` et `10.102.10.0/24`, statut `C,I,R` |
 | `ping 10.101.10.10` (PC-BDX) | OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show orchestrator valid-vedges` (VBOND) → Les numéros de châssis des C8000V
+> - [ ] `show sdwan control connections` (EDGE-PAR) → `vbond`, `vmanage`, `vsmart` en `up`, sur les deux couleurs pour le Controller
+> - [ ] `show sdwan omp tlocs` (EDGE-PAR) → 5 TLOC : deux par site à deux transports, un pour Bordeaux
+> - [ ] `show sdwan bfd sessions` (EDGE-PAR) → 3 sessions `up` : vers Lyon en `biz-internet` et en `mpls`, vers Bordeaux en `biz-internet`
+> - [ ] `show sdwan omp routes vrf 10` (EDGE-BDX) → `10.101.10.0/24` et `10.102.10.0/24`, statut `C,I,R`
+> - [ ] `ping 10.101.10.10` (PC-BDX) → OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Liste des WAN Edges (portail Plug and Play) · mode contrôleur du Catalyst 8000V · amorçage (`system`, interfaces de tunnel, couleurs, `restrict`) · installation de la racine · activation par numéro de châssis et jeton · signature automatique des certificats des routeurs ; TLOC · BFD entre TLOC · OMP · VPN de service ; mode CLI et mode géré par SD-WAN Manager.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

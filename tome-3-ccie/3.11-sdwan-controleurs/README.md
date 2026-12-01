@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.35 (architectures, dont SD-WAN sur papier), notions de PKI (lab 2.22) |
 | **Technologies** | Cisco Catalyst SD-WAN 20.9 : SD-WAN Manager (vManage), Validator (vBond), Controller (vSmart) ; VPN 0 et VPN 512, `system-ip`, `site-id`, `organization-name` ; autorité de certification d'entreprise (OpenSSL), CSR, installation des certificats ; DTLS, connexions de contrôle et d'orchestration ; dépannage avec `show control connections-history` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Cisco Catalyst SD-WAN 20.9 : SD-WAN Manager (vManage) · Validator (vBond) · Controller (vSmart) ; VPN 0 et VPN 512 · `system-ip` · `site-id` · `organization-name` ; autorité de certification d'entreprise (OpenSSL) · CSR · installation des certificats ; DTLS · connexions de contrôle et d'orchestration ; dépannage avec `show control connections-history`
+> - **Points du blueprint** : CCIE EI v1.1 2.1 (architecture SD-WAN), 2.2 (déploiement des contrôleurs) ; ENCOR v1.2 1.2
+> - **Avant de commencer** : Lab 2.35 (architectures, dont SD-WAN sur papier), notions de PKI (lab 2.22)
+> - **Au programme** : 7 tâches, 4 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp va remplacer son WAN (DMVPN, liaisons louées) par **Cisco Catalyst SD-WAN**. Avant le premier routeur, il faut le **plan de contrôle** : trois contrôleurs installés dans le datacenter, qui doivent se faire confiance. Chaque élément du SD-WAN prouve son identité par un certificat : NetCorp utilise sa propre autorité de certification plutôt que celle de Cisco, ce qui rend le lab indépendant de tout compte Cisco.
@@ -97,6 +107,24 @@ Commun : `site-id` 1000, `organization-name` **`NETCORP-SDWAN`** (à l'identique
 | `show orchestrator connections` (VBOND) | VMANAGE et VSMART `up` |
 | `show certificate installed` (VBOND) | Certificat signé par `ca.netcorp.lab`, organisation `NETCORP-SDWAN` |
 | Tableau de bord de SD-WAN Manager | 1 Controller, 1 Validator, 1 Manager, tous joignables |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show control connections` (VSMART) → `vbond` et `vmanage` en `up`, protocole `dtls`
+> - [ ] `show orchestrator connections` (VBOND) → VMANAGE et VSMART `up`
+> - [ ] `show certificate installed` (VBOND) → Certificat signé par `ca.netcorp.lab`, organisation `NETCORP-SDWAN`
+> - [ ] Tableau de bord de SD-WAN Manager → 1 Controller, 1 Validator, 1 Manager, tous joignables
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco Catalyst SD-WAN 20.9 : SD-WAN Manager (vManage) · Validator (vBond) · Controller (vSmart) ; VPN 0 et VPN 512 · `system-ip` · `site-id` · `organization-name` ; autorité de certification d'entreprise (OpenSSL) · CSR · installation des certificats ; DTLS · connexions de contrôle et d'orchestration ; dépannage avec `show control connections-history`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

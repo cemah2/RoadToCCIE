@@ -8,6 +8,16 @@
 | **Prérequis** | Modules M.01 et M.02 (le réseau Durand, OSPF et les deux opérateurs) ; labs 1.22 et 1.23 (dépannage) utiles |
 | **Technologies** | Méthodes de dépannage (descendante, ascendante, par moitiés, suivre le chemin, comparer, chercher ce qui a changé), tri et priorité des tickets, rédaction d'un ticket, escalade vers un opérateur, gestion des problèmes, comparaison avec une configuration de référence |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Méthodes de dépannage (descendante, ascendante, par moitiés, suivre le chemin, comparer, chercher ce qui a changé) · tri et priorité des tickets · rédaction d'un ticket · escalade vers un opérateur · gestion des problèmes · comparaison avec une configuration de référence
+> - **Points du blueprint** : Métier ; ENCOR 3.1.a (trunks), 4.1 (outils de diagnostic) ; ENARSI 3.2 (ACL), 4.4 (DHCP)
+> - **Avant de commencer** : Modules M.01 et M.02 (le réseau Durand, OSPF et les deux opérateurs) ; labs 1.22 et 1.23 (dépannage) utiles
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Mardi, 8 h 30, trois semaines après la maintenance du module M.02. Tu rentres d'un congé de quatre jours, et la file des tickets du cabinet Durand s'est remplie. Personne n'a rien regardé : M. Durand attendait ton retour.
@@ -107,6 +117,26 @@ Le réseau est celui que tu as laissé à la fin de M.02 : OSPF, deux opérateur
 | PC-ANNEXE et PC-COMPTA, `ping 1.1.1.1` | Réponses (après la correction de l'opérateur) |
 | `ecarts.py` | `0 ecart(s) au total.` |
 | Tickets | Cinq tickets remplis, un ticket d'escalade, un problème ouvert avec ses actions |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] PC-ANNEXE, `ip dhcp` → Une adresse dans `10.20.10.0/24`
+> - [ ] PC-COMPTA et PC-ANNEXE, `ping 10.10.30.50` → Réponses
+> - [ ] RTR-SIEGE, `show track 1` et `trace 8.8.8.8` depuis un PC du siège → Suivi `Up`, sortie par `198.51.100.1`
+> - [ ] PC-ANNEXE et PC-COMPTA, `ping 1.1.1.1` → Réponses (après la correction de l'opérateur)
+> - [ ] `ecarts.py` → `0 ecart(s) au total.`
+> - [ ] Tickets → Cinq tickets remplis, un ticket d'escalade, un problème ouvert avec ses actions
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Méthodes de dépannage (descendante, ascendante, par moitiés, suivre le chemin, comparer, chercher ce qui a changé) · tri et priorité des tickets · rédaction d'un ticket · escalade vers un opérateur · gestion des problèmes · comparaison avec une configuration de référence.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

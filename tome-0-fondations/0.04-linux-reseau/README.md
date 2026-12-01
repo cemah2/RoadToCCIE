@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.01 à 0.03 |
 | **Technologies** | iproute2 (`ip`, `ss`), NetworkManager (`nmcli`), ping, tracepath, ARP, `/etc/hosts`, SSH, SCP, serveur HTTP Python, tcpdump, petits scripts Bash et Python |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : iproute2 (`ip`, `ss`) · NetworkManager (`nmcli`) · ping · tracepath · ARP · `/etc/hosts` · SSH · SCP · serveur HTTP Python · tcpdump · petits scripts Bash et Python
+> - **Points du blueprint** : CCNA v2.0 : 4.2 (transferts sécurisés SCP/SFTP), 2.4 (dépannage)
+> - **Avant de commencer** : Labs 0.01 à 0.03
+> - **Au programme** : 12 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Serveurs Syslog, RADIUS, TACACS+, outils d'automatisation, supervision : derrière presque tous les services réseau, il y a un Linux. Un ingénieur réseau doit savoir configurer une interface, diagnostiquer la connectivité, transférer une configuration et capturer du trafic depuis un shell. Ce lab te donne la boîte à outils Linux que tu utiliseras tout au long du workbook.
@@ -94,6 +104,28 @@ Serveurs Syslog, RADIUS, TACACS+, outils d'automatisation, supervision : derriè
 | Tâche 9 | `more unix:notes.txt` (ou `flash:`) affiche le fichier sur R1 |
 | Tâche 11 | 4 lignes `OK` |
 | Tâche 12 | R1 : port 22 ouvert. R2 : fermé (connexion refusée). |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ip -br addr` → `ens3` en `UP` avec `192.168.10.10/24` (et rien d'autre que `127.0.0.1/8` sur `lo`), y compris après redémarrage
+> - [ ] `ip route` → `default via 192.168.10.254`
+> - [ ] `ping -c 3 10.255.0.2` → 3 réponses, TTL 254
+> - [ ] `ip neigh` → Une seule entrée : 192.168.10.254 (R1)
+> - [ ] `scp admin@192.168.10.254:running-config ./R1.cfg` → Un fichier local contenant la configuration de R1
+> - [ ] Tâche 9 → `more unix:notes.txt` (ou `flash:`) affiche le fichier sur R1
+> - [ ] Tâche 11 → 4 lignes `OK`
+> - [ ] Tâche 12 → R1 : port 22 ouvert. R2 : fermé (connexion refusée).
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : iproute2 (`ip`, `ss`) · NetworkManager (`nmcli`) · ping · tracepath · ARP · `/etc/hosts` · SSH · SCP · serveur HTTP Python · tcpdump · petits scripts Bash et Python.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

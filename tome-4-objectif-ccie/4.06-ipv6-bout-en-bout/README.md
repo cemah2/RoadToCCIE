@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.12, 2.08, 2.19 et 2.30 |
 | **Technologies** | DHCPv6-PD et préfixe général, SLAAC, DHCPv6 sans état et avec état, drapeaux M/O/A des annonces de routeur, ACL IPv6 et règles implicites du Neighbor Discovery, OSPFv3 sans adresse IPv4, route par défaut apprise par RA et redistribuée, tunnel IPv6 sur IPv4 (6in4) et MTU, RA Guard et DHCPv6 Guard |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : DHCPv6-PD et préfixe général · SLAAC · DHCPv6 sans état et avec état · drapeaux M/O/A des annonces de routeur · ACL IPv6 et règles implicites du Neighbor Discovery · OSPFv3 sans adresse IPv4 · route par défaut apprise par RA et redistribuée · tunnel IPv6 sur IPv4 (6in4) et MTU · RA Guard et DHCPv6 Guard
+> - **Points du blueprint** : CCIE EI v1.1 4.5.c (DHCPv6, SLAAC, délégation de préfixe), 4.2.c (sécurité du premier saut IPv6), 1.4.b (OSPFv3) ; ENARSI 1.10.a, 3.4 ; ENCOR 3.3
+> - **Avant de commencer** : Labs 1.12, 2.08, 2.19 et 2.30
+> - **Au programme** : 7 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le siège passe à IPv6. L'opérateur délègue un `/48` par DHCPv6-PD ; l'agence n'a qu'un accès IPv4 et rejoint le siège par un tunnel. L'équipe a tout configuré « d'après la doc » : rien ne marche, et un poste du VLAN 10 se plaint d'une adresse IPv6 étrange.
@@ -104,6 +114,27 @@ Importe `eve/Lab-4-06-IPv6-Bout-En-Bout.zip` et démarre tout. L'état initial e
 | `show ipv6 dhcp binding` (SW1) | Un client (SRV1) avec une adresse de `2001:db8:a00:20::/64` |
 | `show ipv6` (PC1) | Une seule adresse globale, dans `2001:db8:a00:10::/64` |
 | `ping6 2001:db8:ffff::1` (PC1, PC2) | OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ipv6 general-prefix` (R1) → `HQ-PD`, `2001:DB8:A00::/48`, acquis par DHCP PD
+> - [ ] `show ipv6 route ::/0` (R1) → Route par défaut vers l'adresse *link-local* d'ISP, apprise par RA
+> - [ ] `show ospfv3 neighbor` (R1) → SW1 sur `Ethernet0/1`, BR sur `Tunnel0`, `FULL`
+> - [ ] `show ipv6 route ::/0` (SW1, BR) → `OE2`, vers R1
+> - [ ] `show ipv6 dhcp binding` (SW1) → Un client (SRV1) avec une adresse de `2001:db8:a00:20::/64`
+> - [ ] `show ipv6` (PC1) → Une seule adresse globale, dans `2001:db8:a00:10::/64`
+> - [ ] `ping6 2001:db8:ffff::1` (PC1, PC2) → OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCPv6-PD et préfixe général · SLAAC · DHCPv6 sans état et avec état · drapeaux M/O/A des annonces de routeur · ACL IPv6 et règles implicites du Neighbor Discovery · OSPFv3 sans adresse IPv4 · route par défaut apprise par RA et redistribuée · tunnel IPv6 sur IPv4 (6in4) et MTU · RA Guard et DHCPv6 Guard.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

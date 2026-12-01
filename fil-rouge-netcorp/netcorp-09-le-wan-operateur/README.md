@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 08](../netcorp-08-le-datacenter/), labs 3.15 et 3.16 (MPLS, L3VPN), 3.11 à 3.14 (SD-WAN) |
 | **À faire après** | Lab 3.16. L'état final de ce lab sert de point de départ à NetCorp 10. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Raccordement et étanchéité · Routage · Étude de migration vers le SD-WAN · Migration, recette et documentation
+> - **Points du blueprint** : CCIE EI v1.1 : 3.2 (L3VPN, côté client), 1.5 (BGP), 2.2 (SD-WAN, conception) ; ENARSI v1.2 : 1.2 (redistribution), 1.11 (BGP)
+> - **Avant de commencer** : [NetCorp 08](../netcorp-08-le-datacenter/), labs 3.15 et 3.16 (MPLS, L3VPN), 3.11 à 3.14 (SD-WAN)
+> - **Au programme** : un cahier des charges en 4 parties, noté sur 100, 10 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 Le contrat de la liaison louée Lyon–Paris arrive à échéance, et Bordeaux, l'agence la plus active, se plaint de son VPN sur Internet. NetCorp vient de signer avec **TransitNet** (l'opérateur des labs 3.15 et 3.16) un **VPN MPLS** (L3VPN) qui relie Paris, Lyon et Bordeaux. TransitNet a tout configuré de son côté ; à toi de raccorder NetCorp.
@@ -319,6 +329,29 @@ Ce lab est noté sur **100 points**.
 | R8 | `ping` continu de PC-ADM1 vers PC-PAR1, `shutdown` de LYO-RTR1 e1/1 | Bascule par la liaison louée en moins d'une seconde ou deux ; retour au MPLS au `no shutdown` |
 | R9 | Même test entre PC-BDX et PC-PAR1, coupure de BDX-RTR1 e0/2 | Bascule par le DMVPN |
 | R10 | Recette de NetCorp 08 | Non-régression |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip bgp summary` sur PAR-RTR1, LYO-RTR1, BDX-RTR1 ; `show bfd neighbors` → Session TransitNet établie, nombre de préfixes reçus attendu ; BFD `Up`
+> - [ ] `show ip bgp neighbors <TransitNet> advertised-routes` sur chaque site → Exactement les préfixes du tableau
+> - [ ] `show ip bgp neighbors <ISP> advertised-routes` sur PAR-RTR1, PAR-RTR2, LYO-RTR1 → `192.0.2.0/24` seul
+> - [ ] `show ip route 10.2.10.0` et `show ip route 10.11.20.0` sur LYO-RTR1 ; `show ip route 10.1.0.0` sur PAR-RTR1 → Routes BGP via TransitNet
+> - [ ] `traceroute` de PC-ADM1 vers PC-PAR1, puis de PC-PAR1 vers PC-ADM1 → Par `172.21.x.x` dans les deux sens
+> - [ ] `traceroute` de PC-BDX vers PC-PAR1 et vers PAR-APP1, et retour → Par le MPLS dans les deux sens
+> - [ ] `ping 10.2.10.254` depuis PC-GRE ; `ping 10.13.20.254` depuis PC-USR1 → OK ; OK
+> - [ ] `ping` continu de PC-ADM1 vers PC-PAR1, `shutdown` de LYO-RTR1 e1/1 → Bascule par la liaison louée en moins d'une seconde ou deux ; retour au MPLS au `no shutdown`
+> - [ ] Même test entre PC-BDX et PC-PAR1, coupure de BDX-RTR1 e0/2 → Bascule par le DMVPN
+> - [ ] Recette de NetCorp 08 → Non-régression
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Raccordement et étanchéité · Routage · Étude de migration vers le SD-WAN · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

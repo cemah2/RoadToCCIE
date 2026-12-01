@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 0.01 |
 | **Technologies** | Modes de la CLI, aide contextuelle, messages d'erreur, filtres de sortie, configuration de base, mots de passe et chiffrement, utilisateurs locaux et privilèges, SSH v2, running-config et startup-config, archive et retour arrière (`configure replace`), alias |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Modes de la CLI · aide contextuelle · messages d'erreur · filtres de sortie · configuration de base · mots de passe et chiffrement · utilisateurs locaux et privilèges · SSH v2 · running-config et startup-config · archive et retour arrière (`configure replace`) · alias
+> - **Points du blueprint** : CCNA v2.0 : 4.1 (utilisateurs locaux), 2.4 (dépannage avec les commandes show)
+> - **Avant de commencer** : Lab 0.01
+> - **Au programme** : 15 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Tu vas passer des centaines d'heures dans la CLI IOS-XE : autant être efficace dès le départ. Ce lab couvre ce que tout ingénieur réseau fait sans y penser : naviguer vite, trouver une information dans une sortie de 2 000 lignes, sécuriser l'accès à un équipement et revenir en arrière après une erreur.
@@ -114,6 +124,28 @@ Sur SW1, n'affiche que les interfaces *up* de `show ip interface brief`.
 | `telnet 10.0.0.1` depuis R2 | Connexion refusée |
 | `show archive` | Au moins deux fichiers archivés |
 | Tâche 14 | L'adresse de e0/0 est restaurée |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `shwo run` après la tâche 4 → Message d'erreur immédiat, sans blocage
+> - [ ] include secret` → `enable secret 9 $9$…` et `username admin privilege 15 secret 9 $9$…`
+> - [ ] Tâche 10 → `password test` en clair, puis `password 7 xxxx` après `service password-encryption`
+> - [ ] `ssh admin@10.0.0.1` depuis LNX1 → Bannière puis invite `R1#`
+> - [ ] Connexion de `noc` → Invite `R1>`. `show running-config` est refusé.
+> - [ ] `telnet 10.0.0.1` depuis R2 → Connexion refusée
+> - [ ] `show archive` → Au moins deux fichiers archivés
+> - [ ] Tâche 14 → L'adresse de e0/0 est restaurée
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Modes de la CLI · aide contextuelle · messages d'erreur · filtres de sortie · configuration de base · mots de passe et chiffrement · utilisateurs locaux et privilèges · SSH v2 · running-config et startup-config · archive et retour arrière (`configure replace`) · alias.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

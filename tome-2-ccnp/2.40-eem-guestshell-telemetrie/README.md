@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.11 (IP SLA et suivi d'objets), lab 2.38 (YANG) |
 | **Technologies** | EEM (événements `syslog`, `timer cron`, `cli` avec `sync`, `track`, `none` ; actions `cli`, `syslog`, `puts`, `set`), variables `$_cli_result` et `$_exit_status`, IOx et Guest Shell (VirtualPortGroup, `app-hosting`), module Python `cli`, télémétrie pilotée par les modèles (abonnement `yang-push` périodique, gRPC en *dial-out*, encodage `kvgpb`), Telegraf |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : EEM (événements `syslog`, `timer cron`, `cli` avec `sync`, `track`, `none` ; actions `cli`, `syslog`, `puts`, `set`) · variables `$_cli_result` et `$_exit_status` · IOx et Guest Shell (VirtualPortGroup, `app-hosting`) · module Python `cli` · télémétrie pilotée par les modèles (abonnement `yang-push` périodique, gRPC en *dial-out*, encodage `kvgpb`) · Telegraf
+> - **Points du blueprint** : ENCOR v1.2 6.6 (applets EEM pour automatiser la configuration, le dépannage ou la collecte) ; télémétrie pilotée par les modèles (base du lab 3.24)
+> - **Avant de commencer** : Lab 2.11 (IP SLA et suivi d'objets), lab 2.38 (YANG)
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les scripts des labs 2.37 à 2.39 tournent **hors** des équipements : ils ne voient rien entre deux passages, et ne réagissent pas quand personne ne les lance. Les routeurs IOS-XE peuvent aussi agir **par eux-mêmes** :
@@ -96,6 +106,27 @@ Les scripts des labs 2.37 à 2.39 tournent **hors** des équipements : ils ne vo
 | `event manager run RAPPORT` (R1) | Interfaces actives et voisins OSPF |
 | `show telemetry ietf subscription 101 receiver` (R1) | État `Connected` |
 | Sortie de Telegraf | Lignes `Cisco-IOS-XE-process-cpu-oper:cpu-usage/...` toutes les 10 s |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show event manager policy registered` (R1) → Les quatre applets
+> - [ ] `more bootflash:diag-gi2.txt` (R1), après la panne → État de `GigabitEthernet2`, voisins OSPF, journaux
+> - [ ] `clear ip ospf process` (R1) → Message de refus, commande non exécutée
+> - [ ] `show track 10` (R2), Loopback0 de R1 éteinte → `Reachability is Down` ; message `EEM : R1 (10.255.0.1) injoignable`
+> - [ ] `event manager run RAPPORT` (R1) → Interfaces actives et voisins OSPF
+> - [ ] `show telemetry ietf subscription 101 receiver` (R1) → État `Connected`
+> - [ ] Sortie de Telegraf → Lignes `Cisco-IOS-XE-process-cpu-oper:cpu-usage/...` toutes les 10 s
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EEM (événements `syslog`, `timer cron`, `cli` avec `sync`, `track`, `none` ; actions `cli`, `syslog`, `puts`, `set`) · variables `$_cli_result` et `$_exit_status` · IOx et Guest Shell (VirtualPortGroup, `app-hosting`) · module Python `cli` · télémétrie pilotée par les modèles (abonnement `yang-push` périodique, gRPC en *dial-out*, encodage `kvgpb`) · Telegraf.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.02 et 1.10 |
 | **Technologies** | Bandes et canaux, décibels, normes 802.11, SSID et BSSID, architectures autonome, centralisée (CAPWAP) et cloud, modes des bornes, WPA2, WPA3, 802.1X, Catalyst 9800-CL : interface de gestion sans fil, WLAN, profils de politique, étiquettes, RADIUS, interface web |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Bandes et canaux · décibels · normes 802.11 · SSID et BSSID · architectures autonome · centralisée (CAPWAP) et cloud · modes des bornes · WPA2 · WPA3 · 802.1X · Catalyst 9800-CL : interface de gestion sans fil · WLAN · profils de politique · étiquettes · RADIUS · interface web
+> - **Points du blueprint** : CCNA v2.0 1.5 (principes du sans-fil : bandes et canaux, RF, protocoles de sécurité, interférences), 2.2.b (ports des bornes) ; architectures et configuration d'un WLAN : hors CCNA v2.0, dans la filière CCNP Wireless
+> - **Avant de commencer** : Labs 1.02 et 1.10
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp veut un Wi-Fi d'entreprise : un réseau pour le personnel, authentifié par compte individuel, et un réseau invités isolé. Les bornes seront pilotées par un **contrôleur Cisco Catalyst 9800**. Avant l'arrivée des bornes, tu prépares le contrôleur et tu révises les notions radio qui te serviront pour le placement des bornes.
@@ -111,6 +121,26 @@ NetCorp veut un Wi-Fi d'entreprise : un réseau pour le personnel, authentifié 
 | `show wireless tag policy detailed PT-NETCORP` | Les deux WLAN, chacun avec son profil de politique |
 | `show wireless profile policy summary` | `PP-STAFF` et `PP-INVITES` en `ENABLED` |
 | `show ap tag summary` | Aucune borne connectée (normal dans EVE), mais l'association statique de `00a2.eeb1.0001` dans la configuration |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show wireless interface summary` → `Vlan99`, `192.168.99.10` comme interface de gestion sans fil
+> - [ ] `test aaa group RAD-WIFI alice Alice!Wifi new-code` → `User successfully authenticated`
+> - [ ] `show wlan summary` → Deux WLAN `UP` : `NETCORP-STAFF` (`[WPA2][802.1x][AES]`) et `NETCORP-INVITES` (`[WPA2][PSK][AES]`)
+> - [ ] `show wireless tag policy detailed PT-NETCORP` → Les deux WLAN, chacun avec son profil de politique
+> - [ ] `show wireless profile policy summary` → `PP-STAFF` et `PP-INVITES` en `ENABLED`
+> - [ ] `show ap tag summary` → Aucune borne connectée (normal dans EVE), mais l'association statique de `00a2.eeb1.0001` dans la configuration
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Bandes et canaux · décibels · normes 802.11 · SSID et BSSID · architectures autonome · centralisée (CAPWAP) et cloud · modes des bornes · WPA2 · WPA3 · 802.1X · Catalyst 9800-CL : interface de gestion sans fil · WLAN · profils de politique · étiquettes · RADIUS · interface web.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

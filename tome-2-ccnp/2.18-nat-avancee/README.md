@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.08 (NAT), lab 2.12 (VRF-Lite) |
 | **Technologies** | NAT dans les VRF (`ip nat inside source … vrf`), routes statiques vers la table globale (`global`), pools d'adresses, `show ip nat translations vrf`, `debug ip nat`, NAT64 avec état (préfixe `64:ff9b::/96`), NVI (en théorie), paire VASI entre VRF (`vasileft`/`vasiright`), NAT statique par VRF (`match-in-vrf`) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : NAT dans les VRF (`ip nat inside source … vrf`) · routes statiques vers la table globale (`global`) · pools d'adresses · `show ip nat translations vrf` · `debug ip nat` · NAT64 avec état (préfixe `64:ff9b::/96`) · NVI (en théorie) · paire VASI entre VRF (`vasileft`/`vasiright`) · NAT statique par VRF (`match-in-vrf`)
+> - **Points du blueprint** : ENCOR v1.2 3.3.b (NAT/PAT) ; ENARSI v1.2 1.7 (VRF-Lite) ; CCIE EI 4.5.d (NAT dans les VRF)
+> - **Avant de commencer** : Lab 1.08 (NAT), lab 2.12 (VRF-Lite)
+> - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp héberge sur un même routeur Catalyst 8000V deux clients, A et B, qui utilisent **les mêmes adresses** (`10.1.1.0/24`) dans deux VRF. Tous deux doivent accéder à Internet, chacun avec sa propre adresse publique, pour que les plaintes pour abus puissent être attribuées au bon client. En parallèle, un nouveau réseau de test est en **IPv6 seulement** : ses postes doivent quand même joindre un serveur web d'Internet qui, lui, n'existe qu'en IPv4.
@@ -109,6 +119,28 @@ NetCorp héberge sur un même routeur Catalyst 8000V deux clients, A et B, qui u
 | `ping 172.16.2.10` (PC-A) | Réponses |
 | `show ip nat translations vrf CLIENT-A` (R1) | `10.1.1.10` → `172.16.1.10`, destination `172.16.2.10` ; miroir dans `vrf CLIENT-B` |
 | `show interfaces vasileft1 \| include line protocol\|packets` | `up/up`, compteurs qui montent |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip route vrf CLIENT-A` → `S* 0.0.0.0/0 [1/0] via 203.0.113.1, GigabitEthernet2`
+> - [ ] `show ip nat translations vrf CLIENT-A` → `203.0.113.2` ↔ `10.1.1.10`
+> - [ ] `show ip nat translations vrf CLIENT-B` → `203.0.113.5` ↔ `10.1.1.10`
+> - [ ] `show nat64 translations` → `64:ff9b::c633:6450` ↔ `198.51.100.80`, `2001:db8:64::10` ↔ `203.0.113.4`
+> - [ ] PC-A, PC-B → `198.51.100.80` ; PC6 → `64:ff9b::c633:6450` → Ping OK
+> - [ ] `ping 172.16.2.10` (PC-A) → Réponses
+> - [ ] `show ip nat translations vrf CLIENT-A` (R1) → `10.1.1.10` → `172.16.1.10`, destination `172.16.2.10` ; miroir dans `vrf CLIENT-B`
+> - [ ] packets` → `up/up`, compteurs qui montent
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : NAT dans les VRF (`ip nat inside source … vrf`) · routes statiques vers la table globale (`global`) · pools d'adresses · `show ip nat translations vrf` · `debug ip nat` · NAT64 avec état (préfixe `64:ff9b::/96`) · NVI (en théorie) · paire VASI entre VRF (`vasileft`/`vasiright`) · NAT statique par VRF (`match-in-vrf`).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.15 (même cœur), labs 2.12 (VRF-Lite) et 2.15 (BGP) |
 | **Technologies** | VRF sur IOS XR et IOS-XE, *route distinguisher*, *route targets*, MP-BGP VPNv4 avec un réflecteur de routes IOS XR, `route-policy` d'IOS XR, routage PE-CE en eBGP, OSPF et statique, redistribution dans la VRF, `as-override`, adresses qui se chevauchent entre clients, pile de deux étiquettes (transport et VPN) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : VRF sur IOS XR et IOS-XE · *route distinguisher* · *route targets* · MP-BGP VPNv4 avec un réflecteur de routes IOS XR · `route-policy` d'IOS XR · routage PE-CE en eBGP · OSPF et statique · redistribution dans la VRF · `as-override` · adresses qui se chevauchent entre clients · pile de deux étiquettes (transport et VPN)
+> - **Points du blueprint** : CCIE EI v1.1 3.2 (MPLS L3VPN : VRF, RD, RT, MP-BGP VPNv4, routage PE-CE) ; hors CCIE EI : opérateur (SPCOR)
+> - **Avant de commencer** : Lab 3.15 (même cœur), labs 2.12 (VRF-Lite) et 2.15 (BGP)
+> - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le cœur de TransitNet (lab 3.15) fonctionne. Les commerciaux ont signé deux premiers clients :
@@ -132,6 +142,27 @@ Les routeurs des clients (CE) sont déjà configurés par les clients eux-mêmes
 | `ping 10.1.10.1 source 10.2.10.1` (CE-B2) | OK (Client B, site 1), sans jamais atteindre Lyon |
 | `ping 10.11.20.1` (CE-B2) | Échec |
 | `traceroute 10.1.10.1 source 10.2.10.1` (CE-PAR) | Deux étiquettes au premier saut de TransitNet |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show bgp vpnv4 unicast summary` (P1) → PE1, PE2, PE3 établis
+> - [ ] `show bgp vrf NETCORP` (PE1) → `10.1.10.0/24`, `10.2.10.0/24`, `10.11.20.0/24` et les liens PE-CE
+> - [ ] `show ip route ospf` (CE-LYO) → `10.2.10.0/24` et `10.11.20.0/24` en `O E2`
+> - [ ] `ping 10.1.10.1 source 10.2.10.1` (CE-PAR) → OK
+> - [ ] `ping 10.1.10.1 source 10.2.10.1` (CE-B2) → OK (Client B, site 1), sans jamais atteindre Lyon
+> - [ ] `ping 10.11.20.1` (CE-B2) → Échec
+> - [ ] `traceroute 10.1.10.1 source 10.2.10.1` (CE-PAR) → Deux étiquettes au premier saut de TransitNet
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VRF sur IOS XR et IOS-XE · *route distinguisher* · *route targets* · MP-BGP VPNv4 avec un réflecteur de routes IOS XR · `route-policy` d'IOS XR · routage PE-CE en eBGP · OSPF et statique · redistribution dans la VRF · `as-override` · adresses qui se chevauchent entre clients · pile de deux étiquettes (transport et VPN).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

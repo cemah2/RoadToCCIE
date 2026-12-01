@@ -8,6 +8,16 @@
 | **Prérequis** | Module M.01 (le réseau Durand et son dossier) ; labs 1.06 (OSPF), 1.08 (NAT) et 2.11 (PBR et IP SLA) |
 | **Technologies** | Demande de changement, procédure pas à pas (MOP), go / no go, point d'arrêt et heure limite, photos avant / après, `configure replace`, migration du statique vers OSPF sans coupure, IP SLA et route suivie, NAT par route-map vers deux opérateurs, test de bascule |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Demande de changement · procédure pas à pas (MOP) · go / no go · point d'arrêt et heure limite · photos avant / après · `configure replace` · migration du statique vers OSPF sans coupure · IP SLA et route suivie · NAT par route-map vers deux opérateurs · test de bascule
+> - **Points du blueprint** : Métier ; ENCOR 3.2.b (OSPF), 3.3.b (NAT), 4.4 (IP SLA) ; ENARSI 1.10
+> - **Avant de commencer** : Module M.01 (le réseau Durand et son dossier) ; labs 1.06 (OSPF), 1.08 (NAT) et 2.11 (PBR et IP SLA)
+> - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le dossier réseau du module M.01 a fait son effet : M. Durand a lu la section des risques. Deux points l'ont convaincu, dont un qu'il a vécu en mars (une journée entière sans Internet, en pleine période fiscale) :
@@ -140,6 +150,27 @@ ADMIN a 4 Go de RAM (pas de NetBox dans ce module). Le lien ISP2 est câblé ; s
 | Test de bascule | Interruption de 30 à 45 s vue de PC-COMPTA, puis sortie par `192.0.2.1` avec traduction vers `192.0.2.2` ; retour sur ISP1 environ une minute après le rétablissement |
 | Annexe pendant la panne d'ISP1 | Internet par son propre lien : oui ; accès au siège : non |
 | Comparaison des photos | Seules les différences prévues par les deux procédures |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] RTR-SIEGE, `show ip ospf neighbor` → Deux voisins `FULL` : SW-COEUR et RTR-ANNEXE
+> - [ ] Routes statiques restantes → RTR-SIEGE : sonde `9.9.9.9/32`, défaut suivie vers ISP1, défaut de secours en 250 vers ISP2 ; RTR-ANNEXE : sa route par défaut ; SW-COEUR : aucune
+> - [ ] SW-COEUR, `show ip route 0.0.0.0` → `O*E2` via `10.10.255.1`
+> - [ ] RTR-SIEGE, `show track 1` → `Up` (ISP1 en service)
+> - [ ] Test de bascule → Interruption de 30 à 45 s vue de PC-COMPTA, puis sortie par `192.0.2.1` avec traduction vers `192.0.2.2` ; retour sur ISP1 environ une minute après le rétablissement
+> - [ ] Annexe pendant la panne d'ISP1 → Internet par son propre lien : oui ; accès au siège : non
+> - [ ] Comparaison des photos → Seules les différences prévues par les deux procédures
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Demande de changement · procédure pas à pas (MOP) · go / no go · point d'arrêt et heure limite · photos avant / après · `configure replace` · migration du statique vers OSPF sans coupure · IP SLA et route suivie · NAT par route-map vers deux opérateurs · test de bascule.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

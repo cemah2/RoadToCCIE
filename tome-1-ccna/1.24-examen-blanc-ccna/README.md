@@ -8,6 +8,16 @@
 | **Blueprint** | CCNA v2.0, tout le programme pratique |
 | **Prérequis** | Tout le Tome 1 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Commutation · Routage · Services · Sécurité · IPv6
+> - **Points du blueprint** : CCNA v2.0, tout le programme pratique
+> - **Avant de commencer** : Tout le Tome 1
+> - **Au programme** : un cahier des charges en 5 parties, noté sur 100, 9 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Les conditions de l'examen
 
 - **Chronomètre** : 2 h 40 pour la configuration (parties A à E), 20 min pour les questions écrites (partie F). Lance le chronomètre à l'import du lab.
@@ -150,6 +160,28 @@ NetCorp ouvre une agence à Bordeaux (site n° 3). Le matériel est câblé : ch
 | R7 | BDX-SW1 : `show ntp status` | Synchronisé, strate 5 |
 | R8 | `show etherchannel summary` sur les deux switchs | `Po1(SU)`, membres `(P)` |
 | R9 | BDX-SW1 : `show ip dhcp snooping binding` | Les deux PC |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ip dhcp` sur PC1 et PC2 → `10.3.10.x` et `10.3.20.x`, passerelle `.254`, DNS `198.51.100.53`
+> - [ ] PC1 ↔ PC2 → Ping OK
+> - [ ] PC1 et PC2 : `ping www.example.lab` → Résolution et ping OK
+> - [ ] `ip auto` puis `ping 2001:db8:cafe::1` sur PC1 → OK
+> - [ ] BDX-SW1 : `ping 198.51.100.1` → Échec (VLAN 99)
+> - [ ] BDX-CORE : `show ip route 0.0.0.0` → Route OSPF (`O*E2`), pas la statique
+> - [ ] BDX-SW1 : `show ntp status` → Synchronisé, strate 5
+> - [ ] `show etherchannel summary` sur les deux switchs → `Po1(SU)`, membres `(P)`
+> - [ ] BDX-SW1 : `show ip dhcp snooping binding` → Les deux PC
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Commutation · Routage · Services · Sécurité · IPv6) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Solution
 

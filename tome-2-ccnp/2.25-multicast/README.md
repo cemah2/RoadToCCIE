@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.05 (OSPF) |
 | **Technologies** | `ip multicast-routing`, PIM *sparse mode*, RP statique, arbres partagé et de plus court chemin (SPT), enregistrement (*register*), bascule vers le SPT, contrôle RPF, `ip mroute` statique, IGMPv2 et IGMPv3, SSM (232.0.0.0/8) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : `ip multicast-routing` · PIM *sparse mode* · RP statique · arbres partagé et de plus court chemin (SPT) · enregistrement (*register*) · bascule vers le SPT · contrôle RPF · `ip mroute` statique · IGMPv2 et IGMPv3 · SSM (232.0.0.0/8)
+> - **Points du blueprint** : ENCOR v1.2 3.3.d (RPF, PIM-SM, IGMPv2 et v3, SSM, bidir, MSDP) ; bases du lab 4.05 (CCIE)
+> - **Avant de commencer** : Lab 2.05 (OSPF)
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp veut diffuser en direct les messages de la direction vers tous ses sites, sans envoyer une copie du flux par spectateur. Le serveur de diffusion (SRC) est derrière R1 ; deux sites de réception (RCV1 et RCV2) sont abonnés au flux `239.1.1.1`.
@@ -113,6 +123,26 @@ Une contrainte : le lien direct entre R1 et R3 traverse un chiffreur d'un autre 
 | `show ip rpf 10.1.10.10` (R3) | Interface `Ethernet0/2`, voisin `10.0.23.2`, type `multicast (static)` |
 | `show ip mroute 232.1.1.1` (R2) | Une entrée (S,G) avec le drapeau `s`, aucune entrée (\*,G) |
 | `ping 232.1.1.1 repeat 5` (SRC) | Réponses de `10.4.10.10` seulement |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip pim neighbor` (R2) → R1, R3 et R4
+> - [ ] `show ip pim neighbor` (R3) → R2 seulement
+> - [ ] `ping 239.1.1.1 repeat 10` (SRC) → Réponses de `10.4.10.10` et de `10.3.10.10`
+> - [ ] `show ip rpf 10.1.10.10` (R3) → Interface `Ethernet0/2`, voisin `10.0.23.2`, type `multicast (static)`
+> - [ ] `show ip mroute 232.1.1.1` (R2) → Une entrée (S,G) avec le drapeau `s`, aucune entrée (\*,G)
+> - [ ] `ping 232.1.1.1 repeat 5` (SRC) → Réponses de `10.4.10.10` seulement
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `ip multicast-routing` · PIM *sparse mode* · RP statique · arbres partagé et de plus court chemin (SPT) · enregistrement (*register*) · bascule vers le SPT · contrôle RPF · `ip mroute` statique · IGMPv2 et IGMPv3 · SSM (232.0.0.0/8).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

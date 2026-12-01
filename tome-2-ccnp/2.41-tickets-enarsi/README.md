@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.05 à 2.17, 2.18, 2.29 |
 | **Technologies** | OSPF (zones *stub*, contiguïté, MTU), EIGRP (valeurs K), redistribution (métriques d'amorçage, `subnets`), BGP (eBGP, iBGP, source de mise à jour, filtres), relais DHCP, PAT, ACL étendues et masques génériques |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : OSPF (zones *stub*, contiguïté, MTU) · EIGRP (valeurs K) · redistribution (métriques d'amorçage, `subnets`) · BGP (eBGP, iBGP, source de mise à jour, filtres) · relais DHCP · PAT · ACL étendues et masques génériques
+> - **Points du blueprint** : ENARSI : dépannage des protocoles de routage (OSPF, EIGRP, BGP), de la redistribution, des services (DHCP, NAT) et de la sécurité (ACL)
+> - **Avant de commencer** : Labs 2.05 à 2.17, 2.18, 2.29
+> - **Au programme** : 7 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Tu es d'astreinte sur le réseau d'une filiale de NetCorp : un cœur OSPF, une agence en zone *stub* (A), une agence rachetée encore en EIGRP (B), et un accès Internet en BGP. Après une nuit de « petits changements » par trois personnes différentes, dix tickets sont ouverts. Plusieurs pannes se masquent les unes les autres : une correction en fait souvent apparaître une autre.
@@ -125,6 +135,26 @@ Tu es d'astreinte sur le réseau d'une filiale de NetCorp : un cœur OSPF, une a
 | `ip dhcp` (PC-A) | Adresse en `10.4.10.x` |
 | `ping 198.51.100.1` (PC-A, PC-B) | OK |
 | `ping 10.2.30.10 -P 6 -p 80` (PC-B) | Réponse ; même test depuis PC-A : pas de réponse (interdiction voulue) |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbor` (R3) → R1 et R2 `FULL`, R4 `FULL`
+> - [ ] `show ip eigrp neighbors` (R3) → R5
+> - [ ] `ping 10.5.10.10 source Loopback0` (R1) → OK
+> - [ ] `show ip bgp summary` (R1) → ISP (2 préfixes) et R2 établis
+> - [ ] `ip dhcp` (PC-A) → Adresse en `10.4.10.x`
+> - [ ] `ping 198.51.100.1` (PC-A, PC-B) → OK
+> - [ ] `ping 10.2.30.10 -P 6 -p 80` (PC-B) → Réponse ; même test depuis PC-A : pas de réponse (interdiction voulue)
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : OSPF (zones *stub*, contiguïté, MTU) · EIGRP (valeurs K) · redistribution (métriques d'amorçage, `subnets`) · BGP (eBGP, iBGP, source de mise à jour, filtres) · relais DHCP · PAT · ACL étendues et masques génériques.
+<!-- labgen:bilan:end -->
 
 ## Pour aller plus loin
 

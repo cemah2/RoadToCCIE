@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 06](../netcorp-06-la-securisation/), labs 2.10 (redistribution) et 2.18 (NAT avancée) |
 | **À faire après** | Lab 2.10. L'état final de ce lab sert de point de départ à NetCorp 08. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Audit et mise au standard · Routage · Traduction d'adresses · Migration, recette et documentation
+> - **Points du blueprint** : ENARSI v1.2 : 1.1, 1.2, 1.4 (redistribution, filtrage, EIGRP) ; ENCOR v1.2 : 3.3.b (NAT) ; CCIE EI : 1.2
+> - **Avant de commencer** : [NetCorp 06](../netcorp-06-la-securisation/), labs 2.10 (redistribution) et 2.18 (NAT avancée)
+> - **Au programme** : un cahier des charges en 4 parties, noté sur 100, 12 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 NetCorp rachète une société de logistique de **Grenoble**. Son réseau, installé il y a des années par un prestataire, tourne sous **EIGRP AS 200** et sort sur Internet par son propre opérateur. Une liaison louée **Lyon–Grenoble** vient d'être livrée entre LYO-RTR1 (port e1/0) et le routeur de bordure de Grenoble (port e0/0).
@@ -277,6 +287,31 @@ Ce lab est noté sur **100 points**.
 | R10 | SSH `net.admin` vers GRE-RTR2 (`10.21.255.2`) depuis LYO-SRV1 ; *Live Logs* TACACS d'ISE | Accepté ; requête vue de `10.21.255.2` |
 | R11 | Coupure de la liaison louée | Les routes de Grenoble quittent OSPF, aucune boucle ; Grenoble garde Internet |
 | R12 | Recette de NetCorp 06 | Non-régression |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip eigrp neighbors` et `show ip eigrp interfaces detail Ethernet1/0` sur LYO-RTR1 → GRE-RTR1 voisin ; authentification MD5
+> - [ ] `show ip route eigrp` sur LYO-RTR1 → `10.21.0.0/16` et `192.168.100.0/24` seulement
+> - [ ] `show ip route 10.21.0.0 255.255.0.0` sur PAR-DIST1 → `O E2`, métrique 30, étiquette 200
+> - [ ] `show ip route` sur GRE-RTR3 → `10.2.0.0/16`, `192.0.2.0/26` et `10.31.0.0/16` via GRE-RTR1 ; défaut via GRE-RTR2 ; aucun réseau d'agence
+> - [ ] `ping 10.21.20.10` depuis PC-ADM1 ; `show ip nat translations` sur GRE-RTR1 → OK ; traduction `10.21.20.10` ↔ `10.1.20.10` et `10.1.10.x` ↔ `10.31.10.x`
+> - [ ] `ping 10.31.30.10` depuis PC-GRE ; capture sur LYO-SRV1 → OK ; LYO-SRV1 voit la source `10.21.10.10`
+> - [ ] `ping 192.168.100.1` et `ping 10.21.10.10` depuis PC-PAR1 → OK
+> - [ ] `ping 100.81.1.1` depuis PC-GRE ; `ping 198.51.100.1` depuis PC-GRE → OK ; échec (Grenoble ne sort pas par NetCorp)
+> - [ ] `show ip route 0.0.0.0` et `show ip route 10.1.10.0` sur LYO-RTR1 ; `ping 10.1.10.254` depuis PC-USR1 → Défaut BGP d'ISP1 ; route OSPF de Lyon ; OK
+> - [ ] SSH `net.admin` vers GRE-RTR2 (`10.21.255.2`) depuis LYO-SRV1 ; *Live Logs* TACACS d'ISE → Accepté ; requête vue de `10.21.255.2`
+> - [ ] Coupure de la liaison louée → Les routes de Grenoble quittent OSPF, aucune boucle ; Grenoble garde Internet
+> - [ ] Recette de NetCorp 06 → Non-régression
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Audit et mise au standard · Routage · Traduction d'adresses · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

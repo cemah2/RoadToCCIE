@@ -8,6 +8,15 @@
 | **Blueprint** | CCIE EI v1.1, module 2 : 1.5 (BGP), 1.6 (multicast), 3.2 (MPLS L3VPN), 4.1 (sécurité des équipements), 4.3 à 4.6 (supervision, QoS, services IPv4 et IPv6, IP SLA) |
 | **Prérequis** | Lab 4.19 ; [la description d'Helios](../helios.md) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1, module 2 : 1.5 (BGP), 1.6 (multicast), 3.2 (MPLS L3VPN), 4.1 (sécurité des équipements), 4.3 à 4.6 (supervision, QoS, services IPv4 et IPv6, IP SLA)
+> - **Avant de commencer** : Lab 4.19 ; [la description d'Helios](../helios.md)
+> - **Au programme** : 9 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Les règles de l'épreuve
 
 - L'état initial est la solution de la partie 1 (lab 4.19) : campus, OSPF, DMVPN, EIGRP et redistribution fonctionnent.
@@ -186,6 +195,26 @@ Importe `eve/Lab-4-20-Deploy-2.zip` et démarre tout. Donne à AUTO son adresse 
 | `ping 2001:db8:ffff::1` (PC1) | OK |
 | `show policy-map multipoint Tunnel100` (R1) | Une politique par agence |
 | `show ntp associations` (BR1) | Synchronisé |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip bgp summary` (R1, R2) → ISP et iBGP établis
+> - [ ] `show ip route 0.0.0.0` (SW1) → `O*E2`, métrique 10, par R1
+> - [ ] `ping 8.8.8.8` et `ping 1.1.1.1` (PC1, PC2) → OK ; traduction sur R1
+> - [ ] `show ip route 10.30.10.0` (SW1) → Par R3, métrique 10, étiquette 65010
+> - [ ] `show ip route 10.10.10.0` (DC1) → BGP (`10.10.0.0/16`), par le MPLS
+> - [ ] `ping 239.10.10.10 source Vlan20` (SW2) → Réponse de `10.41.10.1`
+> - [ ] `ping 2001:db8:ffff::1` (PC1) → OK
+> - [ ] `show policy-map multipoint Tunnel100` (R1) → Une politique par agence
+> - [ ] `show ntp associations` (BR1) → Synchronisé
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Solution
 

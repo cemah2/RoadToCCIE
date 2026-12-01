@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.05 (OSPF), notions d'états de liens ; aucune expérience d'IOS XR nécessaire |
 | **Technologies** | IS-IS niveau 2 (NET, métriques larges, liens point à point, interface passive, bit de surcharge), authentification HMAC-MD5 des *hellos* et des LSP, base de données IS-IS ; LDP (configuration automatique par IS-IS, *router-id*, étiquettes pour les seules loopbacks, authentification MD5, synchronisation LDP-IGP, protection de session) ; PHP ; MPLS OAM (`ping` et `traceroute mpls`) ; IOS XR : configuration candidate et `commit` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : IS-IS niveau 2 (NET, métriques larges, liens point à point, interface passive, bit de surcharge) · authentification HMAC-MD5 des *hellos* et des LSP · base de données IS-IS ; LDP (configuration automatique par IS-IS, *router-id*, étiquettes pour les seules loopbacks, authentification MD5, synchronisation LDP-IGP, protection de session) ; PHP ; MPLS OAM (`ping` et `traceroute mpls`) ; IOS XR : configuration candidate et `commit`
+> - **Points du blueprint** : CCIE EI v1.1 3.2.a (MPLS : étiquettes, LDP, MPLS ping et traceroute) ; ENARSI 2.1 ; hors CCIE EI : opérateur (SPCOR : IS-IS, LDP)
+> - **Avant de commencer** : Lab 2.05 (OSPF), notions d'états de liens ; aucune expérience d'IOS XR nécessaire
+> - **Au programme** : 13 tâches, 7 tests de validation, 7 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 **TransitNet** est un opérateur régional. Ses ingénieurs viennent d'installer un cœur de réseau mêlant des routeurs IOS XR, achetés récemment, et des IOS-XE, plus anciens. Il ne transporte encore rien : avant de vendre des VPN à des clients comme NetCorp (lab 3.16), il faut un cœur IS-IS solide et des chemins MPLS de bout en bout entre tous les PE.
@@ -112,6 +122,27 @@ Ce cœur sert à tous les labs opérateur du tome (3.15 à 3.20).
 | `show mpls ldp neighbor brief` (PE1) | P1 et P2 opérationnels |
 | `show mpls forwarding` (P2) | Une entrée par loopback distante ; `Pop` vers PE3, PE1 et PE2 |
 | `traceroute mpls ipv4 172.20.255.3/32` (PE1) | PE1 → P2 (étiquette de P2) → PE3, sans étiquette sur le dernier saut |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show isis adjacency` (PE1) → P1 et P2 `Up`, niveau 2
+> - [ ] `show isis neighbors` (P2) → PE1, P1, PE2, PE3 `UP`, L2
+> - [ ] `show route isis` (PE1) / `show ip route isis` (PE3) → Toutes les loopbacks ; deux chemins à égalité de PE1 vers `172.20.255.2/32`
+> - [ ] `show isis database` (PE1) → PE1, PE2 et PE3 avec le bit `OL` à 1 ; P1 et P2 à 0
+> - [ ] `show mpls ldp neighbor brief` (PE1) → P1 et P2 opérationnels
+> - [ ] `show mpls forwarding` (P2) → Une entrée par loopback distante ; `Pop` vers PE3, PE1 et PE2
+> - [ ] `traceroute mpls ipv4 172.20.255.3/32` (PE1) → PE1 → P2 (étiquette de P2) → PE3, sans étiquette sur le dernier saut
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 7 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IS-IS niveau 2 (NET, métriques larges, liens point à point, interface passive, bit de surcharge) · authentification HMAC-MD5 des *hellos* et des LSP · base de données IS-IS ; LDP (configuration automatique par IS-IS, *router-id*, étiquettes pour les seules loopbacks, authentification MD5, synchronisation LDP-IGP, protection de session) ; PHP ; MPLS OAM (`ping` et `traceroute mpls`) ; IOS XR : configuration candidate et `commit`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

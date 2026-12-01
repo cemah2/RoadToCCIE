@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.01, 1.02 et 1.07 |
 | **Technologies** | VLAN de données et VLAN voix sur un même port, trames étiquetées et non étiquetées, PortFast et BPDU Guard, `interface range`, option DHCP 150, LLDP, PoE et classes de puissance, priorité du trafic voix (CoS/DSCP), ports d'extrémité : bornes Wi-Fi, hyperviseurs, imprimantes, objets connectés (`portfast trunk`) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : VLAN de données et VLAN voix sur un même port · trames étiquetées et non étiquetées · PortFast et BPDU Guard · `interface range` · option DHCP 150 · LLDP · PoE et classes de puissance · priorité du trafic voix (CoS/DSCP) · ports d'extrémité : bornes Wi-Fi · hyperviseurs · imprimantes · objets connectés (`portfast trunk`)
+> - **Points du blueprint** : CCNA v2.0 : 2.2.a à 2.2.e (ports d'extrémité : postes, imprimantes et objets connectés, bornes Wi-Fi, téléphones, hyperviseurs, équipements réseau), 2.3 (LLDP), 1.7 (options DHCP)
+> - **Avant de commencer** : Labs 1.01, 1.02 et 1.07
+> - **Au programme** : 10 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp remplace ses vieux téléphones par des **téléphones IP**. Chaque bureau n'a qu'une prise réseau : le téléphone s'y branche, et le PC se branche derrière le téléphone. Le trafic voix doit circuler dans son propre VLAN, le 40, séparé des données, pour être protégé et prioritaire. Les téléphones doivent aussi trouver le serveur qui leur fournit leur configuration.
@@ -110,6 +120,28 @@ NetCorp remplace ses vieux téléphones par des **téléphones IP**. Chaque bure
 | `show lldp neighbors` sur SW1 | TEL1 et TEL2, capacité `R` (routeur, puisqu'il s'agit de routeurs simulés) |
 | `show interfaces Ethernet2/0 switchport` (SW1) | `Administrative Mode: trunk`, natif 50, VLAN autorisés 50,60,70 |
 | `show spanning-tree interface Ethernet2/1 portfast` | `PortFast is enabled` (mode trunk) |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show interfaces Ethernet1/0 switchport` → `Administrative Mode: static access`, `Access Mode VLAN: 10 (DATA)`, `Voice VLAN: 40 (VOIX)`
+> - [ ] `show mac address-table interface Ethernet1/0` → La même adresse MAC dans le VLAN 10 et dans le VLAN 40 (un seul appareil simulé)
+> - [ ] `show interfaces trunk` → Seul `Et0/0` apparaît
+> - [ ] `show ip interface brief` sur TEL1 → `Et0/0` en `192.168.10.x`, `Et0/0.40` en `192.168.40.x`
+> - [ ] `show ip dhcp binding` sur R1 → Deux baux par téléphone simulé, plus celui de PC3
+> - [ ] `show lldp neighbors` sur SW1 → TEL1 et TEL2, capacité `R` (routeur, puisqu'il s'agit de routeurs simulés)
+> - [ ] `show interfaces Ethernet2/0 switchport` (SW1) → `Administrative Mode: trunk`, natif 50, VLAN autorisés 50,60,70
+> - [ ] `show spanning-tree interface Ethernet2/1 portfast` → `PortFast is enabled` (mode trunk)
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VLAN de données et VLAN voix sur un même port · trames étiquetées et non étiquetées · PortFast et BPDU Guard · `interface range` · option DHCP 150 · LLDP · PoE et classes de puissance · priorité du trafic voix (CoS/DSCP) · ports d'extrémité : bornes Wi-Fi · hyperviseurs · imprimantes · objets connectés (`portfast trunk`).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

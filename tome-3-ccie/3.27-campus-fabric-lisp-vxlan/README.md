@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 3.08 à 3.10 (VXLAN), lab 3.15 (IS-IS) |
 | **Technologies** | Fabric de campus construite sans contrôleur : *underlay* IS-IS routé, *overlay* LISP (plan de contrôle : enregistrement, résolution, *map-cache*) et VXLAN (plan de données), rôles *edge*, *control plane* (MS/MR) et *border* (PxTR), VRF de fabric (instance 4099), passerelle *anycast*, `ip local-proxy-arp`, mobilité des hôtes (*dynamic-EID*), sortie de la fabric vers un routeur de fusion en eBGP |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Fabric de campus construite sans contrôleur : *underlay* IS-IS routé · *overlay* LISP (plan de contrôle : enregistrement, résolution, *map-cache*) et VXLAN (plan de données) · rôles *edge* · *control plane* (MS/MR) et *border* (PxTR) · VRF de fabric (instance 4099) · passerelle *anycast* · `ip local-proxy-arp` · mobilité des hôtes (*dynamic-EID*) · sortie de la fabric vers un routeur de fusion en eBGP
+> - **Points du blueprint** : ENCOR v1.2 1.3 (SD-Access), 2.3.a (LISP), 2.3.b (VXLAN) ; CCIE EI v1.1 2.1 (SD-Access : plans de contrôle et de données, sans Catalyst Center) ; hors CCIE EI : ENSDA
+> - **Avant de commencer** : Labs 3.08 à 3.10 (VXLAN), lab 3.15 (IS-IS)
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le campus de NetCorp grossit, et ses VLAN étendus sur plusieurs étages finissent par poser les problèmes habituels : boucles, diffusion, mobilité des postes, segmentation difficile. La direction a vu des présentations de **SD-Access** : une *fabric* dans laquelle chaque switch d'accès route, où les postes gardent leur adresse en changeant d'étage, et où les réseaux virtuels sont isolés.
@@ -113,6 +123,26 @@ Avant d'acheter Catalyst Center, l'équipe veut comprendre ce qu'il configure : 
 | `ping 10.60.10.12` (PC-A1) | OK (le premier paquet peut être perdu) |
 | `ping 198.51.100.1` (PC-A1) | OK, par la bordure |
 | `show ip bgp` (FUSION) | `10.60.0.0/16` seul, appris de BCP1 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show isis neighbors` (BCP1) → EDGE1 et EDGE2 `UP`
+> - [ ] `show lisp site` (BCP1) → Site `CAMPUS`, EID `/32` des quatre PC enregistrés par leur *edge*
+> - [ ] `show lisp instance-id 4099 ipv4 map-cache` (EDGE1, après le *ping*) → `10.60.10.12/32` vers le RLOC `10.250.0.3`
+> - [ ] `ping 10.60.10.12` (PC-A1) → OK (le premier paquet peut être perdu)
+> - [ ] `ping 198.51.100.1` (PC-A1) → OK, par la bordure
+> - [ ] `show ip bgp` (FUSION) → `10.60.0.0/16` seul, appris de BCP1
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Fabric de campus construite sans contrôleur : *underlay* IS-IS routé · *overlay* LISP (plan de contrôle : enregistrement, résolution, *map-cache*) et VXLAN (plan de données) · rôles *edge* · *control plane* (MS/MR) et *border* (PxTR) · VRF de fabric (instance 4099) · passerelle *anycast* · `ip local-proxy-arp` · mobilité des hôtes (*dynamic-EID*) · sortie de la fabric vers un routeur de fusion en eBGP.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

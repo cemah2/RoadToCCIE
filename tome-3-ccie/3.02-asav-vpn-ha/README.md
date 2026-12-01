@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.01 (ASAv), lab 2.22 (IPsec et FlexVPN) |
 | **Technologies** | Cisco ASAv 9.22 : VPN site à site IKEv2 par *crypto map*, `tunnel-group`, exemption de NAT (*identity NAT*), `sysopt connection permit-vpn`, interopérabilité avec IOS ; failover actif/en attente avec état (*stateful*), adresses de secours, lien de failover, réplication de la configuration et des connexions |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Cisco ASAv 9.22 : VPN site à site IKEv2 par *crypto map* · `tunnel-group` · exemption de NAT (*identity NAT*) · `sysopt connection permit-vpn` · interopérabilité avec IOS ; failover actif/en attente avec état (*stateful*) · adresses de secours · lien de failover · réplication de la configuration et des connexions
+> - **Points du blueprint** : Hors CCIE EI (sécurité périmétrique) ; prépare NC.05
+> - **Avant de commencer** : Lab 3.01 (ASAv), lab 2.22 (IPsec et FlexVPN)
+> - **Au programme** : 8 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le pare-feu du siège (lab 3.01) devient critique : l'agence de Bordeaux, équipée d'un simple routeur IOS, doit le joindre par un VPN IPsec, et une panne de l'ASA ne doit plus couper le siège. NetCorp ajoute un second ASAv en secours.
@@ -113,6 +123,26 @@ Remets le lab dans l'état de la tâche 8 (ASA1 actif), puis traite chaque ticke
 | `show failover` (ASA1) | `This host: Primary - Active`, `Other host: Secondary - Standby Ready` |
 | `show failover state` | État `Normal` du lien, `Stateful Failover Logical Update Statistics` qui augmentent |
 | Bascule pendant `telnet` | La session reste ouverte |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show crypto ikev2 sa` (ASA1) → Un tunnel `READY` vers `198.51.100.2`
+> - [ ] `show crypto ipsec sa` (ASA1) → `#pkts encaps` et `#pkts decaps` qui augmentent
+> - [ ] `ping 10.9.0.10` (PC-IN) → OK
+> - [ ] `show failover` (ASA1) → `This host: Primary - Active`, `Other host: Secondary - Standby Ready`
+> - [ ] `show failover state` → État `Normal` du lien, `Stateful Failover Logical Update Statistics` qui augmentent
+> - [ ] Bascule pendant `telnet` → La session reste ouverte
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco ASAv 9.22 : VPN site à site IKEv2 par *crypto map* · `tunnel-group` · exemption de NAT (*identity NAT*) · `sysopt connection permit-vpn` · interopérabilité avec IOS ; failover actif/en attente avec état (*stateful*) · adresses de secours · lien de failover · réplication de la configuration et des connexions.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

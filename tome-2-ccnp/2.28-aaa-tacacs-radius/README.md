@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.10 (SSH, AAA local et RADIUS), lab 2.27 (gestion sécurisée) |
 | **Technologies** | `aaa new-model`, listes de méthodes, `tacacs server`, `radius server`, groupes de serveurs, interface source, autorisation *exec* et des commandes, `aaa authorization config-commands`, *accounting*, liste de secours locale, liste dédiée à la console, `test aaa`, `debug tacacs`, `debug radius`, tac_plus, FreeRADIUS 3 (`radtest`, `freeradius -X`), attribut `Cisco-AVPair` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : `aaa new-model` · listes de méthodes · `tacacs server` · `radius server` · groupes de serveurs · interface source · autorisation *exec* et des commandes · `aaa authorization config-commands` · *accounting* · liste de secours locale · liste dédiée à la console · `test aaa` · `debug tacacs` · `debug radius` · tac_plus · FreeRADIUS 3 (`radtest`, `freeradius -X`) · attribut `Cisco-AVPair`
+> - **Points du blueprint** : ENCOR v1.2 5.1.b (AAA : authentification et autorisation) ; sécurité d'infrastructure d'ENARSI
+> - **Avant de commencer** : Lab 1.10 (SSH, AAA local et RADIUS), lab 2.27 (gestion sécurisée)
+> - **Au programme** : 12 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp a désormais une dizaine d'administrateurs et de prestataires. Les comptes locaux, copiés sur chaque équipement, ne sont plus gérables : un départ oblige à modifier tous les routeurs, et personne ne sait qui a tapé quelle commande. L'équipe centralise l'authentification sur un serveur Linux (LNX1) :
@@ -112,6 +122,28 @@ Le compte local `admin` reste en secours.
 | `show aaa servers` (R2) | Serveur `10.0.50.20` *UP*, requêtes d'authentification et d'*accounting* |
 | `/var/log/tac_plus.acct` (LNX1) | Une ligne par session et par commande |
 | Connexion `admin` avec tac_plus arrêté (R1) | Acceptée après le délai |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `test aaa group TAC-SRV alice Alice!2026 new-code` (R1) → `User successfully authenticated`
+> - [ ] `show privilege` (R1, `alice`) → Niveau 15
+> - [ ] `show running-config` (R1, `bob`) → `Command authorization failed.`
+> - [ ] `show tacacs` (R1) → Paquets envoyés et reçus, aucune erreur
+> - [ ] `show privilege` (R2, `carol` puis `dave`) → Niveaux 15 puis 1
+> - [ ] `show aaa servers` (R2) → Serveur `10.0.50.20` *UP*, requêtes d'authentification et d'*accounting*
+> - [ ] `/var/log/tac_plus.acct` (LNX1) → Une ligne par session et par commande
+> - [ ] Connexion `admin` avec tac_plus arrêté (R1) → Acceptée après le délai
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `aaa new-model` · listes de méthodes · `tacacs server` · `radius server` · groupes de serveurs · interface source · autorisation *exec* et des commandes · `aaa authorization config-commands` · *accounting* · liste de secours locale · liste dédiée à la console · `test aaa` · `debug tacacs` · `debug radius` · tac_plus · FreeRADIUS 3 (`radtest`, `freeradius -X`) · attribut `Cisco-AVPair`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

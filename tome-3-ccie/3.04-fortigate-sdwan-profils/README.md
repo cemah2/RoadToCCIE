@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.03, [FortiGate-VM en licence d'essai](../../docs/fortigate-essai.md) |
 | **Technologies** | FortiGate-VM 7.6 : SD-WAN (zone, membres, route statique vers la zone), *performance SLA* (sondes, seuils de latence, de gigue et de pertes), règles SD-WAN (mode SLA, mode manuel), règle implicite, profils de sécurité en mode flux : antivirus, filtrage d'URL statique, contrôle applicatif, IPS ; inspection des certificats contre inspection approfondie |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : FortiGate-VM 7.6 : SD-WAN (zone, membres, route statique vers la zone) · *performance SLA* (sondes, seuils de latence, de gigue et de pertes) · règles SD-WAN (mode SLA, mode manuel) · règle implicite · profils de sécurité en mode flux : antivirus · filtrage d'URL statique · contrôle applicatif · IPS ; inspection des certificats contre inspection approfondie
+> - **Points du blueprint** : Hors CCIE EI (SD-WAN et sécurité Fortinet) ; à rapprocher d'ENCOR v1.2 1.2 (SD-WAN)
+> - **Avant de commencer** : Lab 3.03, [FortiGate-VM en licence d'essai](../../docs/fortigate-essai.md)
+> - **Au programme** : 10 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'agence de Bordeaux (lab 3.03) reçoit un **second accès Internet**, chez un autre opérateur. NetCorp veut s'en servir intelligemment avec le **SD-WAN** du FortiGate : le web part par le meilleur lien du moment, le reste par un lien choisi, et une panne d'opérateur passe inaperçue. En même temps, l'agence n'ayant pas de pare-feu central sur son chemin vers Internet, NetCorp active les **profils de sécurité** sur la sortie.
@@ -113,6 +123,27 @@ Refais les tests de la tâche 2.
 | `curl http://192.0.2.80/eicar.com.txt` (ADM-BX) | Page de blocage du FortiGate |
 | `curl http://192.0.2.80/interdit/page.html` (ADM-BX) | Page de blocage |
 | Panne de l'opérateur A | Le web passe par `port2` en quelques secondes |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `diagnose sys sdwan member` → Deux membres, `port1` et `port2`, coûts 0 et 10
+> - [ ] `diagnose sys sdwan health-check` → Les deux membres `alive`, latence et pertes affichées
+> - [ ] `diagnose sys sdwan service` → Règle 1 : `port1` choisi (SLA respecté) ; règle 2 : `port2`
+> - [ ] `get router info routing-table all` → Deux routes par défaut, par `port1` et `port2`
+> - [ ] `curl http://192.0.2.80/eicar.com.txt` (ADM-BX) → Page de blocage du FortiGate
+> - [ ] `curl http://192.0.2.80/interdit/page.html` (ADM-BX) → Page de blocage
+> - [ ] Panne de l'opérateur A → Le web passe par `port2` en quelques secondes
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : FortiGate-VM 7.6 : SD-WAN (zone, membres, route statique vers la zone) · *performance SLA* (sondes, seuils de latence, de gigue et de pertes) · règles SD-WAN (mode SLA, mode manuel) · règle implicite · profils de sécurité en mode flux : antivirus · filtrage d'URL statique · contrôle applicatif · IPS ; inspection des certificats contre inspection approfondie.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.01 |
 | **Technologies** | Sous-interfaces 802.1Q (router-on-a-stick), SVI, `ip routing`, port routé, route statique de résumé, autostate des SVI |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Sous-interfaces 802.1Q (router-on-a-stick) · SVI · `ip routing` · port routé · route statique de résumé · autostate des SVI
+> - **Points du blueprint** : CCNA v2.0 : 2.1.a (interfaces L2/L3), 2.1.d (SVI), 3.1 (lecture de la table de routage)
+> - **Avant de commencer** : Lab 1.01
+> - **Au programme** : 11 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le site a trois VLAN : utilisateurs, téléphonie et serveurs. Pour démarrer vite, l'intégrateur précédent a prévu de faire le routage entre VLAN sur le routeur R1, par un seul lien trunk (*router-on-a-stick*). Tu commences par cette solution (partie A). Le trafic augmente et le lien R1–SW1 devient un goulot d'étranglement. Tu migres alors le routage inter-VLAN sur le switch de distribution SW1 (partie B), **sans changer l'adressage des postes**.
@@ -113,6 +123,28 @@ Le site a trois VLAN : utilisateurs, téléphonie et serveurs. Pour démarrer vi
 | Partie B | `trace 192.168.20.2` (PC1) | 2 lignes : `192.168.10.254` (désormais SW1) puis `192.168.20.2` |
 | Partie B | `trace 10.255.0.1` (PC1) | 2 lignes : `192.168.10.254` puis `10.0.1.1` |
 | Tâche 10.2 | `show ip interface brief \| include Vlan30` (SW1) | Avec e1/0 coupée, Vlan30 passe `down/down` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip interface brief` (R1) → `Ethernet0/0.10`, `.20`, `.30` en up/up avec leurs `.254`
+> - [ ] `trace 192.168.30.3` (PC1) → 2 lignes : `192.168.10.254` puis `192.168.30.3`
+> - [ ] `show ip route` (SW1) → `C` pour 192.168.10/20/30.0/24 et 10.0.1.0/30, `S*` 0.0.0.0/0 via 10.0.1.1
+> - [ ] `show ip route static` (R1) → Une seule route `S` qui pointe vers 10.0.1.2
+> - [ ] `show interfaces e0/0 switchport` (SW1) → `Switchport: Disabled` (port routé)
+> - [ ] `trace 192.168.20.2` (PC1) → 2 lignes : `192.168.10.254` (désormais SW1) puis `192.168.20.2`
+> - [ ] `trace 10.255.0.1` (PC1) → 2 lignes : `192.168.10.254` puis `10.0.1.1`
+> - [ ] include Vlan30` (SW1) → Avec e1/0 coupée, Vlan30 passe `down/down`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Sous-interfaces 802.1Q (router-on-a-stick) · SVI · `ip routing` · port routé · route statique de résumé · autostate des SVI.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

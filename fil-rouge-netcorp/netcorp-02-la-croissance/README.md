@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 01](../netcorp-01-premier-bureau/) et labs 1.09 à 1.13 |
 | **À faire après** | Lab 1.13. L'état final de ce lab sert de point de départ à NetCorp 03. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Migration de l'architecture · Haute disponibilité · Routage et services · IPv6 en double pile · Sécurité · Migration, recette et documentation
+> - **Points du blueprint** : CCNA v2.0 : 1.4, 1.7, 2.1, 2.4, 2.5, 3.3, 3.4, 4.6, 4.7, 5.6
+> - **Avant de commencer** : [NetCorp 01](../netcorp-01-premier-bureau/) et labs 1.09 à 1.13
+> - **Au programme** : un cahier des charges en 6 parties, noté sur 100, 12 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 Un an plus tard, NetCorp compte 80 personnes et dépend entièrement de son réseau. Le procès-verbal de NetCorp 01 l'avait signalé : **LYO-RTR1 est un point unique de défaillance**. Une panne de ce routeur coupe à la fois Internet et le routage entre les VLAN. La direction a validé :
@@ -187,6 +197,31 @@ Ce lab est noté sur **100 points**. Une exigence non vérifiable par un test n'
 | R10 | `ssh admin@10.1.99.12` depuis LYO-SRV1 ; `ping 10.1.99.12 -P 6 -p 22` depuis PC-ADM1 puis PC-USR1 | OK, OK, **refusé** |
 | R11 | `show ip dhcp snooping binding`, `show ip arp inspection statistics`, `show port-security` sur les switchs d'accès | Un bail par PC, aucun ARP légitime refusé, ports sécurisés |
 | R12 | `show ntp status` sur les switchs d'accès ; messages Syslog sur LYO-SRV1 | Synchronisés (strate 5) ; journaux reçus des cinq équipements |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ip dhcp` sur chaque PC → Adresse dans le bon VLAN, passerelle `.254`. Les baux apparaissent sur LYO-RTR1 (`show ip dhcp binding`)
+> - [ ] `ip auto` sur chaque PC → Adresse IPv6 dans le préfixe de son VLAN
+> - [ ] PC-ADM1 → PC-USR1 et PC-ADM1 → LYO-SRV1, en IPv4 et en IPv6 → Ping OK
+> - [ ] Chaque PC → `www.example.lab` et `2001:db8:cafe::1` → Ping OK
+> - [ ] LYO-SW2 → `198.51.100.1` → Échec attendu (C4)
+> - [ ] `show standby brief` sur les cœurs, `show spanning-tree root` sur les switchs d'accès → Conformes à B2 et B4
+> - [ ] `trace 198.51.100.1` depuis PC-ADM1 et PC-USR1 → Premier saut : `10.1.10.252` (CORE1) pour l'un, `10.1.20.253` (CORE2) pour l'autre
+> - [ ] Ping continu PC-USR1 → `198.51.100.1`, puis arrêt complet de LYO-CORE2 dans EVE (*Stop*) → Moins de 10 s d'interruption. Au redémarrage de CORE2, il redevient actif pour les VLAN 20 et 40 après 30 s
+> - [ ] Coupure du lien LYO-RTR1 ↔ CORE1 (les deux extrémités) → CORE2 devient actif pour les VLAN 10, 30 et 99 ; PC-ADM1 joint toujours Internet
+> - [ ] `ssh admin@10.1.99.12` depuis LYO-SRV1 ; `ping 10.1.99.12 -P 6 -p 22` depuis PC-ADM1 puis PC-USR1 → OK, OK, refusé
+> - [ ] `show ip dhcp snooping binding`, `show ip arp inspection statistics`, `show port-security` sur les switchs d'accès → Un bail par PC, aucun ARP légitime refusé, ports sécurisés
+> - [ ] `show ntp status` sur les switchs d'accès ; messages Syslog sur LYO-SRV1 → Synchronisés (strate 5) ; journaux reçus des cinq équipements
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Migration de l'architecture · Haute disponibilité · Routage et services · IPv6 en double pile · Sécurité · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

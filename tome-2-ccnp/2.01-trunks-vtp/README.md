@@ -8,6 +8,16 @@
 | **Prérequis** | Tome 1, labs 1.01 et 1.22 |
 | **Technologies** | DTP (modes *auto*, *desirable*, *trunk*, *access*, *nonegotiate*), encapsulation négociée, VTP version 3 (serveur primaire et secondaire, client, transparent, mot de passe caché), VLAN étendus (1006 à 4094), élagage VTP |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : DTP (modes *auto*, *desirable*, *trunk*, *access*, *nonegotiate*) · encapsulation négociée · VTP version 3 (serveur primaire et secondaire, client, transparent, mot de passe caché) · VLAN étendus (1006 à 4094) · élagage VTP
+> - **Points du blueprint** : ENCOR v1.2 3.1.a (dépannage des trunks 802.1Q statiques et dynamiques) ; CCIE EI 1.1.c (technologies VLAN, VTP)
+> - **Avant de commencer** : Tome 1, labs 1.01 et 1.22
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le site de Lyon a été câblé par trois prestataires successifs. Résultat : des liens entre switchs qui montent en trunk ou non selon l'humeur de DTP, et des VLAN créés à la main sur chaque switch, avec des noms différents. Tu vas comprendre ce qu'a produit la négociation, la supprimer, puis centraliser la base VLAN avec **VTP version 3**, la seule version qu'on peut utiliser sans crainte en production.
@@ -121,6 +131,27 @@ Explique chaque résultat. Quel lien pose le problème le plus dangereux, et pou
 | `show vtp password` | `VTP Password: <hidden>` (ou l'empreinte du mot de passe) |
 | PC1 → PC2, PC3 → PC4 | Ping OK |
 | `show interfaces trunk` (SW1), lien vers SW2 | VLAN 20 et 99 élagués (et 999 selon les versions) |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show interfaces trunk` (tous les switchs) → `on`, `802.1q`, `trunking`, natif 999 sur chaque lien entre switchs
+> - [ ] `show dtp interface Ethernet0/1` (SW1) → DTP désactivé sur le lien (`TOS/TAS/TNS: TRUNK/NONEGOTIATE/TRUNK`)
+> - [ ] `show vtp status` (SW2) → Version 3, domaine `NETCORP`, mode client, même révision que SW1, `Primary ID` = MAC de SW1
+> - [ ] `show vlan brief` (SW2, SW4) → VLAN 10, 20, 99, 999 et 2000
+> - [ ] `show vtp password` → `VTP Password: <hidden>` (ou l'empreinte du mot de passe)
+> - [ ] PC1 → PC2, PC3 → PC4 → Ping OK
+> - [ ] `show interfaces trunk` (SW1), lien vers SW2 → VLAN 20 et 99 élagués (et 999 selon les versions)
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DTP (modes *auto*, *desirable*, *trunk*, *access*, *nonegotiate*) · encapsulation négociée · VTP version 3 (serveur primaire et secondaire, client, transparent, mot de passe caché) · VLAN étendus (1006 à 4094) · élagage VTP.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

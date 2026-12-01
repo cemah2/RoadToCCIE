@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.12 (dans le **même** lab EVE) |
 | **Technologies** | Politique centralisée de SD-WAN Manager : listes (VPN, sites, TLOC, préfixes), politique de topologie *hub-and-spoke* (politique de contrôle `out`), politique de données `from-service` (filtrage), routage applicatif (AAR) avec classe de SLA et couleur préférée ; activation sur le Controller ; vérifications `show sdwan policy`, `service-path`, `app-route stats` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Politique centralisée de SD-WAN Manager : listes (VPN, sites, TLOC, préfixes) · politique de topologie *hub-and-spoke* (politique de contrôle `out`) · politique de données `from-service` (filtrage) · routage applicatif (AAR) avec classe de SLA et couleur préférée ; activation sur le Controller ; vérifications `show sdwan policy` · `service-path` · `app-route stats`
+> - **Points du blueprint** : CCIE EI v1.1 2.2.e (politiques centralisées : contrôle, données, routage selon l'application) ; ENCOR v1.2 1.2
+> - **Avant de commencer** : Lab 3.12 (dans le **même** lab EVE)
+> - **Au programme** : 8 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les trois sites communiquent en maillage complet (lab 3.12). NetCorp veut maintenant **piloter** son WAN depuis SD-WAN Manager, sans toucher aux routeurs :
@@ -116,6 +126,25 @@ Celui du lab 3.12.
 | `trace 10.111.10.10` (PC-LYO) | Passe par `10.102.10.1` (EDGE-PAR) |
 | `ping 10.101.10.10` (PC-BDX) | Échec ; compteur `ICMP-BDX-LYO` qui augmente |
 | `show sdwan policy service-path …` (EDGE-LYO) | `Remote: 10.255.1.2 mpls` ; `biz-internet` après dégradation |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show sdwan bfd sessions` (EDGE-LYO), après la tâche 2 → Sessions vers Paris seulement
+> - [ ] `show sdwan omp routes vrf 10` (EDGE-LYO) → `10.111.10.0/24` avec les TLOC de `10.255.1.2`
+> - [ ] `trace 10.111.10.10` (PC-LYO) → Passe par `10.102.10.1` (EDGE-PAR)
+> - [ ] `ping 10.101.10.10` (PC-BDX) → Échec ; compteur `ICMP-BDX-LYO` qui augmente
+> - [ ] `show sdwan policy service-path …` (EDGE-LYO) → `Remote: 10.255.1.2 mpls` ; `biz-internet` après dégradation
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Politique centralisée de SD-WAN Manager : listes (VPN, sites, TLOC, préfixes) · politique de topologie *hub-and-spoke* (politique de contrôle `out`) · politique de données `from-service` (filtrage) · routage applicatif (AAR) avec classe de SLA et couleur préférée ; activation sur le Controller ; vérifications `show sdwan policy` · `service-path` · `app-route stats`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

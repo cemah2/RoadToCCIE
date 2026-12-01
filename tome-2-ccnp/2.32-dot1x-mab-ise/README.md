@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.31 (ISE installé et configuré) |
 | **Technologies** | 802.1X (EAPOL, PEAP-MSCHAPv2), MAB, `authentication order` et `priority`, VLAN dynamiques (attributs RADIUS de tunnel), profils d'autorisation, groupes d'*endpoints*, *policy sets* d'accès au réseau, *Live Sessions*, changement d'autorisation (CoA), supplicant NetworkManager |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : 802.1X (EAPOL, PEAP-MSCHAPv2) · MAB · `authentication order` et `priority` · VLAN dynamiques (attributs RADIUS de tunnel) · profils d'autorisation · groupes d'*endpoints* · *policy sets* d'accès au réseau · *Live Sessions* · changement d'autorisation (CoA) · supplicant NetworkManager
+> - **Points du blueprint** : ENCOR v1.2 5.1.b (AAA) et 5.4 (sécurité des terminaux) ; contrôle d'accès du CCIE EI
+> - **Avant de commencer** : Lab 2.31 (ISE installé et configuré)
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Aujourd'hui, n'importe qui peut brancher un ordinateur sur une prise de NetCorp et se retrouver dans le VLAN des utilisateurs. La direction veut que :
@@ -134,6 +144,27 @@ Ce lab part de l'état final du lab 2.31 (ISE installé, SW1 et R1 administrés 
 | `show ip` (PRN1 puis PC3) | Adresses dans `10.1.20.0/24` puis `10.1.66.0/24` |
 | *Operations > RADIUS > Live Logs* | Règles `Employes`, `Imprimantes`, `Inconnus` |
 | Après le CoA (PC3) | `Vlan: 20` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show authentication sessions` (SW1) → `Et1/0` en `dot1x`, `Et1/1` et `Et1/2` en `mab`, tous `Auth`
+> - [ ] `show authentication sessions interface Ethernet1/0 details` (SW1) → `User-Name: claire`, `Vlan: 10`, `dot1x Authc Success`
+> - [ ] `show authentication sessions interface Ethernet1/1 details` (SW1) → `Vlan: 20`, `mab Authc Success`
+> - [ ] `ip -br addr show ens3` (LNX2) → Adresse dans `10.1.10.0/24`
+> - [ ] `show ip` (PRN1 puis PC3) → Adresses dans `10.1.20.0/24` puis `10.1.66.0/24`
+> - [ ] *Operations > RADIUS > Live Logs* → Règles `Employes`, `Imprimantes`, `Inconnus`
+> - [ ] Après le CoA (PC3) → `Vlan: 20`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : 802.1X (EAPOL, PEAP-MSCHAPv2) · MAB · `authentication order` et `priority` · VLAN dynamiques (attributs RADIUS de tunnel) · profils d'autorisation · groupes d'*endpoints* · *policy sets* d'accès au réseau · *Live Sessions* · changement d'autorisation (CoA) · supplicant NetworkManager.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

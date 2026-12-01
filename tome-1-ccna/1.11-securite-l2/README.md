@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.01 et 1.07 |
 | **Technologies** | Serveur DHCP pirate, DHCP snooping (ports de confiance, table des baux, limitation de débit, option 82), usurpation ARP, Dynamic ARP Inspection, port-security (maximum, *sticky*, modes de violation), err-disabled et récupération automatique, storm-control (seuil, action), RA Guard IPv6 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Serveur DHCP pirate · DHCP snooping (ports de confiance, table des baux, limitation de débit, option 82) · usurpation ARP · Dynamic ARP Inspection · port-security (maximum, *sticky*, modes de violation) · err-disabled et récupération automatique · storm-control (seuil, action) · RA Guard IPv6
+> - **Points du blueprint** : CCNA v2.0 : 4.7 (DHCP snooping, Dynamic ARP Inspection, port-security)
+> - **Avant de commencer** : Labs 1.01 et 1.07
+> - **Au programme** : 13 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Lundi matin, plusieurs utilisateurs n'ont plus accès à Internet. L'enquête est rapide : un stagiaire a branché son routeur personnel sur la prise de son bureau, et celui-ci distribue des adresses. Dans le bureau 13, quelqu'un a installé un petit switch pour brancher deux postes sur une seule prise. La direction te demande de durcir le switch d'accès pour que ces situations ne puissent plus perturber le réseau.
@@ -118,6 +128,30 @@ Les quatre PC obtiennent leur adresse par DHCP (`192.168.10.1` et suivantes, pas
 | Depuis chaque PC : `ping 10.255.0.1` | Succès |
 | `show storm-control` (SW1) | Seuil `1.00%` sur `Et1/0` à `Et1/3`, état `Forwarding` |
 | `show ipv6 nd raguard` (SW1) | Politique `POSTES` (rôle `host`) sur les quatre ports d'accès |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip dhcp snooping` → Snooping actif sur le VLAN 10, `Ethernet0/0` en `yes` (trusted), limite de 10 pps sur les ports d'accès
+> - [ ] `show ip dhcp snooping binding` → Quatre baux (PC1 à PC4) avec leur adresse MAC, leur adresse IP et leur port
+> - [ ] `show ip dhcp snooping statistics` → Des paquets refusés (offres de PIRATE sur un port non fiable)
+> - [ ] `show ip arp inspection vlan 10` → Inspection active, des paquets refusés sur `Et1/2`
+> - [ ] `show port-security` → `e1/0` à `e1/2` : 1 adresse maximum ; `e1/3` : 2 maximum, action `Restrict`
+> - [ ] `show port-security interface e1/3` → `Secure-up`, 2 adresses *sticky*
+> - [ ] `show errdisable recovery` → `psecure-violation` activé, intervalle de 60 s
+> - [ ] Depuis chaque PC : `ping 10.255.0.1` → Succès
+> - [ ] `show storm-control` (SW1) → Seuil `1.00%` sur `Et1/0` à `Et1/3`, état `Forwarding`
+> - [ ] `show ipv6 nd raguard` (SW1) → Politique `POSTES` (rôle `host`) sur les quatre ports d'accès
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Serveur DHCP pirate · DHCP snooping (ports de confiance, table des baux, limitation de débit, option 82) · usurpation ARP · Dynamic ARP Inspection · port-security (maximum, *sticky*, modes de violation) · err-disabled et récupération automatique · storm-control (seuil, action) · RA Guard IPv6.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

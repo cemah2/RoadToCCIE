@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 03](../netcorp-03-le-siege/) et labs 2.13 à 2.16 |
 | **À faire après** | Lab 2.16. L'état final de ce lab sert de point de départ à NetCorp 05. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Raccordement de PAR-RTR2 et DMZ · BGP · Sortie Internet et secours · Migration, recette et documentation
+> - **Points du blueprint** : ENCOR v1.2 : 3.2.c ; ENARSI v1.2 : 1.8, 1.11 ; CCIE EI : 1.5
+> - **Avant de commencer** : [NetCorp 03](../netcorp-03-le-siege/) et labs 2.13 à 2.16
+> - **Au programme** : un cahier des charges en 4 parties, noté sur 100, 12 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 Le procès-verbal de NetCorp 03 avait fixé deux réserves : chaque site dépend d'un seul accès Internet, et tous deux chez le même opérateur. NetCorp a donc :
@@ -234,6 +244,31 @@ ISP1 et ISP2 sont interconnectés. IPv6 n'est pas concerné : il reste fourni pa
 | R10 | `show ip bgp` sur LYO-RTR1 | Aucune route par défaut apprise en iBGP |
 | R11 | PC-PAR1 et PC-ADM1 → `2001:db8:cafe::1` | Ping OK |
 | R12 | Accès SSH à PAR-RTR2 depuis LYO-SRV1 ; journaux de PAR-RTR2 sur LYO-SRV1 | OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip bgp summary` sur les trois routeurs de bordure → Session eBGP établie (2 préfixes reçus) ; 2 sessions iBGP
+> - [ ] `show bfd neighbors` sur les trois routeurs de bordure → Voisin opérateur `Up`
+> - [ ] `show ip bgp 192.0.2.0` sur ISP1 → Deux chemins `65001` (MED 10 et 50) ; meilleur via `203.0.113.6`
+> - [ ] `show ip bgp neighbors <NetCorp> routes` sur ISP1 et ISP2 → `192.0.2.0/24` seulement
+> - [ ] `trace 198.51.100.1` depuis PC-PAR1, puis PC-ADM1 → Sortie par PAR-RTR2 et ISP2 ; sortie par LYO-RTR1
+> - [ ] `ping 192.0.2.10 source Loopback1` sur ISP1 et ISP2 → OK
+> - [ ] Ping continu PC-PAR1 → `198.51.100.1`, puis coupure du lien PAR-RTR2–ISP2 côté ISP2 seulement → Bascule en quelques secondes par PAR-RTR1 ; ISP2 joint toujours PAR-WEB
+> - [ ] Coupure du lien LYO-RTR1–ISP1 côté ISP1 ; `trace 198.51.100.1` depuis PC-ADM1 → Sortie par la liaison louée, puis Paris
+> - [ ] `show ip route ospf` sur PAR-DIST1 et LYO-RTR1 → `O*E2 0.0.0.0/0 [110/10]` vers PAR-RTR2 (sur LYO-RTR1 : seulement si son lien ISP1 est coupé)
+> - [ ] `show ip bgp` sur LYO-RTR1 → Aucune route par défaut apprise en iBGP
+> - [ ] PC-PAR1 et PC-ADM1 → `2001:db8:cafe::1` → Ping OK
+> - [ ] Accès SSH à PAR-RTR2 depuis LYO-SRV1 ; journaux de PAR-RTR2 sur LYO-SRV1 → OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Raccordement de PAR-RTR2 et DMZ · BGP · Sortie Internet et secours · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

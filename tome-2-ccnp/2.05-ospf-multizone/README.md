@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.06 (OSPF en zone unique) |
 | **Technologies** | OSPFv2 multizone, ABR, ASBR, élection DR et BDR, LSA de types 1 à 5, routes `O`, `O IA`, `O E1`, `O E2`, redistribution filtrée par *route-map*, `auto-cost reference-bandwidth` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : OSPFv2 multizone · ABR · ASBR · élection DR et BDR · LSA de types 1 à 5 · routes `O` · `O IA` · `O E1` · `O E2` · redistribution filtrée par *route-map* · `auto-cost reference-bandwidth`
+> - **Points du blueprint** : ENCOR v1.2 3.2.b (OSPFv2 en plusieurs zones) ; ENARSI v1.2 1.10.c (types de zones et de routeurs) ; CCIE EI 1.4 (OSPFv2)
+> - **Avant de commencer** : Lab 1.06 (OSPF en zone unique)
+> - **Au programme** : 10 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp regroupe son réseau étendu dans un domaine OSPF à trois zones : le backbone (zone 0) relie le siège, la zone 1 dessert le site de production, la zone 2 l'agence qui héberge les liaisons vers les partenaires. Avant de toucher aux zones spéciales et aux résumés (lab 2.06), tu dois savoir lire une base OSPF comme un livre : qui annonce quoi, dans quelle zone, et pourquoi une route a telle métrique.
@@ -118,6 +128,25 @@ NetCorp regroupe son réseau étendu dans un domaine OSPF à trois zones : le ba
 | `show ip route ospf` (R6) | Routes `O`, `O IA`, `O E1` (`172.16.1.0`) et `O E2` (`172.16.0.0`) ; aucune route `172.16.2.0` |
 | `show ip ospf border-routers` (R6) | R1 (ABR, intrazone) et R5 (ASBR, interzones) |
 | `show ip ospf database external` | Deux LSA, origine `10.255.0.5` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbor` (R2) → R3 `FULL/DR`, R1 `FULL/BDR`, R5 `FULL/BDR` ou `FULL/DR`
+> - [ ] `show ip ospf neighbor` (R1) → R2 `FULL/DROTHER`
+> - [ ] `show ip route ospf` (R6) → Routes `O`, `O IA`, `O E1` (`172.16.1.0`) et `O E2` (`172.16.0.0`) ; aucune route `172.16.2.0`
+> - [ ] `show ip ospf border-routers` (R6) → R1 (ABR, intrazone) et R5 (ASBR, interzones)
+> - [ ] `show ip ospf database external` → Deux LSA, origine `10.255.0.5`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : OSPFv2 multizone · ABR · ASBR · élection DR et BDR · LSA de types 1 à 5 · routes `O` · `O IA` · `O E1` · `O E2` · redistribution filtrée par *route-map* · `auto-cost reference-bandwidth`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

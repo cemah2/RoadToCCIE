@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.25 (multicast) et 4.05 (multicast avancé) ; lab 2.08 (OSPFv3) pour la partie IPv6 |
 | **Technologies** | IGMP snooping et ports mrouter, IGMP querier sur un segment sans routeur, `ip igmp access-group` et `ip igmp limit`, IGMPv3, PIM bidirectionnel (RP, DF, arbres partagés sans arbre source), `ip multicast multipath`, `ip mroute`, MLDv2, PIMv6 avec RP statique, anycast RP IPv6 (RFC 4610) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : IGMP snooping et ports mrouter · IGMP querier sur un segment sans routeur · `ip igmp access-group` et `ip igmp limit` · IGMPv3 · PIM bidirectionnel (RP, DF, arbres partagés sans arbre source) · `ip multicast multipath` · `ip mroute` · MLDv2 · PIMv6 avec RP statique · anycast RP IPv6 (RFC 4610)
+> - **Points du blueprint** : CCIE EI v1.1 1.6.a (multicast de couche 2 : IGMPv2/v3, IGMP snooping, querier, filtre, MLD), 1.6.b (RPF), 1.6.c (sparse mode, RP statique, bidir, frontière, PIMv6 anycast RP, chemins multiples), 1.2.b (routage multicast statique) ; ENCOR 3.3.d
+> - **Avant de commencer** : Labs 2.25 (multicast) et 4.05 (multicast avancé) ; lab 2.08 (OSPFv3) pour la partie IPv6
+> - **Au programme** : 17 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le lab 4.05 a construit les plans de contrôle multicast (BSR, Auto-RP, SSM, MSDP). Ce lab prend le problème par les deux bouts que l'épreuve CCIE aime bien et qu'on oublie : **la couche 2**, où le multicast devient de la diffusion dès qu'un switch ne sait pas qui écoute ; et **les cas particuliers du plan de contrôle** : un segment sans routeur, des groupes « plusieurs vers plusieurs » qui noient le RP, deux chemins RPF de même coût, et IPv6.
@@ -150,6 +160,30 @@ Les hôtes (SRC, RCV1 à RCV3, H1, H2) sont des routeurs IOL utilisés comme pos
 | R3, `show ipv6 mld groups` | `ff08::1` sur `Ethernet0/2`, MLDv2 |
 | R1 et R2, `show ipv6 pim anycast-rp` | L'ensemble `2001:db8:ffff::99` avec les deux membres |
 | SRC, `ping ff08::1 repeat 5` | Réponses de `2001:db8:30::11` et `::12`, y compris après l'arrêt de Loopback99 sur R1 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] SW1, `show ip igmp snooping groups` → `239.10.1.1` sur `Et0/1, Et0/2` seulement ; `239.100.1.1` sur `Et0/2` ; mrouter `Et0/0`
+> - [ ] SW2, `show ip igmp snooping querier` → Querier `192.168.20.254`, version 2 ; H2 répond durablement à H1
+> - [ ] R3, `show ip igmp groups` → Aucun groupe `239.200.x.x` ; message de refus dans les journaux
+> - [ ] include limit` → Limite 20, compteur d'états en cours
+> - [ ] R1, `show ip mroute 239.100.1.1` → Entrée `(*, 239.100.1.1)` avec drapeau `B` (bidir), aucune entrée `(S,G)`
+> - [ ] R3, `show ip pim interface df` → Un DF élu par interface, R1 DF sur `10.0.13.0/30` et `10.0.12.0/30` (métrique 0 vers le RP)
+> - [ ] R3, `show ip rpf 10.1.10.10` après la tâche 13 → Voisin RPF `10.0.23.1` (R2), `RPF type: multicast (static)`
+> - [ ] R3, `show ipv6 mld groups` → `ff08::1` sur `Ethernet0/2`, MLDv2
+> - [ ] R1 et R2, `show ipv6 pim anycast-rp` → L'ensemble `2001:db8:ffff::99` avec les deux membres
+> - [ ] SRC, `ping ff08::1 repeat 5` → Réponses de `2001:db8:30::11` et `::12`, y compris après l'arrêt de Loopback99 sur R1
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IGMP snooping et ports mrouter · IGMP querier sur un segment sans routeur · `ip igmp access-group` et `ip igmp limit` · IGMPv3 · PIM bidirectionnel (RP, DF, arbres partagés sans arbre source) · `ip multicast multipath` · `ip mroute` · MLDv2 · PIMv6 avec RP statique · anycast RP IPv6 (RFC 4610).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

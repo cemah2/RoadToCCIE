@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.07 (fabric), lab 2.25 (multicast) |
 | **Technologies** | VXLAN (RFC 7348) : VTEP, interface `nve`, VNI, correspondance VLAN–VNI (`vn-segment`), trafic BUM ; underlay multicast PIM-SM avec RP *anycast* sur les spines ; réplication à la source (*ingress replication*) statique ; apprentissage des adresses MAC par le plan de données ; capture de l'encapsulation |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : VXLAN (RFC 7348) : VTEP · interface `nve` · VNI · correspondance VLAN–VNI (`vn-segment`) · trafic BUM ; underlay multicast PIM-SM avec RP *anycast* sur les spines ; réplication à la source (*ingress replication*) statique ; apprentissage des adresses MAC par le plan de données ; capture de l'encapsulation
+> - **Points du blueprint** : ENCOR v1.2 2.3.b (VXLAN) ; hors CCIE EI : data center (DCCOR)
+> - **Avant de commencer** : Lab 3.07 (fabric), lab 2.25 (multicast)
+> - **Au programme** : 8 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Certains serveurs de NetCorp ne savent pas changer d'adresse IP : une application de gestion et son cluster doivent rester dans le **même réseau de niveau 2**, même placés sur deux leaves différents. Sur une fabric routée (lab 3.07), on ne tend plus de VLAN d'un switch à l'autre : on les **transporte dans de l'IP** avec VXLAN.
@@ -106,6 +116,25 @@ RP *anycast* : `10.70.0.100` sur les deux spines, pour les groupes `239.1.1.0/24
 | `show nve peers` (LEAF1) | `10.70.1.12`, `Up`, appris par le plan de données |
 | `show mac address-table vlan 10` (LEAF1) | MAC de H2 sur `nve1(10.70.1.12)` |
 | `ping 10.80.10.12` (H1), `ping 10.80.20.14` (H3) | OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip pim rp` (LEAF1) → RP `10.70.0.100` pour `239.1.1.0/24`
+> - [ ] `show nve vni` (LEAF1) → VNI 10010 : `Up`, groupe `239.1.1.10` ; VNI 10020 : `Up`, `UnicastStatic`
+> - [ ] `show nve peers` (LEAF1) → `10.70.1.12`, `Up`, appris par le plan de données
+> - [ ] `show mac address-table vlan 10` (LEAF1) → MAC de H2 sur `nve1(10.70.1.12)`
+> - [ ] `ping 10.80.10.12` (H1), `ping 10.80.20.14` (H3) → OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VXLAN (RFC 7348) : VTEP · interface `nve` · VNI · correspondance VLAN–VNI (`vn-segment`) · trafic BUM ; underlay multicast PIM-SM avec RP *anycast* sur les spines ; réplication à la source (*ingress replication*) statique ; apprentissage des adresses MAC par le plan de données ; capture de l'encapsulation.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.08 (VXLAN), lab 2.17 (MP-BGP) |
 | **Technologies** | BGP EVPN (`l2vpn evpn`), spines réflecteurs de routes, découverte des VTEP (route de type 3) et réplication à la source par BGP, routes de type 2 (MAC et MAC/IP), suppression d'ARP, VRF de locataire et L3VNI, routage symétrique (*symmetric IRB*), passerelle *anycast* distribuée, `rd auto` et `route-target auto` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : BGP EVPN (`l2vpn evpn`) · spines réflecteurs de routes · découverte des VTEP (route de type 3) et réplication à la source par BGP · routes de type 2 (MAC et MAC/IP) · suppression d'ARP · VRF de locataire et L3VNI · routage symétrique (*symmetric IRB*) · passerelle *anycast* distribuée · `rd auto` et `route-target auto`
+> - **Points du blueprint** : ENCOR v1.2 2.3.b (VXLAN) ; hors CCIE EI : data center (DCCOR, DCIE)
+> - **Avant de commencer** : Lab 3.08 (VXLAN), lab 2.17 (MP-BGP)
+> - **Au programme** : 7 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le *flood and learn* (lab 3.08) inonde pour apprendre, et route les serveurs par une passerelle centrale. NetCorp passe au standard de toutes les fabrics modernes : **BGP EVPN**. Chaque leaf **annonce** les serveurs qu'il voit (MAC et IP), chaque leaf est la **passerelle** de ses serveurs, et le trafic entre VLAN est routé dès le premier leaf.
@@ -108,6 +118,26 @@ Le *flood and learn* (lab 3.08) inonde pour apprendre, et route les serveurs par
 | `show l2route evpn mac all` (LEAF1) | MAC de H2 et H4 vers `10.70.1.12`, origine `BGP` |
 | `ping 10.80.20.14` (H1) | OK |
 | `show ip route vrf TENANT-A` (LEAF1) | `10.80.10.12/32` et `10.80.20.14/32` via `10.70.1.12`, `segid: 50001` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show bgp l2vpn evpn summary` (LEAF1) → SPINE1 et SPINE2 établis, préfixes reçus
+> - [ ] `show nve peers` (LEAF1) → `10.70.1.12` `Up`, `LearnType CP`
+> - [ ] `show nve vni` (LEAF1) → 10010 et 10020 `Up`, mode `CP` ; 50001 `Up`, type `L3 [TENANT-A]`
+> - [ ] `show l2route evpn mac all` (LEAF1) → MAC de H2 et H4 vers `10.70.1.12`, origine `BGP`
+> - [ ] `ping 10.80.20.14` (H1) → OK
+> - [ ] `show ip route vrf TENANT-A` (LEAF1) → `10.80.10.12/32` et `10.80.20.14/32` via `10.70.1.12`, `segid: 50001`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : BGP EVPN (`l2vpn evpn`) · spines réflecteurs de routes · découverte des VTEP (route de type 3) et réplication à la source par BGP · routes de type 2 (MAC et MAC/IP) · suppression d'ARP · VRF de locataire et L3VNI · routage symétrique (*symmetric IRB*) · passerelle *anycast* distribuée · `rd auto` et `route-target auto`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

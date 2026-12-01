@@ -8,6 +8,16 @@
 | **Prérequis** | Tome 0 |
 | **Technologies** | Calcul de sous-réseaux et VLSM, IPv6 (global, link-local, EUI-64, SLAAC), routes statiques IPv4/IPv6, distance administrative, routes flottantes, routage asymétrique |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Calcul de sous-réseaux et VLSM · IPv6 (global, link-local, EUI-64, SLAAC) · routes statiques IPv4/IPv6 · distance administrative · routes flottantes · routage asymétrique
+> - **Points du blueprint** : CCNA v2.0 : 1.3 (adressage IPv4), 1.4 (adressage IPv6), 3.1 (table de routage), 3.2.a à 3.2.d (routes statiques par défaut, réseau, hôte, flottantes)
+> - **Avant de commencer** : Tome 0
+> - **Au programme** : 17 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp relie une agence (R1) à son siège, où deux routeurs de cœur (R2, R3) se partagent la connexion à l'opérateur (R4). L'agence a deux liens : un lien principal vers R2 et un lien de secours direct vers R3. Le parc est petit et la direction refuse pour l'instant un protocole de routage. Tu vas donc tout router **en statique**, en IPv4 et en IPv6, et la perte de n'importe quel lien de l'agence doit être absorbée automatiquement.
@@ -141,6 +151,28 @@ NetCorp relie une agence (R1) à son siège, où deux routeurs de cœur (R2, R3)
 | `trace 192.168.1.10` (PC2) | 192.168.3.254 → 10.1.3.1 → 192.168.1.10 (retour direct, chemin asymétrique) |
 | Panne R1–R2 | `S* 0.0.0.0/0 [200/0] via 10.1.3.3` sur R1, le ping reprend |
 | Panne R1–R3 | Sur R3, la route vers 192.168.1.0/24 passe en `[200/0] via 10.2.3.2` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip route static` (R1) → `S* 0.0.0.0/0 [1/0] via 10.1.2.2` (la flottante n'apparaît pas tant que le principal est là)
+> - [ ] `show ip route static` (R2) → Les routes vers 192.168.1.0/24, 192.168.3.0/24 (avec `, Ethernet0/1`), 10.255.0.1/32, 10.255.0.3/32 et 0.0.0.0/0
+> - [ ] `show ipv6 route static` (R1) → `S ::/0 [1/0] via FE80::2, Ethernet0/0`
+> - [ ] `show ipv6` (PC1) → Une adresse `2001:db8:100::xxxx:xxff:fexx:xxxx/64` et un routeur `fe80::1`
+> - [ ] `trace 198.51.100.1` (PC1) → 192.168.1.254 → 10.1.2.2 → 10.2.3.3 → 198.51.100.1
+> - [ ] `trace 192.168.1.10` (PC2) → 192.168.3.254 → 10.1.3.1 → 192.168.1.10 (retour direct, chemin asymétrique)
+> - [ ] Panne R1–R2 → `S* 0.0.0.0/0 [200/0] via 10.1.3.3` sur R1, le ping reprend
+> - [ ] Panne R1–R3 → Sur R3, la route vers 192.168.1.0/24 passe en `[200/0] via 10.2.3.2`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Calcul de sous-réseaux et VLSM · IPv6 (global, link-local, EUI-64, SLAAC) · routes statiques IPv4/IPv6 · distance administrative · routes flottantes · routage asymétrique.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

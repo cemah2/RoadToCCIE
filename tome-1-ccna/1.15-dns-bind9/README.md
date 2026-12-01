@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.04, 1.07 et 1.10 (préparation d'un serveur Linux) |
 | **Technologies** | bind9, zone directe et zones inverses, enregistrements SOA, NS, A, CNAME, MX, PTR, numéro de série, TTL, serveur récursif et ACL, `dig` et `nslookup`, IOS client DNS, DHCP qui distribue le DNS |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : bind9 · zone directe et zones inverses · enregistrements SOA · NS · A · CNAME · MX · PTR · numéro de série · TTL · serveur récursif et ACL · `dig` et `nslookup` · IOS client DNS · DHCP qui distribue le DNS
+> - **Points du blueprint** : CCNA v2.0 : 4.4 (DNS), 1.7 (options DHCP)
+> - **Avant de commencer** : Labs 0.04, 1.07 et 1.10 (préparation d'un serveur Linux)
+> - **Au programme** : 10 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Jusqu'ici, NetCorp utilisait le DNS de l'opérateur et des entrées `ip host` sur les routeurs. Avec l'arrivée d'un intranet et de nouveaux serveurs, il faut un **DNS interne** qui fasse autorité pour le domaine `netcorp.lab` et qui résolve aussi les noms d'Internet pour les postes. Tu vas installer **bind9**, le serveur DNS le plus répandu, et y déclarer les noms de l'entreprise.
@@ -121,6 +131,28 @@ Interroge `ftp.netcorp.lab`. Que se passe-t-il ? Corrige l'erreur. Le collègue 
 | `dig @192.168.100.53 netcorp.lab AXFR` | `Transfer failed.` |
 | `ping intranet` sur R1 | `Translating "intranet"...domain server (192.168.100.53) [OK]`, puis succès |
 | `ping www.netcorp.lab` sur PC1 | Résolu en `192.168.2.80`, succès |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `named-checkconf` → Aucune sortie (pas d'erreur)
+> - [ ] `named-checkzone netcorp.lab /etc/bind/db.netcorp.lab` → `loaded serial 2026120102`, `OK`
+> - [ ] `dig @192.168.100.53 www.netcorp.lab` → Un CNAME vers `intranet.netcorp.lab`, puis le A `192.168.2.80`, drapeau `aa`
+> - [ ] `dig @192.168.100.53 netcorp.lab MX` → `10 mail.netcorp.lab.`
+> - [ ] `dig -x 192.168.2.80` → `intranet.netcorp.lab.`
+> - [ ] `dig @192.168.100.53 netcorp.lab AXFR` → `Transfer failed.`
+> - [ ] `ping intranet` sur R1 → `Translating "intranet"...domain server (192.168.100.53) [OK]`, puis succès
+> - [ ] `ping www.netcorp.lab` sur PC1 → Résolu en `192.168.2.80`, succès
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : bind9 · zone directe et zones inverses · enregistrements SOA · NS · A · CNAME · MX · PTR · numéro de série · TTL · serveur récursif et ACL · `dig` et `nslookup` · IOS client DNS · DHCP qui distribue le DNS.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

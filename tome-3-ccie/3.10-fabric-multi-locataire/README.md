@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.09, lab 2.33 (segmentation et routeur de fusion) |
 | **Technologies** | Plusieurs VRF dans une fabric EVPN (une L3VNI par locataire), VNI de niveau 2 étendu entre leaves, routes de type 5 (préfixes), `redistribute direct` avec *route-map*, leaf de bordure en VRF-Lite (sous-interfaces 802.1Q, une session eBGP par VRF), route par défaut par locataire, routeur de fusion, prévention de boucle d'AS |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Plusieurs VRF dans une fabric EVPN (une L3VNI par locataire) · VNI de niveau 2 étendu entre leaves · routes de type 5 (préfixes) · `redistribute direct` avec *route-map* · leaf de bordure en VRF-Lite (sous-interfaces 802.1Q, une session eBGP par VRF) · route par défaut par locataire · routeur de fusion · prévention de boucle d'AS
+> - **Points du blueprint** : ENCOR v1.2 2.2.a (VRF) et 2.3.b (VXLAN) ; hors CCIE EI : data center (DCCOR, DCIE)
+> - **Avant de commencer** : Lab 3.09, lab 2.33 (segmentation et routeur de fusion)
+> - **Au programme** : 7 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 La fabric du lab 3.09 accueille un second **locataire** : une filiale de NetCorp, dont les serveurs ne doivent jamais parler directement à ceux de la maison mère. Chaque locataire a sa VRF de bout en bout dans la fabric, et ne rejoint l'extérieur, ou l'autre locataire, qu'en passant par le **leaf de bordure** et un **routeur de fusion** (demain, un pare-feu).
@@ -122,6 +132,26 @@ La fabric du lab 3.09 accueille un second **locataire** : une filiale de NetCorp
 | `show bgp vrf all summary` (LEAF2) | EXT établi dans `TENANT-A` et `TENANT-B` |
 | `show ip bgp` (EXT) | `10.80.10.0/24`, `10.80.20.0/24`, `10.90.30.0/24` ; aucun `/32` |
 | `trace 10.80.10.11` (H5) | Passe par `10.90.200.1` puis `10.90.100.2` (EXT) |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show nve vni` (LEAF1) → 10010, 10020, 10030 `Up` ; 50001 et 50002 en `L3`
+> - [ ] `ping 10.90.30.16` (H5) → OK
+> - [ ] `show bgp l2vpn evpn route-type 5` (LEAF1) → Réseaux des SVI des deux leaves, et `0.0.0.0/0` de LEAF2, dans chaque VRF
+> - [ ] `show bgp vrf all summary` (LEAF2) → EXT établi dans `TENANT-A` et `TENANT-B`
+> - [ ] `show ip bgp` (EXT) → `10.80.10.0/24`, `10.80.20.0/24`, `10.90.30.0/24` ; aucun `/32`
+> - [ ] `trace 10.80.10.11` (H5) → Passe par `10.90.200.1` puis `10.90.100.2` (EXT)
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Plusieurs VRF dans une fabric EVPN (une L3VNI par locataire) · VNI de niveau 2 étendu entre leaves · routes de type 5 (préfixes) · `redistribute direct` avec *route-map* · leaf de bordure en VRF-Lite (sous-interfaces 802.1Q, une session eBGP par VRF) · route par défaut par locataire · routeur de fusion · prévention de boucle d'AS.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

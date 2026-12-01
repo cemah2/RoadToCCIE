@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.05 à 2.09 |
 | **Technologies** | Redistribution EIGRP ↔ OSPF en deux points, métrique d'amorçage, `subnets`, marquage (*tags*), `route-map`, `prefix-list`, `distribute-list route-map … in`, résumé externe, distance administrative, retour de routes (*route feedback*) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Redistribution EIGRP ↔ OSPF en deux points · métrique d'amorçage · `subnets` · marquage (*tags*) · `route-map` · `prefix-list` · `distribute-list route-map … in` · résumé externe · distance administrative · retour de routes (*route feedback*)
+> - **Points du blueprint** : ENARSI v1.2 1.1 (distance administrative), 1.2 (*route maps*), 1.3 (prévention des boucles : filtrage, marquage), 1.4 (redistribution) ; CCIE EI 1.2 (concepts de routage)
+> - **Avant de commencer** : Labs 2.05 à 2.09
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp a racheté une filiale qui fonctionne sous EIGRP. En attendant une migration complète, les deux réseaux sont reliés par **deux** routeurs de frontière, pour la redondance. Une redistribution mutuelle en deux points est l'une des configurations les plus piégeuses du routage : routes qui reviennent dans leur domaine d'origine, chemins absurdes, boucles. Tu vas la monter naïvement, constater les dégâts, puis la sécuriser comme un professionnel.
@@ -106,6 +116,26 @@ NetCorp a racheté une filiale qui fonctionne sous EIGRP. En attendant une migra
 | `show ip ospf database external 172.16.0.0` (R4) | `External Route Tag: 100` |
 | `show ip route 172.16.99.0` (R2 et R3) | `D EX` via R1 sur les **deux** routeurs |
 | `traceroute 172.16.50.1` (R4) | S'arrête sur R2 ou R3 (réseau inaccessible), sans boucle |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip route eigrp` (R1) → `D EX` pour `192.168.4.0/24`, `192.168.44.0/24`, liens et loopbacks OSPF, via R2 et R3
+> - [ ] `show ip eigrp topology 192.168.4.0/24` (R1) → `Administrator tag is 110`
+> - [ ] `show ip route ospf` (R4) → `O E2 172.16.0.0/16` via R2 et R3 ; aucun `172.16.2.0/24`
+> - [ ] `show ip ospf database external 172.16.0.0` (R4) → `External Route Tag: 100`
+> - [ ] `show ip route 172.16.99.0` (R2 et R3) → `D EX` via R1 sur les deux routeurs
+> - [ ] `traceroute 172.16.50.1` (R4) → S'arrête sur R2 ou R3 (réseau inaccessible), sans boucle
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Redistribution EIGRP ↔ OSPF en deux points · métrique d'amorçage · `subnets` · marquage (*tags*) · `route-map` · `prefix-list` · `distribute-list route-map … in` · résumé externe · distance administrative · retour de routes (*route feedback*).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

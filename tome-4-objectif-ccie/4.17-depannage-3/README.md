@@ -8,6 +8,15 @@
 | **Blueprint** | CCIE EI v1.1 : partie *Operate* du module 2 (toutes les technologies d'Helios) |
 | **Prérequis** | Labs 4.15 et 4.16 ; [la description d'Helios](../helios.md) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1 : partie *Operate* du module 2 (toutes les technologies d'Helios)
+> - **Avant de commencer** : Labs 4.15 et 4.16 ; [la description d'Helios](../helios.md)
+> - **Au programme** : 10 tickets
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le principe
 
 La dernière session mélange tout : plan de contrôle sain mais plan de données cassé, pannes qui en masquent d'autres, symptômes intermittents. C'est l'esprit des dernières heures du CCIE : savoir **prouver** où est la panne avant de toucher à quoi que ce soit.
@@ -136,6 +145,27 @@ Importe `eve/Lab-4-17-Depannage-3.zip`, démarre tout et attends trois minutes. 
 | 8 | 8 | PC2 a deux adresses IPv6 globales et son accès IPv6 est intermittent. |
 | 9 | 10 | PC2 n'obtient plus d'adresse IPv4 après un redémarrage. |
 | 10 | 8 | Le serveur d'automatisation (AUTO) ne peut plus ouvrir de session SSH sur R3 ; il y arrive sur les autres routeurs. |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Ticket 1 (12 pts) résolu et vérifié : Le datacenter est injoignable depuis le siège, et le siège depuis le datacenter. Toutes les sessions BGP sont établies, et R3 comme DC1 ont les routes attendues.
+> - [ ] Ticket 2 (10 pts) résolu et vérifié : Les flux de Nice vers Rennes passent par le siège ; ceux de Rennes vers Nice vont en direct.
+> - [ ] Ticket 3 (8 pts) résolu et vérifié : La QoS par agence est appliquée à Nice et au datacenter, mais pas à Rennes.
+> - [ ] Ticket 4 (12 pts) résolu et vérifié : Depuis ce matin, l'arbre couvrant du siège a changé : des ports « frontière » apparaissent entre les commutateurs.
+> - [ ] Ticket 5 (12 pts) résolu et vérifié : Coupures aléatoires dans le VLAN 10 ; les journaux signalent une adresse en double pour `10.10.10.1`.
+> - [ ] Ticket 6 (10 pts) résolu et vérifié : Le trafic Internet du siège sort par ISP2 alors qu'ISP1 fonctionne.
+> - [ ] Ticket 7 (10 pts) résolu et vérifié : Le trafic des agences vers le siège passe par R2 ; leur trafic Internet passe bien par R1.
+> - [ ] Ticket 8 (8 pts) résolu et vérifié : PC2 a deux adresses IPv6 globales et son accès IPv6 est intermittent.
+> - [ ] Ticket 9 (10 pts) résolu et vérifié : PC2 n'obtient plus d'adresse IPv4 après un redémarrage.
+> - [ ] Ticket 10 (8 pts) résolu et vérifié : Le serveur d'automatisation (AUTO) ne peut plus ouvrir de session SSH sur R3 ; il y arrive sur les autres routeurs.
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

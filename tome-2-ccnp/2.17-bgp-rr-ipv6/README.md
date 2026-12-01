@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.13 à 2.16 |
 | **Technologies** | Réflecteurs de routes (RR), clients et non-clients, `ORIGINATOR_ID` et `CLUSTER_LIST`, redondance des réflecteurs, *peer-groups*, MP-BGP IPv6, prochain saut IPv6 sur une session IPv4 (adresse IPv4 mappée), OSPFv3 sur des liens en *link-local* seulement |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Réflecteurs de routes (RR) · clients et non-clients · `ORIGINATOR_ID` et `CLUSTER_LIST` · redondance des réflecteurs · *peer-groups* · MP-BGP IPv6 · prochain saut IPv6 sur une session IPv4 (adresse IPv4 mappée) · OSPFv3 sur des liens en *link-local* seulement
+> - **Points du blueprint** : ENARSI v1.2 1.11 (BGP interne, familles d'adresses) ; CCIE EI 1.5 (réflecteurs de routes, MP-BGP)
+> - **Avant de commencer** : Labs 2.13 à 2.16
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'AS 65001 compte maintenant une dizaine de routeurs BGP : le maillage complet (n × (n−1)/2 sessions) devient ingérable. L'équipe a commencé à raccorder les routeurs à un routeur central, RR1… sans rien changer d'autre. Résultat : des routes manquent partout. Tu vas mettre en place deux réflecteurs de routes redondants, puis ajouter IPv6 au bon endroit.
@@ -113,6 +123,26 @@ Les liens internes n'ont pas d'adresse IPv6 globale : seulement des *link-local*
 | `show bgp ipv6 unicast 2001:db8:a::/48` (C3) | Prochain saut `2001:DB8:FFFF::11` |
 | `show ip bgp 203.0.113.0` (EXT1) | `65001` |
 | `ping 2001:db8:a::1 source Loopback1` (C2) | OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show bgp ipv4 unicast summary` (C3) → 2 voisins iBGP (RR1, RR2) et EXT2
+> - [ ] `show bgp ipv6 unicast summary` (C3) → 2 voisins iBGP IPv6 et EXT2
+> - [ ] `show ip bgp 100.100.0.0` (C3) → 2 chemins, prochain saut `10.255.0.11`, `Originator: 10.255.0.11`, `Cluster list` différente pour chacun
+> - [ ] `show bgp ipv6 unicast 2001:db8:a::/48` (C3) → Prochain saut `2001:DB8:FFFF::11`
+> - [ ] `show ip bgp 203.0.113.0` (EXT1) → `65001`
+> - [ ] `ping 2001:db8:a::1 source Loopback1` (C2) → OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Réflecteurs de routes (RR) · clients et non-clients · `ORIGINATOR_ID` et `CLUSTER_LIST` · redondance des réflecteurs · *peer-groups* · MP-BGP IPv6 · prochain saut IPv6 sur une session IPv4 (adresse IPv4 mappée) · OSPFv3 sur des liens en *link-local* seulement.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

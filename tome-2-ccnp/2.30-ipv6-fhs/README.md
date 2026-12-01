@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.11 (sécurité L2 en IPv4), lab 1.12 (IPv6 : SLAAC et DHCPv6) |
 | **Technologies** | Annonces de routeur (RA) et préférence de routeur, SLAAC, DHCPv6 avec état, RA Guard, DHCPv6 Guard, SISF (`device-tracking`), table de liaisons, Source Guard IPv6, détection des doublons (DAD) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Annonces de routeur (RA) et préférence de routeur · SLAAC · DHCPv6 avec état · RA Guard · DHCPv6 Guard · SISF (`device-tracking`) · table de liaisons · Source Guard IPv6 · détection des doublons (DAD)
+> - **Points du blueprint** : ENARSI : fonctions de sécurité du premier saut IPv6 (RA Guard, DHCPv6 Guard, table de liaisons, inspection ND, Source Guard)
+> - **Avant de commencer** : Lab 1.11 (sécurité L2 en IPv4), lab 1.12 (IPv6 : SLAAC et DHCPv6)
+> - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 En IPv4, le switch d'accès de NetCorp est protégé par DHCP Snooping, DAI et IP Source Guard (lab 1.11). Mais l'IPv6 a été activé sur le VLAN 10 sans aucune protection. Or en IPv6, **n'importe quel équipement** peut se déclarer routeur en envoyant des annonces RA, ou répondre aux requêtes DHCPv6.
@@ -103,6 +113,25 @@ Un équipement inconnu (ROGUE) vient d'être branché sur la prise libre de la s
 | `show ipv6 nd raguard policy HOTES` (SW1) | Rôle *host*, appliquée à `Et0/1` à `Et0/3` |
 | `show device-tracking database` (SW1) | Adresses de PC1 et PC2, avec leur MAC, leur port et leur origine (ND, DHCPv6) |
 | `show ipv6 neighbors` (R1), après l'attaque de la tâche 7 | L'adresse de PC1 reste associée à la MAC de PC1 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ipv6 routers` (PC1), après RA Guard → Seulement `FE80::1`
+> - [ ] `show ipv6 dhcp interface Ethernet0/0` (PC2), après DHCPv6 Guard → Serveur `FE80::1`, DNS `2001:DB8:1:99::53`
+> - [ ] `show ipv6 nd raguard policy HOTES` (SW1) → Rôle *host*, appliquée à `Et0/1` à `Et0/3`
+> - [ ] `show device-tracking database` (SW1) → Adresses de PC1 et PC2, avec leur MAC, leur port et leur origine (ND, DHCPv6)
+> - [ ] `show ipv6 neighbors` (R1), après l'attaque de la tâche 7 → L'adresse de PC1 reste associée à la MAC de PC1
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Annonces de routeur (RA) et préférence de routeur · SLAAC · DHCPv6 avec état · RA Guard · DHCPv6 Guard · SISF (`device-tracking`) · table de liaisons · Source Guard IPv6 · détection des doublons (DAD).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

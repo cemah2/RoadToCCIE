@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 02](../netcorp-02-la-croissance/) et labs 2.01 à 2.09 |
 | **À faire après** | Lab 2.09. L'état final de ce lab sert de point de départ à NetCorp 04. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Réception de la livraison de l'intégrateur · Cœur et bloc de distribution de Paris · OSPF multizone · IPv6 · Services et administration · Migration, recette et documentation
+> - **Points du blueprint** : ENCOR v1.2 : 1.1.a, 1.1.b, 3.1, 3.2.b, 3.3.c, 4.4 ; ENARSI v1.2 : 1.5, 1.10
+> - **Avant de commencer** : [NetCorp 02](../netcorp-02-la-croissance/) et labs 2.01 à 2.09
+> - **Au programme** : un cahier des charges en 6 parties, noté sur 100, 12 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 NetCorp a doublé de taille en deux ans. La direction s'installe à **Paris**, qui devient le **siège** (site 2) ; Lyon reste un site régional. Le bâtiment parisien a été câblé par un intégrateur selon l'architecture validée par le comité technique :
@@ -249,6 +259,31 @@ Ce lab est noté sur **100 points**. Une exigence non vérifiable par un test n'
 | R10 | `show ip ospf interface Ethernet0/3` sur les deux routeurs de bordure ; puis clé erronée sur un côté | Authentification HMAC-SHA-256 ; avec une clé fausse, l'adjacence tombe |
 | R11 | `ping 10.2.99.11 -P 6 -p 22` depuis PC-PAR1 puis PC-PAR2 ; `ssh admin@10.2.99.11` depuis LYO-SRV1 | OK, **refusé**, OK |
 | R12 | `show ntp status` sur PAR-ACC1 ; journaux des équipements de Paris sur LYO-SRV1 | Synchronisé (strate 5) ; journaux reçus |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ip dhcp` sur PC-PAR1 et PC-PAR2 → Adresse dans le bon VLAN, passerelle `.254`, bail visible sur PAR-RTR1
+> - [ ] `ip auto` sur PC-PAR1 et PC-PAR2 → Adresse dans le préfixe IPv6 du VLAN
+> - [ ] PC-PAR1 → PC-ADM1 et LYO-SRV1, en IPv4 et en IPv6 → Ping OK
+> - [ ] `trace 198.51.100.1` depuis PC-PAR1, puis depuis PC-ADM1 → Sortie par PAR-RTR1 pour l'un, par LYO-RTR1 pour l'autre
+> - [ ] `show ip route ospf` sur PAR-CORE1 → Lyon = `O IA 10.1.0.0/16` seulement ; `O*E2 0.0.0.0/0` de métrique 10
+> - [ ] `show ip route ospf` et `show ip ospf database database-summary` sur LYO-CORE1 → Routes intrazone et `O*IA 0.0.0.0/0` uniquement ; aucun LSA de type 5 ni de type 3 hormis le défaut
+> - [ ] `show ip route 10.2.0.0 255.255.128.0` sur PAR-RTR1 → Deux chemins (via les deux cœurs)
+> - [ ] `show ipv6 route ospf` sur PAR-RTR1 et LYO-RTR1 → `2001:DB8:1::/48` et `2001:DB8:2::/56` résumés
+> - [ ] Ping continu PC-PAR1 → LYO-SRV1. Coupe le lien PAR-DIST1 ↔ PAR-CORE1 (les deux côtés), puis le lien PAR-DIST1 ↔ PAR-CORE2 → Après la 1re coupure, DIST1 reste actif. Après la 2e, DIST2 devient actif pour les VLAN 10 et 99. Coupure de quelques secondes au plus à chaque étape
+> - [ ] `show ip ospf interface Ethernet0/3` sur les deux routeurs de bordure ; puis clé erronée sur un côté → Authentification HMAC-SHA-256 ; avec une clé fausse, l'adjacence tombe
+> - [ ] `ping 10.2.99.11 -P 6 -p 22` depuis PC-PAR1 puis PC-PAR2 ; `ssh admin@10.2.99.11` depuis LYO-SRV1 → OK, refusé, OK
+> - [ ] `show ntp status` sur PAR-ACC1 ; journaux des équipements de Paris sur LYO-SRV1 → Synchronisé (strate 5) ; journaux reçus
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Réception de la livraison de l'intégrateur · Cœur et bloc de distribution de Paris · OSPF multizone · IPv6 · Services et administration · Migration, recette et documentation) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

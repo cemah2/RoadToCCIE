@@ -9,6 +9,15 @@
 | **Prérequis** | Tomes 2 et 3 ; labs 4.01 à 4.10 conseillés |
 | **Compétences** | Analyse des exigences, choix argumentés, compromis, plan d'adressage, phasage, risques |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1 : module Design (toutes sections), en particulier 1.1, 2.1, 3.2 ; ENCOR 1.1
+> - **Avant de commencer** : Tomes 2 et 3 ; labs 4.01 à 4.10 conseillés
+> - **Au programme** : 8 livrables à rédiger · étude sur papier, sans lab EVE
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Pourquoi cet atelier
 
 Le module Design du CCIE ne demande aucune commande : il donne des documents (courriels, schémas, tableaux) et des questions qui exigent de **choisir** et de **justifier**. Cet atelier en reprend la logique, sur un cas que tu retrouveras ensuite : **Helios** est l'entreprise des sessions de dépannage (4.15 à 4.17) et des examens blancs Deploy (4.19 à 4.21). L'architecture que tu dessines ici est celle que tu construiras et dépanneras.
@@ -86,6 +95,16 @@ Rédige un dossier d'architecture. Pour chaque choix, donne au moins une alterna
 **Livrable 7 : plan d'adressage et schéma cible (10 points).** Plan IPv4 et IPv6 (résumable par site), numéros d'AS, schéma de l'architecture cible.
 
 **Livrable 8 : phasage et risques (5 points).** Ordre de mise en œuvre sans coupure majeure, retour arrière pour chaque phase, trois risques principaux.
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Réponses rédigées **avant** d'ouvrir la solution, puis comparées
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.06, labs 2.05 à 2.08 |
 | **Technologies** | EIGRP classique (AS 100) et nommé, métrique composite classique et large (*wide metrics*), DUAL (FD, RD, condition de faisabilité, successeur et successeur faisable), `variance`, `eigrp stub`, résumé par interface, migration `eigrp upgrade-cli`, authentification HMAC-SHA-256 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : EIGRP classique (AS 100) et nommé · métrique composite classique et large (*wide metrics*) · DUAL (FD, RD, condition de faisabilité, successeur et successeur faisable) · `variance` · `eigrp stub` · résumé par interface · migration `eigrp upgrade-cli` · authentification HMAC-SHA-256
+> - **Points du blueprint** : ENCOR v1.2 3.2.a (EIGRP et OSPF : concepts) ; ENARSI v1.2 1.9 (EIGRP classique et nommé : voisinage, authentification, DUAL, stub, partage de charge, métriques) ; CCIE EI 1.3
+> - **Avant de commencer** : Lab 1.06, labs 2.05 à 2.08
+> - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Une filiale de NetCorp utilise EIGRP depuis quinze ans, configuré « à l'ancienne ». Le siège (R1) joint le datacenter (R4) par une fibre à 100 Mb/s (via R2) et par un vieux lien à 10 Mb/s (via R3). On te demande de comprendre précisément comment EIGRP choisit ses chemins, d'utiliser le lien de secours en partage de charge, de protéger le réseau contre les requêtes inutiles, puis de moderniser la configuration en mode nommé, sans coupure.
@@ -107,6 +117,26 @@ Les interfaces IOL annoncent 10 Mb/s et un délai de 1000 µs ; les loopbacks 8 
 | `show running-config \| section router eigrp` | `router eigrp NETCORP`, `address-family ipv4 unicast autonomous-system 100` |
 | `show ip route eigrp` (R1, fin) | `192.168.40.0/23` (résumé), `192.168.50.0/24` |
 | `show eigrp address-family ipv4 neighbors detail` | Authentification HMAC-SHA-256 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip eigrp topology 192.168.40.0/24` (R1, tâche 1) → Successeur par R2 (FD 204800), R3 successeur faisable (RD 179200)
+> - [ ] `show ip route 192.168.40.0` (R1, tâche 4) → Deux chemins, avec des *traffic share counts* différents
+> - [ ] `show ip eigrp neighbors detail` (R1) → R5 : `Stub Peer Advertising (CONNECTED SUMMARY) Routes`
+> - [ ] section router eigrp` → `router eigrp NETCORP`, `address-family ipv4 unicast autonomous-system 100`
+> - [ ] `show ip route eigrp` (R1, fin) → `192.168.40.0/23` (résumé), `192.168.50.0/24`
+> - [ ] `show eigrp address-family ipv4 neighbors detail` → Authentification HMAC-SHA-256
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EIGRP classique (AS 100) et nommé · métrique composite classique et large (*wide metrics*) · DUAL (FD, RD, condition de faisabilité, successeur et successeur faisable) · `variance` · `eigrp stub` · résumé par interface · migration `eigrp upgrade-cli` · authentification HMAC-SHA-256.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

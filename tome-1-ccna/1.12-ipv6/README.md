@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.05 et 1.06 |
 | **Technologies** | `ipv6 unicast-routing`, types d'adresses, EUI-64, groupes multicast et adresse *solicited-node*, NDP et DAD, annonces de routeur (RA) et drapeaux M/O, SLAAC, DHCPv6 sans état et avec état, relais DHCPv6, OSPFv3 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : `ipv6 unicast-routing` · types d'adresses · EUI-64 · groupes multicast et adresse *solicited-node* · NDP et DAD · annonces de routeur (RA) et drapeaux M/O · SLAAC · DHCPv6 sans état et avec état · relais DHCPv6 · OSPFv3
+> - **Points du blueprint** : CCNA v2.0 : 1.4 (adressage IPv6, EUI-64, SLAAC), 1.7 (DHCP), 3.1 (table de routage). OSPFv3 dépasse le CCNA et prépare l'étape NetCorp NC.02.
+> - **Avant de commencer** : Labs 1.05 et 1.06
+> - **Au programme** : 12 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp prépare le passage en double pile. Avant de toucher à la production, l'équipe monte une maquette 100 % IPv6 à trois sites. Ils serviront à comparer les trois façons de donner une adresse à un poste : SLAAC sur le site 1, DHCPv6 avec état sur le site 2, DHCPv6 relayé vers un serveur central sur le site 3. Le routage entre les sites passera par OSPFv3.
@@ -111,6 +121,28 @@ Toutes les interfaces des routeurs ont une adresse link-local manuelle `FE80::X`
 | `show ipv6 ospf neighbor` (R2) | Deux voisins en `FULL`, identifiés par `10.255.0.1` et `10.255.0.3` |
 | `show ipv6 route ospf` (R1) | Préfixes des LAN 2 et 3 et des loopbacks, prochains sauts en `FE80::` |
 | Tâche 11 : `trace` depuis PC1 vers CLIENT3 | Passage par R2 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ipv6 interface Ethernet0/0` (R1) → `Hosts use stateless autoconfig for addresses.` et `Hosts use DHCP to obtain other configuration.` ; groupe `FF02::2` présent
+> - [ ] `show ipv6 interface Ethernet0/0` (R2) → `Hosts use DHCP to obtain routable addresses.`
+> - [ ] `show ipv6` (PC1) → Une adresse `2001:db8:100::…` dérivée de la MAC de PC1, routeur par défaut `FE80::1`
+> - [ ] `show ipv6 dhcp binding` (R2) → Deux clients : un dans `2001:db8:200::/64`, un dans `2001:db8:300::/64`
+> - [ ] `show ipv6 interface brief` (CLIENT2) → Une adresse globale en `/128` obtenue par DHCPv6
+> - [ ] `show ipv6 ospf neighbor` (R2) → Deux voisins en `FULL`, identifiés par `10.255.0.1` et `10.255.0.3`
+> - [ ] `show ipv6 route ospf` (R1) → Préfixes des LAN 2 et 3 et des loopbacks, prochains sauts en `FE80::`
+> - [ ] Tâche 11 : `trace` depuis PC1 vers CLIENT3 → Passage par R2
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `ipv6 unicast-routing` · types d'adresses · EUI-64 · groupes multicast et adresse *solicited-node* · NDP et DAD · annonces de routeur (RA) et drapeaux M/O · SLAAC · DHCPv6 sans état et avec état · relais DHCPv6 · OSPFv3.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

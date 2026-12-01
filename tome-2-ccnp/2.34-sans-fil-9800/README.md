@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.18 (notions RF, premier WLAN sur 9800-CL), lab 2.32 (802.1X) |
 | **Technologies** | Catalyst 9800-CL, WPA2-Entreprise et 802.11r (FT), PMF (802.11w), WPA3-Personnel (SAE) en transition, WPA3 Enhanced Open (OWE), surcharge AAA (*aaa-override*) et VLAN par RADIUS, groupes de mobilité, itinérance L2 et L3, ancre invités, FlexConnect (profil *flex*, commutation locale), étiquettes et association des bornes |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Catalyst 9800-CL · WPA2-Entreprise et 802.11r (FT) · PMF (802.11w) · WPA3-Personnel (SAE) en transition · WPA3 Enhanced Open (OWE) · surcharge AAA (*aaa-override*) et VLAN par RADIUS · groupes de mobilité · itinérance L2 et L3 · ancre invités · FlexConnect (profil *flex*, commutation locale) · étiquettes et association des bornes
+> - **Points du blueprint** : Hors ENCOR v1.2 (le sans-fil est passé dans la filière CCNP Wireless), mais indispensable en entreprise
+> - **Avant de commencer** : Lab 1.18 (notions RF, premier WLAN sur 9800-CL), lab 2.32 (802.1X)
+> - **Au programme** : 14 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp déploie le Wi-Fi sur ses deux sièges, avec un contrôleur par site, et dans sa future agence de Bordeaux. L'architecte a fixé les règles :
@@ -138,6 +148,26 @@ NetCorp déploie le Wi-Fi sur ses deux sièges, avec un contrôleur par site, et
 | `show wireless profile policy detailed PP-INVITES` (WLC2) | Ancre `10.1.99.10`, priorité 1 |
 | `show wireless tag site detailed ST-BORDEAUX` (WLC1) | Profil *flex* `FP-BORDEAUX`, site non local |
 | `show ap tag summary` (WLC1) | Aucune borne connectée (normal dans EVE) ; les associations statiques sont dans la configuration |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `test aaa group RAD-WIFI diane Diane!Wifi new-code` (WLC1) → Authentifiée, avec `tunnel-private-group-id` 21
+> - [ ] `show wlan summary` (WLC1) → Trois WLAN `UP` : STAFF (`[WPA2][802.1x + FT]`), IOT (`[WPA2][WPA3][PSK][SAE]`), INVITES (`[WPA3][OWE]`)
+> - [ ] `show wireless mobility summary` (WLC1) → WLC2 `10.2.99.10`, groupe `NETCORP`, état `Up`
+> - [ ] `show wireless profile policy detailed PP-INVITES` (WLC2) → Ancre `10.1.99.10`, priorité 1
+> - [ ] `show wireless tag site detailed ST-BORDEAUX` (WLC1) → Profil *flex* `FP-BORDEAUX`, site non local
+> - [ ] `show ap tag summary` (WLC1) → Aucune borne connectée (normal dans EVE) ; les associations statiques sont dans la configuration
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Catalyst 9800-CL · WPA2-Entreprise et 802.11r (FT) · PMF (802.11w) · WPA3-Personnel (SAE) en transition · WPA3 Enhanced Open (OWE) · surcharge AAA (*aaa-override*) et VLAN par RADIUS · groupes de mobilité · itinérance L2 et L3 · ancre invités · FlexConnect (profil *flex*, commutation locale) · étiquettes et association des bornes.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

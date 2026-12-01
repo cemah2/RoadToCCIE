@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.01 (ASAv), lab 2.22 (IPsec), [FortiGate-VM en licence d'essai](../../docs/fortigate-essai.md) |
 | **Technologies** | FortiGate-VM 7.6 : licence d'essai, interfaces et rôles, politiques de pare-feu, NAT de sortie, VIP, VPN IPsec IKEv2 par routage (`phase1-interface`), routes statiques et *blackhole*, politiques à interfaces multiples, `diagnose debug flow`, table de sessions ; VTI IKEv2 sur IOS-XE, `crypto engine compliance shield` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : FortiGate-VM 7.6 : licence d'essai · interfaces et rôles · politiques de pare-feu · NAT de sortie · VIP · VPN IPsec IKEv2 par routage (`phase1-interface`) · routes statiques et *blackhole* · politiques à interfaces multiples · `diagnose debug flow` · table de sessions ; VTI IKEv2 sur IOS-XE · `crypto engine compliance shield`
+> - **Points du blueprint** : Hors CCIE EI (sécurité périmétrique) ; prépare NC.05
+> - **Avant de commencer** : Lab 3.01 (ASAv), lab 2.22 (IPsec), [FortiGate-VM en licence d'essai](../../docs/fortigate-essai.md)
+> - **Au programme** : 10 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'agence de Bordeaux de NetCorp est équipée d'un **FortiGate**, comme beaucoup de sites distants en France. Il doit donner accès à Internet aux postes, publier le petit serveur web de l'agence et monter un VPN vers le routeur IOS-XE du siège.
@@ -119,6 +129,27 @@ Le lab utilise la licence d'essai gratuite de FortiGate-VM : **3 interfaces, 3 p
 | `ping 192.0.2.1` (ADM-BX) | OK, traduit en `198.51.100.2` |
 | `telnet 198.51.100.3 80 /source-interface Loopback1` (INET) | `Open` |
 | `show firewall policy` | Trois politiques exactement |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `get system status` (FGT-BX) → `License Status: Valid`
+> - [ ] `get vpn ipsec tunnel summary` → `'SIEGE' 203.0.113.2:0  selectors(total,up): 1/1`
+> - [ ] `show crypto ikev2 sa` (SIEGE) → Tunnel `READY` vers `198.51.100.2`, `Encr: DES`
+> - [ ] `ping 10.9.0.20` (PC-SIEGE) → OK
+> - [ ] `ping 192.0.2.1` (ADM-BX) → OK, traduit en `198.51.100.2`
+> - [ ] `telnet 198.51.100.3 80 /source-interface Loopback1` (INET) → `Open`
+> - [ ] `show firewall policy` → Trois politiques exactement
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : FortiGate-VM 7.6 : licence d'essai · interfaces et rôles · politiques de pare-feu · NAT de sortie · VIP · VPN IPsec IKEv2 par routage (`phase1-interface`) · routes statiques et *blackhole* · politiques à interfaces multiples · `diagnose debug flow` · table de sessions ; VTI IKEv2 sur IOS-XE · `crypto engine compliance shield`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

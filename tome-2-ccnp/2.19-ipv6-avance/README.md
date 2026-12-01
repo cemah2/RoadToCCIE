@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.12 (SLAAC, DHCPv6, relais) |
 | **Technologies** | DHCPv6 *prefix delegation* (client et serveur), préfixes généraux, `ipv6 address autoconfig default`, drapeaux M et O des annonces de routeur, `ipv6 nd prefix … no-autoconfig`, DHCPv6 sans état et avec état, import des options de l'opérateur, tunnel manuel IPv6 dans IPv4 (6in4) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : DHCPv6 *prefix delegation* (client et serveur) · préfixes généraux · `ipv6 address autoconfig default` · drapeaux M et O des annonces de routeur · `ipv6 nd prefix … no-autoconfig` · DHCPv6 sans état et avec état · import des options de l'opérateur · tunnel manuel IPv6 dans IPv4 (6in4)
+> - **Points du blueprint** : ENARSI v1.2 4.4 (DHCP IPv4 et IPv6) ; ENCOR v1.2 2.2.b (tunnels)
+> - **Avant de commencer** : Lab 1.12 (SLAAC, DHCPv6, relais)
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Une agence de NetCorp reçoit un accès Internet **IPv6 natif** d'un opérateur qui ne fournit pas de préfixe fixe : il **délègue** un /56 par DHCPv6, et ce préfixe peut changer. Le routeur de l'agence doit le récupérer, le découper en /64 pour ses LAN et le propager. Une petite agence voisine, raccordée par un réseau qui ne connaît qu'IPv4, doit aussi recevoir IPv6, par un tunnel.
@@ -109,6 +119,26 @@ Le tunnel 6in4 (non dessiné) relie R1 et R3 entre leurs Loopback0 IPv4, avec le
 | `show ipv6 interface Ethernet0/2` (R1) | `Hosts use DHCP to obtain routable addresses.` |
 | `show ipv6 dhcp binding` (R1) | Une adresse de `2001:DB8:4000:2::/64` pour CLIENT2 |
 | PC1, CLIENT2, PC3 → `2001:db8:cafe::80` | Ping OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ipv6 general-prefix` (R1) → `NETCORP-PD` : `2001:DB8:4000::/56`, durée de vie restante
+> - [ ] `show ipv6 interface brief` (R1) → e0/0 `2001:DB8:4000:1::1`, e0/2 `2001:DB8:4000:2::1`, e0/1 adresse SLAAC dans `2001:DB8:CAFE:1::/64`
+> - [ ] `show ipv6 route static` (ISP) → `2001:DB8:4000::/56` via l'adresse *link-local* de R1
+> - [ ] `show ipv6 interface Ethernet0/2` (R1) → `Hosts use DHCP to obtain routable addresses.`
+> - [ ] `show ipv6 dhcp binding` (R1) → Une adresse de `2001:DB8:4000:2::/64` pour CLIENT2
+> - [ ] PC1, CLIENT2, PC3 → `2001:db8:cafe::80` → Ping OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCPv6 *prefix delegation* (client et serveur) · préfixes généraux · `ipv6 address autoconfig default` · drapeaux M et O des annonces de routeur · `ipv6 nd prefix … no-autoconfig` · DHCPv6 sans état et avec état · import des options de l'opérateur · tunnel manuel IPv6 dans IPv4 (6in4).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,15 @@
 | **Blueprint** | CCIE EI v1.1, module 1 (Design) : architecture, routage, WAN et cloud, services, sécurité, automatisation |
 | **Prérequis** | Labs 4.11 et 4.14 |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1, module 1 (Design) : architecture, routage, WAN et cloud, services, sécurité, automatisation
+> - **Avant de commencer** : Labs 4.11 et 4.14
+> - **Au programme** : 20 questions de type examen · étude sur papier, sans lab EVE
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Les règles de l'épreuve
 
 Comme au CCIE, l'épreuve se déroule **dans un seul sens** :
@@ -201,6 +210,16 @@ Types de questions : choix unique (une seule réponse), choix multiple (le nombr
 - b) Migrer les machines à chaud vers Marseille, vérifier que plus aucun trafic ne passe par Lyon, puis isoler Lyon (en dégradant ses annonces dans l'underlay et vers le WAN) avant l'intervention.
 - c) Éteindre les machines de Lyon et les redémarrer à Marseille.
 - d) Arrêter les annonces BGP de Marseille.
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Réponses rédigées **avant** d'ouvrir la solution, puis comparées
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Solution
 

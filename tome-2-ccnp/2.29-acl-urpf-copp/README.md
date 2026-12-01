@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.09 (ACL), lab 1.08 (NAT) |
 | **Technologies** | ACL étendues nommées, `object-group network` et `service`, numéros de séquence et `resequence`, `time-range`, mot-clé `established` et ses limites, filtres IPv6 (`ipv6 traffic-filter`) et découverte des voisins, uRPF strict et souple, `allow-default`, CoPP (`control-plane`, classes, *policers*) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : ACL étendues nommées · `object-group network` et `service` · numéros de séquence et `resequence` · `time-range` · mot-clé `established` et ses limites · filtres IPv6 (`ipv6 traffic-filter`) et découverte des voisins · uRPF strict et souple · `allow-default` · CoPP (`control-plane`, classes, *policers*)
+> - **Points du blueprint** : ENCOR v1.2 5.2.a (ACL), 5.2.b (CoPP) ; sécurité d'infrastructure d'ENARSI (ACL temporelles, filtres IPv6, uRPF, CoPP)
+> - **Avant de commencer** : Lab 1.09 (ACL), lab 1.08 (NAT)
+> - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le routeur de bordure de NetCorp (R1) relie le réseau interne, une DMZ avec un serveur web public (SRV) et Internet. Pour l'instant, il laisse tout passer. Un prestataire (ATT, sur Internet) doit pouvoir faire la maintenance du serveur, mais seulement en journée. Et l'équipe veut se protéger de l'usurpation d'adresses, dans les deux sens, et des attaques qui visent le routeur lui-même.
@@ -135,6 +145,28 @@ En IPv6 : seulement HTTP, HTTPS et le *ping* vers `2001:db8:1:20::10`, tout le r
 | `show ip interface Ethernet0/1 \| include verif` (R2) | `IP verify source reachable-via RX`, pertes uRPF |
 | `ping 8.8.8.8` (ADM), uRPF actif sur R1 | Fonctionne |
 | `show policy-map control-plane` (R1), pendant le flot | Pertes dans `COPP-ICMP`, aucune dans `COPP-ROUTAGE` et `COPP-GESTION` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `telnet 192.0.2.10 80` (ATT) → `Open`
+> - [ ] `telnet 192.0.2.10 23` (ATT) → `Connection timed out`
+> - [ ] `show access-lists ACL-INTERNET-IN` (R1) → Compteurs sur l'anti-usurpation, le web, les retours
+> - [ ] `show time-range` (R1), à 10 h puis 20 h → `(active)` puis `(inactive)`
+> - [ ] `ping 2001:db8:1:20::10` (ATT), après `clear ipv6 neighbors` → Fonctionne avec l'ACL corrigée
+> - [ ] include verif` (R2) → `IP verify source reachable-via RX`, pertes uRPF
+> - [ ] `ping 8.8.8.8` (ADM), uRPF actif sur R1 → Fonctionne
+> - [ ] `show policy-map control-plane` (R1), pendant le flot → Pertes dans `COPP-ICMP`, aucune dans `COPP-ROUTAGE` et `COPP-GESTION`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : ACL étendues nommées · `object-group network` et `service` · numéros de séquence et `resequence` · `time-range` · mot-clé `established` et ses limites · filtres IPv6 (`ipv6 traffic-filter`) et découverte des voisins · uRPF strict et souple · `allow-default` · CoPP (`control-plane`, classes, *policers*).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

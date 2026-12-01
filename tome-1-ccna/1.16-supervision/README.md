@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.04, 1.07 et 1.10 |
 | **Technologies** | Niveaux de gravité Syslog, destinations des journaux, rsyslog (un fichier par équipement), SNMPv2c et SNMPv3 (`authPriv`), vues et groupes, OID et MIB, `snmpwalk`, traps et `snmptrapd`, `archive` (sauvegarde automatique par SCP, journal des modifications), copies SCP, SFTP et TFTP (`copy`, `ip scp server enable`), vérification d'empreinte (`verify /md5`) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Niveaux de gravité Syslog · destinations des journaux · rsyslog (un fichier par équipement) · SNMPv2c et SNMPv3 (`authPriv`) · vues et groupes · OID et MIB · `snmpwalk` · traps et `snmptrapd` · `archive` (sauvegarde automatique par SCP, journal des modifications) · copies SCP · SFTP et TFTP (`copy`, `ip scp server enable`) · vérification d'empreinte (`verify /md5`)
+> - **Points du blueprint** : CCNA v2.0 : 5.6 (Syslog), 5.4 (SNMP), 4.2 (transferts sécurisés avec SCP)
+> - **Avant de commencer** : Labs 0.04, 1.07 et 1.10
+> - **Au programme** : 13 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'équipe d'exploitation de NetCorp découvre les pannes par les appels des utilisateurs. Personne ne sait qui a modifié quoi sur les équipements, et la dernière sauvegarde des configurations date de la mise en service. Tu vas mettre en place les trois piliers de la supervision de base : des **journaux** centralisés, l'interrogation **SNMP** et les alertes (traps), et une **sauvegarde automatique** des configurations, avec le journal de chaque modification.
@@ -118,6 +128,29 @@ L'équipe d'exploitation de NetCorp découvre les pannes par les appels des util
 | `ls /home/sauvegarde/sauvegardes/` | `R1-<date>-0`, `R2-…`, `SW1-…` |
 | `show archive log config all` | La commande de description, avec l'utilisateur et la ligne d'origine |
 | `dir flash:` et `verify /md5` (R1) | Fichier transféré présent, empreinte affichée, puis supprimé |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show logging` → `Trap logging: level informational`, `Logging to 192.168.100.20`, tampon de 64 000 octets
+> - [ ] `ls /var/log/reseau/` sur LNX1 → `10.255.0.1.log`, `10.255.0.2.log`, `192.168.2.253.log`
+> - [ ] `snmpwalk -v3 -l authPriv -u supervision -a SHA -A 'Snmp!Auth2026' -x AES -X 'Snmp!Priv2026' 10.255.0.1 1.3.6.1.2.1.1` → `sysDescr` (`Cisco IOS Software…`), `sysContact`, `sysName`, `sysLocation`
+> - [ ] La même requête depuis R2 vers R1 → Aucune réponse (ACL)
+> - [ ] `show snmp user` → `supervision`, `Authentication Protocol: SHA`, `Privacy Protocol: AES128`, groupe `GRP-SUPERVISION`
+> - [ ] `snmptrapd -f -Lo` pendant le `shutdown` → Un trap `linkDown` (`1.3.6.1.6.3.1.1.5.3`), puis un `linkUp`
+> - [ ] `ls /home/sauvegarde/sauvegardes/` → `R1-<date>-0`, `R2-…`, `SW1-…`
+> - [ ] `show archive log config all` → La commande de description, avec l'utilisateur et la ligne d'origine
+> - [ ] `dir flash:` et `verify /md5` (R1) → Fichier transféré présent, empreinte affichée, puis supprimé
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Niveaux de gravité Syslog · destinations des journaux · rsyslog (un fichier par équipement) · SNMPv2c et SNMPv3 (`authPriv`) · vues et groupes · OID et MIB · `snmpwalk` · traps et `snmptrapd` · `archive` (sauvegarde automatique par SCP, journal des modifications) · copies SCP · SFTP et TFTP (`copy`, `ip scp server enable`) · vérification d'empreinte (`verify /md5`).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

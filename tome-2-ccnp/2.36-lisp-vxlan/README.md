@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.05 (OSPF), lab 2.35 (architectures) |
 | **Technologies** | *Underlay* et *overlay*, LISP (EID, RLOC, xTR, ITR, ETR, Map-Server, Map-Resolver, enregistrement, *map-cache*), VXLAN (VNI, VTEP, interface NVE, réplication en tête de réseau, *flood and learn*), *bridge-domain* et *service instance* sur IOS-XE, MTU de l'*underlay* |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : *Underlay* et *overlay* · LISP (EID, RLOC, xTR, ITR, ETR, Map-Server, Map-Resolver, enregistrement, *map-cache*) · VXLAN (VNI, VTEP, interface NVE, réplication en tête de réseau, *flood and learn*) · *bridge-domain* et *service instance* sur IOS-XE · MTU de l'*underlay*
+> - **Points du blueprint** : ENCOR v1.2 2.3.a (LISP), 2.3.b (VXLAN) ; bases des labs 3.08 à 3.10 et 3.27
+> - **Avant de commencer** : Lab 2.05 (OSPF), lab 2.35 (architectures)
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'atelier de conception du lab 2.35 a montré que SD-Access repose sur **LISP** (plan de contrôle) et **VXLAN** (plan de données). Avant de les voir assemblés dans une *fabric* (Tome 3), tu les découvres séparément, entre deux sites reliés par un *underlay* routé :
@@ -108,6 +118,26 @@ L'atelier de conception du lab 2.35 a montré que SD-Access repose sur **LISP** 
 | `ping 10.10.2.10` (H1) | Premiers paquets perdus, puis OK |
 | `show nve peers` (XTR1) | Pair `192.168.255.2`, VNI 10100, état *UP* |
 | `show bridge-domain 100` (XTR1) | Adresse MAC de H4 apprise sur `nve1` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show lisp site` (MSMR) → `SITE-A` et `SITE-B` enregistrés (*Up*), avec leur RLOC
+> - [ ] `show lisp instance-id 0 ipv4 database` (XTR1) → `10.10.1.0/24`, localisateur `192.168.255.1`
+> - [ ] `show lisp instance-id 0 ipv4 map-cache` (XTR1) → `10.10.2.0/24` via `192.168.255.2` après le *ping*
+> - [ ] `ping 10.10.2.10` (H1) → Premiers paquets perdus, puis OK
+> - [ ] `show nve peers` (XTR1) → Pair `192.168.255.2`, VNI 10100, état *UP*
+> - [ ] `show bridge-domain 100` (XTR1) → Adresse MAC de H4 apprise sur `nve1`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : *Underlay* et *overlay* · LISP (EID, RLOC, xTR, ITR, ETR, Map-Server, Map-Resolver, enregistrement, *map-cache*) · VXLAN (VNI, VTEP, interface NVE, réplication en tête de réseau, *flood and learn*) · *bridge-domain* et *service instance* sur IOS-XE · MTU de l'*underlay*.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

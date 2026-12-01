@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.05 |
 | **Technologies** | Adresses privées (RFC 1918), inside/outside, NAT statique, NAT dynamique avec pool, PAT (*overload*), redirection de port (NAT statique de port), table de traductions, dépannage NAT |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Adresses privées (RFC 1918) · inside/outside · NAT statique · NAT dynamique avec pool · PAT (*overload*) · redirection de port (NAT statique de port) · table de traductions · dépannage NAT
+> - **Points du blueprint** : CCNA v2.0 : 4.3 (NAT/PAT sur IOS XE)
+> - **Avant de commencer** : Lab 1.05
+> - **Au programme** : 9 tâches, 6 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'opérateur a attribué à NetCorp le bloc public `203.0.113.0/29` : six adresses utilisables, dont `.1` pour son propre routeur et `.2` pour l'interface de R1. Le LAN interne et la DMZ utilisent des adresses privées. Tu dois rendre le serveur web de la DMZ joignable depuis Internet et donner l'accès Internet aux postes, d'abord avec un pool d'adresses, puis avec du PAT. Pour finir, l'opérateur reprend une partie du bloc : tu devras tout faire tenir sur une seule adresse publique.
@@ -115,6 +125,26 @@ Depuis l'ISP, `telnet 203.0.113.2 8080` doit atteindre le serveur web, et tous l
 | Partie 4 : `show ip nat translations` | `tcp 203.0.113.2:8080 172.16.100.10:80 --- ---` et des entrées PAT en 203.0.113.2 |
 | Partie 4 : depuis l'ISP, `telnet 203.0.113.2 8080` | `Open`, puis réponse HTTP du serveur |
 | Partie 4 : `ping 198.51.100.1` depuis PC1, PC2, PC3, SW1 et SRV1 | Succès |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Partie 1 : `show ip nat translations` → `--- 203.0.113.6 172.16.100.10 --- ---` (entrée statique permanente)
+> - [ ] Partie 2 : `show ip nat statistics` → Pool à 3 adresses, `allocated 3 (100%)`, `misses` qui augmente avec SW1
+> - [ ] Partie 3 : `show ip nat translations` → Des entrées `icmp 203.0.113.3:<id> 192.168.1.x:<id> …` : une même adresse publique, des identifiants différents
+> - [ ] Partie 4 : `show ip nat translations` → `tcp 203.0.113.2:8080 172.16.100.10:80 --- ---` et des entrées PAT en 203.0.113.2
+> - [ ] Partie 4 : depuis l'ISP, `telnet 203.0.113.2 8080` → `Open`, puis réponse HTTP du serveur
+> - [ ] Partie 4 : `ping 198.51.100.1` depuis PC1, PC2, PC3, SW1 et SRV1 → Succès
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Adresses privées (RFC 1918) · inside/outside · NAT statique · NAT dynamique avec pool · PAT (*overload*) · redirection de port (NAT statique de port) · table de traductions · dépannage NAT.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

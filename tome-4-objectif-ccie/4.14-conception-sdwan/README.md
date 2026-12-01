@@ -9,6 +9,15 @@
 | **Prérequis** | Labs 3.11 à 3.14, 4.08, 4.11 |
 | **Compétences** | Choix des contrôleurs et de leur hébergement, couleurs et TLOC, topologies par VPN, AAR, accès Internet local, segmentation, haute disponibilité, migration depuis DMVPN |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1 2.2 (SD-WAN : architecture des contrôleurs, déploiement, OMP, politiques centralisées et localisées) ; 2.1 (SD-Access, pour l'interconnexion) ; ENCOR 1.2
+> - **Avant de commencer** : Labs 3.11 à 3.14, 4.08, 4.11
+> - **Au programme** : 12 questions de type examen · étude sur papier, sans lab EVE
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Deux ans ont passé depuis l'atelier 4.11. Helios compte maintenant douze agences, une usine et le budget des licences SD-WAN est voté. Le DMVPN a tenu, mais l'équipe passe trop de temps à le maintenir, et les utilisateurs se plaignent de Microsoft 365, qui remonte au siège avant de sortir sur Internet. Tu dois concevoir la cible SD-WAN et la migration.
@@ -77,6 +86,16 @@ Réponds à chaque question en justifiant ton choix (et, quand il y a lieu, l'al
 **Q11 (8 points).** Plan d'adressage SD-WAN : propose une règle pour les `site-id` et les `system-ip`. À quoi servent les `site-id` dans le routage ?
 
 **Q12 (8 points).** Liste, dans l'ordre, les étapes de la migration d'une agence de type A, avec le point de retour arrière de chacune.
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Réponses rédigées **avant** d'ouvrir la solution, puis comparées
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Solution
 

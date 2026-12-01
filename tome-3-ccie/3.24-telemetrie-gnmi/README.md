@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.38 (NETCONF, RESTCONF, YANG) |
 | **Technologies** | Télémétrie dirigée par les modèles (MDT) : gNMI en abonnement (*dial-in*) et abonnements IETF poussés par l'équipement (*dial-out*, gRPC), modes `sample` et `on_change`, chemins OpenConfig et natifs IOS-XE ; `gnmic` ; pile TIG : Telegraf (`inputs.gnmi`, `inputs.cisco_telemetry_mdt`), InfluxDB 2 (Flux), Grafana (source de données et tableau provisionnés, alerte) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Télémétrie dirigée par les modèles (MDT) : gNMI en abonnement (*dial-in*) et abonnements IETF poussés par l'équipement (*dial-out*, gRPC) · modes `sample` et `on_change` · chemins OpenConfig et natifs IOS-XE ; `gnmic` ; pile TIG : Telegraf (`inputs.gnmi`, `inputs.cisco_telemetry_mdt`) · InfluxDB 2 (Flux) · Grafana (source de données et tableau provisionnés, alerte)
+> - **Points du blueprint** : ENCOR v1.2 4.1 (outils de diagnostic), 6.3 (modèles YANG) ; hors CCIE EI : automatisation (ENAUTO : télémétrie dirigée par les modèles)
+> - **Avant de commencer** : Lab 2.38 (NETCONF, RESTCONF, YANG)
+> - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 La supervision de NetCorp interroge les équipements en SNMP toutes les cinq minutes : une saturation de trente secondes passe inaperçue, et le jour où l'on interroge plus souvent, ce sont les CPU des routeurs qui souffrent. NetCorp teste la **télémétrie en flux** : les routeurs envoient eux-mêmes leurs données, à la cadence voulue ou à chaque changement, dans une base de séries temporelles affichée par Grafana.
@@ -89,6 +99,25 @@ La supervision de NetCorp interroge les équipements en SNMP toutes les cinq min
 | InfluxDB, mesures | `interfaces`, `etat_interfaces` et une mesure CPU (nom du chemin natif) |
 | Tableau Grafana | Débit qui monte pendant le *ping*, CPU, état des interfaces |
 | Gi2 de R2 éteinte | Changement d'état reçu en quelques secondes, alerte déclenchée |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `gnmic … capabilities` → gNMI 0.x, encodages `JSON_IETF` (et `PROTO` selon la version), plusieurs centaines de modèles
+> - [ ] `show telemetry ietf subscription 101 receiver` (R1) → Récepteur `10.0.99.20:57000`, état `Connected`
+> - [ ] InfluxDB, mesures → `interfaces`, `etat_interfaces` et une mesure CPU (nom du chemin natif)
+> - [ ] Tableau Grafana → Débit qui monte pendant le *ping*, CPU, état des interfaces
+> - [ ] Gi2 de R2 éteinte → Changement d'état reçu en quelques secondes, alerte déclenchée
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Télémétrie dirigée par les modèles (MDT) : gNMI en abonnement (*dial-in*) et abonnements IETF poussés par l'équipement (*dial-out*, gRPC) · modes `sample` et `on_change` · chemins OpenConfig et natifs IOS-XE ; `gnmic` ; pile TIG : Telegraf (`inputs.gnmi`, `inputs.cisco_telemetry_mdt`) · InfluxDB 2 (Flux) · Grafana (source de données et tableau provisionnés, alerte).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

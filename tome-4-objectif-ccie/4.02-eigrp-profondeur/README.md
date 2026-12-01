@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.09 |
 | **Technologies** | Valeurs K, Router-ID et routes externes, stub (`receive-only`, `connected`, `summary`, `redistributed`, `leak-map`), condition de faisabilité et `variance`, migration du mode classique au mode nommé sans coupure (`eigrp upgrade-cli`), métriques larges et `rib-scale`, résumé avec `leak-map`, bornage des requêtes, étiquettes de route, authentification HMAC-SHA-256, Stuck In Active (SIA-Query, `timers active-time`), arrêt gracieux (hello *goodbye*) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Valeurs K · Router-ID et routes externes · stub (`receive-only`, `connected`, `summary`, `redistributed`, `leak-map`) · condition de faisabilité et `variance` · migration du mode classique au mode nommé sans coupure (`eigrp upgrade-cli`) · métriques larges et `rib-scale` · résumé avec `leak-map` · bornage des requêtes · étiquettes de route · authentification HMAC-SHA-256 · Stuck In Active (SIA-Query, `timers active-time`) · arrêt gracieux (hello *goodbye*)
+> - **Points du blueprint** : CCIE EI v1.1 1.3 (EIGRP), ENARSI 1.9, ENARSI 1.1
+> - **Avant de commencer** : Lab 2.09
+> - **Au programme** : 14 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le réseau EIGRP de ce groupe a été monté par trois prestataires successifs. Il tourne en mode classique, une agence est isolée, une autre ne voit pas tout, et personne ne sait vraiment quels routeurs servent de transit. Tu le remets en état, tu le migres en mode nommé sans interruption, puis tu l'optimises.
@@ -128,6 +138,28 @@ Importe `eve/Lab-4-02-EIGRP-Profondeur.zip` et démarre tout. L'état initial es
 | `show ip route 10.2.100.0` (R1, lien R1–R2 coupé) | Via R3 |
 | `show ip eigrp topology active` (R1, pendant la tâche 12) | `10.3.1.0/24` en état `A`, un voisin sans réponse (`r`), puis `%DUAL-3-SIA` |
 | `show ip protocols \| include Active` (R1, R2, R5) | `Active Timer: 1 min` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show eigrp address-family ipv4 neighbors` (R1) → R2, R3, R4, R5
+> - [ ] `show eigrp protocols` (R3, R4, R5) → `Stub, connected, summary` (+ `redistributed` sur R5, `leak-map` sur R3)
+> - [ ] `show ip route 10.5.0.0` (R4) → Deux chemins, `Traffic share count` différents
+> - [ ] `show ip route` (R4) → Route par défaut, `10.5.0.0/16`, et rien d'autre de R1/R2
+> - [ ] `show ip route 172.31.1.0` (R1 / R3) → Présente / absente
+> - [ ] `show ip route 10.2.100.0` (R1, lien R1–R2 coupé) → Via R3
+> - [ ] `show ip eigrp topology active` (R1, pendant la tâche 12) → `10.3.1.0/24` en état `A`, un voisin sans réponse (`r`), puis `%DUAL-3-SIA`
+> - [ ] include Active` (R1, R2, R5) → `Active Timer: 1 min`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Valeurs K · Router-ID et routes externes · stub (`receive-only`, `connected`, `summary`, `redistributed`, `leak-map`) · condition de faisabilité et `variance` · migration du mode classique au mode nommé sans coupure (`eigrp upgrade-cli`) · métriques larges et `rib-scale` · résumé avec `leak-map` · bornage des requêtes · étiquettes de route · authentification HMAC-SHA-256 · Stuck In Active (SIA-Query, `timers active-time`) · arrêt gracieux (hello *goodbye*).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

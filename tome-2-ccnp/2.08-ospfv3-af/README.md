@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.12 (IPv6 et OSPFv3), labs 2.05 et 2.06 |
 | **Technologies** | `router ospfv3` en mode familles d'adresses, instances (RFC 5838), adresses *link-local*, migration depuis OSPFv2, LSA OSPFv3 (types *Link* et *Intra-Area-Prefix*), zone *stub* et résumé IPv6, authentification IPsec |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : `router ospfv3` en mode familles d'adresses · instances (RFC 5838) · adresses *link-local* · migration depuis OSPFv2 · LSA OSPFv3 (types *Link* et *Intra-Area-Prefix*) · zone *stub* et résumé IPv6 · authentification IPsec
+> - **Points du blueprint** : ENCOR v1.2 3.2.b (OSPFv2/v3) ; ENARSI v1.2 1.10.a (familles d'adresses IPv4 et IPv6) ; CCIE EI 1.4
+> - **Avant de commencer** : Lab 1.12 (IPv6 et OSPFv3), labs 2.05 et 2.06
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le réseau de NetCorp passe en double pile. Aujourd'hui, IPv4 est routé par OSPFv2, et rien ne route IPv6. Plutôt que de faire tourner deux protocoles en parallèle, l'équipe veut un **seul processus OSPFv3** qui porte les deux familles d'adresses. Difficulté : le lien vers l'usine (R3–R4) est fourni par un opérateur qui ne livre que de l'IPv4.
@@ -108,6 +118,27 @@ Adresses *link-local* : `fe80::X` sur toutes les interfaces de RX (déjà config
 | `show ipv6 route ospf` (R4) | `OI ::/0` via `FE80::3` seulement |
 | `show ospfv3 interface Ethernet0/0` (R1) | Authentification SHA-1, SPI 256 |
 | R1 Lo0 → `2001:db8:1:40::1` et `192.168.40.1` | Ping OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ospfv3 neighbor` (R3) → 3 voisins `FULL` pour chaque famille (R1, R2, R4)
+> - [ ] `show ipv6 route ospf` (R1) → `OI 2001:DB8:1:40::/63` via `FE80::3` ; routes `O` vers les Loopback0
+> - [ ] `show ip route ospfv3` (R1) → `O IA 192.168.40.0/24` et `192.168.41.0/24` via `10.1.3.3`
+> - [ ] section router ospf 1` → Vide
+> - [ ] `show ipv6 route ospf` (R4) → `OI ::/0` via `FE80::3` seulement
+> - [ ] `show ospfv3 interface Ethernet0/0` (R1) → Authentification SHA-1, SPI 256
+> - [ ] R1 Lo0 → `2001:db8:1:40::1` et `192.168.40.1` → Ping OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `router ospfv3` en mode familles d'adresses · instances (RFC 5838) · adresses *link-local* · migration depuis OSPFv2 · LSA OSPFv3 (types *Link* et *Intra-Area-Prefix*) · zone *stub* et résumé IPv6 · authentification IPsec.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

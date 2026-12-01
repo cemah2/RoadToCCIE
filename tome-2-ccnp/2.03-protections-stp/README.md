@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.05, lab 2.02 |
 | **Technologies** | Rapid PVST+, PortFast (*edge*), BPDU Guard, BPDU Filter, Root Guard, Loop Guard, `errdisable recovery`, `show spanning-tree inconsistentports` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Rapid PVST+ · PortFast (*edge*) · BPDU Guard · BPDU Filter · Root Guard · Loop Guard · `errdisable recovery` · `show spanning-tree inconsistentports`
+> - **Points du blueprint** : ENCOR v1.2 3.1.c (spanning tree et protections : *root guard*, *BPDU guard*) ; CCIE EI 1.1.e (PortFast, BPDU Guard et Filter, Loop Guard, Root Guard)
+> - **Avant de commencer** : Lab 1.05, lab 2.02
+> - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Deux incidents en un mois sur le campus : un stagiaire a branché un switch de bureau qui est devenu racine du VLAN 10, et un prestataire a raccordé un switch « temporaire » à la distribution sans prévenir. Tu dois d'abord corriger deux anomalies relevées par l'audit, puis blinder le spanning tree pour que ces incidents ne puissent plus se reproduire, et vérifier chaque protection en simulant l'attaque correspondante.
@@ -113,6 +123,27 @@ Deux incidents en un mois sur le campus : un stagiaire a branché un switch de b
 | `show spanning-tree inconsistentports` (DSW2, tâche 8) | `Et0/3` en `Root Inconsistent` |
 | `show spanning-tree inconsistentports` (ASW1, tâche 11) | `Et0/2` en `Loop Inconsistent` |
 | PC1 → PC3 après `no shutdown` de ASW1 e1/0 | Pas de coupure perceptible |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show spanning-tree root` (ASW1) → Racine `aabb.cc00.0100` (DSW1) pour tous les VLAN
+> - [ ] `show spanning-tree summary` (ASW1) → `Portfast Default is edge`, `PortFast BPDU Guard Default is enabled`, `Loopguard Default is enabled`
+> - [ ] `show errdisable recovery` → `bpduguard Enabled`, intervalle 300 s
+> - [ ] `show interfaces status err-disabled` (ASW2, tâche 6) → `Et1/1  err-disabled  bpduguard`
+> - [ ] `show spanning-tree inconsistentports` (DSW2, tâche 8) → `Et0/3` en `Root Inconsistent`
+> - [ ] `show spanning-tree inconsistentports` (ASW1, tâche 11) → `Et0/2` en `Loop Inconsistent`
+> - [ ] PC1 → PC3 après `no shutdown` de ASW1 e1/0 → Pas de coupure perceptible
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Rapid PVST+ · PortFast (*edge*) · BPDU Guard · BPDU Filter · Root Guard · Loop Guard · `errdisable recovery` · `show spanning-tree inconsistentports`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

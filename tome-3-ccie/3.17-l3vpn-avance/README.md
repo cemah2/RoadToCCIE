@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.16 (même topologie, dans son état final) |
 | **Technologies** | Topologie *hub and spoke* par *route targets* (deux VRF sur le PE du hub, sous-interfaces 802.1Q, `allowas-in`), extranet de services partagés (`export map` et RT additionnel, IOS XR et IOS-XE), table Internet dans une VRF, `import map` pour n'importer que la route par défaut, NAT côté client, contraintes des adresses qui se chevauchent |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Topologie *hub and spoke* par *route targets* (deux VRF sur le PE du hub, sous-interfaces 802.1Q, `allowas-in`) · extranet de services partagés (`export map` et RT additionnel, IOS XR et IOS-XE) · table Internet dans une VRF · `import map` pour n'importer que la route par défaut · NAT côté client · contraintes des adresses qui se chevauchent
+> - **Points du blueprint** : CCIE EI v1.1 3.2 (L3VPN : topologies par RT, extranet, accès Internet) ; hors CCIE EI : opérateur (SPCOR)
+> - **Avant de commencer** : Lab 3.16 (même topologie, dans son état final)
+> - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Trois demandes arrivent chez TransitNet :
@@ -141,6 +151,27 @@ Trois demandes arrivent chez TransitNet :
 | `show ip route` (CE-B2) | Route par défaut apprise de TransitNet, aucun préfixe d'Internet |
 | `show ip bgp` (INET) | `203.0.113.64/28` seul côté clients |
 | `ping 198.51.100.1` (PC-B2) | OK, traduit en `203.0.113.65` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show bgp vrf NETCORP-HUB-OUT` (PE1) → Réseaux de CE-PAR, de Lyon et de Bordeaux, appris de `172.21.1.6`, chemin `65001 64500`
+> - [ ] `traceroute 10.11.20.1 source 10.1.10.1` (CE-LYO) → Passe par CE-PAR (`172.21.1.6`), puis de nouveau par PE1 (`172.21.1.1`)
+> - [ ] `show ip route vrf SERVICES` (PE3) → `172.30.0.0/24`, `10.11.20.0/24`, `192.168.202.0/24` seulement
+> - [ ] `ping 172.30.0.123 source 192.168.202.1` (CE-B2) → OK
+> - [ ] `show ip route` (CE-B2) → Route par défaut apprise de TransitNet, aucun préfixe d'Internet
+> - [ ] `show ip bgp` (INET) → `203.0.113.64/28` seul côté clients
+> - [ ] `ping 198.51.100.1` (PC-B2) → OK, traduit en `203.0.113.65`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Topologie *hub and spoke* par *route targets* (deux VRF sur le PE du hub, sous-interfaces 802.1Q, `allowas-in`) · extranet de services partagés (`export map` et RT additionnel, IOS XR et IOS-XE) · table Internet dans une VRF · `import map` pour n'importer que la route par défaut · NAT côté client · contraintes des adresses qui se chevauchent.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

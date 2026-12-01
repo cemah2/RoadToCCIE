@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.05 |
 | **Technologies** | OSPFv2 zone 0, router-id, `network` et `ip ospf area`, interfaces passives, élection DR/BDR, type de réseau point à point, coût et bande passante de référence, ECMP, route par défaut annoncée, LSDB |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : OSPFv2 zone 0 · router-id · `network` et `ip ospf area` · interfaces passives · élection DR/BDR · type de réseau point à point · coût et bande passante de référence · ECMP · route par défaut annoncée · LSDB
+> - **Points du blueprint** : CCNA v2.0 : 3.1 (table de routage), 3.3.a (adjacences), 3.3.b (point à point), 3.3.c (DR/BDR en broadcast), 3.3.d (router-id)
+> - **Avant de commencer** : Lab 1.05
+> - **Au programme** : 14 tâches, 7 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Après l'expérience du lab 1.05, la direction a compris les limites du routage statique : NetCorp passe à **OSPF**. Trois routeurs de cœur partagent un LAN commun (un segment multi-accès), et deux d'entre eux sont reliés au routeur de bordure R4, qui porte la connexion Internet. Tu dois déployer OSPF proprement, maîtriser qui est DR sur le LAN de cœur, faire passer le trafic Internet par le bon chemin, et savoir diagnostiquer une adjacence qui ne monte pas.
@@ -119,6 +129,27 @@ Après l'expérience du lab 1.05, la direction a compris les limites du routage 
 | `show ip protocols` (R2) | Router ID 10.255.0.2, interfaces passives listées |
 | `show ip ospf database` (R1) | 4 LSA de type 1, 1 de type 2 (annoncé par 10.255.0.2), 1 de type 5 (annoncé par 10.255.0.4) |
 | `ping 198.51.100.1` (PC1) | Succès |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbor` (R1) → R2 en `FULL/DR`, R3 en `FULL/BDR` (R1, de priorité 0, est `DROTHER`)
+> - [ ] `show ip ospf neighbor` (R4) → R2 et R3 en `FULL/  -` (point à point, pas de DR)
+> - [ ] `show ip ospf interface brief` (R4) → e0/1 et e0/2 en état `P2P`, coûts 10000 et 50000
+> - [ ] `show ip route ospf` (R1) → `10.255.0.4/32` par une seule route via 10.0.123.3, `O*E2 0.0.0.0/0 [110/1]` via 10.0.123.3
+> - [ ] `show ip protocols` (R2) → Router ID 10.255.0.2, interfaces passives listées
+> - [ ] `show ip ospf database` (R1) → 4 LSA de type 1, 1 de type 2 (annoncé par 10.255.0.2), 1 de type 5 (annoncé par 10.255.0.4)
+> - [ ] `ping 198.51.100.1` (PC1) → Succès
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : OSPFv2 zone 0 · router-id · `network` et `ip ospf area` · interfaces passives · élection DR/BDR · type de réseau point à point · coût et bande passante de référence · ECMP · route par défaut annoncée · LSDB.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

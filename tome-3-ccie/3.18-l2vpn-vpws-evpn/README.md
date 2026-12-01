@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.15 (même cœur, dans son état final), lab 3.09 (EVPN dans un datacenter) |
 | **Technologies** | VPWS (*pseudowire* Ethernet, EoMPLS) signalé par LDP ciblé : `xconnect` sur IOS-XE, `l2vpn xconnect group` et `l2transport` sur IOS XR ; étiquette de circuit virtuel (VC), MTU et type de *pseudowire* ; EVPN VPWS signalé par BGP (famille `l2vpn evpn`, routes de type 1) ; comparaison avec VPLS et EVPN multipoint |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : VPWS (*pseudowire* Ethernet, EoMPLS) signalé par LDP ciblé : `xconnect` sur IOS-XE · `l2vpn xconnect group` et `l2transport` sur IOS XR ; étiquette de circuit virtuel (VC) · MTU et type de *pseudowire* ; EVPN VPWS signalé par BGP (famille `l2vpn evpn`, routes de type 1) ; comparaison avec VPLS et EVPN multipoint
+> - **Points du blueprint** : CCIE EI v1.1 3.2 (MPLS : services de couche 2, notions) ; hors CCIE EI : opérateur (SPCOR : L2VPN, EVPN)
+> - **Avant de commencer** : Lab 3.15 (même cœur, dans son état final), lab 3.09 (EVPN dans un datacenter)
+> - **Au programme** : 10 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Trois clients de TransitNet ne veulent pas d'un VPN de niveau 3 : ils veulent un **câble virtuel** entre deux sites, pour y faire passer leur propre routage.
@@ -126,6 +136,25 @@ Chaque paire de CE est configurée dans un même réseau, avec OSPF : quand le s
 | `show l2vpn xconnect` (PE1) | `CLIENT-D` et `CLIENT-E` à l'état `UP` |
 | `show bgp l2vpn evpn` (PE1) | Une route de type 1 (`[1]…[0]`) reçue de P1, une locale |
 | `show ip ospf neighbor` (CE-C1, CE-D1, CE-E1) | Le CE distant, `FULL` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show mpls l2transport vc` (PE2) → VC 300 vers `172.20.255.3` et VC 400 vers `172.20.255.1`, `UP`
+> - [ ] `show mpls ldp neighbor` (PE2) → Session ciblée avec PE3 et PE1, en plus des voisins directs
+> - [ ] `show l2vpn xconnect` (PE1) → `CLIENT-D` et `CLIENT-E` à l'état `UP`
+> - [ ] `show bgp l2vpn evpn` (PE1) → Une route de type 1 (`[1]…[0]`) reçue de P1, une locale
+> - [ ] `show ip ospf neighbor` (CE-C1, CE-D1, CE-E1) → Le CE distant, `FULL`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VPWS (*pseudowire* Ethernet, EoMPLS) signalé par LDP ciblé : `xconnect` sur IOS-XE · `l2vpn xconnect group` et `l2transport` sur IOS XR ; étiquette de circuit virtuel (VC) · MTU et type de *pseudowire* ; EVPN VPWS signalé par BGP (famille `l2vpn evpn`, routes de type 1) ; comparaison avec VPLS et EVPN multipoint.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

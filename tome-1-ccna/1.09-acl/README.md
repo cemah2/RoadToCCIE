@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.05 et 1.06 |
 | **Technologies** | ACL standard et étendues, numérotées et nommées, masques génériques (*wildcard*), sens *in* / *out*, placement, numéros de séquence, journalisation, `access-class` sur les lignes VTY, effets de bord sur OSPF |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : ACL standard et étendues · numérotées et nommées · masques génériques (*wildcard*) · sens *in* / *out* · placement · numéros de séquence · journalisation · `access-class` sur les lignes VTY · effets de bord sur OSPF
+> - **Points du blueprint** : CCNA v2.0 : 4.6 (configurer et vérifier des ACL)
+> - **Avant de commencer** : Labs 1.05 et 1.06
+> - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le réseau fonctionne, mais tout le monde peut tout joindre. La sécurité te transmet une série de règles, de plus en plus précises : isoler un poste du LAN serveurs, n'ouvrir que les services utiles, limiter l'administration des routeurs, puis filtrer ce qui arrive par le cœur de réseau. Chaque règle est l'occasion de faire une erreur classique… et de comprendre pourquoi.
@@ -149,6 +159,28 @@ Tout le reste est refusé et journalisé. Écris l'ACL étendue **`DEPUIS-R1`** 
 | `show line vty 0 4` sur R2 | `Incoming access class is VTY-ADMIN` |
 | Tâche 9 corrigée : `show ip ospf neighbor` sur R2 | R1 et R3 en `FULL` |
 | `show ip interface Ethernet0/1` sur R2 | `Inbound access list is DEPUIS-R1` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Tâche 3 : PC2 → SRV1 / PC2 → PC3 → Refusé (ICMP code 13 envoyé par R2) / OK
+> - [ ] Tâche 5 : PC2 → SRV1 port 80 / port 23 / ping → `Connect` / refusé par R1 / OK
+> - [ ] Tâche 5 : PC1 → SRV1 port 23 → `Connect`
+> - [ ] Tâche 7 : PC2 → SRV1 port 443 → RST renvoyé par SRV1 (le paquet passe, mais aucun service n'écoute)
+> - [ ] `show ip access-lists LAN1-VERS-SERVEURS` → Six lignes numérotées 10 à 60, compteurs `(N matches)` qui augmentent
+> - [ ] `show line vty 0 4` sur R2 → `Incoming access class is VTY-ADMIN`
+> - [ ] Tâche 9 corrigée : `show ip ospf neighbor` sur R2 → R1 et R3 en `FULL`
+> - [ ] `show ip interface Ethernet0/1` sur R2 → `Inbound access list is DEPUIS-R1`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : ACL standard et étendues · numérotées et nommées · masques génériques (*wildcard*) · sens *in* / *out* · placement · numéros de séquence · journalisation · `access-class` sur les lignes VTY · effets de bord sur OSPF.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.08 (NAT), lab 2.29 (ACL), lab 2.33 (pare-feu à zones) |
 | **Technologies** | Cisco ASAv 9.22 : `nameif` et niveaux de sécurité, routage statique, objets réseau, NAT d'objet (*object NAT*) et NAT double (*twice NAT*), ordre des sections NAT, proxy ARP, ACL d'interface (adresses réelles), MPF (`class-map`, `policy-map`, `service-policy`, `inspect icmp`), `packet-tracer`, `capture`, `show conn`, `show xlate`, uRPF, administration SSH |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Cisco ASAv 9.22 : `nameif` et niveaux de sécurité · routage statique · objets réseau · NAT d'objet (*object NAT*) et NAT double (*twice NAT*) · ordre des sections NAT · proxy ARP · ACL d'interface (adresses réelles) · MPF (`class-map`, `policy-map`, `service-policy`, `inspect icmp`) · `packet-tracer` · `capture` · `show conn` · `show xlate` · uRPF · administration SSH
+> - **Points du blueprint** : Hors CCIE EI (sécurité périmétrique) ; base des labs 3.02 et NC.05
+> - **Avant de commencer** : Lab 1.08 (NAT), lab 2.29 (ACL), lab 2.33 (pare-feu à zones)
+> - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 NetCorp remplace le routeur de bordure d'un site par un **pare-feu Cisco ASA**, l'équipement de sécurité le plus répandu dans les entreprises françaises de taille moyenne. Trois zones : l'intérieur (postes et administration), une DMZ avec un serveur web public, et Internet. L'ASA est livré vierge.
@@ -123,6 +133,27 @@ Adresses publiques : `203.0.113.2` (ASA), `203.0.113.3` (serveur web publié), `
 | `packet-tracer input outside tcp 198.51.100.1 12345 203.0.113.3 22` | `Action: drop`, refus par l'ACL |
 | `show ntp associations` (WEB) | Synchronisé sur `10.1.1.1` |
 | `show access-list DMZ-IN` (ASA) | Compteurs sur les lignes NTP, refus et HTTP |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show nameif` (ASA) → `outside` 0, `inside` 100, `dmz` 50
+> - [ ] `ping 198.51.100.1` (PC-IN), après la tâche 4 → OK
+> - [ ] `show xlate` (ASA), pendant le test de la tâche 6 → `10.1.20.20` traduit en `203.0.113.4`
+> - [ ] `telnet 203.0.113.3 80 /source-interface Loopback1` (INET) → `Open`
+> - [ ] `packet-tracer input outside tcp 198.51.100.1 12345 203.0.113.3 22` → `Action: drop`, refus par l'ACL
+> - [ ] `show ntp associations` (WEB) → Synchronisé sur `10.1.1.1`
+> - [ ] `show access-list DMZ-IN` (ASA) → Compteurs sur les lignes NTP, refus et HTTP
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco ASAv 9.22 : `nameif` et niveaux de sécurité · routage statique · objets réseau · NAT d'objet (*object NAT*) et NAT double (*twice NAT*) · ordre des sections NAT · proxy ARP · ACL d'interface (adresses réelles) · MPF (`class-map`, `policy-map`, `service-policy`, `inspect icmp`) · `packet-tracer` · `capture` · `show conn` · `show xlate` · uRPF · administration SSH.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

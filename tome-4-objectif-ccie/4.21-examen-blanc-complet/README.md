@@ -8,6 +8,14 @@
 | **Blueprint** | CCIE EI v1.1, les deux modules |
 | **Prérequis** | Labs 4.11 à 4.20 ; [la description d'Helios](../helios.md) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Points du blueprint** : CCIE EI v1.1, les deux modules
+> - **Avant de commencer** : Labs 4.11 à 4.20 ; [la description d'Helios](../helios.md)
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## L'épreuve
 
 Le dernier lab du workbook reproduit une journée d'examen :
@@ -157,6 +165,18 @@ Importe `eve/Lab-4-21-Examen-Complet.zip`, démarre tout et attends trois minute
 | Sécurité | 5 | 4.20, section 7 |
 
 La correction se fait avec les tableaux de vérification de [4.19](../4.19-examen-blanc-deploy-1/) et de [4.20](../4.20-examen-blanc-deploy-2/), plus un test de résilience : coupe `Ethernet0/0` de R1 ; les agences, le siège et le datacenter doivent continuer de joindre Internet en IPv4 et de se joindre entre eux.
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Chaque tâche vérifiée avec les commandes `show` indiquées dans l'énoncé
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+<!-- labgen:bilan:end -->
 
 ## Solution
 

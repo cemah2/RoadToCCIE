@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.13 à 2.17 |
 | **Technologies** | Confédération (identifiant, pairs, `ebgp-multihop` entre loopbacks, prochain saut conservé), GTSM (`ttl-security`), `local-as` avec `no-prepend`, `replace-as` et `dual-as`, `next-hop-self`, communautés bien connues dans une confédération (`no-export`, `local-AS`), `send-community`, modèles (`template peer-session` / `peer-policy`), préférence locale et expressions régulières d'AS-path, agrégation `summary-only`, communautés d'opérateur, `maximum-prefix`, agrégat `as-set`, ORF (*outbound route filtering*), `remove-private-as`, AS de 4 octets (`AS_TRANS`, `asnotation dot`), expressions régulières d'AS_PATH |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Confédération (identifiant, pairs, `ebgp-multihop` entre loopbacks, prochain saut conservé) · GTSM (`ttl-security`) · `local-as` avec `no-prepend` · `replace-as` et `dual-as` · `next-hop-self` · communautés bien connues dans une confédération (`no-export`, `local-AS`) · `send-community` · modèles (`template peer-session` / `peer-policy`) · préférence locale et expressions régulières d'AS-path · agrégation `summary-only` · communautés d'opérateur · `maximum-prefix` · agrégat `as-set` · ORF (*outbound route filtering*) · `remove-private-as` · AS de 4 octets (`AS_TRANS`, `asnotation dot`) · expressions régulières d'AS_PATH
+> - **Points du blueprint** : CCIE EI v1.1 1.5 (BGP), ENARSI 1.11, ENARSI 1.2
+> - **Avant de commencer** : Labs 2.13 à 2.17
+> - **Au programme** : 16 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'AS 65000 est organisé en confédération de deux sous-AS, avec un opérateur principal (ISPA) et un opérateur de secours (ISPB). Le groupe vient de racheter une société (ACQ), dont le routeur est encore configuré pour l'ancien AS de la maison mère. Rien ne marche complètement : à toi de remettre les sessions en place, puis d'appliquer la politique de routage.
@@ -129,6 +139,30 @@ Importe `eve/Lab-4-03-BGP-Profondeur.zip` et démarre tout. L'état initial est 
 | `show ip bgp neighbors 10.0.0.4 received prefix-filter` (R1) | La liste `PL-ORF-DEPUIS-R1` de R4, 2 entrées |
 | `show ip bgp neighbors 100.64.1.1 \| include Private`  (R1) | `Private AS numbers removed from updates to this neighbor` |
 | `show ip bgp regexp _300$` (R4) | `100.30.0.0/16` seulement |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip bgp summary` (R1 à R4) → Toutes les sessions établies, préfixes reçus
+> - [ ] `show ip bgp 8.8.8.0` (R3) → Meilleur chemin `(65001) 100`, préférence locale 200
+> - [ ] `show ip bgp 100.30.0.0` (R2) → Meilleur chemin `(65002) 200 300`, préférence locale 300
+> - [ ] `show ip bgp 10.99.0.0` (R4) → Présent, `(65001) 64512`, communauté `no-export`
+> - [ ] `show ip bgp 8.8.8.0` (ACQ) → `65010 100`
+> - [ ] `show ip bgp` (ISPB) → `203.0.113.0/24` seul de l'AS 65000, meilleur chemin `100 65000`
+> - [ ] `show ip bgp 100.0.0.0/8` (ACQ) → AS_PATH `65010 {100,200,300}`, `aggregated by 65000 10.0.0.2`
+> - [ ] `show ip bgp neighbors 10.0.0.4 received prefix-filter` (R1) → La liste `PL-ORF-DEPUIS-R1` de R4, 2 entrées
+> - [ ] include Private`  (R1) → `Private AS numbers removed from updates to this neighbor`
+> - [ ] `show ip bgp regexp _300$` (R4) → `100.30.0.0/16` seulement
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Confédération (identifiant, pairs, `ebgp-multihop` entre loopbacks, prochain saut conservé) · GTSM (`ttl-security`) · `local-as` avec `no-prepend` · `replace-as` et `dual-as` · `next-hop-self` · communautés bien connues dans une confédération (`no-export`, `local-AS`) · `send-community` · modèles (`template peer-session` / `peer-policy`) · préférence locale et expressions régulières d'AS-path · agrégation `summary-only` · communautés d'opérateur · `maximum-prefix` · agrégat `as-set` · ORF (*outbound route filtering*) · `remove-private-as` · AS de 4 octets (`AS_TRANS`, `asnotation dot`) · expressions régulières d'AS_PATH.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.24 |
 | **Technologies** | MQC, frontière de confiance et remarquage, DSCP (EF, CS3, AF21, CS1), police à deux couleurs, QoS hiérarchique (lissage parent, LLQ et CBWFQ enfant), `bandwidth remaining`, WRED par DSCP, QoS sur interface tunnel et `qos pre-classify`, limitation de l'opérateur, mesure par IP SLA `udp-jitter` (gigue, pertes, MOS) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : MQC · frontière de confiance et remarquage · DSCP (EF, CS3, AF21, CS1) · police à deux couleurs · QoS hiérarchique (lissage parent, LLQ et CBWFQ enfant) · `bandwidth remaining` · WRED par DSCP · QoS sur interface tunnel et `qos pre-classify` · limitation de l'opérateur · mesure par IP SLA `udp-jitter` (gigue, pertes, MOS)
+> - **Points du blueprint** : CCIE EI v1.1 4.4 (QoS), ENCOR 1.4 (QoS)
+> - **Avant de commencer** : Lab 2.24
+> - **Au programme** : 8 tâches, 4 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'agence a un accès opérateur sur Ethernet à 10 Mb/s, mais un débit garanti (CIR) de 2 Mb/s : au-delà, l'opérateur jette. Les appels entre l'agence et le siège passent par un tunnel GRE. Dès qu'un poste télécharge, la voix devient inaudible, alors qu'une politique « LLQ » est en place sur le routeur de l'agence. Tu dois comprendre pourquoi elle ne sert à rien, puis construire une QoS de bout en bout et la mesurer.
@@ -96,6 +106,24 @@ Importe `eve/Lab-4-07-QoS-Bout-En-Bout.zip` et démarre tout. PHBR mesure en con
 | `show policy-map interface Tunnel0 output` (BR) | Parent lissé à 1 900 000 b/s ; voix en priorité sans perte ; pertes dans `class-default` |
 | `show policy-map interface Ethernet0/0` (PE) | Plus aucun dépassement du débit garanti |
 | `show ip sla statistics 10` (PHBR), lien chargé | Aucune perte, gigue de quelques ms, MOS proche de 4,3 |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show policy-map interface Ethernet0/1 input` (BR) → Trafic du poste remarqué en `default`, sauf métier (AF21) et sauvegarde (CS1)
+> - [ ] `show policy-map interface Tunnel0 output` (BR) → Parent lissé à 1 900 000 b/s ; voix en priorité sans perte ; pertes dans `class-default`
+> - [ ] `show policy-map interface Ethernet0/0` (PE) → Plus aucun dépassement du débit garanti
+> - [ ] `show ip sla statistics 10` (PHBR), lien chargé → Aucune perte, gigue de quelques ms, MOS proche de 4,3
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : MQC · frontière de confiance et remarquage · DSCP (EF, CS3, AF21, CS1) · police à deux couleurs · QoS hiérarchique (lissage parent, LLQ et CBWFQ enfant) · `bandwidth remaining` · WRED par DSCP · QoS sur interface tunnel et `qos pre-classify` · limitation de l'opérateur · mesure par IP SLA `udp-jitter` (gigue, pertes, MOS).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

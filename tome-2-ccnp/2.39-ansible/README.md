@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.20 (premiers pas avec Ansible), lab 2.37 (Python et Netmiko) |
 | **Technologies** | Ansible (contrôleur sur Ubuntu 24.04), collections `cisco.ios` et `ansible.netcommon`, connexion `network_cli`, inventaire YAML, `group_vars` et `host_vars`, Ansible Vault, `ios_facts` et ressources réseau, modules de ressources (`ios_vlans`, `ios_l2_interfaces`), `ios_config` (`parents`, `lines`, `backup`, `save_when`), `ios_banner`, rôles, boucles, `--check` et `--diff`, idempotence, `assert`, `ios_ping` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Ansible (contrôleur sur Ubuntu 24.04) · collections `cisco.ios` et `ansible.netcommon` · connexion `network_cli` · inventaire YAML · `group_vars` et `host_vars` · Ansible Vault · `ios_facts` et ressources réseau · modules de ressources (`ios_vlans`, `ios_l2_interfaces`) · `ios_config` (`parents`, `lines`, `backup`, `save_when`) · `ios_banner` · rôles · boucles · `--check` et `--diff` · idempotence · `assert` · `ios_ping`
+> - **Points du blueprint** : ENCOR v1.2 6.7 (outils d'orchestration avec et sans agent) ; base des labs 3.21 et 3.22
+> - **Avant de commencer** : Lab 1.20 (premiers pas avec Ansible), lab 2.37 (Python et Netmiko)
+> - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le lab 2.37 a montré qu'on peut tout scripter en Python, mais chaque script réinvente la connexion, les boucles, la gestion des erreurs et le mode simulation. **Ansible** fournit tout cela, et décrit l'**état voulu** plutôt que les commandes à taper. L'équipe l'adopte pour deux chantiers :
@@ -115,6 +125,26 @@ Le parc démarre dans l'état final du lab 2.37.
 | `ip dhcp` (PC31, PC32) | `10.3.10.x` et `10.3.20.x` |
 | `ansible-playbook 04_standard.yml --check --diff` | Seule la bannière de R2 serait ajoutée |
 | `ansible-playbook 05_verification.yml` | Toutes les assertions passent, *pings* réussis |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `ansible-inventory --graph` → `routeurs` (R1, R2, R3) et `switchs` (SW1)
+> - [ ] `head -1 group_vars/all/vault.yml` → `$ANSIBLE_VAULT;1.1;AES256`
+> - [ ] `ansible-playbook 03_agence3.yml --ask-vault-pass` (deuxième passage) → `changed=0` partout
+> - [ ] `ip dhcp` (PC31, PC32) → `10.3.10.x` et `10.3.20.x`
+> - [ ] `ansible-playbook 04_standard.yml --check --diff` → Seule la bannière de R2 serait ajoutée
+> - [ ] `ansible-playbook 05_verification.yml` → Toutes les assertions passent, *pings* réussis
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Ansible (contrôleur sur Ubuntu 24.04) · collections `cisco.ios` et `ansible.netcommon` · connexion `network_cli` · inventaire YAML · `group_vars` et `host_vars` · Ansible Vault · `ios_facts` et ressources réseau · modules de ressources (`ios_vlans`, `ios_l2_interfaces`) · `ios_config` (`parents`, `lines`, `backup`, `save_when`) · `ios_banner` · rôles · boucles · `--check` et `--diff` · idempotence · `assert` · `ios_ping`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.05 |
 | **Technologies** | Zones *stub*, *totally stubby*, NSSA et *totally NSSA*, LSA de type 7 et traduction en type 5, route par défaut dans les zones spéciales, résumés interzones (`area range`) et externes (`summary-address`), route de rejet vers `Null0` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Zones *stub* · *totally stubby* · NSSA et *totally NSSA* · LSA de type 7 et traduction en type 5 · route par défaut dans les zones spéciales · résumés interzones (`area range`) et externes (`summary-address`) · route de rejet vers `Null0`
+> - **Points du blueprint** : ENCOR v1.2 3.2.b (zones, résumés, filtrage) ; ENARSI v1.2 1.10.c (types de zones) et 1.5 (résumés) ; CCIE EI 1.4
+> - **Avant de commencer** : Lab 2.05
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Les petits sites de NetCorp tournent sur des routeurs modestes, reliés au siège par un seul chemin. Pourquoi leur faire porter toute la base OSPF, routes externes comprises, alors qu'ils n'ont qu'une sortie ? Tu vas alléger la zone 10 (un site de production), puis traiter la zone 20, qui a une particularité : elle héberge elle-même des liaisons vers des partenaires, injectées par redistribution. Enfin, tu résumeras les préfixes pour que le backbone ne voie qu'une route par site.
@@ -114,6 +124,27 @@ Les petits sites de NetCorp tournent sur des routeurs modestes, reliés au sièg
 | `show ip route ospf` (R1) | `O IA 10.10.0.0/22`, `O E2 172.20.0.0/22` |
 | `show ip route 10.10.0.0 255.255.252.0` (R2) | Route vers `Null0` (résumé) |
 | R4, R5 → `203.0.113.1` | Ping OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip route ospf` (R4) → Une seule route : `O*IA 0.0.0.0/0` via R2
+> - [ ] `show ip ospf database database-summary` (R4) → 2 LSA de type 1, 1 de type 3, aucun de types 4, 5 et 7
+> - [ ] `show ip route ospf` (R5) → Routes `O IA`, et `O*N2 0.0.0.0/0` via R3
+> - [ ] `show ip ospf database nssa-external` (R5) → 4 LSA de R5 (`172.20.x.0`) et le défaut annoncé par R3
+> - [ ] `show ip route ospf` (R1) → `O IA 10.10.0.0/22`, `O E2 172.20.0.0/22`
+> - [ ] `show ip route 10.10.0.0 255.255.252.0` (R2) → Route vers `Null0` (résumé)
+> - [ ] R4, R5 → `203.0.113.1` → Ping OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Zones *stub* · *totally stubby* · NSSA et *totally NSSA* · LSA de type 7 et traduction en type 5 · route par défaut dans les zones spéciales · résumés interzones (`area range`) et externes (`summary-address`) · route de rejet vers `Null0`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

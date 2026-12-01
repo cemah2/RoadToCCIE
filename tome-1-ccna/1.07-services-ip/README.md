@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 1.02 et 1.06, Tome 0 (Linux) |
 | **Technologies** | Serveur DHCP IOS, plages exclues, options, relais (`ip helper-address`), serveur DNS IOS, résolution de noms, NTP maître et client avec authentification, fuseau horaire, Syslog distant vers rsyslog |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Serveur DHCP IOS · plages exclues · options · relais (`ip helper-address`) · serveur DNS IOS · résolution de noms · NTP maître et client avec authentification · fuseau horaire · Syslog distant vers rsyslog
+> - **Points du blueprint** : CCNA v2.0 : 1.7 (DHCPv4 client, serveur et relais), 4.4 (DNS, introduction), 5.6 (Syslog : contenu, niveaux, *facilities*). NTP n'est plus au blueprint, mais tout ingénieur réseau doit savoir le configurer.
+> - **Avant de commencer** : Labs 1.02 et 1.06, Tome 0 (Linux)
+> - **Au programme** : 14 tâches, 9 tests de validation, 5 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Le site a deux VLAN : les utilisateurs (VLAN 10) et un labo de tests (VLAN 20). Aujourd'hui, tout est configuré à la main, les horloges des équipements sont fausses et personne ne lit les journaux. Tu dois automatiser l'adressage des postes, centraliser la résolution de noms, synchroniser les horloges et envoyer tous les journaux vers un serveur Syslog. Contrainte : le VLAN 20 doit recevoir ses adresses du serveur DHCP central (R2), situé sur un autre réseau.
@@ -125,6 +135,29 @@ Le site a deux VLAN : les utilisateurs (VLAN 10) et un labo de tests (VLAN 20). 
 | `show clock` (R1) | L'heure locale avec la mention CET ou CEST |
 | `show logging` (R1) | `Logging to 192.168.100.10 (udp port 514 …)`, trap informational |
 | `tail -f /var/log/syslog` (LNX1) | Les messages `%LINK-3-UPDOWN`, `%SYS-5-CONFIG_I` des équipements |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip dhcp binding` (R1) → Les baux de PC1 et PC2 en 192.168.10.x (x < 200)
+> - [ ] `show ip dhcp binding` (R2) → Le bail de PC3 en 192.168.20.x
+> - [ ] `show ip` (PC3) → IP 192.168.20.x/24, GATEWAY 192.168.20.254, DNS 10.255.0.2, DOMAIN NAME netcorp.lab
+> - [ ] `show hosts` (R1) → `syslog.netcorp.lab` résolu en 192.168.100.10
+> - [ ] `show ntp associations` (R1) → `*~10.255.0.2 … st 3` (l'astérisque = source de synchronisation)
+> - [ ] `show ntp status` (R1) → `Clock is synchronized, stratum 4, reference is 10.255.0.2`
+> - [ ] `show clock` (R1) → L'heure locale avec la mention CET ou CEST
+> - [ ] `show logging` (R1) → `Logging to 192.168.100.10 (udp port 514 …)`, trap informational
+> - [ ] `tail -f /var/log/syslog` (LNX1) → Les messages `%LINK-3-UPDOWN`, `%SYS-5-CONFIG_I` des équipements
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 5 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Serveur DHCP IOS · plages exclues · options · relais (`ip helper-address`) · serveur DNS IOS · résolution de noms · NTP maître et client avec authentification · fuseau horaire · Syslog distant vers rsyslog.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

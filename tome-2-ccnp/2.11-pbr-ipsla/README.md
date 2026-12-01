@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 1.08 (NAT), lab 2.04 (IP SLA et suivi) |
 | **Technologies** | IP SLA `icmp-echo`, objets de suivi avec délais, routes statiques suivies et flottantes, NAT par *route map* (`match interface`), PBR (`ip policy route-map`, `set ip next-hop verify-availability`), `debug ip policy` |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : IP SLA `icmp-echo` · objets de suivi avec délais · routes statiques suivies et flottantes · NAT par *route map* (`match interface`) · PBR (`ip policy route-map`, `set ip next-hop verify-availability`) · `debug ip policy`
+> - **Points du blueprint** : ENCOR v1.2 3.2.d (PBR), 4.4 (IP SLA), 3.3.b (NAT/PAT) ; ENARSI v1.2 1.6 (PBR), 4.5 (IP SLA) ; CCIE EI 1.2.c (PBR), 4.6 (IP SLA, suivi d'objets)
+> - **Avant de commencer** : Lab 1.08 (NAT), lab 2.04 (IP SLA et suivi)
+> - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 L'agence de NetCorp vient de recevoir un second accès Internet : une ligne ADSL bon marché (opérateur B), en plus de la fibre (opérateur A). Le responsable réseau veut :
@@ -115,6 +125,26 @@ Mesure aussi le temps de bascule et le temps de retour, et explique-les.
 | `show route-map PBR-LAN` | Compteurs *Policy routing matches* qui augmentent |
 | `trace 8.8.8.8` (PC1, PC2) | Deuxième saut `203.0.113.1` pour PC1, `198.51.100.1` pour PC2 |
 | `show ip nat translations` | Adresses globales `203.0.113.2` et `198.51.100.2` selon le chemin |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip sla statistics` → Deux sondes, code de retour `OK`
+> - [ ] `show track brief` → Objets 1 et 2 `Up`
+> - [ ] `show ip route static` → Défaut via `203.0.113.1` ; routes hôtes vers les cibles de supervision
+> - [ ] `show route-map PBR-LAN` → Compteurs *Policy routing matches* qui augmentent
+> - [ ] `trace 8.8.8.8` (PC1, PC2) → Deuxième saut `203.0.113.1` pour PC1, `198.51.100.1` pour PC2
+> - [ ] `show ip nat translations` → Adresses globales `203.0.113.2` et `198.51.100.2` selon le chemin
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IP SLA `icmp-echo` · objets de suivi avec délais · routes statiques suivies et flottantes · NAT par *route map* (`match interface`) · PBR (`ip policy route-map`, `set ip next-hop verify-availability`) · `debug ip policy`.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

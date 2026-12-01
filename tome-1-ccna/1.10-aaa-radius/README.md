@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.02 et 0.04 |
 | **Technologies** | Mots de passe de type 0, 7 et 9, SSH v2, protection contre les attaques par force brute, `aaa new-model`, listes de méthodes, autorisation `exec`, comptabilité, serveur FreeRADIUS sous Linux, attribut `Cisco-AVPair`, repli sur la base locale |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Mots de passe de type 0 · 7 et 9 · SSH v2 · protection contre les attaques par force brute · `aaa new-model` · listes de méthodes · autorisation `exec` · comptabilité · serveur FreeRADIUS sous Linux · attribut `Cisco-AVPair` · repli sur la base locale
+> - **Points du blueprint** : CCNA v2.0 : 4.1 (AAA, RADIUS et TACACS+), 4.2 (accès sécurisé)
+> - **Avant de commencer** : Labs 0.02 et 0.04
+> - **Au programme** : 14 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Audit de sécurité chez NetCorp : les routeurs acceptent Telnet, les mots de passe sont lisibles dans les configurations et tout le monde partage le même compte. Tu dois passer en SSH, durcir les accès, puis centraliser l'authentification sur un serveur **RADIUS**. Chaque administrateur aura son propre compte et son niveau de droits, et chaque connexion sera tracée. Bien sûr, il faut garder un accès de secours si le serveur tombe.
@@ -144,6 +154,29 @@ Teste avec `test aaa`, puis en SSH avec `netadmin` et `helpdesk`. Suis l'échang
 | `secours` quand RADIUS fonctionne | Refusé |
 | `secours` quand RADIUS est arrêté | Accepté après quelques secondes |
 | `show login` | Blocage de 120 s après 3 échecs en 60 s |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] include secret` → Uniquement des `secret 9 $9$…`
+> - [ ] `show ip ssh` → `SSH Enabled - version 2.0`, délai 60 s, 3 essais
+> - [ ] `ssh netadmin@10.255.0.1` → Arrivée directe en `R1#`
+> - [ ] `ssh helpdesk@10.255.0.1` → Arrivée en `R1>`
+> - [ ] `test aaa group RAD-NETCORP netadmin Admin!Radius new-code` → `User successfully authenticated`, avec l'attribut `priv-lvl 15`
+> - [ ] `show aaa servers` → `RAD1` en état `UP`, compteurs d'authentification et de comptabilité
+> - [ ] `secours` quand RADIUS fonctionne → Refusé
+> - [ ] `secours` quand RADIUS est arrêté → Accepté après quelques secondes
+> - [ ] `show login` → Blocage de 120 s après 3 échecs en 60 s
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Mots de passe de type 0 · 7 et 9 · SSH v2 · protection contre les attaques par force brute · `aaa new-model` · listes de méthodes · autorisation `exec` · comptabilité · serveur FreeRADIUS sous Linux · attribut `Cisco-AVPair` · repli sur la base locale.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

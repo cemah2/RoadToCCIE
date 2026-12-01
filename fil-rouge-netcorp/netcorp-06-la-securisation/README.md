@@ -9,6 +9,16 @@
 | **Prérequis** | [NetCorp 05](../netcorp-05-les-agences/), labs 2.27 à 2.33 |
 | **À faire après** | Lab 2.33. L'état final de ce lab sert de point de départ à NetCorp 07. |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Parties du cahier des charges** : Administration centralisée · Contrôle d'accès au réseau · Plan de contrôle et durcissement · Réseau invité de Lille · Migration et recette
+> - **Points du blueprint** : ENCOR v1.2 : 5.1.b (AAA), 5.2.b (CoPP), 2.2.a (VRF), 5.4.b (sécurité des terminaux) ; CCIE EI : 4.1
+> - **Avant de commencer** : [NetCorp 05](../netcorp-05-les-agences/), labs 2.27 à 2.33
+> - **Au programme** : un cahier des charges en 5 parties, noté sur 100, 12 tests de validation
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Le contexte client
 
 Un audit de sécurité a rendu ses conclusions sur le réseau de NetCorp :
@@ -273,6 +283,31 @@ Ce lab est noté sur **100 points**.
 | R10 | `ping 203.0.113.6 repeat 2000 size 1400 timeout 0` depuis ISP1 ; `show policy-map control-plane` sur PAR-RTR1 | Pertes dans `COPP-ICMP` ; sessions BGP et BFD toujours établies |
 | R11 | PC-INV : `ip dhcp`, `ping 198.51.100.1`, `ping 10.12.20.254`, `ping 10.2.10.254` ; `show ip nat translations vrf INVITES` | Adresse `10.12.50.x` ; Internet OK ; les deux autres échouent ; traductions vers `100.64.12.2` |
 | R12 | Recette de NetCorp 05 (R1 à R12) | Non-régression |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `test aaa group ISE-TACACS net.admin NetAdmin!2026 new-code` sur LYO-RTR1 → `User successfully authenticated`
+> - [ ] SSH `net.support` sur PAR-DIST1 : `show ip ospf neighbor`, puis `telnet 10.2.255.1` → Accepté ; refusé (`Command authorization failed`)
+> - [ ] SSH `net.admin` sur BDX-RTR1 (à travers le DMVPN), une modification, puis *Live Logs* TACACS d'ISE → Accepté ; commandes journalisées dans ISE
+> - [ ] ISE coupé (`shutdown` de LYO-CORE1 e2/0) : SSH `admin` puis `net.admin` sur PAR-RTR1 → Le compte local fonctionne, `net.admin` non
+> - [ ] LYO-PC3 en 802.1X avec `claire`, puis `marc` ; `show authentication sessions interface Ethernet1/1 details` → `Authorized`, VLAN 20 puis VLAN 10, adresse DHCP du bon VLAN
+> - [ ] PC-ADM1 et PC-USR1 : `ip dhcp` → MAB, VLAN 10 et 20, adresses obtenues
+> - [ ] LYO-PC3 sans connexion 802.1X (connexion supprimée) → MAB inconnu, VLAN 666, pas d'adresse
+> - [ ] ISE coupé, nouvelle connexion de LYO-PC3 → VLAN 20 (*critical*)
+> - [ ] PAR-ACC1 : `show authentication sessions` ; *Live Logs* RADIUS → Session MAB de PC-PAR1 ; règle `Paris-surveillance` ; accès inchangé
+> - [ ] `ping 203.0.113.6 repeat 2000 size 1400 timeout 0` depuis ISP1 ; `show policy-map control-plane` sur PAR-RTR1 → Pertes dans `COPP-ICMP` ; sessions BGP et BFD toujours établies
+> - [ ] PC-INV : `ip dhcp`, `ping 198.51.100.1`, `ping 10.12.20.254`, `ping 10.2.10.254` ; `show ip nat translations vrf INVITES` → Adresse `10.12.50.x` ; Internet OK ; les deux autres échouent ; traductions vers `100.64.12.2`
+> - [ ] Recette de NetCorp 05 (R1 à R12) → Non-régression
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (Administration centralisée · Contrôle d'accès au réseau · Plan de contrôle et durcissement · Réseau invité de Lille · Migration et recette) ; en dessous de 80, refais les parties faibles avant de passer à la suite.
+<!-- labgen:bilan:end -->
 
 ## Conseils
 

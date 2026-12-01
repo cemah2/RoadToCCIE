@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.13 (dans le **même** lab EVE), lab 2.24 (QoS) |
 | **Technologies** | Groupes de configuration (profils système, transport et service, variables par équipement), déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport, route de service vers le VPN 0, `ip nat route vrf` ; politique localisée de QoS : classes de transfert, files, LLQ, lissage, classification par DSCP, API REST de SD-WAN Manager (session, jeton XSRF, état contre intention, tâches asynchrones) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Groupes de configuration (profils système, transport et service, variables par équipement) · déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport · route de service vers le VPN 0 · `ip nat route vrf` ; politique localisée de QoS : classes de transfert · files · LLQ · lissage · classification par DSCP · API REST de SD-WAN Manager (session, jeton XSRF, état contre intention, tâches asynchrones)
+> - **Points du blueprint** : CCIE EI v1.1 2.2.d (modèles de configuration), 2.2.f (politiques localisées, QoS) ; ENCOR v1.2 1.2
+> - **Avant de commencer** : Lab 3.13 (dans le **même** lab EVE), lab 2.24 (QoS)
+> - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Bordeaux est la première d'une longue série d'agences : NetCorp ne veut plus configurer ses routeurs un par un, ni même modèle par modèle, mais avec les **groupes de configuration** de SD-WAN Manager, où une agence se décrit une fois et ne diffère des autres que par quelques variables.
@@ -125,6 +135,28 @@ Celui du lab 3.12. `198.51.100.1` (Loopback1 d'INET) représente Internet.
 | `python3 sdwan_api.py devices` (ADM) | Les trois WAN Edges et les contrôleurs, `reachable` |
 | `python3 sdwan_api.py bfd EDGE-BDX` | Les sessions BFD par couleur, état `up` |
 | `show interfaces description` (EDGE-BDX, après la tâche 11) | La description poussée par l'API |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] Configuration Groups > AGENCES → EDGE-BDX `Deployed`, `In Sync`
+> - [ ] `ping 198.51.100.1` (PC-BDX) → OK
+> - [ ] `show ip nat translations` (EDGE-BDX) → `10.111.10.10` traduit en `100.64.11.2`
+> - [ ] `show ip route vrf 10` (EDGE-BDX) → `0.0.0.0/0` en `n` (NAT) vers la table globale ; réseaux des sites en `m` (OMP)
+> - [ ] `show policy-map interface GigabitEthernet1` (EDGE-BDX) → Lissage à 20 Mbit/s, classes VOIX, CRITIQUE et DEFAUT
+> - [ ] `python3 sdwan_api.py devices` (ADM) → Les trois WAN Edges et les contrôleurs, `reachable`
+> - [ ] `python3 sdwan_api.py bfd EDGE-BDX` → Les sessions BFD par couleur, état `up`
+> - [ ] `show interfaces description` (EDGE-BDX, après la tâche 11) → La description poussée par l'API
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Groupes de configuration (profils système, transport et service, variables par équipement) · déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport · route de service vers le VPN 0 · `ip nat route vrf` ; politique localisée de QoS : classes de transfert · files · LLQ · lissage · classification par DSCP · API REST de SD-WAN Manager (session, jeton XSRF, état contre intention, tâches asynchrones).
+<!-- labgen:bilan:end -->
 
 ## Indices
 

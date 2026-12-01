@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 3.15 (même cœur) |
 | **Technologies** | SR-MPLS avec IS-IS : SRGB, *prefix-SID* (index et étiquette), *adjacency-SID*, préférence SR ou LDP pendant la migration, retrait de LDP ; protection rapide : LFA, espaces P et Q, TI-LFA et liste de segments de secours ; `traceroute mpls` en SR |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : SR-MPLS avec IS-IS : SRGB · *prefix-SID* (index et étiquette) · *adjacency-SID* · préférence SR ou LDP pendant la migration · retrait de LDP ; protection rapide : LFA · espaces P et Q · TI-LFA et liste de segments de secours ; `traceroute mpls` en SR
+> - **Points du blueprint** : Hors CCIE EI : opérateur (SPCOR : Segment Routing, TI-LFA) ; CCIE EI v1.1 3.2 (MPLS, pour le transport)
+> - **Avant de commencer** : Lab 3.15 (même cœur)
+> - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 TransitNet veut simplifier son cœur : un seul protocole (IS-IS) au lieu de deux (IS-IS et LDP), et une protection en moins de 50 ms sur toute la topologie, ce que LDP ne sait pas garantir. Deux décisions d'architecture viennent d'être appliquées :
@@ -102,6 +112,26 @@ Importe `eve/Lab-3-19-SR-TI-LFA.zip` : le cœur est dans l'état final du lab 3.
 | `show mpls ldp neighbor` (tous) | Plus aucune session |
 | `show isis fast-reroute 172.20.255.3/32 detail` (PE1) | Secours TI-LFA par P1, liste de segments `16002` puis `16003` |
 | *Ping* continu pendant la coupure | Quelques paquets perdus au plus (détection de la panne dans EVE) |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show isis segment-routing label table` (PE1) → `16001` à `16012` pour les cinq loopbacks
+> - [ ] `show mpls forwarding-table labels 16003` (P2) → `Pop Label` vers PE3
+> - [ ] `traceroute mpls ipv4 172.20.255.3/32` (PE1) → Étiquette `16003` de bout en bout, retirée par P2
+> - [ ] `show mpls ldp neighbor` (tous) → Plus aucune session
+> - [ ] `show isis fast-reroute 172.20.255.3/32 detail` (PE1) → Secours TI-LFA par P1, liste de segments `16002` puis `16003`
+> - [ ] *Ping* continu pendant la coupure → Quelques paquets perdus au plus (détection de la panne dans EVE)
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : SR-MPLS avec IS-IS : SRGB · *prefix-SID* (index et étiquette) · *adjacency-SID* · préférence SR ou LDP pendant la migration · retrait de LDP ; protection rapide : LFA · espaces P et Q · TI-LFA et liste de segments de secours ; `traceroute mpls` en SR.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

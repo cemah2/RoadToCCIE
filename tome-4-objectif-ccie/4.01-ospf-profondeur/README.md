@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 2.05 à 2.08 |
 | **Technologies** | Types de réseau et leurs incohérences, MTU et échange de bases, élection DR/BDR sans préemption, NSSA et traduction type 7 vers type 5, adresse de transfert (*forwarding address*), élection du traducteur, aire isolée du backbone et limites du lien virtuel, GRE dans l'aire 0 et routage récursif, authentification HMAC-SHA-256, `prefix-suppression`, filtrage de LSA de type 3 sur plusieurs ABR, GTSM (`ttl-security`), arrêt gracieux du processus, routeur stub au démarrage (`max-metric`), temporisations SPF et LSA |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Types de réseau et leurs incohérences · MTU et échange de bases · élection DR/BDR sans préemption · NSSA et traduction type 7 vers type 5 · adresse de transfert (*forwarding address*) · élection du traducteur · aire isolée du backbone et limites du lien virtuel · GRE dans l'aire 0 et routage récursif · authentification HMAC-SHA-256 · `prefix-suppression` · filtrage de LSA de type 3 sur plusieurs ABR · GTSM (`ttl-security`) · arrêt gracieux du processus · routeur stub au démarrage (`max-metric`) · temporisations SPF et LSA
+> - **Points du blueprint** : CCIE EI v1.1 1.4 (OSPFv2), ENARSI 1.10
+> - **Avant de commencer** : Labs 2.05 à 2.08
+> - **Au programme** : 14 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Ce réseau OSPF « marche à peu près » : les voisins s'affichent, mais des routes manquent, et l'aire 2 n'a jamais fonctionné. On te demande de le remettre d'aplomb, puis d'appliquer plusieurs exigences qui interagissent entre elles. C'est exactement le genre de situation du CCIE : chaque modification a un effet de bord, et la commande qui « marche » sur un routeur ne suffit pas toujours.
@@ -126,6 +136,30 @@ Importe `eve/Lab-4-01-OSPF-Profondeur.zip` et démarre tout. Les routeurs ont le
 | `show ip ospf interface Ethernet0/1 \| include TTL` (R4, R5) | `TTL security enabled, hop count 1` |
 | `show ip ospf \| include maximum metric` (R3, dans les 2 min après `clear ip ospf process`) | `Originating router-LSAs with maximum metric`, délai restant |
 | `show ip ospf \| section SPF` (R1) | `Initial SPF schedule delay 50 msecs`, `Minimum hold time 200 msecs`, `Maximum wait time 5000 msecs` |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip ospf neighbor` (R4, R5) → Tous les voisins `FULL`, R4 voit R2 sur `Tunnel0`
+> - [ ] `show ip route 172.16.0.0 255.255.0.0 longer-prefixes` (R1) → Les deux réseaux du partenaire, `O E2`
+> - [ ] `show ip ospf database external 172.16.1.0` (R1) → `Forward Address: 0.0.0.0`, produite par R3
+> - [ ] `show ip ospf interface Ethernet0/0` (R1) → `State DR`, authentification cryptographique HMAC-SHA-256
+> - [ ] `show ip route 10.0.123.0` (R4, R6) → Absent
+> - [ ] `show ip route 10.2.60.0` (R1) / (R5) → Présent / absent
+> - [ ] `ping 10.2.60.1 source 10.0.10.1` (R1) → OK
+> - [ ] include TTL` (R4, R5) → `TTL security enabled, hop count 1`
+> - [ ] include maximum metric` (R3, dans les 2 min après `clear ip ospf process`) → `Originating router-LSAs with maximum metric`, délai restant
+> - [ ] section SPF` (R1) → `Initial SPF schedule delay 50 msecs`, `Minimum hold time 200 msecs`, `Maximum wait time 5000 msecs`
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Types de réseau et leurs incohérences · MTU et échange de bases · élection DR/BDR sans préemption · NSSA et traduction type 7 vers type 5 · adresse de transfert (*forwarding address*) · élection du traducteur · aire isolée du backbone et limites du lien virtuel · GRE dans l'aire 0 et routage récursif · authentification HMAC-SHA-256 · `prefix-suppression` · filtrage de LSA de type 3 sur plusieurs ABR · GTSM (`ttl-security`) · arrêt gracieux du processus · routeur stub au démarrage (`max-metric`) · temporisations SPF et LSA.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

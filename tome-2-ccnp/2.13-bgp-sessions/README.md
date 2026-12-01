@@ -8,6 +8,16 @@
 | **Prérequis** | Lab 2.05 (OSPF) |
 | **Technologies** | eBGP, iBGP en maillage complet sur loopbacks, `update-source`, `next-hop-self`, instruction `network` (correspondance exacte), authentification MD5 des sessions, états d'une session, tables BGP |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : eBGP · iBGP en maillage complet sur loopbacks · `update-source` · `next-hop-self` · instruction `network` (correspondance exacte) · authentification MD5 des sessions · états d'une session · tables BGP
+> - **Points du blueprint** : ENCOR v1.2 3.2.c (eBGP entre voisins directement connectés) ; ENARSI v1.2 1.11 (BGP interne et externe) ; CCIE EI 1.5
+> - **Avant de commencer** : Lab 2.05 (OSPF)
+> - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 > Les labs 2.13, 2.14 et 2.15 partagent la même topologie : l'état final de chacun est l'état initial du suivant.
 
 ## Contexte
@@ -117,6 +127,25 @@ Les opérateurs envoient la table complète (leurs préfixes et ceux du transita
 | `show ip bgp` (R3) | Une route `>` pour chaque préfixe ; `203.0.113.0/24` avec le prochain saut `0.0.0.0` |
 | `show ip bgp 203.0.113.0` (TRANSIT) | Deux chemins : `65100 65001` et `65200 65001` |
 | `ping 8.8.8.8 source Loopback1` (R3) | OK |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `show ip bgp summary` (R1, R2) → Session opérateur `Established` (nombre de préfixes reçus), 2 sessions iBGP
+> - [ ] `show ip bgp summary` (R3) → 2 sessions iBGP
+> - [ ] `show ip bgp` (R3) → Une route `>` pour chaque préfixe ; `203.0.113.0/24` avec le prochain saut `0.0.0.0`
+> - [ ] `show ip bgp 203.0.113.0` (TRANSIT) → Deux chemins : `65100 65001` et `65200 65001`
+> - [ ] `ping 8.8.8.8 source Loopback1` (R3) → OK
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : eBGP · iBGP en maillage complet sur loopbacks · `update-source` · `next-hop-self` · instruction `network` (correspondance exacte) · authentification MD5 des sessions · états d'une session · tables BGP.
+<!-- labgen:bilan:end -->
 
 ## Indices
 

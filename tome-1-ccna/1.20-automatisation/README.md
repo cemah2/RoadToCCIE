@@ -8,6 +8,16 @@
 | **Prérequis** | Labs 0.04 et 1.10 |
 | **Technologies** | Plans de contrôle, de données et de gestion, contrôleurs et API *northbound* / *southbound*, JSON et YAML, REST (verbes HTTP, codes de retour), modèles YANG, RESTCONF, `curl` et `jq`, Ansible (inventaire, variables, playbooks, modules `ios_*`, idempotence, mode vérification) |
 
+<!-- labgen:apercu:start -->
+> [!NOTE]
+> **En un coup d'œil**
+> - **Technologies travaillées** : Plans de contrôle · de données et de gestion · contrôleurs et API *northbound* / *southbound* · JSON et YAML · REST (verbes HTTP, codes de retour) · modèles YANG · RESTCONF · `curl` et `jq` · Ansible (inventaire, variables, playbooks, modules `ios_*`, idempotence, mode vérification)
+> - **Points du blueprint** : CCNA v2.0 : 5.3 (approches de gestion : traditionnelle, contrôleur, API), 5.5 (Ansible)
+> - **Avant de commencer** : Labs 0.04 et 1.10
+> - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
+<!-- labgen:apercu:end -->
+
 ## Contexte
 
 Chaque modification chez NetCorp se fait à la main, équipement par équipement : trois routeurs, ça va ; trente, c'est une journée de travail et autant d'occasions d'erreur. Tu vas découvrir les deux grands outils de l'automatisation réseau : les **API** des équipements, qui échangent des données structurées en JSON, et **Ansible**, qui applique la même configuration à tout un parc et ne modifie que ce qui doit l'être.
@@ -113,6 +123,27 @@ Teste avec `ansible reseau -m ios_command -a "commands='show clock'"`.
 | `ansible-playbook 03-socle.yml` (1ʳᵉ fois) | `changed=2` ou plus sur chaque équipement |
 | `ansible-playbook 03-socle.yml` (2ᵉ fois) | `changed=0` partout |
 | `04-descriptions.yml` après une modification manuelle | `changed=1` sur R2 seulement, description rétablie |
+
+<!-- labgen:bilan:start -->
+## Avant de clore ce lab
+
+> [!IMPORTANT]
+> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe.
+> - [ ] `curl … /native/hostname` → `{"Cisco-IOS-XE-native:hostname": "R1"}`
+> - [ ] PATCH de la description → `HTTP 204`, description visible dans `show interfaces description`
+> - [ ] Interface inexistante → `HTTP 404`
+> - [ ] `ansible-playbook 01-inventaire.yml` → Trois lignes : modèle et version de R1, R2 et SW1
+> - [ ] `ansible-playbook 03-socle.yml` (1ʳᵉ fois) → `changed=2` ou plus sur chaque équipement
+> - [ ] `ansible-playbook 03-socle.yml` (2ᵉ fois) → `changed=0` partout
+> - [ ] `04-descriptions.yml` après une modification manuelle → `changed=1` sur R2 seulement, description rétablie
+> - [ ] `write memory` sur tous les équipements (et *Export CFG* dans EVE pour garder l'état)
+> - [ ] Les 6 questions d'entretien : répondues **à voix haute** avant d'ouvrir la solution
+> - [ ] Configuration comparée à `configs/solution/`, différences comprises
+> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
+> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+>
+> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Plans de contrôle · de données et de gestion · contrôleurs et API *northbound* / *southbound* · JSON et YAML · REST (verbes HTTP, codes de retour) · modèles YANG · RESTCONF · `curl` et `jq` · Ansible (inventaire, variables, playbooks, modules `ios_*`, idempotence, mode vérification).
+<!-- labgen:bilan:end -->
 
 ## Indices
 
