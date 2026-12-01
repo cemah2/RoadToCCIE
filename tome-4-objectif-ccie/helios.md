@@ -59,7 +59,7 @@ Helios est l'entreprise des sessions de dépannage (labs 4.15 à 4.17) et des ex
 
 ## Mise en route d'un lab Helios
 
-- Ressources : 14 nœuds IOL, 3 VPCS et un serveur Ubuntu (AUTO) : environ 6 Go de RAM réellement utilisés.
+- Ressources : 14 nœuds IOL, 3 VPCS et un serveur Ubuntu (AUTO) : environ 9,5 Go de RAM.
 - Les consoles ne demandent pas de mot de passe (`login authentication CONSOLE`, liste `none`) ; SSH : `admin` / `Admin!Helios26`.
 - **AUTO** (Ubuntu) n'a pas de configuration de démarrage : donne-lui `10.10.99.50/24`, passerelle `10.10.99.1` (Netplan). Il sert de serveur Syslog, SNMP et NetFlow et de poste d'automatisation.
 - Sur les VPCS : `ip dhcp` (PC1, PC2), `show ip`, `ping`, `trace`.
