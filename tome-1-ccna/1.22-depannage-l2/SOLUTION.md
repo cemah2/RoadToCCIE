@@ -120,6 +120,31 @@ Repères multimode en 10 Gbit/s (10GBASE-SR) : environ 300 m en OM3 et 400 m en 
 
 Deux équipements de même type (switch–switch) émettent et reçoivent sur les **mêmes paires** du câble. Avec un câble droit, chacun parle dans l'oreille qui parle de l'autre : rien ne passe. Le **câble croisé** inverse les paires. Aujourd'hui, l'**auto-MDIX** détecte et inverse automatiquement les paires, et le Gigabit Ethernet utilise de toute façon les quatre paires dans les deux sens : un câble droit fonctionne partout.
 
+## Partie 3 : côté poste de travail
+
+### Tâche 9
+
+| Besoin | Windows | macOS | Linux |
+|---|---|---|---|
+| Adresse, masque, passerelle, DNS, MAC | `ipconfig /all` (ou `Get-NetIPConfiguration -Detailed`) | `ifconfig en0`, `networksetup -getinfo "Wi-Fi"`, `scutil --dns` | `ip -br addr`, `ip route`, `resolvectl status` (ou `/etc/resolv.conf`) |
+| Renouveler le bail DHCP | `ipconfig /release` puis `/renew` | `sudo ipconfig set en0 DHCP` | `sudo dhclient -r && sudo dhclient` ou `sudo nmcli con up <nom>` |
+| Vider le cache DNS | `ipconfig /flushdns` | `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` | `sudo resolvectl flush-caches` |
+| Table ARP / voisins | `arp -a` | `arp -a`, `ndp -an` | `ip neigh` |
+| Passerelle, adresse publique, nom | `ping`, `nslookup <nom>` | `ping`, `dig <nom>` | `ping`, `dig <nom>` |
+| Chemin | `tracert`, `pathping` | `traceroute` | `traceroute`, `mtr` |
+| Ports et connexions | `netstat -ano`, `Get-NetTCPConnection` | `netstat -an`, `lsof -i` | `ss -tulpn` |
+| Wi-Fi | `netsh wlan show interfaces` | `wdutil info` (ou l'icône Wi-Fi avec la touche Option) | `iw dev wlan0 link`, `nmcli dev wifi` |
+
+Le réflexe commun aux trois systèmes : **adresse → passerelle → au-delà → nom**, dans cet ordre, parce que chaque étape ne peut échouer que si les précédentes marchent, et que l'étape qui échoue désigne la couche fautive.
+
+### Tâche 10
+
+1. **DHCP** : le poste n'a pas eu de réponse et s'est auto-attribué une adresse APIPA. Côté réseau : le port est-il dans le bon VLAN (`show interfaces status`), le relais DHCP est-il en place sur la passerelle (`show running-config interface vlan 10 | include helper`), le pool a-t-il des adresses libres, le DHCP snooping ne bloque-t-il pas ce port ?
+2. **Poste ou port de switch**, pas la passerelle (le voisin la joint) : `show mac address-table interface` sur le port du poste, `show interfaces` (erreurs, duplex), VLAN du port, port-security (`show port-security interface`). Si le poste voit la bonne MAC de passerelle dans son ARP mais n'a pas de réponse, suspecter une ACL de port ou une VACL.
+3. **DNS** : la résolution échoue alors que le routage fonctionne. Serveurs DNS reçus par DHCP (`ipconfig /all`), joignables (`ping`, `nslookup <nom> <serveur>`), et côté réseau, un filtrage de l'UDP/TCP 53 (ACL) ou le serveur lui-même (lab 1.15).
+4. **Wi-Fi** (couche 1 radio) : interférences, signal faible, canal saturé, itinérance ratée. Sur le poste : niveau de signal (RSSI), bande et canal ; sur le contrôleur : clients de la borne, taux de retransmission, puissance. Le filaire fonctionne : ce n'est ni le DHCP, ni le routage.
+5. **Usurpation ARP** (ou une bascule HSRP anormale) : deux MAC pour la même passerelle signifient que deux machines répondent aux ARP. Vérifier sur le switch à quels ports appartiennent ces deux MAC (`show mac address-table address`), et activer la Dynamic ARP Inspection (lab 1.11) ; si la seconde MAC est une MAC virtuelle HSRP (`0000.0c07.acXX`), regarder la stabilité du groupe (`show standby`).
+
 ## Réponses aux questions d'entretien
 
 1. Je reproduis le symptôme, je délimite le périmètre (un poste, un VLAN, un étage, tout le site), puis je remonte les couches : lien physique et état du port, VLAN et trunks, adressage et passerelle, routage, services (DNS, DHCP). Une seule modification à la fois, chacune vérifiée, et tout est noté.

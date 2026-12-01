@@ -3,7 +3,7 @@ title: "Dépannage des interfaces et de la couche 2"
 short: "Depannage-L2"
 level: 2
 duration: "2 h"
-certifications: [CCNA 2.4, CCNA 2.1, CCNA 4.7, CCNA 1.1]
+certifications: [CCNA 2.4, CCNA 2.1, CCNA 4.7, CCNA 1.1, CCNA 1.6]
 nodes:
   R1:
     kind: iol-l3

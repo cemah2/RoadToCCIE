@@ -166,6 +166,20 @@ IKE_SA_INIT réussit (mêmes algorithmes, échange Diffie-Hellman), mais **IKE_A
 
 Avec des groupes Diffie-Hellman différents, aucune proposition commune n'est trouvée : c'est **IKE_SA_INIT**, le premier échange, qui échoue (`NO_PROPOSAL_CHOSEN`). Dans les messages, cette erreur pointe toujours vers un désaccord sur les algorithmes.
 
+## Partie 5 : les autres VPN
+
+### Tâche 11
+
+| VPN | Protocoles | Mode IPsec | Qui termine | Cas d'usage |
+|---|---|---|---|---|
+| Site à site IPsec | IKEv2 (UDP 500, 4500 avec NAT-T), ESP (protocole IP 50) | **Tunnel** : tout le paquet d'origine est encapsulé dans un nouveau paquet entre les deux passerelles | Les deux routeurs ou pare-feu | Relier deux réseaux en permanence (siège, agence, cloud) |
+| Accès distant IPsec/IKEv2 | IKEv2 avec authentification EAP ou certificat, ESP, souvent dans UDP 4500 | Tunnel (le poste reçoit une adresse interne virtuelle) | Le poste (client natif Windows, macOS, iOS, Android ou Cisco Secure Client) et une passerelle (ASA, FTD, FortiGate, routeur FlexVPN) | Télétravail, techniciens en déplacement ; profite du client intégré aux systèmes |
+| Accès distant SSL/TLS | TLS sur TCP 443 (DTLS sur UDP 443 pour les performances) | Pas d'IPsec : le tunnel est dans TLS | Le poste (client, ou navigateur en mode « sans client » pour des applications web) et une passerelle | Télétravail quand les pare-feu de l'hôtel ou du client bloquent tout sauf le 443 ; postes non gérés |
+| GRE + IPsec, DMVPN | GRE (protocole IP 47) encapsulé par ESP ; NHRP et mGRE pour DMVPN | **Transport** suffit : GRE a déjà créé un paquet entre les deux passerelles, inutile de rajouter un en-tête IP | Routeurs | Faire passer du multicast et des protocoles de routage (OSPF, EIGRP) dans le VPN ; réseaux maillés d'agences (lab 2.21) |
+| WireGuard | UDP, cryptographie moderne à clés fixes (Curve25519, ChaCha20) | Pas d'IPsec | Serveurs Linux, routeurs libres, postes | Simplicité et performance ; pas de négociation à la IKE, donc peu de paramètres à faire correspondre, mais pas de gestion d'identités intégrée |
+
+Le mode **transport** protège la charge utile mais garde l'en-tête IP d'origine : il ne convient que quand les deux extrémités IPsec **sont** la source et la destination des paquets (deux hôtes, ou deux routeurs qui protègent un tunnel GRE qu'ils terminent eux-mêmes). Il économise 20 octets par paquet. Entre deux passerelles qui protègent le trafic d'autres machines, l'en-tête d'origine porte les adresses privées des hôtes : il faut un nouvel en-tête avec les adresses publiques des passerelles pour traverser Internet, d'où le mode tunnel obligatoire ; c'est aussi lui qui cache le plan d'adressage interne.
+
 ## Réponses aux questions d'entretien
 
 1. **Confidentialité** (chiffrement), **intégrité** (les données n'ont pas été modifiées), **authentification** de l'origine (elles viennent bien du pair) et **protection contre le rejeu**.

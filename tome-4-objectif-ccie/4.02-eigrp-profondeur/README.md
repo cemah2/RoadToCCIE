@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★★★ |
-| **Durée estimée** | 4 h |
+| **Durée estimée** | 4 h 30|
 | **Blueprint** | CCIE EI v1.1 1.3 (EIGRP), ENARSI 1.9, ENARSI 1.1 |
 | **Prérequis** | Lab 2.09 |
-| **Technologies** | Valeurs K, Router-ID et routes externes, stub (`receive-only`, `connected`, `summary`, `redistributed`, `leak-map`), condition de faisabilité et `variance`, migration du mode classique au mode nommé sans coupure (`eigrp upgrade-cli`), métriques larges et `rib-scale`, résumé avec `leak-map`, bornage des requêtes, étiquettes de route, authentification HMAC-SHA-256 |
+| **Technologies** | Valeurs K, Router-ID et routes externes, stub (`receive-only`, `connected`, `summary`, `redistributed`, `leak-map`), condition de faisabilité et `variance`, migration du mode classique au mode nommé sans coupure (`eigrp upgrade-cli`), métriques larges et `rib-scale`, résumé avec `leak-map`, bornage des requêtes, étiquettes de route, authentification HMAC-SHA-256, Stuck In Active (SIA-Query, `timers active-time`), arrêt gracieux (hello *goodbye*) |
 
 ## Contexte
 
@@ -108,6 +108,14 @@ Importe `eve/Lab-4-02-EIGRP-Profondeur.zip` et démarre tout. L'état initial es
 
 **Tâche 11.** *(Papier)* `10.5.1.0/24` disparaît (mettons R5 sans `summary`). Décris les requêtes émises et reçues par chaque routeur, avant et après les tâches 5 et 8. Qu'est-ce qu'une route *Stuck In Active*, et qu'apporte le mécanisme SIA-Query/SIA-Reply ?
 
+### Partie 5 : exploitation (complément CCIE EI 1.3.c)
+
+**Tâche 12.** Provoque une vraie situation *Stuck In Active* : sur R4, bloque les paquets EIGRP **entrants** sur le lien vers R1 avec une ACL (`deny eigrp any any` puis `permit ip any any`, l'adjacence reste apparemment en place pendant le *hold time*), puis retire `10.3.1.0/24` sur R3. Observe sur R1 `show ip eigrp topology active` et les journaux. Combien de temps R1 attend-il avant de déclarer la route SIA, et que fait-il alors du voisin R4 ? Retire l'ACL.
+
+**Tâche 13.** Réduis à une minute le temps pendant lequel R1, R2 et R5 attendent une réponse à leurs requêtes (`timers active-time`), et explique pourquoi ce réglage ne change rien au mécanisme SIA-Query de la tâche 11, mais change la durée de la panne. Quelle conception (tâches 5 et 8) rend ces deux réglages presque inutiles ?
+
+**Tâche 14.** R5 doit être redémarré. Avant le redémarrage, arrête EIGRP proprement sur R5 (arrêt gracieux, sans supprimer la configuration), observe sur R1 la vitesse à laquelle `10.5.0.0/16` disparaît et compare avec un `shutdown` brutal de l'interface : combien de temps les voisins attendent-ils dans chaque cas ? Remets EIGRP en service. Quel message EIGRP permet l'arrêt gracieux ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -118,6 +126,8 @@ Importe `eve/Lab-4-02-EIGRP-Profondeur.zip` et démarre tout. L'état initial es
 | `show ip route` (R4) | Route par défaut, `10.5.0.0/16`, et rien d'autre de R1/R2 |
 | `show ip route 172.31.1.0` (R1 / R3) | Présente / absente |
 | `show ip route 10.2.100.0` (R1, lien R1–R2 coupé) | Via R3 |
+| `show ip eigrp topology active` (R1, pendant la tâche 12) | `10.3.1.0/24` en état `A`, un voisin sans réponse (`r`), puis `%DUAL-3-SIA` |
+| `show ip protocols \| include Active` (R1, R2, R5) | `Active Timer: 1 min` |
 
 ## Indices
 

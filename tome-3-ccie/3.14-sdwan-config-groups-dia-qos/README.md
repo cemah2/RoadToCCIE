@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★★★ |
-| **Durée estimée** | 4 h |
+| **Durée estimée** | 5 h |
 | **Blueprint** | CCIE EI v1.1 2.2.d (modèles de configuration), 2.2.f (politiques localisées, QoS) ; ENCOR v1.2 1.2 |
 | **Prérequis** | Lab 3.13 (dans le **même** lab EVE), lab 2.24 (QoS) |
-| **Technologies** | Groupes de configuration (profils système, transport et service, variables par équipement), déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport, route de service vers le VPN 0, `ip nat route vrf` ; politique localisée de QoS : classes de transfert, files, LLQ, lissage, classification par DSCP |
+| **Technologies** | Groupes de configuration (profils système, transport et service, variables par équipement), déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport, route de service vers le VPN 0, `ip nat route vrf` ; politique localisée de QoS : classes de transfert, files, LLQ, lissage, classification par DSCP, API REST de SD-WAN Manager (session, jeton XSRF, état contre intention, tâches asynchrones) |
 
 ## Contexte
 
@@ -107,6 +107,12 @@ Celui du lab 3.12. `198.51.100.1` (Loopback1 d'INET) représente Internet.
 
 **Tâche 9.** *(Papier)* Le DSCP du paquet d'origine est-il visible par les routeurs de l'opérateur entre deux sites ? Que fait le SD-WAN de l'en-tête externe ?
 
+### Partie 4 : l'API de SD-WAN Manager (complément CCIE EI 5.3.a)
+
+**Tâche 10.** Depuis ADM, sans l'interface graphique : authentifie-toi auprès de SD-WAN Manager (`POST /j_security_check`, puis le jeton XSRF de `GET /dataservice/client/token`), et liste les équipements (`GET /dataservice/device`), les sessions BFD d'EDGE-BDX (`/dataservice/device/bfd/sessions`) et ses interfaces (`/dataservice/device/interface`). Fais-le une fois avec Postman ou `curl` (en gardant le cookie de session), puis avec le script [`sdwan_api.py`](configs/solution/ADM/sdwan_api.py). Pourquoi deux étapes d'authentification ? Que se passe-t-il si tu oublies l'en-tête `X-XSRF-TOKEN` sur un `GET` ? Et sur un `POST` ?
+
+**Tâche 11.** Modifie la description de `GigabitEthernet3` d'EDGE-BDX **par l'API**, à travers le groupe de configuration (profil *service*, parcelle d'interface Ethernet : `GET` de la parcelle, `PUT` avec la description modifiée, puis déploiement du groupe). Vérifie sur EDGE-BDX. Quelle différence entre les points d'entrée `/dataservice/device/...` (lecture d'état) et `/dataservice/v1/config-group/...` (configuration) ? Que renvoie l'API quand le déploiement est encore en cours, et comment suit-on une tâche asynchrone ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -116,6 +122,9 @@ Celui du lab 3.12. `198.51.100.1` (Loopback1 d'INET) représente Internet.
 | `show ip nat translations` (EDGE-BDX) | `10.111.10.10` traduit en `100.64.11.2` |
 | `show ip route vrf 10` (EDGE-BDX) | `0.0.0.0/0` en `n` (NAT) vers la table globale ; réseaux des sites en `m` (OMP) |
 | `show policy-map interface GigabitEthernet1` (EDGE-BDX) | Lissage à 20 Mbit/s, classes VOIX, CRITIQUE et DEFAUT |
+| `python3 sdwan_api.py devices` (ADM) | Les trois WAN Edges et les contrôleurs, `reachable` |
+| `python3 sdwan_api.py bfd EDGE-BDX` | Les sessions BFD par couleur, état `up` |
+| `show interfaces description` (EDGE-BDX, après la tâche 11) | La description poussée par l'API |
 
 ## Indices
 

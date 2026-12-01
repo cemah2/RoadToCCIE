@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★☆☆☆ |
-| **Durée estimée** | 2 h 30 |
+| **Durée estimée** | 3 h|
 | **Blueprint** | CCNA v2.0 : 4.7 (DHCP snooping, Dynamic ARP Inspection, port-security) |
 | **Prérequis** | Labs 1.01 et 1.07 |
-| **Technologies** | Serveur DHCP pirate, DHCP snooping (ports de confiance, table des baux, limitation de débit, option 82), usurpation ARP, Dynamic ARP Inspection, port-security (maximum, *sticky*, modes de violation), err-disabled et récupération automatique |
+| **Technologies** | Serveur DHCP pirate, DHCP snooping (ports de confiance, table des baux, limitation de débit, option 82), usurpation ARP, Dynamic ARP Inspection, port-security (maximum, *sticky*, modes de violation), err-disabled et récupération automatique, storm-control (seuil, action), RA Guard IPv6 |
 
 ## Contexte
 
@@ -98,6 +98,12 @@ Les quatre PC obtiennent leur adresse par DHCP (`192.168.10.1` et suivantes, pas
 
 **Tâche 11.** Affiche la configuration de `e1/0`. Que sont devenues les adresses apprises ? Que se passerait-il au redémarrage si tu ne sauvegardais pas ? Sauvegarde.
 
+### Partie 4 : tempêtes et faux routeurs IPv6
+
+**Tâche 12.** Un poste en panne ou une boucle peuvent noyer le VLAN sous les diffusions. Sur les quatre ports d'accès, limite le trafic de **diffusion** entrant à 1 % de la bande passante du port, et demande au switch de signaler le dépassement (trap SNMP, journal) plutôt que de couper le port. Vérifie avec `show storm-control`. Simule une rafale depuis PC1 (`ping 192.168.10.255 -c 2000 -i 0.001`… ou simplement un `ping` de la diffusion en boucle) et observe le compteur. Quelle est l'autre action possible, et pourquoi ne pas l'activer sur un port qui alimente un petit switch ?
+
+**Tâche 13.** Le réseau passera bientôt en IPv6, et le stagiaire a déjà trouvé comment annoncer une fausse passerelle IPv6 (*Router Advertisement*) depuis son poste. Sans attendre, protège les quatre ports d'accès : seul l'uplink vers R1 a le droit d'émettre des annonces de routeur (**RA Guard**). Teste depuis PIRATE (active `ipv6 unicast-routing` et une adresse IPv6 sur `e0/0`, par exemple `2001:db8:10::254/64`) et observe sur SW1 `show ipv6 nd raguard` et les journaux. Quel est l'équivalent IPv4 de cette attaque, et de cette protection ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -110,6 +116,8 @@ Les quatre PC obtiennent leur adresse par DHCP (`192.168.10.1` et suivantes, pas
 | `show port-security interface e1/3` | `Secure-up`, 2 adresses *sticky* |
 | `show errdisable recovery` | `psecure-violation` activé, intervalle de 60 s |
 | Depuis chaque PC : `ping 10.255.0.1` | Succès |
+| `show storm-control` (SW1) | Seuil `1.00%` sur `Et1/0` à `Et1/3`, état `Forwarding` |
+| `show ipv6 nd raguard` (SW1) | Politique `POSTES` (rôle `host`) sur les quatre ports d'accès |
 
 ## Indices
 
@@ -140,7 +148,6 @@ Sur un port non fiable, la DAI compare chaque paquet ARP (adresse IP et adresse 
 ## Pour aller plus loin
 
 - Active l'**IP Source Guard** (`ip verify source`) sur les ports d'accès : quel trafic bloque-t-il de plus que la DAI ?
-- Configure du **storm-control** sur les ports d'accès pour limiter le trafic de diffusion.
 - Que devrait faire **BPDU Guard** (lab 1.03) quand le petit switch est branché ? Est-ce souhaitable ici ?
 - L'authentification des postes par **802.1X** (Tome 2, avec ISE) remplace avantageusement port-security.
 

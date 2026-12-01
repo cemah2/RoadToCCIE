@@ -92,6 +92,58 @@ Vue du bâtiment B, la région est **un seul pont**, qui envoie dans chaque VLAN
 
 Le *digest* de la région est calculé sur la table VLAN-instance. Ajouter `instance 3 vlan 30` sur un seul commutateur change son *digest* : il quitte la région, tous ses ports internes deviennent des frontières, et la topologie se recalcule (coupures). Il faut ajouter l'instance sur tous les commutateurs, et chaque modification successive provoque un recalcul. La bonne pratique est d'affecter **à l'avance** les plages de VLAN aux instances (`instance 1 vlan 10-19`, `instance 2 vlan 20-29`…), même pour des VLAN qui n'existent pas encore.
 
+## Partie 3 : exploitation de la couche 2
+
+### Tâche 8
+
+```
+SW1(config)#udld aggressive                  ! idem SW2, SW3 : tous les ports fibre, ou tous les ports selon la plateforme
+SW1(config)#interface Ethernet0/3
+SW1(config-if)# udld port aggressive         ! idem SW2 e0/3, SW4 e0/0, SW5 e0/0
+SW1#show udld neighbors
+Port        Device Name     Device ID    Port ID     Neighbor State
+----        -----------     ---------    -------     --------------
+Et0/3       SW4             1            Et0/0       Bidirectional
+```
+
+UDLD échange des messages de couche 2 avec le voisin et vérifie que chacun voit l'autre : un lien où les trames ne passent que dans un sens est détecté. En mode **normal**, le port est marqué *undetermined* et c'est tout ; en mode **aggressive**, après huit tentatives sans réponse (8 s), le port passe en `err-disabled` : on préfère couper un lien douteux que risquer une boucle, car un port qui reçoit sans émettre ne transmet plus de BPDU et le spanning tree finit par le débloquer. La commande globale `udld aggressive` n'agit que sur les ports **fibre** (c'est là que le défaut d'un brin existe) ; sur le cuivre, où le lien négocie dans les deux sens et tombe entier, il faut la commande d'interface, et dans EVE les ports sont vus comme du cuivre : d'où la configuration par port.
+
+### Tâche 9
+
+```
+SW1(config)#interface Ethernet0/3
+SW1(config-if)# switchport trunk allowed vlan 10,20    ! idem SW2 e0/3
+SW1#show interfaces trunk
+Port        Vlans allowed on trunk        : 10,20
+Port        Vlans allowed and active in management domain : 10,20
+Port        Vlans in spanning tree forwarding state and not pruned : 10,20 (ou moins)
+```
+
+*Allowed* : ce que la configuration autorise. *Active* : parmi ceux-là, les VLAN qui existent sur le switch. *Forwarding* : parmi ceux-là, ceux dont le port n'est pas bloqué par le spanning tree (ni élagué par VTP). Un VLAN absent de la dernière ligne ne passe pas, quelle que soit la configuration : c'est la ligne à lire en dépannage. Retirer des VLAN d'un trunk change ce que MST voit à la frontière : les BPDU de la CIST passent toujours (dans le VLAN natif, non étiquetées), mais un VLAN élagué n'est plus associé à ce port, et dans une interaction MST / PVST+, les rôles calculés par instance se simulent VLAN par VLAN ; retirer le VLAN natif est pire : les BPDU PVST+ du bâtiment B ne passent plus dans un sens, et les protections (PVST simulation) coupent le port. Règle : on élague toujours **après** avoir compris ce qui passe par le trunk, et jamais le VLAN natif sur une frontière.
+
+### Tâche 10
+
+```
+SW1(config)#system mtu 1600
+Changes to the system MTU will not take effect until the next reload is done
+SW1#show system mtu
+System MTU size is 1600 bytes (après rechargement)
+```
+
+Sur les plateformes Catalyst (et sur IOL-L2, à confirmer dans ton lab), la MTU système ne s'applique qu'au **redémarrage** : d'où une opération à planifier, switch par switch, en commençant par le cœur. Elle fixe la taille maximale des trames commutées ; la MTU des SVI (couche 3) est indépendante (`mtu` ou `ip mtu` sur l'interface VLAN) et doit rester cohérente avec les routeurs, sinon on fragmente ou on jette. Une MTU de couche 2 insuffisante se voit par des compteurs `giants` sur les ports et des flux qui passent en petit et échouent en grand : le même symptôme que le lab 2.20, une couche plus bas.
+
+### Tâche 11
+
+```
+SW3#show mac address-table interface Ethernet0/2
+Vlan    Mac Address       Type        Ports
+  10    0050.7966.6801    DYNAMIC     Et0/2
+SW3(config)#mac address-table static 0050.7966.6801 vlan 10 interface Ethernet0/2
+SW3(config)#mac address-table aging-time 600       ! idem SW1, SW2
+```
+
+(L'adresse MAC de PC1 est celle de **ton** lab : VPCS la tire de son numéro d'instance, `show ip` sur PC1 l'affiche.) Une entrée statique ne vieillit pas et ne se déplace pas : si PC1 est branché ailleurs, ses trames arrivent par un autre port mais les réponses continuent d'être envoyées vers `Et0/2` : PC1 ne reçoit plus rien, et un attaquant qui usurpe sa MAC sur un autre port ne reçoit rien non plus (c'est l'usage : figer des équipements critiques, ou au contraire envoyer une MAC vers un port d'analyse avec `drop` ou un port de capture). Le vieillissement par défaut est de 300 s ; on l'allonge dans les cœurs très chargés (moins d'inondation d'unicast inconnu) et on l'aligne sur le **délai d'expiration ARP** des passerelles (4 h par défaut sur IOS) : un ARP qui vit plus longtemps que la MAC correspondante produit de l'inondation unicast à chaque expiration MAC (*unicast flooding*), un classique des réseaux de data center.
+
 ## Réponses aux questions d'entretien
 
 1. Le nom, le numéro de révision et la table d'affectation des VLAN aux instances (résumés dans le *digest* des BPDU).

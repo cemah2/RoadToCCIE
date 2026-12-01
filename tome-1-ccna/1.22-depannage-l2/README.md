@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★☆☆☆ |
 | **Durée estimée** | 2 h |
-| **Blueprint** | CCNA v2.0 : 2.4 (dépannage), 2.1 (VLAN et trunks), 4.7 (port-security) ; interfaces et câblage |
+| **Blueprint** | CCNA v2.0 : 1.1 (interfaces et câbles), 1.6 (connectivité des postes Windows, macOS, Linux), 2.4 (dépannage), 2.1 (VLAN et trunks), 4.7 (port-security) |
 | **Prérequis** | Labs 1.01, 1.02 et 1.11 |
 | **Technologies** | Méthode de dépannage par couches, états des interfaces, err-disabled, base VLAN, trunks (VLAN autorisés, VLAN natif), encapsulation 802.1Q, compteurs d'erreurs, câblage cuivre et fibre |
 
@@ -127,6 +127,29 @@ Lundi matin, cinq tickets attendent l'équipe réseau, tous sur le même site de
 
 **Tâche 8.** Un collègue branche deux switchs anciens avec un câble droit, et le lien ne monte pas. Il le remplace par un câble croisé, et le lien monte. Explique. Pourquoi ce problème n'existe-t-il presque plus aujourd'hui ?
 
+## Partie 3 : côté poste de travail (papier et poste Linux)
+
+**Tâche 9.** Un utilisateur appelle : « je n'ai pas de réseau ». Avant de toucher au switch, tu dois savoir ce que voit **son** poste. Complète le tableau des commandes équivalentes sur les trois systèmes que tu rencontreras en entreprise, puis exécute la colonne Linux sur un poste Linux d'un autre lab (le poste LNX1 du lab 0.04 ou 1.07, par exemple), ou sur ta propre machine :
+
+| Besoin | Windows | macOS | Linux |
+|---|---|---|---|
+| Adresse, masque, passerelle, serveurs DNS, MAC | | | |
+| Renouveler le bail DHCP | | | |
+| Vider le cache DNS | | | |
+| Table ARP / voisins | | | |
+| Joindre la passerelle, puis une adresse publique, puis un nom | | | |
+| Chemin vers la destination | | | |
+| Ports en écoute et connexions | | | |
+| Réseau Wi-Fi associé, signal, canal, sécurité | | | |
+
+**Tâche 10.** Pour chacune de ces situations observées **sur le poste**, dis où se situe très probablement le problème (poste, switch, DHCP, routage, DNS, Wi-Fi) et quelle est la commande suivante, côté réseau :
+
+1. Adresse `169.254.23.7`, masque `255.255.0.0`, pas de passerelle.
+2. Adresse `192.168.10.57/24`, passerelle `192.168.10.254` qui ne répond pas au `ping`, mais le poste voisin, lui, la joint.
+3. Passerelle joignable, `ping 8.8.8.8` fonctionne, `ping www.exemple.fr` répond « hôte inconnu ».
+4. Tout fonctionne en filaire ; en Wi-Fi, le poste est associé, a une adresse, mais perd 30 % des paquets vers la passerelle.
+5. Le poste a une adresse correcte mais sa table ARP montre deux MAC différentes pour la passerelle selon les minutes.
+
 ## Vérifications et résultats attendus
 
 | Vérification | Résultat attendu |
@@ -137,6 +160,7 @@ Lundi matin, cinq tickets attendent l'équipe réseau, tous sur le même site de
 | `show vlans` sur R1 | Sous-interfaces en VLAN 10 et 20 |
 | Depuis chaque PC : ping des trois autres PC | Succès |
 | Journaux de SW1 et SW2 | Plus de message `NATIVE_VLAN_MISMATCH` ni `PVID` |
+| Tâche 9, colonne Linux | Les huit commandes exécutées sur un poste Linux et comprises |
 
 ## Indices
 

@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★★★ |
-| **Durée estimée** | 4 h |
+| **Durée estimée** | 4 h 30|
 | **Blueprint** | CCIE EI v1.1 1.4 (OSPFv2), ENARSI 1.10 |
 | **Prérequis** | Labs 2.05 à 2.08 |
-| **Technologies** | Types de réseau et leurs incohérences, MTU et échange de bases, élection DR/BDR sans préemption, NSSA et traduction type 7 vers type 5, adresse de transfert (*forwarding address*), élection du traducteur, aire isolée du backbone et limites du lien virtuel, GRE dans l'aire 0 et routage récursif, authentification HMAC-SHA-256, `prefix-suppression`, filtrage de LSA de type 3 sur plusieurs ABR |
+| **Technologies** | Types de réseau et leurs incohérences, MTU et échange de bases, élection DR/BDR sans préemption, NSSA et traduction type 7 vers type 5, adresse de transfert (*forwarding address*), élection du traducteur, aire isolée du backbone et limites du lien virtuel, GRE dans l'aire 0 et routage récursif, authentification HMAC-SHA-256, `prefix-suppression`, filtrage de LSA de type 3 sur plusieurs ABR, GTSM (`ttl-security`), arrêt gracieux du processus, routeur stub au démarrage (`max-metric`), temporisations SPF et LSA |
 
 ## Contexte
 
@@ -102,6 +102,16 @@ Importe `eve/Lab-4-01-OSPF-Profondeur.zip` et démarre tout. Les routeurs ont le
 
 **Tâche 10.** *(Papier)* L'équipe propose de passer l'aire 1 en *totally NSSA* (`no-summary`) pour alléger R5. Que deviendraient : la route par défaut de R5, les externes du partenaire vus de l'aire 0, l'aire 2 (R4 est ABR), et ton filtrage de la tâche 9 ?
 
+### Partie 5 : exploitation (complément CCIE EI 1.4.e et 1.4.f)
+
+**Tâche 11.** Protège l'adjacence R4–R5 contre les paquets OSPF venus de plus d'un saut (GTSM, `ttl-security`). Quelle valeur de TTL les hellos portent-ils ensuite, et que se passe-t-il si un seul des deux côtés est configuré ? Pourquoi cette protection est-elle inutile sur un lien point à point… et pourtant demandée par les politiques de sécurité ?
+
+**Tâche 12.** R4 doit être redémarré pour une mise à jour. Avant le redémarrage, retire-le **proprement** du routage (arrêt gracieux du processus OSPF, sans `no router ospf`) : sur R2, observe les LSA de R4 pendant l'opération (`show ip ospf database router 10.255.0.4`) et la table de routage. Remets OSPF en service. Quelle différence avec `ip ospf shutdown` sur une seule interface ?
+
+**Tâche 13.** Pendant deux minutes après un redémarrage, R2 et R3 (les ABR) ne doivent attirer aucun trafic de transit tant que leurs tables ne sont pas complètes, sans pour autant être invisibles. Configure-le, puis vérifie avec `show ip ospf` et `show ip ospf database router` pendant les deux minutes qui suivent `clear ip ospf process` sur R3 : quelle métrique annoncent les liens de transit, et les loopbacks ?
+
+**Tâche 14.** Accélère la convergence de l'aire 0 : premier calcul SPF 50 ms après un changement, attente suivante 200 ms, maximum 5 s ; mêmes valeurs pour la génération des LSA ; une LSA identique reçue moins de 100 ms après la précédente est ignorée. Mesure l'effet avec `show ip ospf | section SPF` et un `shutdown` sur un lien de l'aire 0 (compteur `SPF algorithm executed`, horodatage dans `show ip ospf statistics`). Quel est le risque de temporisations trop courtes ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -113,6 +123,9 @@ Importe `eve/Lab-4-01-OSPF-Profondeur.zip` et démarre tout. Les routeurs ont le
 | `show ip route 10.0.123.0` (R4, R6) | Absent |
 | `show ip route 10.2.60.0` (R1) / (R5) | Présent / absent |
 | `ping 10.2.60.1 source 10.0.10.1` (R1) | OK |
+| `show ip ospf interface Ethernet0/1 \| include TTL` (R4, R5) | `TTL security enabled, hop count 1` |
+| `show ip ospf \| include maximum metric` (R3, dans les 2 min après `clear ip ospf process`) | `Originating router-LSAs with maximum metric`, délai restant |
+| `show ip ospf \| section SPF` (R1) | `Initial SPF schedule delay 50 msecs`, `Minimum hold time 200 msecs`, `Maximum wait time 5000 msecs` |
 
 ## Indices
 

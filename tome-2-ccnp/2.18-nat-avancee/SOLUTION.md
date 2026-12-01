@@ -121,6 +121,43 @@ Avec *inside/outside*, la traduction ne se fait que lorsqu'un paquet **passe** d
 
 Solutions habituelles : le **DNS à double vue** (*split DNS* : les clients internes reçoivent l'adresse privée du serveur), ou un serveur en **DMZ** atteint par un pare-feu qui sait gérer l'épingle à cheveux (lab 3.01).
 
+## Partie 5 : faire communiquer deux VRF qui ont le même plan d'adressage
+
+### Tâche 10
+
+```
+R1(config)#interface vasileft1
+R1(config-if)# vrf forwarding CLIENT-A
+R1(config-if)# ip address 192.0.2.1 255.255.255.252
+R1(config-if)# ip nat outside
+R1(config)#interface vasiright1
+R1(config-if)# vrf forwarding CLIENT-B
+R1(config-if)# ip address 192.0.2.2 255.255.255.252
+R1(config-if)# ip nat outside
+R1(config)#ip route vrf CLIENT-A 172.16.2.0 255.255.255.0 vasileft1 192.0.2.2
+R1(config)#ip route vrf CLIENT-B 172.16.1.0 255.255.255.0 vasiright1 192.0.2.1
+R1(config)#ip nat inside source static 10.1.1.10 172.16.1.10 vrf CLIENT-A match-in-vrf
+R1(config)#ip nat inside source static 10.1.1.10 172.16.2.10 vrf CLIENT-B match-in-vrf
+```
+
+Une paire VASI (*VRF-Aware Software Infrastructure*) est un câble virtuel entre deux VRF du même routeur : ce qui entre par `vasileft1` ressort par `vasiright1`, et réciproquement, comme si deux routeurs étaient reliés par un lien. Le paquet est donc **routé deux fois**, une fois dans chaque VRF, et chaque passage peut appliquer du NAT, une ACL, une politique QoS ou une inspection : c'est tout l'intérêt par rapport à la fuite de routes, qui copie simplement une route d'une table dans l'autre, sans traitement intermédiaire, et qui suppose que les adresses sont **uniques** des deux côtés. Ici, `10.1.1.10` existe dans les deux VRF : une route fuitée vers `10.1.1.0/24` serait ambiguë, et le retour impossible.
+
+Le chemin aller : PC-A (`10.1.1.10`, VRF A) envoie vers `172.16.2.10` ; la VRF A route vers `vasileft1` ; en sortant par cette interface `outside`, la source devient `172.16.1.10` (traduction statique de la VRF A). Le paquet entre dans la VRF B par `vasiright1` (`outside`) : la destination `172.16.2.10` est traduite en `10.1.1.10` (traduction statique de la VRF B), puis routée vers PC-B. Au retour, les deux traductions se défont dans l'ordre inverse. Sans la traduction côté B, PC-B recevrait un paquet de source `10.1.1.10`, sa propre adresse de sous-réseau, et répondrait localement ; sans celle côté A, le même problème se poserait en miroir. `match-in-vrf` indique que l'interface *outside* est dans la même VRF que l'interface *inside* (sinon IOS cherche la table globale).
+
+```
+R1#show ip nat translations vrf CLIENT-A
+Pro  Inside global      Inside local       Outside local      Outside global
+icmp 172.16.1.10:1      10.1.1.10:1        172.16.2.10:1      172.16.2.10:1
+R1#show ip nat translations vrf CLIENT-B
+icmp 172.16.2.10:1      10.1.1.10:1        172.16.1.10:1      172.16.1.10:1
+```
+
+Les deux tables se lisent en miroir : la même conversation, vue de chaque côté du câble virtuel. VASI est une fonction d'IOS XE (R1 est un Catalyst 8000V) : les routeurs IOL ne la proposent pas, d'où le choix de plateforme de ce lab.
+
+### Tâche 11
+
+Quarante clients, des adresses qui se chevauchent et une inspection obligatoire : c'est le travail d'un **pare-feu multi-contextes** ou d'une **VRF de services partagés** derrière un pare-feu (un « routeur de fusion », lab 2.33), où chaque client arrive dans sa VRF, est traduit vers un espace d'adresses pivot unique, et passe par la politique de sécurité centrale. Les paires VASI deviennent vite ingérables au-delà de quelques VRF (une paire par couple de VRF, des traductions croisées, pas de visibilité applicative). Elles excellent dans deux cas : forcer le trafic d'une VRF à traverser une fonction locale du routeur (NAT, ZBF, inspection) **avant** d'entrer dans une autre VRF ou dans la table globale, par exemple pour sortir sur Internet depuis plusieurs VRF à travers un seul pare-feu de zone ; et chez les opérateurs ou en SD-WAN, pour chaîner des services (*service chaining*) sur un même équipement sans câble externe.
+
 ## Réponses aux questions d'entretien
 
 1. Chaque entrée de traduction mémorise la VRF de l'adresse interne. L'adresse globale et le port, eux, sont uniques sur le routeur.

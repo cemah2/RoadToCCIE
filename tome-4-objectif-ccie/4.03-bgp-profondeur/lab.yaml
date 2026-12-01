@@ -2,7 +2,7 @@ id: '4.03'
 title: 'BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs'
 short: BGP-Profondeur
 level: 5
-duration: 5 h
+duration: 5 h 30
 certifications:
 - CCIE EI 1.5
 - ENARSI 1.11

@@ -158,6 +158,48 @@ Un filtre sur R4 seul empêche ses propres LSA de type 3 d'entrer dans l'aire 1,
 - R4 est aussi ABR de l'aire 1 : sans `no-summary` sur R4, il continuerait d'injecter ses types 3 dans l'aire 1, et l'aire ne serait « totalement » NSSA que sur le papier ; il faudrait la commande sur R2, R3 **et** R4 ;
 - le filtrage de la tâche 9 deviendrait inutile pour les préfixes de l'aire 2… mais la route par défaut permettrait à R5 de joindre l'aire 2 : l'exigence « le partenaire ne doit pas joindre l'aire 2 » ne serait plus tenue par le routage, il faudrait une ACL.
 
+## Partie 5 : exploitation
+
+### Tâche 11
+
+```
+R4(config)#interface Ethernet0/1
+R4(config-if)# ip ospf ttl-security hops 1
+R5(config)#interface Ethernet0/1
+R5(config-if)# ip ospf ttl-security hops 1
+```
+
+Avec GTSM (RFC 5082), les paquets OSPF sont émis avec un TTL de 255 et ne sont acceptés que si le TTL reçu est au moins `255 - hops` (ici 254) : un paquet forgé depuis un routeur distant arrive forcément avec un TTL plus bas, et il est jeté avant même d'être authentifié. Si un seul côté est configuré, il accepte les hellos de l'autre (TTL 255 par défaut sur IOS récent, à vérifier avec `debug ip ospf hello`), mais l'inverse n'est pas garanti sur toutes les versions : on configure toujours les deux côtés en même temps. Sur un lien point à point, un attaquant devrait être physiquement sur le lien, où il pourrait de toute façon tout faire : la protection vise surtout les segments partagés et les interconnexions ; les politiques la demandent partout par uniformité, et parce qu'elle ne coûte rien.
+
+### Tâche 12
+
+```
+R4(config)#router ospf 1
+R4(config-router)# shutdown
+```
+
+L'arrêt gracieux fait trois choses, dans l'ordre : R4 réémet sa LSA de routeur avec une métrique maximale (65535) sur tous ses liens de transit, envoie des hellos vides (sans voisins) pour que les adjacences tombent proprement, puis purge ses LSA. Sur R2, `show ip ospf database router 10.255.0.4` montre d'abord les métriques à 65535, puis la LSA disparaît (âge 3600) ; les routes par R4 basculent vers les autres chemins **avant** la perte des adjacences, sans trou noir. `no shutdown` relance tout. `ip ospf shutdown` sur une interface fait la même chose pour cette interface seule : utile pour retirer un lien de production avant de le débrancher.
+
+### Tâche 13
+
+```
+R2(config)#router ospf 1
+R2(config-router)# max-metric router-lsa on-startup 120
+```
+
+(Idem sur R3.) Pendant 120 secondes après le démarrage, les liens de **transit** sont annoncés avec une métrique de 65535 : les autres routeurs ne passent plus par R3 (ils le contournent), mais le joignent toujours et R3 reçoit toute la base. Les liens *stub* (loopbacks, réseaux terminaux) gardent leur métrique normale, sauf si l'on ajoute `include-stub`. `show ip ospf` affiche `Originating router-LSAs with maximum metric, Time remaining: ...`. Variante : `on-startup wait-for-bgp`, qui attend la convergence BGP (600 s au maximum) : c'est le cas d'usage réel, un routeur de bordure qui annonce une route par défaut avant d'avoir ses routes BGP.
+
+### Tâche 14
+
+```
+router ospf 1
+ timers throttle spf 50 200 5000
+ timers throttle lsa 50 200 5000
+ timers lsa arrival 100
+```
+
+Sur R1, R2 et R3. Les trois valeurs sont le délai initial, le délai d'attente suivant (doublé à chaque événement rapproché) et le délai maximal : un événement isolé déclenche un SPF en 50 ms ; une rafale d'événements fait monter l'attente jusqu'à 5 s, ce qui protège le CPU. `timers lsa arrival` doit rester inférieur au délai d'attente de génération des LSA (`throttle lsa` du voisin), sinon des LSA légitimes sont ignorées. Trop court, on calcule un SPF à chaque battement d'un lien instable (*flapping*) et on consomme le CPU de tout le domaine ; c'est pour cela que les valeurs par défaut (5 s / 10 s) sont si prudentes, et qu'on les abaisse seulement avec BFD et des liens stables (lab 4.13).
+
 ## Réponses aux questions d'entretien
 
 1. Type 1 (routeur) et type 2 (réseau, produit par le DR) : dans leur aire. Type 3 (résumé) : produit par les ABR entre aires. Type 4 (ASBR) : produit par les ABR pour joindre un ASBR d'une autre aire. Type 5 (externe) : dans tout le domaine sauf les aires stub et NSSA. Type 7 : externe dans une NSSA, traduite en type 5 par un ABR.

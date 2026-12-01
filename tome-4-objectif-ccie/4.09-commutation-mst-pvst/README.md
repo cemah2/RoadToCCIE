@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★★★ |
-| **Durée estimée** | 4 h |
+| **Durée estimée** | 4 h 30|
 | **Blueprint** | CCIE EI v1.1 1.1 (commutation), ENCOR 3.1.b, ENCOR 3.1.c |
 | **Prérequis** | Labs 2.01 à 2.03 |
-| **Technologies** | Région MST (nom, révision, table VLAN-instance, *digest*), IST et CIST, ports de frontière, simulation PVST+ et incohérence `PVST_Inc`, priorités et `sys-id-ext`, coût de chemin externe et interne, LACP et garde contre les mauvaises configurations d'EtherChannel, `errdisable`, Root Guard, BPDU Guard, Loop Guard |
+| **Technologies** | Région MST (nom, révision, table VLAN-instance, *digest*), IST et CIST, ports de frontière, simulation PVST+ et incohérence `PVST_Inc`, priorités et `sys-id-ext`, coût de chemin externe et interne, LACP et garde contre les mauvaises configurations d'EtherChannel, `errdisable`, Root Guard, BPDU Guard, Loop Guard, UDLD, élagage manuel des trunks, MTU système, table MAC (entrées statiques, vieillissement) |
 
 ## Contexte
 
@@ -93,6 +93,16 @@ Importe `eve/Lab-4-09-MST-PVST.zip` et démarre tout. L'état initial est dans [
 
 **Tâche 7.** *(Papier)* Pourquoi faut-il, dans une région MST, préparer l'affectation des VLAN à l'avance ? Que se passe-t-il au moment où l'on ajoute `instance 3 vlan 30` sur un commutateur, puis sur les autres ?
 
+### Partie 3 : exploitation de la couche 2 (complément CCIE EI 1.1.a, 1.1.b, 1.1.c)
+
+**Tâche 8.** Les liens de frontière (SW1–SW4, SW2–SW5) sont des fibres : un défaut sur un seul brin laisserait le port `up` d'un côté et créerait une boucle que le spanning tree ne verrait pas. Protège ces liens, et tous les liens de la région, avec UDLD en mode agressif, de façon globale sur les switchs MST et port par port sur SW4 et SW5. Vérifie `show udld neighbors`. Quelle différence entre les modes *normal* et *aggressive*, et pourquoi UDLD n'est-il pas activé par défaut sur les ports cuivre ?
+
+**Tâche 9.** Les trunks de frontière ne doivent transporter que les VLAN 10 et 20 (élagage manuel), sans toucher au VLAN natif. Après coup, `show interfaces trunk` sur SW1 : quelle différence entre la colonne *allowed*, la colonne *active* et la colonne *forwarding* ? Pourquoi élaguer un trunk vers une autre région MST change-t-il les rôles de ports calculés pour la CIST ? Et si on retirait le VLAN natif ?
+
+**Tâche 10.** Le réseau doit transporter des trames de 1 600 octets (étiquettes supplémentaires d'une future encapsulation) dans la région MST. Règle la MTU de couche 2 des trois switchs, vérifie-la (`show system mtu`), et observe ce qu'il se passe pour la MTU des SVI et le moment où le changement s'applique. Pourquoi est-ce une opération à planifier ?
+
+**Tâche 11.** Sur SW3, fixe en dur l'adresse MAC de PC1 sur son port (entrée statique dans le VLAN 10 : relève la MAC avec `show ip` sur PC1 ou `show mac address-table interface Ethernet0/2`), et porte le vieillissement des adresses dynamiques à 10 minutes sur les trois switchs de la région. Que se passe-t-il si PC1 est déplacé sur un autre port ? Dans quel cas réel allonge-t-on le vieillissement des MAC, et en lien avec quel autre minuteur ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -103,6 +113,9 @@ Importe `eve/Lab-4-09-MST-PVST.zip` et démarre tout. L'état initial est dans [
 | `show etherchannel summary` (SW1, SW2) | `Po1(SU)`, deux ports `(P)` |
 | `show spanning-tree inconsistentports` (SW1, SW2) | Aucun port |
 | `ping 10.10.10.1` (PC2), `ping 10.10.20.3` (PC4) | OK |
+| `show udld neighbors` (SW1) | SW4 vu sur `Et0/3`, état `Bidirectional` |
+| `show interfaces Ethernet0/3 trunk` (SW1) | VLAN autorisés `10,20` |
+| `show mac address-table static vlan 10` (SW3) | La MAC de PC1 en `STATIC` sur `Et0/2` ; `show mac address-table aging-time` : 600 |
 
 ## Indices
 

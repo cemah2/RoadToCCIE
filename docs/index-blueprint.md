@@ -13,6 +13,7 @@ Usage : avant un examen, parcours la colonne de ta certification et refais **san
 | 1.3 | [1.05](../tome-1-ccna/1.05-adressage-statique/ "Adressage IPv4/IPv6 et routage statique") |
 | 1.4 | [1.05](../tome-1-ccna/1.05-adressage-statique/ "Adressage IPv4/IPv6 et routage statique"), [1.12](../tome-1-ccna/1.12-ipv6/ "IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
 | 1.5 | [1.18](../tome-1-ccna/1.18-sans-fil/ "Réseaux sans fil : notions RF et contrôleur 9800-CL") |
+| 1.6 | [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2") |
 | 1.7 | [1.07](../tome-1-ccna/1.07-services-ip/ "Services IP : DHCP et relais, DNS, NTP, Syslog"), [1.12](../tome-1-ccna/1.12-ipv6/ "IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3"), [1.15](../tome-1-ccna/1.15-dns-bind9/ "Un vrai serveur DNS : bind9"), [1.17](../tome-1-ccna/1.17-ports-telephonie/ "Ports d'extrémité et téléphonie IP"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/ "NetCorp 01 : le premier bureau de Lyon") |
 | 2.1 | [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2") |
 | 2.1.a | [1.02](../tome-1-ccna/1.02-inter-vlan/ "Routage inter-VLAN : router-on-a-stick puis switch L3"), [1.04](../tome-1-ccna/1.04-etherchannel/ "EtherChannel : LACP, PAgP et statique, en L2 et en L3") |

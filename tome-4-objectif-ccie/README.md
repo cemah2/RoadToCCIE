@@ -32,16 +32,16 @@ Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, fai
 <!-- labgen:catalog:start -->
 | Lab | Titre | Niveau | Durée | Certifications |
 |---|---|---|---|---|
-| [4.01](4.01-ospf-profondeur/) | [OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage](4.01-ospf-profondeur/) | ★★★★★ | 4 h | CCIE EI 1.4, ENARSI 1.10 |
-| [4.02](4.02-eigrp-profondeur/) | [EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette](4.02-eigrp-profondeur/) | ★★★★★ | 4 h | CCIE EI 1.3, ENARSI 1.9, ENARSI 1.1 |
-| [4.03](4.03-bgp-profondeur/) | [BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs](4.03-bgp-profondeur/) | ★★★★★ | 5 h | CCIE EI 1.5, ENARSI 1.11, ENARSI 1.2 |
+| [4.01](4.01-ospf-profondeur/) | [OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage](4.01-ospf-profondeur/) | ★★★★★ | 4 h 30 | CCIE EI 1.4, ENARSI 1.10 |
+| [4.02](4.02-eigrp-profondeur/) | [EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette](4.02-eigrp-profondeur/) | ★★★★★ | 4 h 30 | CCIE EI 1.3, ENARSI 1.9, ENARSI 1.1 |
+| [4.03](4.03-bgp-profondeur/) | [BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs](4.03-bgp-profondeur/) | ★★★★★ | 5 h 30 | CCIE EI 1.5, ENARSI 1.11, ENARSI 1.2 |
 | [4.04](4.04-redistribution-multipoint/) | [Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués](4.04-redistribution-multipoint/) | ★★★★★ | 4 h | CCIE EI 1.2, ENARSI 1.2, ENARSI 1.3 |
 | [4.05](4.05-multicast-avance/) | [Multicast avancé : BSR, Auto-RP, SSM, MSDP et MBGP entre deux domaines](4.05-multicast-avance/) | ★★★★★ | 5 h | CCIE EI 1.6, ENCOR 3.3.d |
 | [4.06](4.06-ipv6-bout-en-bout/) | [IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4](4.06-ipv6-bout-en-bout/) | ★★★★★ | 4 h | ENARSI 1.10.a, ENCOR 3.3, CCIE EI 4.5, CCIE EI 4.2, CCIE EI 1.4 |
 | [4.07](4.07-qos-bout-en-bout/) | [QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA](4.07-qos-bout-en-bout/) | ★★★★★ | 4 h | CCIE EI 4.4, ENCOR 1.4 |
 | [4.08](4.08-dmvpn-double-hub-fvrf/) | [DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3](4.08-dmvpn-double-hub-fvrf/) | ★★★★★ | 5 h | CCIE EI 3.3, ENARSI 2.3 |
-| [4.09](4.09-commutation-mst-pvst/) | [Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections](4.09-commutation-mst-pvst/) | ★★★★★ | 4 h | CCIE EI 1.1, ENCOR 3.1.b, ENCOR 3.1.c |
-| [4.10](4.10-securite-infrastructure/) | [Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF](4.10-securite-infrastructure/) | ★★★★★ | 5 h | CCIE EI 4.1, CCIE EI 4.2, ENCOR 5.1, ENARSI 3.1, ENARSI 3.3 |
+| [4.09](4.09-commutation-mst-pvst/) | [Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections](4.09-commutation-mst-pvst/) | ★★★★★ | 4 h 30 | CCIE EI 1.1, ENCOR 3.1.b, ENCOR 3.1.c |
+| [4.10](4.10-securite-infrastructure/) | [Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF](4.10-securite-infrastructure/) | ★★★★★ | 5 h 30 | CCIE EI 4.1, CCIE EI 4.2, ENCOR 5.1, ENARSI 3.1, ENARSI 3.3 |
 | [4.11](4.11-atelier-conception/) | [Atelier de conception : du besoin à l'architecture (Helios)](4.11-atelier-conception/) | ★★★★★ | 4 h | CCIE EI 1.1, CCIE EI 2.1, CCIE EI 3.2, ENCOR 1.1 |
 | [4.12](4.12-migration-sans-coupure/) | [Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite](4.12-migration-sans-coupure/) | ★★★★★ | 4 h | CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, ENARSI 1.2 |
 | [4.13](4.13-haute-disponibilite-convergence/) | [Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC](4.13-haute-disponibilite-convergence/) | ★★★★★ | 4 h | CCIE EI 1.4, CCIE EI 1.5, CCIE EI 4.5, ENARSI 1.10, ENCOR 3.3.c |

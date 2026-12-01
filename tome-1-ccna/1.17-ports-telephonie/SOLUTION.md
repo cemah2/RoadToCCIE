@@ -129,6 +129,36 @@ Besoin : 38 × 7 W + 10 × 30 W = 266 + 300 = **566 W** > 370 W. Le budget ne su
 
 Au-delà du budget, le switch refuse d'alimenter les nouveaux appareils, par ordre de priorité des ports (puis de numéro de port) : un téléphone ou une borne reste éteint alors que son câble est bon. Solutions : alimentations plus puissantes (ou une seconde alimentation), priorité PoE haute sur les bornes, alimentation de certaines bornes par injecteur, ou répartition des appareils sur plusieurs switchs.
 
+## Partie 5 : les autres équipements d'extrémité
+
+### Tâche 9
+
+| Équipement | Mode | Pourquoi |
+|---|---|---|
+| Borne Wi-Fi gérée par un contrôleur, SSID dans plusieurs VLAN | **Trunk**, VLAN natif = VLAN de gestion de la borne (50), VLAN autorisés 50, 60, 70 | La borne s'adresse au contrôleur sans étiquette (natif) et étiquette le trafic de chaque SSID avec son VLAN. En mode centralisé (tunnel CAPWAP vers le contrôleur), un simple port d'accès dans le VLAN de gestion suffit, puisque tout le trafic des clients remonte dans le tunnel : il faut donc savoir **où le trafic des clients sort** (au contrôleur, ou localement comme en *FlexConnect* et en mode autonome) avant de choisir |
+| Hyperviseur avec commutateur virtuel qui étiquette | **Trunk**, VLAN natif inutilisé (999), VLAN autorisés 10, 30, 40 | Chaque VM a son VLAN, étiqueté par le commutateur virtuel ; on restreint la liste aux VLAN prévus |
+| Imprimante | **Accès** VLAN 30, PortFast, BPDU Guard, port-security sticky | Un seul hôte, qui ne parle pas spanning tree, dont la MAC ne change jamais |
+| Caméra IP (IoT) | **Accès** VLAN 70 dédié et isolé, PortFast, BPDU Guard, port-security, storm-control, PoE | Les objets connectés sont peu mis à jour et souvent vulnérables : on les isole dans leur VLAN (filtré par la passerelle ou le pare-feu), on limite ce que le port accepte, et on prévoit la puissance PoE (classe de la caméra) |
+
+```
+SW1(config)#interface Ethernet2/0
+SW1(config-if)# switchport trunk encapsulation dot1q
+SW1(config-if)# switchport trunk native vlan 50
+SW1(config-if)# switchport trunk allowed vlan 50,60,70
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport nonegotiate
+SW1(config-if)# spanning-tree portfast trunk
+SW1(config-if)# spanning-tree bpduguard enable
+```
+
+Les trois autres ports sont dans [`configs/solution/SW1.cfg`](configs/solution/SW1.cfg). Les VLAN 30, 50, 60 et 70 doivent exister sur le switch (et sur le trunk vers R1 si leur passerelle y est) : dans ce lab, ils ne sont pas créés, puisque rien n'est branché.
+
+### Tâche 10
+
+PortFast ne s'applique par défaut qu'aux ports d'**accès** : sur un trunk, il faut le mot-clé `trunk`, sinon la borne ou l'hyperviseur attend 30 secondes (écoute puis apprentissage) à chaque remontée du lien, et pour **chaque** VLAN du trunk. Pour une borne, c'est 30 secondes sans Wi-Fi à chaque redémarrage ; pour un hyperviseur, des VM injoignables après une migration à chaud.
+
+BPDU Guard coupe le port à la première BPDU reçue. Sur une borne, c'est souhaitable : elle ne doit jamais faire de spanning tree. Sur un hyperviseur, c'est un pari : les commutateurs virtuels standards ne parlent pas STP (pas de BPDU, donc pas de problème), mais une VM qui fait du pontage, ou un commutateur virtuel mal configuré, enverrait des BPDU et couperait **toutes** les VM du serveur d'un coup. Beaucoup d'équipes préfèrent y mettre `bpdufilter` (on ignore les BPDU) ou rien du tout, et surveiller. Il n'y a pas de bonne réponse universelle : il y a un choix documenté.
+
 ## Réponses aux questions d'entretien
 
 1. Le téléphone a un **mini-switch** intégré. Ses propres trames sont étiquetées avec le VLAN voix, celles du PC branché derrière lui passent sans étiquette. Le port du switch accepte les deux (`access vlan` + `voice vlan`).

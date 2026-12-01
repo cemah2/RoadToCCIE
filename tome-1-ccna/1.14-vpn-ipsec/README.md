@@ -102,6 +102,20 @@ NetCorp ouvre une agence. Les deux sites ont chacun un accès Internet chez le m
 
 **Tâche 10.** Sur R2, remplace le groupe Diffie-Hellman par le 14. Que se passe-t-il ? Quelle phase de la négociation échoue ? Rétablis, puis sauvegarde les deux routeurs.
 
+### Partie 5 : les autres VPN (papier)
+
+**Tâche 11.** *(Papier)* Le lab n'a monté que des VPN **site à site** en mode tunnel. Complète le tableau pour les autres formes de VPN que tu rencontreras, et dis pour chacune quand on la choisit :
+
+| VPN | Protocoles | Mode IPsec (tunnel ou transport) | Qui termine le tunnel | Cas d'usage |
+|---|---|---|---|---|
+| Site à site IPsec (ce lab) | | | | |
+| Accès distant IPsec/IKEv2 (client sur le poste) | | | | |
+| Accès distant SSL/TLS (client ou navigateur) | | | | |
+| GRE protégé par IPsec, DMVPN | | | | |
+| WireGuard | | | | |
+
+Dans quel cas le mode **transport** est-il préférable au mode tunnel, et pourquoi le mode tunnel est-il obligatoire pour un VPN site à site entre deux passerelles ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |

@@ -94,6 +94,44 @@ EDGE-BDX# show policy-map interface GigabitEthernet1
 
 Par défaut, le routeur SD-WAN **recopie** le DSCP du paquet d'origine dans l'en-tête IP externe du tunnel : l'opérateur peut donc l'utiliser (cas d'un MPLS avec classes de service). Sur Internet, il est ignoré ou effacé. On peut aussi réécrire le DSCP externe (*rewrite rule*) pour l'adapter aux classes de l'opérateur MPLS.
 
+## Partie 4 : l'API de SD-WAN Manager
+
+### Tâche 10
+
+```
+admin@ADM:~$ curl -sk -c cookies.txt -X POST https://10.255.0.1/j_security_check \
+    -d 'j_username=admin' -d 'j_password=<mot de passe>'
+admin@ADM:~$ TOKEN=$(curl -sk -b cookies.txt https://10.255.0.1/dataservice/client/token)
+admin@ADM:~$ curl -sk -b cookies.txt -H "X-XSRF-TOKEN: $TOKEN" https://10.255.0.1/dataservice/device | jq '.data[] | {hostname: ."host-name", ip: ."system-ip", site: ."site-id", reach: .reachability}'
+```
+
+(`-k` seulement si tu n'as pas donné le certificat de l'autorité du lab avec `--cacert` ; le script le vérifie.) SD-WAN Manager authentifie par **session** : la première requête est un formulaire web classique qui pose un cookie `JSESSIONID` ; sans ce cookie, chaque appel renverrait la page de connexion (code 200 avec du HTML, piège classique : l'erreur n'est pas un 401). Le **jeton XSRF** protège contre les requêtes forgées depuis un autre site : il est exigé sur tout ce qui modifie (`POST`, `PUT`, `DELETE`), et son absence renvoie une erreur 403 ; un `GET` passe sans lui. Avec le script :
+
+```
+admin@ADM:~$ python3 sdwan_api.py devices
+hostname     system-ip      site   type     version    joignable
+EDGE-BDX     10.255.3.1     30     vedge    17.x       reachable
+...
+admin@ADM:~$ python3 sdwan_api.py bfd EDGE-BDX
+couleur locale   couleur distante site distant system-ip distant etat   uptime
+biz-internet     biz-internet     10           10.255.1.1       up     ...
+mpls             mpls             10           10.255.1.1       up     ...
+```
+
+Même information que l'onglet *Monitor* de l'interface graphique : c'est elle qui appelle ces mêmes points d'entrée. Les ouvrir dans les outils de développement du navigateur est la façon la plus rapide de trouver l'URL qui correspond à un écran.
+
+### Tâche 11
+
+Les points d'entrée `/dataservice/device/...` lisent l'**état** (ce que Manager a collecté des équipements) ; `/dataservice/v1/config-group/...` et `/dataservice/v1/feature-profile/...` manipulent l'**intention** (les groupes de configuration et leurs profils). Pour changer la description :
+
+1. `GET /dataservice/v1/config-group` : identifiant du groupe du site de Bordeaux.
+2. `GET /dataservice/v1/feature-profile/sdwan/service/<profileId>` : les parcelles du profil *service*, dont `lan/interface/ethernet/<parcelId>` pour `GigabitEthernet3`.
+3. `GET` de cette parcelle, modification du champ `description` dans le JSON, `PUT` de la parcelle complète (l'API ne fait pas de modification partielle ici).
+4. `POST /dataservice/v1/config-group/<groupId>/device/deploy` avec la liste des équipements : Manager répond immédiatement avec un **identifiant de tâche** (`processId`), pas avec le résultat.
+5. `GET /dataservice/device/action/status/<processId>` jusqu'à l'état `done` ; la réponse détaille chaque équipement (succès, échec, journal).
+
+Toute opération longue de Manager (déploiement, mise à jour logicielle, redémarrage) est **asynchrone** : la réponse HTTP dit « j'ai pris la tâche », et c'est au client de suivre son état. Un script qui ne le fait pas croit avoir réussi alors que le déploiement a échoué. `sdwan_api.py description` affiche les groupes et s'arrête : les identifiants de profils et de parcelles dépendent de ce que tu as créé en partie 1, et les écrire soi-même est l'exercice. La même logique (jeton, intention contre état, tâches asynchrones) vaut pour l'API de Catalyst Center (lab 2.38).
+
 ## Réponses aux questions d'entretien
 
 1. Modèles de fonctions : un bloc de configuration réutilisable ; modèle d'équipement : l'assemblage de ces blocs pour un type de routeur. Groupes de configuration : le modèle plus récent, organisé par profils (système, transport, service) et par type de site, avec un assistant et des variables, sans lien à un modèle de matériel précis.

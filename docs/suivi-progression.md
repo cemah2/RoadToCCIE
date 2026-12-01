@@ -123,16 +123,16 @@ Copie ce fichier hors du dépôt (ou dans une branche à toi) et coche au fur et
 
 | Fait | Lab | Niveau | Durée prévue | Date | Résultat | À refaire / notes |
 |---|---|---|---|---|---|---|
-| ☐ | [4.01](../tome-4-objectif-ccie/4.01-ospf-profondeur/) OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage | ★★★★★ | 4 h | | | |
-| ☐ | [4.02](../tome-4-objectif-ccie/4.02-eigrp-profondeur/) EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette | ★★★★★ | 4 h | | | |
-| ☐ | [4.03](../tome-4-objectif-ccie/4.03-bgp-profondeur/) BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs | ★★★★★ | 5 h | | | |
+| ☐ | [4.01](../tome-4-objectif-ccie/4.01-ospf-profondeur/) OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage | ★★★★★ | 4 h 30 | | | |
+| ☐ | [4.02](../tome-4-objectif-ccie/4.02-eigrp-profondeur/) EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette | ★★★★★ | 4 h 30 | | | |
+| ☐ | [4.03](../tome-4-objectif-ccie/4.03-bgp-profondeur/) BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs | ★★★★★ | 5 h 30 | | | |
 | ☐ | [4.04](../tome-4-objectif-ccie/4.04-redistribution-multipoint/) Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués | ★★★★★ | 4 h | | | |
 | ☐ | [4.05](../tome-4-objectif-ccie/4.05-multicast-avance/) Multicast avancé : BSR, Auto-RP, SSM, MSDP et MBGP entre deux domaines | ★★★★★ | 5 h | | | |
 | ☐ | [4.06](../tome-4-objectif-ccie/4.06-ipv6-bout-en-bout/) IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4 | ★★★★★ | 4 h | | | |
 | ☐ | [4.07](../tome-4-objectif-ccie/4.07-qos-bout-en-bout/) QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA | ★★★★★ | 4 h | | | |
 | ☐ | [4.08](../tome-4-objectif-ccie/4.08-dmvpn-double-hub-fvrf/) DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3 | ★★★★★ | 5 h | | | |
-| ☐ | [4.09](../tome-4-objectif-ccie/4.09-commutation-mst-pvst/) Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections | ★★★★★ | 4 h | | | |
-| ☐ | [4.10](../tome-4-objectif-ccie/4.10-securite-infrastructure/) Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF | ★★★★★ | 5 h | | | |
+| ☐ | [4.09](../tome-4-objectif-ccie/4.09-commutation-mst-pvst/) Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections | ★★★★★ | 4 h 30 | | | |
+| ☐ | [4.10](../tome-4-objectif-ccie/4.10-securite-infrastructure/) Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF | ★★★★★ | 5 h 30 | | | |
 | ☐ | [4.11](../tome-4-objectif-ccie/4.11-atelier-conception/) Atelier de conception : du besoin à l'architecture (Helios) | ★★★★★ | 4 h | | | |
 | ☐ | [4.12](../tome-4-objectif-ccie/4.12-migration-sans-coupure/) Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite | ★★★★★ | 4 h | | | |
 | ☐ | [4.13](../tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/) Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC | ★★★★★ | 4 h | | | |

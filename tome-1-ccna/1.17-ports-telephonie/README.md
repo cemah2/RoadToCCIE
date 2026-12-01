@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★☆☆☆ |
-| **Durée estimée** | 2 h |
-| **Blueprint** | CCNA v2.0 : 2.2 (ports d'extrémité, VLAN voix), 2.3 (LLDP), 1.7 (options DHCP) |
+| **Durée estimée** | 2 h 30|
+| **Blueprint** | CCNA v2.0 : 2.2.a à 2.2.e (ports d'extrémité : postes, imprimantes et objets connectés, bornes Wi-Fi, téléphones, hyperviseurs, équipements réseau), 2.3 (LLDP), 1.7 (options DHCP) |
 | **Prérequis** | Labs 1.01, 1.02 et 1.07 |
-| **Technologies** | VLAN de données et VLAN voix sur un même port, trames étiquetées et non étiquetées, PortFast et BPDU Guard, `interface range`, option DHCP 150, LLDP, PoE et classes de puissance, priorité du trafic voix (CoS/DSCP) |
+| **Technologies** | VLAN de données et VLAN voix sur un même port, trames étiquetées et non étiquetées, PortFast et BPDU Guard, `interface range`, option DHCP 150, LLDP, PoE et classes de puissance, priorité du trafic voix (CoS/DSCP), ports d'extrémité : bornes Wi-Fi, hyperviseurs, imprimantes, objets connectés (`portfast trunk`) |
 
 ## Contexte
 
@@ -92,6 +92,12 @@ NetCorp remplace ses vieux téléphones par des **téléphones IP**. Chaque bure
 
 **Tâche 8.** Sauvegarde les configurations de R1 et SW1.
 
+### Partie 5 : les autres équipements d'extrémité
+
+**Tâche 9.** Un port de switch ne se configure pas pareil selon ce qu'on y branche. Sur les quatre ports libres `e2/0` à `e2/3` de SW1 (le nœud EVE a trois groupes de ports pour cela ; rien n'y est branché dans ce lab : ce sont des gabarits), prépare la configuration pour, dans l'ordre : une **borne Wi-Fi** pilotée par un contrôleur (ses SSID sont dans les VLAN 60 et 70, la borne elle-même se gère dans le VLAN 50) ; un **hyperviseur** dont les machines virtuelles sont dans les VLAN 10, 30 et 40 et qui étiquette lui-même les trames ; une **imprimante** du VLAN 30 ; une **caméra IP** (objet connecté) du VLAN 70, alimentée par le port. Pour chacun, justifie : accès ou trunk ? VLAN natif ? PortFast, BPDU Guard, port-security : oui ou non, et pourquoi ? Que faut-il savoir d'une borne en mode *FlexConnect* ou autonome avant de choisir ?
+
+**Tâche 10.** *(Papier)* Affiche `show interfaces e2/0 switchport` et `show spanning-tree interface e2/0 portfast` après ta configuration. Pourquoi `spanning-tree portfast trunk` est-il nécessaire sur le port de la borne et de l'hyperviseur, et quel risque prend-on avec BPDU Guard sur le port d'un hyperviseur ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -102,6 +108,8 @@ NetCorp remplace ses vieux téléphones par des **téléphones IP**. Chaque bure
 | `show ip interface brief` sur TEL1 | `Et0/0` en `192.168.10.x`, `Et0/0.40` en `192.168.40.x` |
 | `show ip dhcp binding` sur R1 | Deux baux par téléphone simulé, plus celui de PC3 |
 | `show lldp neighbors` sur SW1 | TEL1 et TEL2, capacité `R` (routeur, puisqu'il s'agit de routeurs simulés) |
+| `show interfaces Ethernet2/0 switchport` (SW1) | `Administrative Mode: trunk`, natif 50, VLAN autorisés 50,60,70 |
+| `show spanning-tree interface Ethernet2/1 portfast` | `PortFast is enabled` (mode trunk) |
 
 ## Indices
 

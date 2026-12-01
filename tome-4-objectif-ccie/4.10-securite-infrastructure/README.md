@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★★★ |
-| **Durée estimée** | 5 h |
+| **Durée estimée** | 5 h 30|
 | **Blueprint** | CCIE EI v1.1 4.1 (sécurité des équipements : CoPP, AAA), 4.2 (sécurité du réseau : commutation, routeurs, IPv6), ENCOR 5.1, ENARSI 3.1, ENARSI 3.3 |
 | **Prérequis** | Labs 1.11, 2.27 à 2.29 |
-| **Technologies** | DHCP snooping (ports de confiance, option 82, limitation), Dynamic ARP Inspection et ACL ARP, IP Source Guard et liaisons statiques, port-security, storm-control, AAA local, `scrypt`, SSH v2 restreint, `login block-for`, vues CLI (*parser views*), CoPP, ACL d'infrastructure (iACL), uRPF strict |
+| **Technologies** | DHCP snooping (ports de confiance, option 82, limitation), Dynamic ARP Inspection et ACL ARP, IP Source Guard et liaisons statiques, port-security, storm-control, AAA local, `scrypt`, SSH v2 restreint, `login block-for`, vues CLI (*parser views*), CoPP, ACL d'infrastructure (iACL), uRPF strict, VACL, PACL, IPv6 : RA Guard, DHCPv6 Guard, table de liaison et suivi des équipements, source guard |
 
 ## Contexte
 
@@ -31,31 +31,31 @@ Un audit vient de passer sur ce petit site : mots de passe en clair, Telnet ouve
 ## Plan d'adressage
 
 <!-- labgen:addressing:start -->
-| Équipement | Interface | IPv4 | Connecté à / rôle |
-|---|---|---|---|
-| **ISP** | Ethernet0/0 | `198.51.100.1/30` | EDGE e0/0 |
-| **ISP** | Loopback1 | `8.8.8.8/24` | Internet |
-| **EDGE** | Ethernet0/0 | `198.51.100.2/30` | ISP e0/0 |
-| **EDGE** | Ethernet0/1 | `203.0.113.17/30` | CORE e0/0 |
-| **EDGE** | Loopback0 | `203.0.113.1/32` | Router-ID, gestion |
-| **CORE** | Ethernet0/0 | `203.0.113.18/30` | EDGE e0/1 |
-| **CORE** | Ethernet0/1 | - | ACC e0/0 |
-| **CORE** | Ethernet0/1.10 | `203.0.113.129/25` | Passerelle VLAN 10 UTILISATEURS |
-| **CORE** | Ethernet0/1.99 | `10.99.0.1/24` | Passerelle VLAN 99 ADMINISTRATION |
-| **CORE** | Loopback0 | `203.0.113.2/32` | Router-ID, gestion |
-| **ACC** | Ethernet0/0 | - | CORE e0/1 |
-| **ACC** | Ethernet0/1 | - | PC1 eth0 |
-| **ACC** | Ethernet0/2 | - | PRN e0/0 |
-| **ACC** | Ethernet0/3 | - | ATK e0/0 |
-| **ACC** | Ethernet1/0 | - | ADMIN e0/0 |
-| **PC1** | eth0 | - | ACC e0/1 |
-| **PRN** | Ethernet0/0 | - | ACC e0/2 |
-| **PRN** | Ethernet0/0 | `203.0.113.200/25` | Adresse fixe, MAC 0200.0000.0200 |
-| **ATK** | Ethernet0/0 | - | ACC e0/3 |
-| **ATK** | Ethernet0/0 | `203.0.113.250/25` | Adresse choisie par l'intrus |
-| **ATK** | Loopback0 | `198.18.0.1/32` | Adresse usurpable |
-| **ADMIN** | Ethernet0/0 | - | ACC e1/0 |
-| **ADMIN** | Ethernet0/0 | `10.99.0.10/24` | Poste d'administration |
+| Équipement | Interface | IPv4 | IPv6 | Connecté à / rôle |
+|---|---|---|---|---|
+| **ISP** | Ethernet0/0 | `198.51.100.1/30` | - | EDGE e0/0 |
+| **ISP** | Loopback1 | `8.8.8.8/24` | - | Internet |
+| **EDGE** | Ethernet0/0 | `198.51.100.2/30` | - | ISP e0/0 |
+| **EDGE** | Ethernet0/1 | `203.0.113.17/30` | - | CORE e0/0 |
+| **EDGE** | Loopback0 | `203.0.113.1/32` | - | Router-ID, gestion |
+| **CORE** | Ethernet0/0 | `203.0.113.18/30` | - | EDGE e0/1 |
+| **CORE** | Ethernet0/1 | - | - | ACC e0/0 |
+| **CORE** | Ethernet0/1.10 | `203.0.113.129/25` | `2001:db8:10::1/64` | Passerelle VLAN 10 UTILISATEURS (IPv6 : 2001:db8:10::1/64, partie 5) |
+| **CORE** | Ethernet0/1.99 | `10.99.0.1/24` | - | Passerelle VLAN 99 ADMINISTRATION |
+| **CORE** | Loopback0 | `203.0.113.2/32` | - | Router-ID, gestion |
+| **ACC** | Ethernet0/0 | - | - | CORE e0/1 |
+| **ACC** | Ethernet0/1 | - | - | PC1 eth0 |
+| **ACC** | Ethernet0/2 | - | - | PRN e0/0 |
+| **ACC** | Ethernet0/3 | - | - | ATK e0/0 |
+| **ACC** | Ethernet1/0 | - | - | ADMIN e0/0 |
+| **PC1** | eth0 | - | - | ACC e0/1 |
+| **PRN** | Ethernet0/0 | - | - | ACC e0/2 |
+| **PRN** | Ethernet0/0 | `203.0.113.200/25` | - | Adresse fixe, MAC 0200.0000.0200 |
+| **ATK** | Ethernet0/0 | - | - | ACC e0/3 |
+| **ATK** | Ethernet0/0 | `203.0.113.250/25` | - | Adresse choisie par l'intrus |
+| **ATK** | Loopback0 | `198.18.0.1/32` | - | Adresse usurpable |
+| **ADMIN** | Ethernet0/0 | - | - | ACC e1/0 |
+| **ADMIN** | Ethernet0/0 | `10.99.0.10/24` | - | Poste d'administration |
 <!-- labgen:addressing:end -->
 
 | Élément | Valeur |
@@ -97,6 +97,14 @@ Importe `eve/Lab-4-10-Securite-Infrastructure.zip` et démarre tout. Sur PC1 : `
 
 **Tâche 9.** *(Papier)* Range chacune des mesures du lab dans le plan qu'elle protège (données, contrôle, gestion). Dans quel ordre un paquet destiné au routeur rencontre-t-il l'iACL, uRPF et la CoPP ? Qu'apporterait la *Management Plane Protection* ?
 
+### Partie 5 : filtrer dans le VLAN et préparer IPv6 (complément CCIE EI 4.2.a et 4.2.c)
+
+**Tâche 10.** L'imprimante PRN ne doit être jointe par les postes du VLAN 10 que pour imprimer (TCP 9100 et 631) et pour le `ping` ; tout autre trafic **à l'intérieur du VLAN** vers l'imprimante doit être jeté et journalisé, sans passer par la passerelle (qui ne voit pas le trafic intra-VLAN). Utilise une ACL de VLAN (VACL). Vérifie depuis ATK : `ping 203.0.113.200` passe, `telnet 203.0.113.200 23` échoue, et PC1 continue d'obtenir son adresse DHCP. Pourquoi faut-il une dernière entrée `forward` sans condition ?
+
+**Tâche 11.** Sur le port d'ATK uniquement, bloque l'émission de réponses DHCP (un serveur DHCP pirate, même si le *snooping* les jette déjà) et tout trafic vers le VLAN d'administration, avec une ACL **de port** appliquée sur ce port de couche 2 (PACL). Dans quel ordre s'appliquent PACL, VACL et ACL routée pour une trame qui entre par ce port et sort par la passerelle ? Quelle différence d'usage entre les trois ?
+
+**Tâche 12.** Le VLAN 10 passe en double pile : CORE annonce `2001:db8:10::/64` (SLAAC). Sur ACC, mets en place la sécurité du premier saut IPv6 : RA Guard (les ports d'accès sont des hôtes, le trunk vers CORE est le seul routeur autorisé), DHCPv6 Guard, la **table de liaison** IPv6 alimentée par l'écoute de ND et DHCPv6 (*IPv6 snooping* avec suivi des équipements), et le filtrage des adresses source IPv6 à partir de cette table. Vérifie `show ipv6 neighbors binding` après un `ping` IPv6 depuis PC1 (`ip auto` puis `ping 2001:db8:10::1`). Depuis ATK, tente d'envoyer des RA (`ipv6 nd ra ... ` : active `ipv6 unicast-routing` et une adresse sur ATK) : que montre `show ipv6 nd raguard` et les journaux d'ACC ? Quel est l'équivalent IPv4 de chacune de ces quatre protections (tâches 1 à 3 et 8) ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -107,6 +115,10 @@ Importe `eve/Lab-4-10-Securite-Infrastructure.zip` et démarre tout. Sur PC1 : `
 | `telnet 203.0.113.1` (ISP) | Refusé par l'iACL |
 | `show policy-map control-plane` (EDGE) | Pertes dans la classe ICMP pendant le flot, BGP établi |
 | `show ip interface Ethernet0/1.10` (CORE) | Paquets rejetés par la vérification de la source |
+| `show vlan filter` et `show vlan access-map` (ACC) | `VACL-UTILISATEURS` appliquée au VLAN 10, trois entrées ; `telnet 203.0.113.200` depuis ATK échoue, `ping` réussit |
+| `show ip access-lists ACL-PACL-ATK` (ACC) | Compteurs sur les entrées `deny` après les tests depuis ATK |
+| `show ipv6 neighbors binding` (ACC) | Les adresses IPv6 de PC1 (lien local et globale) liées à `Et0/1` |
+| `show ipv6 nd raguard` (ACC) | Politique `host` sur `Et0/1-3`, `router` sur `Et0/0` ; RA d'ATK comptés comme jetés |
 
 ## Indices
 

@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★★★ |
-| **Durée estimée** | 5 h |
+| **Durée estimée** | 5 h 30|
 | **Blueprint** | CCIE EI v1.1 1.5 (BGP), ENARSI 1.11, ENARSI 1.2 |
 | **Prérequis** | Labs 2.13 à 2.17 |
-| **Technologies** | Confédération (identifiant, pairs, `ebgp-multihop` entre loopbacks, prochain saut conservé), GTSM (`ttl-security`), `local-as` avec `no-prepend`, `replace-as` et `dual-as`, `next-hop-self`, communautés bien connues dans une confédération (`no-export`, `local-AS`), `send-community`, modèles (`template peer-session` / `peer-policy`), préférence locale et expressions régulières d'AS-path, agrégation `summary-only`, communautés d'opérateur, `maximum-prefix` |
+| **Technologies** | Confédération (identifiant, pairs, `ebgp-multihop` entre loopbacks, prochain saut conservé), GTSM (`ttl-security`), `local-as` avec `no-prepend`, `replace-as` et `dual-as`, `next-hop-self`, communautés bien connues dans une confédération (`no-export`, `local-AS`), `send-community`, modèles (`template peer-session` / `peer-policy`), préférence locale et expressions régulières d'AS-path, agrégation `summary-only`, communautés d'opérateur, `maximum-prefix`, agrégat `as-set`, ORF (*outbound route filtering*), `remove-private-as`, AS de 4 octets (`AS_TRANS`, `asnotation dot`), expressions régulières d'AS_PATH |
 
 ## Contexte
 
@@ -103,6 +103,18 @@ Importe `eve/Lab-4-03-BGP-Profondeur.zip` et démarre tout. L'état initial est 
 
 **Tâche 11.** *(Papier)* Le groupe hésite entre garder la confédération et passer à des réflecteurs de routes. Compare les deux (AS-path, prochain saut, choix du meilleur chemin, MED, migration). Que font `bgp deterministic-med`, `bgp always-compare-med` et `bgp bestpath med confed` ?
 
+### Partie 5 : la boîte à outils BGP de l'épreuve (complément CCIE EI 1.5.a, 1.5.c, 1.5.d, 1.5.e)
+
+**Tâche 12.** ACQ ne doit recevoir du groupe que deux choses : le préfixe public `203.0.113.0/24` (et ses deux moitiés) et **un seul** préfixe `100.0.0.0/8` qui résume tout ce que les opérateurs annoncent (`100.100.0.0/16`, `100.200.0.0/16`, `100.30.0.0/16`). L'agrégat doit conserver dans son AS_PATH la trace des AS d'origine, pour qu'ACQ ne puisse jamais le réapprendre en boucle si elle contracte un jour directement avec l'AS 100 ou 200. Sur ACQ, compare `show ip bgp 100.0.0.0/8` avec et sans cette option : que deviennent l'AS_PATH, l'attribut `ATOMIC_AGGREGATE` et les communautés ? Pourquoi l'agrégat **sans** `summary-only` ici ?
+
+**Tâche 13.** R4 ne veut pas recevoir `8.8.8.0/24` de R1 (il le reçoit par ISPB). Au lieu de le filtrer à l'arrivée, fais en sorte que ce soit **R1 qui ne l'envoie pas**, sans configurer de filtre de sortie sur R1 : R4 transmet sa liste de préfixes à R1 (*Outbound Route Filtering*). Vérifie sur R1 `show ip bgp neighbors 10.0.0.4 received prefix-filter` et, sur R4, `show ip bgp neighbors 10.0.0.1 | section ORF|prefix`. Quel intérêt par rapport à un filtre d'entrée sur R4 ? Que faut-il pour appliquer la liste sans couper la session ?
+
+**Tâche 14.** Aucune route portant un numéro d'AS privé ne doit sortir vers les opérateurs. Configure-le sur R1 et R4, puis vérifie en retirant provisoirement la communauté `no-export` d'ACQ (sur ACQ, `no route-map RM-VERS-GROUPE` sous le voisin ; remets-la ensuite) : que voit ISPA pour `10.99.0.0/16` ? Dans quel cas `remove-private-as` ne retire **rien**, et que font ses options `all` et `replace-as` ?
+
+**Tâche 15.** *(Lecture)* Sur R4, `show ip bgp neighbors 100.64.2.1 | include Four-octets` : les deux routeurs négocient-ils les AS de 4 octets ? Explique ce que verrait ISPB si R4 portait l'AS `4200000000` et qu'ISPB ne supportait pas les AS de 4 octets (`AS_TRANS`, `AS4_PATH`). Que change `bgp asnotation dot` à l'affichage de cet AS ?
+
+**Tâche 16.** Avec les expressions régulières, affiche sur R4 : les routes **originées** par l'AS 300 ; les routes qui ont **traversé** l'AS 200 sans en provenir ; les routes locales à la confédération. Écris ensuite une `ip as-path access-list` qui ne retient que les routes originées par un client direct d'ISPB (une seule AS après le 200), et applique-la en entrée sur la session ISPB de R4 **en plus** du filtre existant, sans couper la session.
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -113,6 +125,10 @@ Importe `eve/Lab-4-03-BGP-Profondeur.zip` et démarre tout. L'état initial est 
 | `show ip bgp 10.99.0.0` (R4) | Présent, `(65001) 64512`, communauté `no-export` |
 | `show ip bgp 8.8.8.0` (ACQ) | `65010 100` |
 | `show ip bgp` (ISPB) | `203.0.113.0/24` seul de l'AS 65000, meilleur chemin `100 65000` |
+| `show ip bgp 100.0.0.0/8` (ACQ) | AS_PATH `65010 {100,200,300}`, `aggregated by 65000 10.0.0.2` |
+| `show ip bgp neighbors 10.0.0.4 received prefix-filter` (R1) | La liste `PL-ORF-DEPUIS-R1` de R4, 2 entrées |
+| `show ip bgp neighbors 100.64.1.1 \| include Private`  (R1) | `Private AS numbers removed from updates to this neighbor` |
+| `show ip bgp regexp _300$` (R4) | `100.30.0.0/16` seulement |
 
 ## Indices
 

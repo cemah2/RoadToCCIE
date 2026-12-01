@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★★☆ |
-| **Durée estimée** | 2 h 30 |
+| **Durée estimée** | 3 h|
 | **Blueprint** | ENCOR v1.2 3.3.b (NAT/PAT) ; ENARSI v1.2 1.7 (VRF-Lite) ; CCIE EI 4.5.d (NAT dans les VRF) |
 | **Prérequis** | Lab 1.08 (NAT), lab 2.12 (VRF-Lite) |
-| **Technologies** | NAT dans les VRF (`ip nat inside source … vrf`), routes statiques vers la table globale (`global`), pools d'adresses, `show ip nat translations vrf`, `debug ip nat`, NAT64 avec état (préfixe `64:ff9b::/96`), NVI (en théorie) |
+| **Technologies** | NAT dans les VRF (`ip nat inside source … vrf`), routes statiques vers la table globale (`global`), pools d'adresses, `show ip nat translations vrf`, `debug ip nat`, NAT64 avec état (préfixe `64:ff9b::/96`), NVI (en théorie), paire VASI entre VRF (`vasileft`/`vasiright`), NAT statique par VRF (`match-in-vrf`) |
 
 ## Contexte
 
@@ -91,6 +91,12 @@ NetCorp héberge sur un même routeur Catalyst 8000V deux clients, A et B, qui u
 
 **Tâche 9.** *(Papier)* Un utilisateur interne veut joindre un serveur interne **par son adresse publique** (épingle à cheveux, *hairpinning*). Pourquoi la NAT classique *inside/outside* ne le permet-elle pas ? Qu'apportait NVI (`ip nat enable`) sur IOS classique, et pourquoi ne l'utilise-t-on pas sur IOS-XE ? Quelle solution utilise-t-on à la place ?
 
+### Partie 5 : faire communiquer deux VRF qui ont le même plan d'adressage (complément CCIE EI 1.2.f et 4.5.d)
+
+**Tâche 10.** Le client A doit joindre un serveur du client B (PC-B), alors que les deux clients utilisent `10.1.1.0/24`. Sans toucher aux PC, relie les deux VRF **à l'intérieur de R1** par une paire d'interfaces VASI (`vasileft1` dans `CLIENT-A`, `vasiright1` dans `CLIENT-B`, `192.0.2.0/30`), et fais en sorte que PC-A joigne PC-B à l'adresse `172.16.2.10` tandis que PC-B voit PC-A sous l'adresse `172.16.1.10`. Vérifie avec `ping 172.16.2.10` depuis PC-A, `show ip nat translations vrf CLIENT-A` et `vrf CLIENT-B`, et `show interfaces vasileft1`. Pourquoi une fuite de routes classique (`route-target`, ou `ip route vrf … global`) ne pouvait-elle pas résoudre ce cas ? Pourquoi faut-il traduire **des deux côtés** ?
+
+**Tâche 11.** *(Papier)* On te demande la même chose pour quarante clients, dont une dizaine ont le même plan d'adressage, et avec un pare-feu qui doit inspecter les échanges. Que proposerais-tu à la place des paires VASI, et qu'est-ce que VASI résout vraiment bien (un cas d'usage typique chez les opérateurs ou dans le SD-WAN) ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -100,6 +106,9 @@ NetCorp héberge sur un même routeur Catalyst 8000V deux clients, A et B, qui u
 | `show ip nat translations vrf CLIENT-B` | `203.0.113.5` ↔ `10.1.1.10` |
 | `show nat64 translations` | `64:ff9b::c633:6450` ↔ `198.51.100.80`, `2001:db8:64::10` ↔ `203.0.113.4` |
 | PC-A, PC-B → `198.51.100.80` ; PC6 → `64:ff9b::c633:6450` | Ping OK |
+| `ping 172.16.2.10` (PC-A) | Réponses |
+| `show ip nat translations vrf CLIENT-A` (R1) | `10.1.1.10` → `172.16.1.10`, destination `172.16.2.10` ; miroir dans `vrf CLIENT-B` |
+| `show interfaces vasileft1 \| include line protocol\|packets` | `up/up`, compteurs qui montent |
 
 ## Indices
 

@@ -164,6 +164,90 @@ router bgp 65002               ! R4
 
 `bgp deterministic-med` regroupe les chemins par AS voisin avant de comparer les MED (le résultat ne dépend plus de l'ordre d'arrivée). `bgp always-compare-med` compare les MED entre AS voisins différents. `bgp bestpath med confed` compare les MED des chemins qui ne traversent que la confédération (sinon ignorés).
 
+## Partie 5 : la boîte à outils BGP de l'épreuve
+
+### Tâche 12
+
+```
+R2(config)#router bgp 65001
+R2(config-router)# address-family ipv4
+R2(config-router-af)#  aggregate-address 100.0.0.0 255.0.0.0 as-set
+R2(config-router-af)#  neighbor 100.64.3.2 route-map RM-VERS-ACQ out
+R2(config)#ip prefix-list PL-AGREGAT-OPERATEURS seq 5 permit 100.0.0.0/8
+R2(config)#ip prefix-list PL-PUBLIC seq 5 permit 203.0.113.0/24 le 25
+R2(config)#route-map RM-VERS-ACQ permit 10
+R2(config-route-map)# match ip address prefix-list PL-AGREGAT-OPERATEURS
+R2(config-route-map)#route-map RM-VERS-ACQ permit 20
+R2(config-route-map)# match ip address prefix-list PL-PUBLIC
+```
+
+```
+ACQ#show ip bgp 100.0.0.0/8
+BGP routing table entry for 100.0.0.0/8
+  65010 {100,200,300}, (aggregated by 65000 10.0.0.2)
+    100.64.3.1 from 100.64.3.1 (10.0.0.2)
+      Origin incomplete, ...
+```
+
+Sans `as-set`, l'AS_PATH de l'agrégat ne contient que l'AS de l'agrégateur, et l'attribut `ATOMIC_AGGREGATE` signale qu'une information a été perdue : si ACQ réannonçait un jour cet agrégat à l'AS 100, l'AS 100 ne verrait pas son propre numéro et l'accepterait, d'où une boucle possible. Avec `as-set`, les AS d'origine apparaissent dans un **ensemble** `{100,200,300}` (non ordonné, compté comme un seul saut dans la longueur du chemin) : la détection de boucle fonctionne de nouveau, et `ATOMIC_AGGREGATE` n'est plus posé. Attention aux effets de bord : les communautés des routes agrégées sont **fusionnées** dans l'agrégat (si l'une porte `no-export`, l'agrégat ne sort plus), et tout changement d'un préfixe composant fait réannoncer l'agrégat. Pas de `summary-only` : il supprimerait les préfixes spécifiques vers **tous** les voisins de R2, y compris R1 et R3 à l'intérieur de la confédération ; ici, c'est la route-map de sortie vers ACQ qui fait le tri.
+
+### Tâche 13
+
+```
+R1(config-router-af)# neighbor 10.0.0.4 capability orf prefix-list receive
+R4(config)#ip prefix-list PL-ORF-DEPUIS-R1 seq 5 deny 8.8.8.0/24
+R4(config)#ip prefix-list PL-ORF-DEPUIS-R1 seq 10 permit 0.0.0.0/0 le 32
+R4(config-router-af)# neighbor 10.0.0.1 capability orf prefix-list send
+R4(config-router-af)# neighbor 10.0.0.1 prefix-list PL-ORF-DEPUIS-R1 in
+R4#clear ip bgp 10.0.0.1 in prefix-filter
+```
+
+```
+R1#show ip bgp neighbors 10.0.0.4 received prefix-filter
+Address family: IPv4 Unicast
+ip prefix-list 10.0.0.4: 2 entries
+   seq 5 deny 8.8.8.0/24
+   seq 10 permit 0.0.0.0/0 le 32
+```
+
+La capacité ORF (RFC 5291) se négocie à l'ouverture de la session : il faut donc `clear ip bgp ... soft` (ou la session tombe à la configuration de la capacité, c'est le cas sur IOS). Ensuite, R4 pousse sa liste à R1, qui l'applique **en sortie** : R1 ne consomme plus de CPU ni de bande passante pour des préfixes que R4 jettera. Le gain est réel avec une table Internet complète et des dizaines de voisins ; ici, c'est le principe qui compte. `clear ip bgp 10.0.0.1 in prefix-filter` renvoie la liste après modification, sans réinitialiser la session.
+
+### Tâche 14
+
+```
+R1(config-router-af)# neighbor 100.64.1.1 remove-private-as
+R4(config-router-af)# neighbor 100.64.2.1 remove-private-as
+```
+
+Après le retrait provisoire de `no-export` côté ACQ, R1 annonce `10.99.0.0/16` à ISPA avec un AS_PATH `65000` seulement : le `64512` d'ACQ a été retiré (et le `65010`, AS local de présentation, n'y figure pas grâce à `no-prepend replace-as`). Sans cette option, ISPA aurait vu `65000 64512` ; beaucoup d'opérateurs rejettent de tels chemins, ou les acceptent et polluent Internet avec des AS privés. `remove-private-as` ne retire les AS privés que s'ils sont **tous** privés dans le chemin, ou situés avant le premier AS public ; un chemin `65000 64512 300` (un AS public derrière le privé) n'est pas nettoyé, sauf avec l'option `all`. `replace-as` remplace les AS privés par l'AS local au lieu de les retirer, ce qui garde la longueur du chemin et donc les préférences qui en dépendent.
+
+### Tâche 15
+
+```
+R4#show ip bgp neighbors 100.64.2.1 | include Four-octets
+    Four-octets ASN Capability: advertised and received
+```
+
+Les deux côtés supportent les AS de 4 octets (RFC 6793) : un AS comme `4200000000` serait transporté tel quel. Face à un voisin qui ne les supporte pas, le routeur annonce l'AS de transition **23456** (`AS_TRANS`) à la place de tout AS de 4 octets dans `AS_PATH`, et transporte le vrai chemin dans un attribut optionnel transitif, `AS4_PATH`, que les routeurs anciens relaient sans le comprendre et que les routeurs modernes recombinent. Conséquences : deux AS de 4 octets différents paraissent identiques (23456) à un vieux routeur, et la détection de boucle s'en trouve affaiblie. `bgp asnotation dot` affiche `4200000000` sous la forme `64086.59904` (haut.bas sur 16 bits) : purement cosmétique, mais il faut écrire les expressions régulières et les listes d'AS dans la même notation que l'affichage, sinon elles ne correspondent plus.
+
+### Tâche 16
+
+| Besoin | Expression | Sens |
+|---|---|---|
+| Originées par l'AS 300 | `show ip bgp regexp _300$` | 300 est le dernier AS du chemin |
+| Traversé l'AS 200 sans en provenir | `show ip bgp regexp _200_[0-9]+$` | 200 suivi d'au moins un autre AS |
+| Locales à la confédération | `show ip bgp regexp ^$` | chemin vide (ou `^\(.*\)$` pour celles qui ont traversé un sous-AS) |
+
+```
+R4(config)#ip as-path access-list 10 permit ^200_[0-9]+$
+R4(config)#ip as-path access-list 10 permit ^200$
+R4(config)#route-map RM-ISPB-IN permit 20
+R4(config-route-map)# match as-path 10
+R4#clear ip bgp 100.64.2.1 soft in
+```
+
+`^200_[0-9]+$` : le chemin commence par 200 (notre voisin), suivi d'exactement un AS (le client direct), puis la fin ; la seconde ligne garde aussi les routes propres à l'AS 200 (sinon on perdrait le réseau de l'opérateur lui-même). Tout ce qui vient de plus loin est exclu. L'entrée `permit 10` de la route-map (préférence locale des routes de l'AS 300) reste telle quelle ; c'est l'entrée `permit 20`, qui laissait tout passer, qui devient sélective : une route-map s'évalue entrée par entrée, et la première qui correspond gagne. Dans une même entrée, plusieurs `match` de types différents se combinent en **et** ; plusieurs entrées, en **ou**. `soft in` réapplique la politique à partir de la table *Adj-RIB-In* (ou demande un *route refresh*), sans couper la session : c'est toujours ainsi qu'on applique un filtre en production.
+
 ## Réponses aux questions d'entretien
 
 1. Les pairs de confédération entre sous-AS suivent les règles eBGP : TTL de 1 et contrôle de connexion directe. Entre loopbacks, le paquet fait deux sauts.

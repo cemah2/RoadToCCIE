@@ -171,6 +171,43 @@ Avant les tâches 5 et 8, la perte de `10.5.1.0/24` sur R5 déclenche des requê
 
 Une route *Stuck In Active* est une route restée active au-delà du temporisateur actif (3 minutes par défaut) faute de réponse d'un voisin. Depuis le mécanisme SIA, le routeur envoie une SIA-Query à mi-parcours : si le voisin répond (SIA-Reply, « je cherche encore »), l'adjacence est conservée ; sinon seule l'adjacence fautive est réinitialisée. Les meilleures préventions restent les stubs et les résumés, qui bornent les requêtes.
 
+## Partie 5 : exploitation
+
+### Tâche 12
+
+```
+R4(config)#ip access-list extended ACL-BLOQUE-EIGRP
+R4(config-ext-nacl)# deny eigrp any any
+R4(config-ext-nacl)# permit ip any any
+R4(config)#interface Ethernet0/0
+R4(config-if)# ip access-group ACL-BLOQUE-EIGRP in
+R3(config)#interface Loopback1
+R3(config-if)# shutdown
+```
+
+R1 perd `10.3.1.0/24`, n'a pas de successeur faisable (R3 est stub, R4 reçoit la route par R1 et R2), et passe en **actif** : il envoie une requête à tous ses voisins. R4 ne reçoit plus rien (ACL) et ne répond donc jamais. Après la moitié du délai actif (90 s par défaut), R1 envoie une *SIA-Query* ; sans *SIA-Reply*, au bout de 180 s en tout, il déclare la route **Stuck In Active** et **réinitialise l'adjacence avec R4** (`%DUAL-3-SIA: ... Neighbor ... is stuck in active`, puis `%DUAL-5-NBRCHANGE ... (stuck in active)`). Toutes les routes apprises par R4 disparaissent le temps que l'adjacence remonte : une route manquante dans une agence a fait tomber un lien du siège. C'est pour cela qu'on limite la portée des requêtes.
+
+### Tâche 13
+
+```
+R1(config)#router eigrp HELIOS
+R1(config-router)# address-family ipv4 unicast autonomous-system 100
+R1(config-router-af)# topology base
+R1(config-router-af-topology)# timers active-time 1
+```
+
+(Idem R2 et R5.) `active-time` fixe le délai total avant SIA (1 minute au lieu de 3 ; `disabled` le supprime, à éviter). Le mécanisme SIA-Query/SIA-Reply reste identique : la SIA-Query part à la moitié du délai, et un voisin qui répond « je cherche encore » prolonge l'attente ; le réglage ne change que la durée pendant laquelle un voisin **muet** bloque la convergence. La vraie parade est en amont : des **stubs** (tâche 5) qui ne reçoivent pas les requêtes et des **résumés** (tâche 8) qui les arrêtent à la frontière, de sorte qu'une requête ne traverse jamais plus d'un saut. Avec ces deux choix, R1 n'interroge que R2 et R5 : le SIA devient quasi impossible.
+
+### Tâche 14
+
+```
+R5(config)#router eigrp HELIOS
+R5(config-router)# address-family ipv4 unicast autonomous-system 100
+R5(config-router-af)# shutdown
+```
+
+R5 envoie à chaque voisin un **hello de « goodbye »** (un hello avec les K-values à 255) : les voisins déclarent immédiatement l'adjacence tombée (`%DUAL-5-NBRCHANGE: ... Interface Goodbye received`) et recalculent sans attendre le *hold time* (15 s par défaut, 180 s sur les liens lents). Avec un `shutdown` d'interface brutal, c'est au contraire le *hold time* qui s'écoule (sauf détection de perte de porteuse : dans EVE, elle n'a pas lieu, lab 0.01). `no shutdown` sous la famille d'adresses relance EIGRP ; `shutdown` sous une `af-interface` fait la même chose pour un seul lien. Le même mécanisme s'applique à la suppression du processus ou au changement de K-values, ce qui explique l'avertissement d'IOS à cette occasion.
+
 ## Réponses aux questions d'entretien
 
 1. Un voisin est successeur réalisable si sa distance annoncée est strictement inférieure à la meilleure distance actuelle : il est alors forcément plus proche de la destination que nous, donc son chemin ne repasse pas par nous.

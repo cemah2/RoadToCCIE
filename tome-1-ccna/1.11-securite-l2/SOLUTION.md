@@ -200,6 +200,39 @@ interface Ethernet1/0
 
 Les adresses *sticky* sont écrites dans la **running-config**. Sans `write memory`, elles disparaissent au redémarrage et le switch apprend les premières adresses qui se présentent… peut-être pas les bonnes.
 
+## Partie 4 : tempêtes et faux routeurs IPv6
+
+### Tâche 12
+
+```
+SW1(config)#interface range Ethernet1/0 - 3
+SW1(config-if-range)# storm-control broadcast level 1.00
+SW1(config-if-range)# storm-control action trap
+SW1#show storm-control
+Interface  Filter State   Upper        Lower        Current
+---------  -------------  -----------  -----------  ----------
+Et1/0      Forwarding     1.00%        1.00%        0.00%
+...
+```
+
+Le switch mesure, par intervalle d'une seconde, la part de la bande passante occupée par les diffusions reçues sur le port ; au-delà du seuil haut, il **jette** l'excédent jusqu'à repasser sous le seuil bas (égal au seuil haut si on n'en donne qu'un). `action trap` ajoute une notification (SNMP et journal) ; par défaut, l'excédent est simplement jeté. L'autre action est `shutdown` : le port passe en `err-disabled`. Sur le port du bureau 13, qui alimente un petit switch avec deux postes, une rafale d'un poste couperait le second : on préfère jeter et prévenir. Le même mécanisme existe pour le multicast et l'unicast inconnu (`storm-control multicast`, `storm-control unicast`), avec des seuils en pourcentage, en bits par seconde ou en paquets par seconde.
+
+### Tâche 13
+
+```
+SW1(config)#ipv6 nd raguard policy POSTES
+SW1(config-nd-raguard)# device-role host
+SW1(config)#interface range Ethernet1/0 - 3
+SW1(config-if-range)# ipv6 nd raguard attach-policy POSTES
+```
+
+```
+SW1#show ipv6 nd raguard
+Policy POSTES: device-role host, ... attached to Et1/0, Et1/1, Et1/2, Et1/3
+```
+
+Un port de rôle *host* jette tout *Router Advertisement* reçu : les annonces de PIRATE sont supprimées et comptées (journal `%SISF-4-PAK_DROP` ou équivalent selon la version), tandis que celles qui arrivent par l'uplink (sans politique, ou avec un rôle *router*) passent. C'est l'équivalent IPv6 du faux serveur DHCP de la partie 1 : en IPv4, un intrus distribue une fausse passerelle par DHCP et on se protège avec le DHCP snooping ; en IPv6, les hôtes apprennent leur passerelle par les RA de n'importe quel voisin, et c'est RA Guard qui tient ce rôle. Le lab 2.30 va plus loin (DHCPv6 Guard, table de liaison, source guard).
+
 ## Réponses aux questions d'entretien
 
 1. **Serveur pirate** : l'attaquant répond plus vite que le vrai serveur et s'impose comme passerelle ou DNS (interception, déni de service). **Épuisement** : l'attaquant envoie des milliers de requêtes avec de fausses adresses MAC pour vider le pool du vrai serveur. Souvent, il le fait juste avant de lancer son serveur pirate.

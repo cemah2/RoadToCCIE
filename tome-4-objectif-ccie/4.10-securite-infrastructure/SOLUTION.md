@@ -160,6 +160,89 @@ IP Source Guard filtre le trafic IP d'un port selon la table du *snooping* : PRN
 
 Un paquet destiné au routeur rencontre d'abord l'ACL d'entrée de l'interface (iACL), puis la vérification uRPF, puis, s'il est remonté au processeur, la CoPP. La *Management Plane Protection* (`control-plane host`, `management-interface`) désigne les seules interfaces par lesquelles les protocoles de gestion (SSH, SNMP…) sont acceptés : l'équivalent d'un `access-class` par interface.
 
+## Partie 5 : filtrer dans le VLAN et préparer IPv6
+
+### Tâche 10
+
+```
+ACC(config)#ip access-list extended ACL-VERS-IMPRIMANTE
+ACC(config-ext-nacl)# permit tcp 203.0.113.128 0.0.0.127 host 203.0.113.200 eq 9100
+ACC(config-ext-nacl)# permit tcp 203.0.113.128 0.0.0.127 host 203.0.113.200 eq 631
+ACC(config-ext-nacl)# permit icmp 203.0.113.128 0.0.0.127 host 203.0.113.200
+ACC(config)#ip access-list extended ACL-RESTE-VERS-IMPRIMANTE
+ACC(config-ext-nacl)# permit ip any host 203.0.113.200
+ACC(config)#vlan access-map VACL-UTILISATEURS 10
+ACC(config-access-map)# match ip address ACL-VERS-IMPRIMANTE
+ACC(config-access-map)# action forward
+ACC(config)#vlan access-map VACL-UTILISATEURS 20
+ACC(config-access-map)# match ip address ACL-RESTE-VERS-IMPRIMANTE
+ACC(config-access-map)# action drop log
+ACC(config)#vlan access-map VACL-UTILISATEURS 30
+ACC(config-access-map)# action forward
+ACC(config)#vlan filter VACL-UTILISATEURS vlan-list 10
+```
+
+Une VACL s'applique à **toutes** les trames du VLAN, routées ou non, dans les deux sens, et ses ACL servent à **classer** (`permit` = correspond à l'entrée), pas à filtrer : c'est l'`action` de l'entrée qui décide. Comme une route-map, la première entrée qui correspond gagne, et ce qui ne correspond à aucune entrée est **jeté** : d'où l'entrée 30 `forward` sans condition, sans laquelle le DHCP, le trafic vers la passerelle et tout le reste du VLAN disparaîtraient. Le `log` d'une VACL compte les trames jetées (`show vlan access-map`, `show vlan filter`) ; sur certaines plateformes, il faut une ACL avec `log` explicite pour voir les adresses.
+
+### Tâche 11
+
+```
+ACC(config)#ip access-list extended ACL-PACL-ATK
+ACC(config-ext-nacl)# deny udp any eq bootps any
+ACC(config-ext-nacl)# deny ip any 10.99.0.0 0.0.0.255
+ACC(config-ext-nacl)# permit ip any any
+ACC(config)#interface Ethernet0/3
+ACC(config-if)# ip access-group ACL-PACL-ATK in
+```
+
+Une PACL est une ACL IP ou MAC appliquée en **entrée d'un port de couche 2** : elle filtre ce que cet hôte émet, avant tout le reste. Ordre pour une trame qui entre par le port d'ATK et sort par la passerelle : **PACL** (port d'entrée), puis **VACL** du VLAN d'entrée, puis **ACL routée** en entrée de l'interface de niveau 3 (ici la sous-interface de CORE), le routage, l'ACL routée de sortie, la VACL du VLAN de sortie. Usages : la PACL pour ce qu'un hôte donné a le droit d'émettre (sans dépendre de son adresse, qu'il peut changer : on peut y mettre une ACL MAC) ; la VACL pour le trafic qui reste dans le VLAN et que la passerelle ne voit jamais ; l'ACL routée pour le trafic entre VLAN et vers l'extérieur. Note qu'IP Source Guard (tâche 8) est déjà une forme de PACL générée automatiquement à partir de la table du *snooping*.
+
+### Tâche 12
+
+```
+CORE(config)#ipv6 unicast-routing
+CORE(config)#interface Ethernet0/1.10
+CORE(config-subif)# ipv6 address 2001:db8:10::1/64
+ACC(config)#ipv6 snooping policy POL-SNOOPING-UTILISATEURS
+ACC(config-ipv6-snooping)# security-level guard
+ACC(config-ipv6-snooping)# device-role node
+ACC(config-ipv6-snooping)# tracking enable
+ACC(config)#ipv6 nd raguard policy POL-RAGUARD-UTILISATEURS
+ACC(config-nd-raguard)# device-role host
+ACC(config)#ipv6 nd raguard policy POL-RAGUARD-AMONT
+ACC(config-nd-raguard)# device-role router
+ACC(config)#ipv6 dhcp guard policy POL-DHCPGUARD-UTILISATEURS
+ACC(config-dhcp-guard)# device-role client
+ACC(config)#ipv6 source-guard policy POL-SOURCEGUARD-UTILISATEURS
+ACC(config)#interface range Ethernet0/1 - 3
+ACC(config-if-range)# ipv6 snooping attach-policy POL-SNOOPING-UTILISATEURS
+ACC(config-if-range)# ipv6 nd raguard attach-policy POL-RAGUARD-UTILISATEURS
+ACC(config-if-range)# ipv6 dhcp guard attach-policy POL-DHCPGUARD-UTILISATEURS
+ACC(config-if-range)# ipv6 source-guard attach-policy POL-SOURCEGUARD-UTILISATEURS
+ACC(config)#interface Ethernet0/0
+ACC(config-if)# ipv6 nd raguard attach-policy POL-RAGUARD-AMONT
+```
+
+```
+ACC#show ipv6 neighbors binding
+Binding Table has 2 entries, 2 dynamic
+Codes: L - Local, S - Static, ND - Neighbor Discovery, DH - DHCP, PKT - Other Packet, API - API created
+    IPv6 address                  Link-Layer addr  Interface  vlan  prlvl  age  state   Time left
+ND  FE80::250:79FF:FE66:6801      0050.7966.6801   Et0/1      10    0005   ...  REACHABLE ...
+ND  2001:DB8:10:0:250:79FF:...    0050.7966.6801   Et0/1      10    0005   ...  REACHABLE ...
+```
+
+La **table de liaison** (`binding table`) est l'équivalent IPv6 de la base du DHCP snooping, à ceci près qu'elle est alimentée par **tout** ce qui lie une adresse à une MAC et un port : ND (SLAAC, DAD), DHCPv6, et au besoin les paquets de données ; le suivi des équipements (`device-tracking`, ici via `tracking enable`) la maintient à jour en sondant les hôtes. Les autres protections s'appuient dessus : *source-guard* jette les paquets dont la source n'y figure pas ; *ND inspection* (intégrée à `ipv6 snooping` avec `security-level guard`) refuse les annonces de voisinage qui contredisent une liaison existante. RA Guard jette les RA reçus sur un port `host` : les RA d'ATK sont comptés dans `show ipv6 nd raguard` (et `%SISF-4-...` dans les journaux) et PC1 garde la passerelle de CORE.
+
+| IPv6 | IPv4 équivalent (tâches 1 à 3 et 8) |
+|---|---|
+| RA Guard | Pas d'équivalent exact : le plus proche est le DHCP snooping, qui empêche un faux serveur d'imposer une passerelle |
+| DHCPv6 Guard | DHCP snooping (ports de confiance) |
+| IPv6 snooping et table de liaison, ND inspection | Base du DHCP snooping et DAI (inspection ARP) |
+| IPv6 source-guard | IP Source Guard |
+
+Deux pièges : les hôtes en SLAAC changent d'adresse (adresses temporaires), la table doit donc suivre plusieurs adresses par MAC ; et une politique RA Guard mal placée sur le trunk vers le vrai routeur coupe toute autoconfiguration du VLAN.
+
 ## Réponses aux questions d'entretien
 
 1. Il sépare les ports fiables (serveurs, liens montants) des autres, jette les messages de serveur venus des ports non fiables et construit une table des liaisons (MAC, IP, VLAN, port), utilisée par DAI et IP Source Guard.
