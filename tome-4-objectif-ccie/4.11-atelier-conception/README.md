@@ -1,0 +1,98 @@
+# Lab 4.11 · Atelier de conception : du besoin à l'architecture (Helios)
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 4 h |
+| **Format** | Étude sur papier, sans équipement |
+| **Blueprint** | CCIE EI v1.1 : module Design (toutes sections), en particulier 1.1, 2.1, 3.1 ; ENCOR 1.1 |
+| **Prérequis** | Tomes 2 et 3 ; labs 4.01 à 4.10 conseillés |
+| **Compétences** | Analyse des exigences, choix argumentés, compromis, plan d'adressage, phasage, risques |
+
+## Pourquoi cet atelier
+
+Le module Design du CCIE ne demande aucune commande : il donne des documents (courriels, schémas, tableaux) et des questions qui exigent de **choisir** et de **justifier**. Cet atelier en reprend la logique, sur un cas que tu retrouveras ensuite : **Helios** est l'entreprise des sessions de dépannage (4.15 à 4.17) et des examens blancs Deploy (4.19 à 4.21). L'architecture que tu dessines ici est celle que tu construiras et dépanneras.
+
+## Le schéma : le réseau actuel
+
+![Réseau actuel d'Helios](topology.svg)
+
+<!-- labgen:resources:start -->
+> Étude sur papier : le schéma décrit le réseau du scénario, il n'y a pas de lab EVE à importer.
+<!-- labgen:resources:end -->
+
+## Les documents
+
+### Document 1 : courriel de la direction générale
+
+> Helios (fabrication de pièces aéronautiques, 650 personnes) ouvre deux agences commerciales par an pendant trois ans. Nous ne pouvons plus nous permettre la journée d'arrêt de l'an dernier : le siège doit rester joignable si un opérateur, un routeur ou un commutateur tombe. La téléphonie doit être fiable partout. Le budget couvre un renouvellement des équipements du siège et un second accès Internet ; pas de nouvelle licence logicielle avant deux ans. Le contrat MPLS avec le datacenter court encore trois ans.
+
+### Document 2 : inventaire
+
+| Site | Équipements | Liaisons | Utilisateurs |
+|---|---|---|---|
+| Siège de Toulouse | Un routeur (NAT, VPN, routeur sur bâton), un commutateur de cœur, deux commutateurs d'étage, un IPBX | Internet 100 Mb/s (un seul opérateur), MPLS 20 Mb/s vers le datacenter | 400 |
+| Datacenter de Montpellier | Un routeur, les serveurs (ERP, fichiers, messagerie) | MPLS 20 Mb/s ; Internet 100 Mb/s non utilisé | — |
+| Agence de Nice | Un routeur, un commutateur | Internet 50 Mb/s, VPN IPsec statique vers le siège | 60 |
+| Agence de Rennes | Un routeur, un commutateur | Internet 30 Mb/s, VPN IPsec statique vers le siège | 40 |
+
+Tous les postes du siège sont dans le VLAN 1 (`192.168.1.0/23`), la téléphonie aussi. Le routage est entièrement statique. Les agences joignent le datacenter en passant par le siège.
+
+### Document 3 : incidents des douze derniers mois
+
+1. Boucle de commutation au siège, quatre heures d'arrêt : un technicien a branché un câble entre les deux commutateurs d'étage « pour la redondance ».
+2. Panne de l'opérateur Internet, six heures : plus d'Internet ni de VPN pour les agences.
+3. Panne du routeur du siège, une journée : plus rien ne fonctionnait.
+4. Appels hachés vers Rennes dès qu'une sauvegarde est lancée vers le datacenter.
+5. Un poste du siège a distribué des adresses DHCP (un boîtier Wi-Fi branché par un visiteur).
+
+### Document 4 : exigences de la sécurité
+
+- Séparer le trafic des utilisateurs, de la téléphonie et de l'administration.
+- Chiffrer tout trafic de l'entreprise qui traverse Internet.
+- Administration des équipements par SSH seulement, depuis un réseau dédié, avec des comptes nominatifs.
+- Conserver un an de journaux, avec une horloge commune à tous les équipements.
+- Empêcher un équipement non autorisé de perturber le réseau d'accès.
+
+### Document 5 : opérateurs
+
+- **ISP1** (accès actuel) et **ISP2** (nouveau) acceptent tous deux une session BGP ; Helios a obtenu un préfixe PI `203.0.113.0/24` et l'AS `65010`.
+- L'opérateur MPLS fournit un service L3VPN en BGP ; le datacenter et le siège y sont raccordés. L'opérateur peut transporter la priorité (DSCP EF).
+- Les agences n'ont qu'un accès Internet grand public, sans adresse fixe garantie à long terme.
+- Un client public exige que le site web d'Helios et la messagerie soient joignables en IPv6 dans l'année.
+
+### Document 6 : exploitation
+
+- Trois personnes pour tout le réseau, avec des compétences CCNP.
+- Préférence pour des protocoles standards et bien documentés, et pour des configurations homogènes d'une agence à l'autre.
+- Une diffusion vidéo interne (messages de la direction, affichage dynamique) doit atteindre toutes les agences sans multiplier les flux.
+
+## Livrables
+
+Rédige un dossier d'architecture. Pour chaque choix, donne au moins une alternative écartée et la raison. Un choix sans justification ne rapporte rien.
+
+**Livrable 1 : analyse du besoin (15 points).** Classe les exigences en fonctionnelles, non fonctionnelles (disponibilité, performance, sécurité, exploitabilité, évolutivité), contraintes et hypothèses. Relie chaque incident du document 3 à sa cause technique et à l'exigence qui en découle.
+
+**Livrable 2 : campus du siège (15 points).** Frontière entre niveau 2 et niveau 3, modèle de VLAN, protocole d'arbre couvrant, redondance de la passerelle, service DHCP, protections de l'accès.
+
+**Livrable 3 : routage et WAN (20 points).** Protocole de routage du siège ; raccordement des agences (et de celles à venir) ; protocole de routage au-dessus du WAN ; place du MPLS et secours du datacenter ; points de redistribution et règles qui évitent boucles et chemins sous-optimaux ; préférences voulues (quel chemin en temps normal, lequel en secours).
+
+**Livrable 4 : Internet (10 points).** Raccordement aux deux opérateurs, annonces, politiques entrante et sortante, traduction d'adresses cohérente avec le retour du trafic.
+
+**Livrable 5 : services (15 points).** Modèle de QoS (classes, marquage, où agir), multicast (mode, RP, découverte du RP, traversée du WAN), périmètre IPv6 de la première année, supervision et horloge, automatisation.
+
+**Livrable 6 : sécurité (10 points).** Réponse point par point au document 4.
+
+**Livrable 7 : plan d'adressage et schéma cible (10 points).** Plan IPv4 et IPv6 (résumable par site), numéros d'AS, schéma de l'architecture cible.
+
+**Livrable 8 : phasage et risques (5 points).** Ordre de mise en œuvre sans coupure majeure, retour arrière pour chaque phase, trois risques principaux.
+
+## Conseils
+
+- Commence par les incidents : chacun révèle une exigence non écrite.
+- Les contraintes (budget, compétences, contrat MPLS) éliminent des options avant même la technique.
+- Au CCIE, la bonne réponse est souvent la plus simple qui satisfait **toutes** les exigences, pas la plus moderne.
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) : un corrigé argumenté et la grille de notation. L'architecture cible est celle des labs 4.15 à 4.21.

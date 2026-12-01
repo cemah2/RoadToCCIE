@@ -1,0 +1,120 @@
+id: '4.11'
+title: 'Atelier de conception : du besoin à l''architecture (Helios)'
+short: Atelier-Conception
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 1.1
+- CCIE EI 2.1
+- CCIE EI 3.1
+- ENCOR 1.1
+nodes:
+  INTERNET:
+    kind: iol-isp
+    x: 640
+    y: 80
+    role: Accès unique · 100 Mb/s
+    label_pos: right
+  RTR-TLS:
+    kind: iol-l3
+    x: 640
+    y: 250
+    role: Routeur unique du siège · NAT · VPN
+    label_pos: left
+  SW-COEUR:
+    kind: iol-l2
+    x: 640
+    y: 420
+    role: Commutateur de cœur · VLAN 1
+    label_pos: left
+  SW-ET1:
+    kind: iol-l2
+    x: 480
+    y: 590
+    role: Étage 1
+    label_pos: bottom
+  SW-ET2:
+    kind: iol-l2
+    x: 800
+    y: 590
+    role: Étage 2
+    label_pos: bottom
+  IPBX:
+    kind: linux-server
+    x: 900
+    y: 520
+    role: Téléphonie IP
+    label_pos: right
+  MPLS:
+    kind: iol-isp
+    x: 1080
+    y: 250
+    role: Contrat MPLS existant (sous-utilisé)
+    label_pos: right
+  DC-MPL:
+    kind: iol-l3
+    x: 1080
+    y: 450
+    role: Datacenter de Montpellier
+    label_pos: right
+  AG-NCE:
+    kind: iol-l3
+    x: 250
+    y: 250
+    role: Agence de Nice · VPN statique
+    label_pos: left
+  AG-RNS:
+    kind: iol-l3
+    x: 250
+    y: 450
+    role: Agence de Rennes · VPN statique
+    label_pos: left
+links:
+- a: INTERNET:e0/0
+  b: RTR-TLS:e0/0
+  style: wan
+  label: 100 Mb/s
+- a: RTR-TLS:e0/1
+  b: SW-COEUR:e0/0
+  style: trunk
+  label: Routeur sur bâton
+- a: SW-COEUR:e0/1
+  b: SW-ET1:e0/0
+  style: trunk
+- a: SW-COEUR:e0/2
+  b: SW-ET2:e0/0
+  style: trunk
+- a: SW-ET1:e0/1
+  b: SW-ET2:e0/1
+  style: trunk
+  label: Lien ajouté « pour la redondance »
+- a: SW-COEUR:e0/3
+  b: IPBX:e0
+  style: access
+- a: RTR-TLS:e0/2
+  b: MPLS:e0/0
+  style: wan
+  label: MPLS 20 Mb/s
+- a: MPLS:e0/1
+  b: DC-MPL:e0/0
+  style: wan
+  label: MPLS 20 Mb/s
+- a: AG-NCE:e0/0
+  b: INTERNET:e0/1
+  style: wan
+  label: Internet 50 Mb/s
+- a: AG-RNS:e0/0
+  b: INTERNET:e0/2
+  style: wan
+  label: Internet 30 Mb/s
+groups:
+- name: Siège de Toulouse (existant)
+  nodes:
+  - RTR-TLS
+  - SW-COEUR
+  - SW-ET1
+  - SW-ET2
+  - IPBX
+  color: gray
+  pad: 55
+paper: true
