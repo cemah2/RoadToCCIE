@@ -136,6 +136,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 |---|---|---|
 | 4.01 | Incohérence point à point / broadcast sur IOL (adjacence FULL sans routes) ; états affichés avec une MTU différente (`EXSTART`/`EXCHANGE`) ; syntaxe `area 1 nssa translate type7 always suppress-fa` ; adresse de transfert d'une type 7 avec prochain saut sur une interface OSPF sans voisin ; `ip ospf prefix-suppression` sur un segment multi-accès (masque /32 dans la LSA de réseau) ; HMAC-SHA-256 sur `Tunnel0` ; élection du traducteur quand R4 devient ABR par GRE | ⏳ |
 | 4.02 | Message `K-value mismatch` sur IOL ; rejet des externes portant son propre Router-ID ; `eigrp upgrade-cli` sans réinitialisation d'adjacence (invite de confirmation) ; valeurs de métriques larges sur IOL (délai en picosecondes des interfaces Ethernet, `rib-scale` 128) et `variance 2` suffisante ; `summary-address … leak-map` en mode nommé ; option `distance` de `summary-metric` ; `eigrp stub … redistributed leak-map` | ⏳ |
+| 4.03 | `local-as … no-prepend replace-as dual-as` sur un routeur de confédération face à un vrai voisin eBGP ; message de notification (mauvais AS) et TTL affichés par `show ip bgp neighbors` avec GTSM ; `send-community` non envoyé par défaut sur IOL ; effet de `summary-only` vers les pairs de confédération ; `description` dans une entrée de route-map ; `set as-path prepend` dans une route-map sortante pour simuler l'AS 300 | ⏳ |
 
 ## Fil rouge
 

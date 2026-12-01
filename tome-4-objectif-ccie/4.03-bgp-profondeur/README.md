@@ -1,0 +1,148 @@
+# Lab 4.03 · BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 5 h |
+| **Blueprint** | CCIE EI v1.1 1.5 (BGP), ENARSI 1.11, ENARSI 1.2 |
+| **Prérequis** | Labs 2.13 à 2.17 |
+| **Technologies** | Confédération (identifiant, pairs, `ebgp-multihop` entre loopbacks, prochain saut conservé), GTSM (`ttl-security`), `local-as` avec `no-prepend`, `replace-as` et `dual-as`, `next-hop-self`, communautés bien connues dans une confédération (`no-export`, `local-AS`), `send-community`, modèles (`template peer-session` / `peer-policy`), préférence locale et expressions régulières d'AS-path, agrégation `summary-only`, communautés d'opérateur, `maximum-prefix` |
+
+## Contexte
+
+L'AS 65000 est organisé en confédération de deux sous-AS, avec un opérateur principal (ISPA) et un opérateur de secours (ISPB). Le groupe vient de racheter une société (ACQ), dont le routeur est encore configuré pour l'ancien AS de la maison mère. Rien ne marche complètement : à toi de remettre les sessions en place, puis d'appliquer la politique de routage.
+
+## Règles
+
+- **ISPA**, **ISPB** et **ACQ** ne t'appartiennent pas : tu peux y lancer des commandes `show`, jamais les modifier.
+- Pas de route statique ; OSPF (le cœur de l'AS 65000) ne change pas.
+- Pas de `weight` : la politique doit valoir pour tout l'AS.
+
+## Topologie
+
+![Topologie du lab 4.03](topology.svg)
+
+<!-- labgen:resources:start -->
+**7 nœuds** : 2 × Routeur opérateur (IOL-XE), 5 × Routeur IOL-XE 17.15  
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-03-BGP-Profondeur.zip`](eve/Lab-4-03-BGP-Profondeur.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **ISPA** | Ethernet0/0 | `100.64.1.1/30` | R1 e0/2 |
+| **ISPA** | Ethernet0/1 | `100.64.0.1/30` | ISPB e0/1 |
+| **ISPA** | Loopback1 | `8.8.8.8/24` | Internet |
+| **ISPA** | Loopback2 | `100.100.0.1/16` | Clients de l'AS 100 |
+| **ISPB** | Ethernet0/0 | `100.64.2.1/30` | R4 e0/2 |
+| **ISPB** | Ethernet0/1 | `100.64.0.2/30` | ISPA e0/1 |
+| **ISPB** | Loopback1 | `100.200.0.1/16` | Clients de l'AS 200 |
+| **ISPB** | Loopback2 | `100.30.0.1/16` | Client de l'AS 200 (AS 300) |
+| **R1** | Ethernet0/0 | `10.0.12.1/30` | R2 e0/0 |
+| **R1** | Ethernet0/1 | `10.0.14.1/30` | R4 e0/1 |
+| **R1** | Ethernet0/2 | `100.64.1.2/30` | ISPA e0/0 |
+| **R1** | Loopback0 | `10.0.0.1/32` | Router-ID, sessions internes |
+| **R2** | Ethernet0/0 | `10.0.12.2/30` | R1 e0/0 |
+| **R2** | Ethernet0/1 | `10.0.23.1/30` | R3 e0/1 |
+| **R2** | Ethernet0/2 | `100.64.3.1/30` | ACQ e0/0 |
+| **R2** | Loopback0 | `10.0.0.2/32` | Router-ID, sessions internes |
+| **R2** | Loopback1 | `203.0.113.1/25` | Préfixe public (moitié basse) |
+| **R3** | Ethernet0/0 | `10.0.34.1/30` | R4 e0/0 |
+| **R3** | Ethernet0/1 | `10.0.23.2/30` | R2 e0/1 |
+| **R3** | Loopback0 | `10.0.0.3/32` | Router-ID, sessions internes |
+| **R3** | Loopback1 | `203.0.113.129/25` | Préfixe public (moitié haute) |
+| **R4** | Ethernet0/0 | `10.0.34.2/30` | R3 e0/0 |
+| **R4** | Ethernet0/1 | `10.0.14.2/30` | R1 e0/1 |
+| **R4** | Ethernet0/2 | `100.64.2.2/30` | ISPB e0/0 |
+| **R4** | Loopback0 | `10.0.0.4/32` | Router-ID, sessions internes |
+| **ACQ** | Ethernet0/0 | `100.64.3.2/30` | R2 e0/2 |
+| **ACQ** | Loopback1 | `10.99.0.1/16` | Réseaux de la société rachetée |
+<!-- labgen:addressing:end -->
+
+| Élément | Valeur |
+|---|---|
+| AS 65000 | Confédération : sous-AS 65001 (R1, R2) et 65002 (R3, R4), sessions internes entre loopbacks, OSPF aire 0 dans le cœur |
+| Préfixe public | `203.0.113.0/24` : `/25` basse sur R2, `/25` haute sur R3 |
+| ISPA (AS 100) | Annonce `8.8.8.0/24` et `100.100.0.0/16` |
+| ISPB (AS 200) | Annonce `100.200.0.0/16` et `100.30.0.0/16` (son client, AS 300). Politique publiée : préférence locale 150 pour les clients, **80** pour les routes marquées `200:80` |
+| ACQ (AS 64512) | Annonce `10.99.0.0/16` marqué `no-export` ; attend un voisin dans l'**AS 65010** (ancien AS de la maison mère) |
+
+## Mise en place
+
+Importe `eve/Lab-4-03-BGP-Profondeur.zip` et démarre tout. L'état initial est dans [`configs/initial/`](configs/initial/).
+
+## Tâches
+
+### Partie 1 : les sessions
+
+**Tâche 1.** La session R1–ISPA ne monte pas. ISPA refuse de changer sa configuration, et a raison. Trouve pourquoi (côté R1 et côté ISPA, en lecture), puis corrige.
+
+**Tâche 2.** La session R1–R4 ne monte pas non plus. Pourquoi, alors que la session R2–R3, configurée de la même manière, fonctionne ?
+
+**Tâche 3.** La session R2–ACQ échoue. Sans toucher à ACQ, fais-la monter. Exigences : ACQ ne doit jamais voir `65000` dans les chemins qu'il reçoit ; aucun autre routeur ne doit voir `65010` dans les chemins venant d'ACQ ; le jour où ACQ passera son voisin en `remote-as 65000`, la session doit remonter sans intervention sur R2. Explique chacun des mots-clés que tu utilises.
+
+### Partie 2 : à l'intérieur de l'AS
+
+**Tâche 4.** R3 et R2 voient les routes d'ISPB, mais ne les utilisent pas. Les routes d'ACQ ne sont utilisables que sur R2. Explique pourquoi la confédération ne règle rien ici, et corrige.
+
+**Tâche 5.** Une fois la tâche 4 faite, ISPB reçoit `10.99.0.0/16`, alors qu'ACQ le marque `no-export`. Pourquoi ? Corrige, puis vérifie que les **deux** sous-AS connaissent toujours `10.99.0.0/16`. Pourquoi la communauté `local-AS` aurait-elle été un mauvais choix pour ACQ ?
+
+**Tâche 6.** Sur R2, regroupe la configuration commune des deux sessions internes dans des modèles (`template peer-session INTERNE`, `template peer-policy INTERNE`). Le résultat doit être identique.
+
+### Partie 3 : la politique
+
+**Tâche 7.** Trafic sortant : tout l'AS 65000 sort par ISPA, sauf vers les réseaux de l'AS 200 et de ses clients directs (AS-path `200` ou `200 300`), qui sortent par ISPB. Vérifie le choix sur R2 et R3, et explique pourquoi l'attribut que tu as choisi traverse la frontière entre sous-AS.
+
+**Tâche 8.** Les opérateurs ne doivent recevoir que `203.0.113.0/24`, de R1 et de R4. Quel effet de bord `summary-only` a-t-il sur les sessions internes ?
+
+**Tâche 9.** Trafic entrant : ISPB ne doit utiliser son lien vers vous qu'en secours ; tant que le peering ISPA–ISPB existe, ISPB doit vous joindre par ISPA. Essaie d'abord un `as-path prepend` vers ISPB : pourquoi ne change-t-il rien ? Applique la bonne méthode.
+
+**Tâche 10.** Protège R4 d'une fuite de routes d'ISPB : au-delà de 50 préfixes, la session tombe ; alerte dès 80 % ; elle remonte seule au bout de 5 minutes.
+
+**Tâche 11.** *(Papier)* Le groupe hésite entre garder la confédération et passer à des réflecteurs de routes. Compare les deux (AS-path, prochain saut, choix du meilleur chemin, MED, migration). Que font `bgp deterministic-med`, `bgp always-compare-med` et `bgp bestpath med confed` ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show ip bgp summary` (R1 à R4) | Toutes les sessions établies, préfixes reçus |
+| `show ip bgp 8.8.8.0` (R3) | Meilleur chemin `(65001) 100`, préférence locale 200 |
+| `show ip bgp 100.30.0.0` (R2) | Meilleur chemin `(65002) 200 300`, préférence locale 300 |
+| `show ip bgp 10.99.0.0` (R4) | Présent, `(65001) 64512`, communauté `no-export` |
+| `show ip bgp 8.8.8.0` (ACQ) | `65010 100` |
+| `show ip bgp` (ISPB) | `203.0.113.0/24` seul de l'AS 65000, meilleur chemin `100 65000` |
+
+## Indices
+
+<details>
+<summary>Tâche 1</summary>
+
+`show ip bgp neighbors 100.64.1.2` sur ISPA : cherche la ligne qui parle de TTL. Le GTSM se configure des deux côtés, car chacun vérifie le TTL des paquets de l'autre.
+</details>
+
+<details>
+<summary>Tâche 9</summary>
+
+L'ordre du choix du meilleur chemin : *weight*, préférence locale, origine locale, longueur d'AS-path… Où se joue la décision d'ISPB ?
+</details>
+
+## Pour aller plus loin
+
+- Ajoute une annonce conditionnelle : R4 n'annonce `203.0.113.0/24` à ISPB que si R1 a perdu `8.8.8.0/24` (`advertise-map` et `non-exist-map`), puis compare avec la méthode des communautés.
+- Remplace la confédération par deux réflecteurs de routes, sans coupure.
+- Ajoute `bgp bestpath as-path multipath-relax` et du partage de charge vers les deux opérateurs.
+
+## Questions d'entretien
+
+1. Pourquoi faut-il `ebgp-multihop` entre deux pairs de confédération qui utilisent leurs loopbacks ?
+2. Qu'est-ce que le GTSM, et pourquoi faut-il le configurer des deux côtés ?
+3. À quoi servent `local-as`, `no-prepend`, `replace-as` et `dual-as` lors d'une fusion ?
+4. Quelle différence entre les communautés `no-export`, `no-advertise` et `local-AS` dans une confédération ?
+5. Pourquoi un `as-path prepend` est-il parfois sans effet chez l'opérateur ?
+6. Confédération ou réflecteurs de routes : comment choisir ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et [`configs/solution/`](configs/solution/).

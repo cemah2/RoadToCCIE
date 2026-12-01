@@ -152,7 +152,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | **Approfondissements** | | |
 | 4.01 | OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage | ✅ |
 | 4.02 | EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette | ✅ |
-| 4.03 | BGP en profondeur | ⏳ |
+| 4.03 | BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs | ✅ |
 | 4.04 | Redistribution multipoint complexe | ⏳ |
 | 4.05 | Multicast avancé : BSR, Auto-RP, SSM, MSDP | ⏳ |
 | 4.06 | IPv6 de bout en bout | ⏳ |
