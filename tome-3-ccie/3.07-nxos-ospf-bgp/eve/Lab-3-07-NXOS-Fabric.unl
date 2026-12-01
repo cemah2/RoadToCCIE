@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-3-07-NXOS-Fabric" id="9cce9474-4f25-5f3a-86d4-a6e01e6cd2d8" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 3.07 - NX-OS : fabric spine-leaf, OSPF, BFD et BGP en bordure</description>
+  <topology>
+    <nodes>
+      <node id="1" name="SPINE1" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="4a4c68dc-050b-50c5-be19-e89972c148ca" delay="0" icon="Switch L3.png" config="1" left="347" top="166">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="1"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="2"/>
+      </node>
+      <node id="2" name="SPINE2" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="e6407c9a-012e-5117-9689-7068f857a82b" delay="0" icon="Switch L3.png" config="1" left="807" top="166">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="3"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="4"/>
+      </node>
+      <node id="3" name="LEAF1" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="8633835e-aa9f-55f6-9ce1-188c8e1ea108" delay="0" icon="Switch L3.png" config="1" left="347" top="499">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="1"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="3"/>
+        <interface id="5" name="Eth1/5" type="ethernet" network_id="6"/>
+      </node>
+      <node id="4" name="LEAF2" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="031d0130-5a8f-57c7-a2a0-9765bd36736f" delay="0" icon="Switch L3.png" config="1" left="807" top="499">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="2"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="4"/>
+        <interface id="5" name="Eth1/5" type="ethernet" network_id="7"/>
+        <interface id="6" name="Eth1/6" type="ethernet" network_id="5"/>
+      </node>
+      <node id="5" name="EXT" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="1164" top="499">
+        <interface id="0" name="e0/0" type="ethernet" network_id="5"/>
+      </node>
+      <node id="6" name="H1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="347" top="730">
+        <interface id="0" name="eth0" type="ethernet" network_id="6"/>
+      </node>
+      <node id="7" name="H2" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="807" top="730">
+        <interface id="0" name="eth0" type="ethernet" network_id="7"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-SPINE1-Eth1_1" left="347" top="333" visibility="0"/>
+      <network id="2" type="bridge" name="Net-SPINE1-Eth1_2" left="577" top="333" visibility="0"/>
+      <network id="3" type="bridge" name="Net-SPINE2-Eth1_1" left="577" top="333" visibility="0"/>
+      <network id="4" type="bridge" name="Net-SPINE2-Eth1_2" left="807" top="333" visibility="0"/>
+      <network id="5" type="bridge" name="Net-LEAF2-Eth1_6" left="985" top="499" visibility="0"/>
+      <network id="6" type="bridge" name="Net-LEAF1-Eth1_5" left="347" top="615" visibility="0"/>
+      <network id="7" type="bridge" name="Net-LEAF2-Eth1_5" left="807" top="615" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgU1BJTkUxCnVzZXJuYW1lIGFkbWluIHBhc3N3b3JkIE5ldENvcnAhMjAyNiByb2xlIG5ldHdvcmstYWRtaW4Kbm8gaXAgZG9tYWluLWxvb2t1cApsaW5lIGNvbnNvbGUKICBleGVjLXRpbWVvdXQgMAo=</config>
+      <config id="2">aG9zdG5hbWUgU1BJTkUyCnVzZXJuYW1lIGFkbWluIHBhc3N3b3JkIE5ldENvcnAhMjAyNiByb2xlIG5ldHdvcmstYWRtaW4Kbm8gaXAgZG9tYWluLWxvb2t1cApsaW5lIGNvbnNvbGUKICBleGVjLXRpbWVvdXQgMAo=</config>
+      <config id="3">aG9zdG5hbWUgTEVBRjEKdXNlcm5hbWUgYWRtaW4gcGFzc3dvcmQgTmV0Q29ycCEyMDI2IHJvbGUgbmV0d29yay1hZG1pbgpubyBpcCBkb21haW4tbG9va3VwCmxpbmUgY29uc29sZQogIGV4ZWMtdGltZW91dCAwCg==</config>
+      <config id="4">aG9zdG5hbWUgTEVBRjIKdXNlcm5hbWUgYWRtaW4gcGFzc3dvcmQgTmV0Q29ycCEyMDI2IHJvbGUgbmV0d29yay1hZG1pbgpubyBpcCBkb21haW4tbG9va3VwCmxpbmUgY29uc29sZQogIGV4ZWMtdGltZW91dCAwCg==</config>
+      <config id="5">aG9zdG5hbWUgRVhUCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmludGVyZmFjZSBMb29wYmFjazEKIGRlc2NyaXB0aW9uIEludGVybmV0IChzaW11bGUpCiBpcCBhZGRyZXNzIDE5OC41MS4xMDAuMSAyNTUuMjU1LjI1NS4wCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8wCiBkZXNjcmlwdGlvbiBWZXJzIExFQUYyIEV0aDEvNiAoZmFicmljIE5ldENvcnAsIEFTIDY1MDcwKQogaXAgYWRkcmVzcyAxMC43MC4yMC4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQpyb3V0ZXIgYmdwIDY1MTAwCiBiZ3Agcm91dGVyLWlkIDE5OC41MS4xMDAuMQogYmdwIGxvZy1uZWlnaGJvci1jaGFuZ2VzCiBuZWlnaGJvciAxMC43MC4yMC4yIHJlbW90ZS1hcyA2NTA3MAogbmVpZ2hib3IgMTAuNzAuMjAuMiBkZXNjcmlwdGlvbiBGYWJyaWMgTmV0Q29ycAogIQogYWRkcmVzcy1mYW1pbHkgaXB2NAogIG5ldHdvcmsgMTk4LjUxLjEwMC4wIG1hc2sgMjU1LjI1NS4yNTUuMAogIG5laWdoYm9yIDEwLjcwLjIwLjIgYWN0aXZhdGUKICBuZWlnaGJvciAxMC43MC4yMC4yIGRlZmF1bHQtb3JpZ2luYXRlCiBleGl0LWFkZHJlc3MtZmFtaWx5CiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="6">c2V0IHBjbmFtZSBIMQppcCAxMC43MC4xMDEuMTAvMjQgMTAuNzAuMTAxLjEK</config>
+      <config id="7">c2V0IHBjbmFtZSBIMgppcCAxMC43MC4xMDIuMTAvMjQgMTAuNzAuMTAyLjEK</config>
+    </configs>
+  </objects>
+</lab>
