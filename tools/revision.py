@@ -6,6 +6,7 @@ Tout est généré à partir des labs (lab.yaml, README.md, SOLUTION.md) :
   python3 tools/revision.py questions   -> docs/banque-questions.md et docs/banque-questions.tsv (Anki)
   python3 tools/revision.py blueprint   -> docs/index-blueprint.md (point du blueprint -> labs)
   python3 tools/revision.py suivi       -> docs/suivi-progression.md (liste à cocher)
+  python3 tools/revision.py dependances -> docs/carte-des-dependances.md (qui suppose quoi, en Mermaid)
   python3 tools/revision.py all
 
 Et, sur TA copie remplie du suivi (hors dépôt) :
@@ -221,6 +222,95 @@ def cmd_suivi():
     print("[revision] docs/suivi-progression.md")
 
 
+# --------------------------------------------------------------------------- carte des dépendances
+
+def _ids_depuis_prerequis(txt, tous):
+    """Extrait les identifiants de labs d'une ligne Prérequis : 'Labs 2.05 à 2.09', 'lab 1.02', '[NetCorp 02]', 'Modules M.01 à M.03', 'Tome 1'."""
+    ids = set()
+    txt = txt.replace("\u00a0", " ")
+    # plages
+    for a, b in re.findall(r"(\d\.\d\d)\s*(?:à|-|–)\s*(\d\.\d\d)", txt):
+        ta, na, tb, nb = a.split(".")[0], int(a.split(".")[1]), b.split(".")[0], int(b.split(".")[1])
+        if ta == tb:
+            ids |= {f"{ta}.{i:02d}" for i in range(na, nb + 1) if f"{ta}.{i:02d}" in tous}
+    for a, b in re.findall(r"M\.(\d\d)\s*(?:à|-|–)\s*M\.(\d\d)", txt):
+        ids |= {f"M.{i:02d}" for i in range(int(a), int(b) + 1)}
+    ids |= {x for x in re.findall(r"\b(\d\.\d\d)\b", txt) if x in tous}
+    ids |= {f"M.{x}" for x in re.findall(r"\bM\.(\d\d)\b", txt)}
+    ids |= {f"NC.{x}" for x in re.findall(r"NetCorp (\d\d)", txt)}
+    for tome in re.findall(r"Tomes? (\d)(?: et (\d))?", txt):
+        for n in tome:
+            if n:
+                ids.add(f"TOME{n}")
+    return ids
+
+
+def cmd_dependances():
+    data = labs()
+    tous = {str(y["id"]) for _, y in data}
+    titres = {str(y["id"]): y["title"] for _, y in data}
+    rels = {str(y["id"]): "../" + d.relative_to(ROOT).as_posix() for d, y in data}
+    deps = {}
+    for d, y in data:
+        r = d / "README.md"
+        if not r.exists():
+            continue
+        m = re.search(r"^\| \*\*Prérequis\*\* \| ([^|]+) \|", r.read_text(encoding="utf-8"), re.M)
+        if m:
+            deps[str(y["id"])] = sorted(_ids_depuis_prerequis(m.group(1), tous) - {str(y["id"])}, key=lambda x: sortkey(x) if not x.startswith("TOME") else [9, x])
+    # inverses : qui a besoin de moi
+    inverses = defaultdict(list)
+    for lid, pre in deps.items():
+        for p_ in pre:
+            inverses[p_].append(lid)
+
+    def noeud(x):
+        return x.replace(".", "_")
+
+    out = ["# Carte des dépendances", "",
+           "Qui suppose quoi : pour chaque lab, les labs que son en-tête « Prérequis » cite. Lue de gauche à droite, une "
+           "flèche `A --> B` signifie « faire A avant B ». Générée par `tools/revision.py dependances` à partir des README ; "
+           "pour corriger une dépendance, corrige la ligne Prérequis du lab concerné.", "",
+           "Usage : avant d'attaquer un lab, remonte ses flèches ; si un prérequis est noté C dans ton [suivi](suivi-progression.md), "
+           "refais-le d'abord. Un nœud `Tome n` signifie « tout le tome ». Les schémas sont par tome pour rester lisibles ; les "
+           "prérequis d'un autre tome apparaissent en pointillé.", ""]
+    groupes = [("tome-0-fondations", "Tome 0"), ("tome-1-ccna", "Tome 1 · CCNA"), ("tome-2-ccnp", "Tome 2 · CCNP"),
+               ("tome-3-ccie", "Tome 3 · CCIE et au-delà"), ("tome-4-objectif-ccie", "Tome 4 · Objectif CCIE"),
+               ("fil-rouge-netcorp", "Fil rouge NetCorp"), ("parcours-metier", "Parcours Métier")]
+    dossier = {str(y["id"]): d.parent.name for d, y in data}
+    for top, label in groupes:
+        membres = [lid for lid in deps if dossier.get(lid) == top]
+        if not membres:
+            continue
+        lignes, externes, styles = [], set(), []
+        for lid in membres:
+            for p_ in deps[lid]:
+                if p_.startswith("TOME"):
+                    lignes.append(f"    T{p_[4:]}[Tome {p_[4:]}] -.-> {noeud(lid)}")
+                else:
+                    if dossier.get(p_) != top:
+                        externes.add(p_)
+                        lignes.append(f"    {noeud(p_)} -.-> {noeud(lid)}")
+                    else:
+                        lignes.append(f"    {noeud(p_)} --> {noeud(lid)}")
+        if not lignes:
+            continue
+        out += [f"## {label}", "", "```mermaid", "graph LR"]
+        for lid in membres:
+            out.append(f"    {noeud(lid)}[\"{lid}\"]")
+        for p_ in sorted(externes, key=sortkey):
+            out.append(f"    {noeud(p_)}([\"{p_}\"])")
+        out += lignes
+        out += ["```", ""]
+    out += ["## Table", "", "| Lab | Suppose | Sert ensuite à |", "|---|---|---|"]
+    for lid in sorted(deps, key=sortkey):
+        pre = ", ".join(("Tome " + x[4:]) if x.startswith("TOME") else f"[{x}]({rels[x]}/)" for x in deps[lid]) or "—"
+        suiv = ", ".join(f"[{x}]({rels[x]}/)" for x in sorted(inverses.get(lid, []), key=sortkey)) or "—"
+        out.append(f"| [{lid}]({rels[lid]}/) {titres[lid]} | {pre} | {suiv} |")
+    (DOCS / "carte-des-dependances.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
+    print(f"[revision] carte des dépendances : {sum(len(v) for v in deps.values())} liens")
+
+
 # --------------------------------------------------------------------------- lecture d'un suivi rempli
 
 import datetime as _dt
@@ -347,7 +437,7 @@ def cmd_durees(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["questions", "blueprint", "suivi", "all", "aujourdhui", "durees"])
+    ap.add_argument("cmd", choices=["questions", "blueprint", "suivi", "dependances", "all", "aujourdhui", "durees"])
     ap.add_argument("suivi", nargs="?", help="ta copie remplie de docs/suivi-progression.md (pour aujourdhui / durees)")
     ap.add_argument("--date", help="simuler une autre date (AAAA-MM-JJ)")
     a = ap.parse_args()
@@ -364,6 +454,8 @@ def main():
         cmd_blueprint()
     if a.cmd in ("suivi", "all"):
         cmd_suivi()
+    if a.cmd in ("dependances", "all"):
+        cmd_dependances()
 
 
 if __name__ == "__main__":

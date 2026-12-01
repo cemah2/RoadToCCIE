@@ -15,7 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 : module Design (toutes sections), en particulier 1.1, 2.1, 3.2 ; ENCOR 1.1
 > - **Avant de commencer** : Tomes 2 et 3 ; labs 4.01 à 4.10 conseillés
 > - **Au programme** : 8 livrables à rédiger · étude sur papier, sans lab EVE
-> - **Fiches de révision** : [Conception et architecture](../../docs/fiches/conception.md) · [IPsec, IKEv2 et VTI](../../docs/fiches/ipsec.md) · [NX-OS et datacenter](../../docs/fiches/datacenter.md) · [MPLS et L3VPN](../../docs/fiches/mpls.md) · [Méthode de dépannage](../../docs/fiches/depannage.md) · [BGP](../../docs/fiches/bgp.md) · [pièges](#pièges-classiques) plus bas
+> - **Fiches de révision** : [Conception et architecture](../../docs/fiches/conception.md) · [IPsec, IKEv2 et VTI](../../docs/fiches/ipsec.md) · [NX-OS et datacenter](../../docs/fiches/datacenter.md) · [MPLS et L3VPN](../../docs/fiches/mpls.md) · [BGP](../../docs/fiches/bgp.md) · [Méthode de dépannage](../../docs/fiches/depannage.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 

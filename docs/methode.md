@@ -63,6 +63,21 @@ Mieux vaut un lab par semaine, fait selon le cycle ci-dessus, que cinq labs par 
 
 Le module [M.03](../parcours-metier/m03-methodologie-depannage/) détaille les méthodes de dépannage ; elles servent autant dans un lab qu'en production.
 
+## 5 bis. Les outils de révision, et quand s'en servir
+
+| Moment | Outil | Ce que ça apporte |
+|---|---|---|
+| La veille d'un lab (10 min) | la [fiche de révision](fiches/README.md) de la technologie, liée depuis l'encadré « En un coup d'œil » | l'ordre des opérations, les valeurs par défaut, ce que `show` doit afficher |
+| Avant de commencer, et quand ça bloque | l'encadré **Pièges classiques** du lab | les erreurs que tout le monde fait sur cette technologie, avant de les faire |
+| Quand un message `%…` apparaît | le [lexique des messages de log](messages-de-log.md) | cause probable et commande à taper |
+| Chaque matin (2 min) | `python3 tools/revision.py aujourdhui mon-suivi.md` | les deux ou trois reprises dues ce jour, calculées sur tes dates et tes notes A/B/C (3 j après un C, 10 j après un B, 30 j après un A, l'intervalle double à chaque reprise réussie) |
+| Avant d'attaquer un lab | la [carte des dépendances](carte-des-dependances.md) | ce qu'il suppose ; un prérequis noté C se refait d'abord |
+| Sans lab sous la main | les [pannes sur papier](pannes-sur-papier.md) | vingt diagnostics sur sorties `show`, dix minutes chacun |
+| Pour refaire un lab déjà réussi | `python3 tools/variante.py <lab>` | le même scénario avec d'autres adresses, VLAN et AS : plus de mémoire musculaire |
+| Pour un examen blanc | `python3 tools/examen.py demarrer <lab>` | chronomètre, solution mise sous scellé, rapport de fin prérempli |
+| Toutes les trois semaines | `python3 tools/revision.py durees mon-suivi.md` | tes durées réelles contre les durées prévues : recalibrer ton planning, repérer les labs à relire |
+| Quand une techno est « acquise » | un [défi sans énoncé](defis.md), ou `tools/panne.py` sur un lab sain | la preuve, chronométrée |
+
 ## 6. Ce qu'il faut éviter
 
 - **Copier-coller la solution** « pour voir si ça marche ». Ça marche. Tu n'as rien appris.

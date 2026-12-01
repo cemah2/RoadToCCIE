@@ -95,6 +95,26 @@ python3 tools/verif_lab.py tome-2-ccnp/2.05-ospf-multizone --inventaire inventai
 
 [`tools/poste-admin/`](../tools/poste-admin/README.md) contient un Dockerfile du poste d'administration (Netmiko, NAPALM, pyATS, Ansible et ses collections Cisco, pynetbox, ncclient, scapy, outils réseau) pour lancer tout cela, et les scripts des labs d'automatisation, depuis une machine qui voit le réseau du lab.
 
+### Mode examen, variantes, testbeds
+
+```bash
+python3 tools/examen.py demarrer tome-4-objectif-ccie/4.21-examen-blanc-complet --duree 8h   # chronomètre + solution sous scellé
+python3 tools/examen.py statut | pause | reprendre | terminer | abandonner
+python3 tools/variante.py tome-2-ccnp/2.05-ospf-multizone [--variante C] [--sans-solution]   # <lab>/variante-B/ renuméroté
+python3 tools/testbed.py tome-2-ccnp/2.05-ospf-multizone --eve 192.168.56.10 [--pod 1]        # inventaire.yaml + testbed.yaml
+python3 tools/revision.py aujourdhui mon-suivi.md   |   python3 tools/revision.py durees mon-suivi.md
+```
+
+[`tools/examen.py`](../tools/examen.py) déplace `SOLUTION.md` et `configs/solution/` hors du lab (dans `.examen/`, ignoré par Git) le temps de l'épreuve, tient le chronomètre (pauses comptées à part) et, à la fin, remet tout en place et écrit `rapport-examen-<date>.md` : tâches et livrables à cocher, vérifications de l'énoncé, gestion du temps par partie, ce qu'il faut refaire. Ne commite pas pendant un examen.
+
+[`tools/variante.py`](../tools/variante.py) réécrit un lab avec des nombres décalés (10.A.B → 10.A.B+100, VLAN +100, AS 65xxx+100, 2001:db8:X → X+100) de façon cohérente dans l'énoncé, la solution, les configurations, puis régénère schéma et fichier EVE sous un identifiant distinct. Les adresses publiques, les zones OSPF, l'AS EIGRP et les noms ne changent pas. Résultat dans `<lab>/variante-B/`, non versionné.
+
+[`tools/testbed.py`](../tools/testbed.py) produit, d'après `lab.yaml`, l'inventaire de `verif_lab.py` et un testbed pyATS (identifiants par variables d'environnement `LAB_USER`, `LAB_MDP`, `LAB_ENABLE`), soit par les consoles Telnet d'EVE (port = 32768 + 128 × pod + id du nœud), soit par les adresses de management du lab en SSH.
+
+### Encadré « Pièges classiques »
+
+Le bloc `labgen:pieges` est généré par `labgen.py build` à partir de [`tools/savoirs.yaml`](../tools/savoirs.yaml) : chaque entrée (une technologie) a des motifs cherchés dans le titre et la ligne Technologies du lab, une liste de pièges rédigés à la main, et la fiche de révision associée (`docs/fiches/`). Un lab reçoit au plus quatre entrées (la première en entier, les suivantes limitées à quatre pièges) ; les épreuves (examens blancs, sessions de dépannage, tickets) ne reçoivent que l'entrée « Méthode de dépannage » (« Conception » pour le module Design). Dans `lab.yaml` : `pieges:` (liste) ajoute des pièges propres au lab, `pieges_exclure: [id]` écarte une entrée mal rattachée. Les fiches reçoivent en retour la liste des labs rattachés (bloc `labgen:fiche-labs`) et l'index `docs/fiches/README.md` est mis à jour.
+
 ### Adapter les labs à ton serveur
 
 Si une image porte un autre nom chez toi, modifie le champ `image` du type d'équipement dans `tools/eve-images.yaml`, puis lance `build --all`. Tous les labs sont régénérés avec le bon nom.

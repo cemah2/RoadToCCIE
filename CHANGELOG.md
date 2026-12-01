@@ -4,6 +4,23 @@ Ce fichier liste ce qui change dans le workbook, du plus récent au plus ancien,
 
 Convention : **Nouveau** (lab ou document ajouté), **Enrichi** (tâches ajoutées à un lab existant : à refaire si tu l'as déjà terminé), **Corrigé** (erreur dans un énoncé ou une solution), **Outillage** (scripts, génération).
 
+## 2026-12 · Fiches, pièges, répétition espacée, mode examen
+
+**Nouveau**
+- Dans chaque lab : encadré **« Pièges classiques »** (erreurs fréquentes sur les technologies du lab, rédigées à la main dans `tools/savoirs.yaml`) et ligne **« Fiches de révision »** dans « En un coup d'œil ».
+- `docs/fiches/` : trente fiches de révision (OSPF, BGP, EIGRP, redistribution, VLAN/trunks, STP, EtherChannel, routage statique, IPv6, services IP, NAT, ACL/CoPP, AAA/802.1X, sécurité L2, FHRP/BFD, IPsec, DMVPN, QoS, multicast, VRF/ZBF, IP SLA/PBR, sans-fil, automatisation, dépannage, conception, datacenter, MPLS, SD-WAN, pare-feu, outils), chacune reliée aux labs qui la mettent en pratique.
+- `docs/messages-de-log.md` : lexique des messages `%…` d'IOS/IOS XE, cause probable et commande à taper.
+- `docs/pannes-sur-papier.md` : vingt diagnostics sur sorties `show`, sans lab.
+- `docs/carte-des-dependances.md` : qui suppose quoi (Mermaid par tome + table), généré depuis les lignes Prérequis.
+- Suivi de progression : colonne **Durée réelle**.
+
+**Outillage**
+- `tools/revision.py aujourdhui` (répétition espacée d'après tes dates et notes A/B/C) et `durees` (réel vs prévu).
+- `tools/examen.py` : mode examen (chronomètre, pauses, solution sous scellé, rapport de fin prérempli).
+- `tools/variante.py` : variante renumérotée d'un lab (adresses, VLAN, AS), schéma et fichier EVE régénérés.
+- `tools/testbed.py` : inventaire `verif_lab.py` et testbed pyATS depuis `lab.yaml`.
+- `tools/panne.py --type` : choisir les types de pannes (pour rejouer une panne sur papier en vrai).
+
 ## 2026-12 · Révision après analyse des blueprints
 
 **Nouveau**

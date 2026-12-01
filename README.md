@@ -38,16 +38,23 @@ Commence par le [lab 0.01](tome-0-fondations/0.01-prise-en-main-eve/), même si 
 
 ## Comment apprendre (et pas seulement faire)
 
-Un lab fait solution ouverte ne s'apprend pas. La page [**Comment apprendre avec ce workbook**](docs/methode.md) décrit le cycle à suivre (prévoir, faire sans solution, vérifier, comparer, noter, refaire à l'aveugle), le rythme réaliste selon ta situation, les jalons et quoi faire quand on est bloqué. Trois outils l'accompagnent :
+Un lab fait solution ouverte ne s'apprend pas. La page [**Comment apprendre avec ce workbook**](docs/methode.md) décrit le cycle à suivre (prévoir, faire sans solution, vérifier, comparer, noter, refaire à l'aveugle), le rythme réaliste selon ta situation, les jalons et quoi faire quand on est bloqué. Les outils qui l'accompagnent :
 
 | Outil | Usage |
 |---|---|
-| [Banque de questions](docs/banque-questions.md) | Les 645 questions d'entretien du workbook, réponses repliées ; export [Anki](docs/banque-questions.tsv) pour la révision espacée |
+| [Banque de questions](docs/banque-questions.md) | Les 663 questions d'entretien du workbook, réponses repliées ; export [Anki](docs/banque-questions.tsv) pour la révision espacée |
 | [Index par blueprint](docs/index-blueprint.md) | Pour chaque point d'examen (CCNA, ENCOR, ENARSI, CCIE EI), les labs qui le travaillent : révision ciblée avant un examen |
 | [Suivi de progression](docs/suivi-progression.md) et [journal de lab](docs/modeles/journal-de-lab.md) | À copier chez toi : ce qui est fait, ce qui est acquis, ce qu'il faut refaire |
 | [Commandes de vérification](docs/commandes-de-verification.md) | Les `show` et `debug` qui comptent, par domaine, avec ce qu'il faut y regarder : à garder sous la main en dépannage |
 | [Défis sans énoncé](docs/defis.md) | Douze reprises à l'aveugle chronométrées, avec un critère de réussite objectif : la preuve qu'une technologie est acquise |
 | [Glossaire anglais-français](docs/glossaire.md) | Les termes qu'on lit en anglais dans la documentation et qu'on dit en français en réunion, avec le lab où chacun apparaît |
+| [Fiches de révision](docs/fiches/README.md) | Trente fiches, une par technologie : l'essentiel, l'ordre de configuration, les valeurs par défaut, les `show` et leur lecture, le dépannage en cinq questions ; liées depuis chaque lab |
+| **Pièges classiques** (dans chaque lab) | Les erreurs qui reviennent sur les technologies du lab, à lire avant de commencer ; source : [`tools/savoirs.yaml`](tools/savoirs.yaml) |
+| [Messages de log](docs/messages-de-log.md) | Ce que dit la console quand ça casse (`%OSPF-4-ERRRCV`, `%SW_MATM-4-MACFLAP_NOTIF`…) : cause probable, commande à taper |
+| [Pannes sur papier](docs/pannes-sur-papier.md) | Vingt diagnostics sur sorties `show`, sans lab, dix minutes chacun |
+| [Carte des dépendances](docs/carte-des-dependances.md) | Qui suppose quoi, en schéma par tome et en table |
+| `tools/revision.py aujourdhui` | Répétition espacée sur ta copie du suivi : les reprises dues aujourd'hui, d'après tes dates et tes notes A/B/C ; `durees` compare tes temps réels aux durées prévues |
+| `tools/examen.py`, `tools/variante.py`, `tools/testbed.py` | Mode examen (chronomètre, solution sous scellé, rapport) ; variante renumérotée d'un lab ; inventaire `verif_lab` et testbed pyATS d'un lab |
 
 ## Comment est organisé un lab
 

@@ -12,6 +12,11 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | Numérotation des interfaces IOL (`e0/x`, `e1/x`), VPCS et Linux | ✅ |
 | Formats exacts des sorties VPCS dans les solutions (ping TCP `-P 6`, messages ICMP) | ⏳ |
 | `tools/prepare-lubuntu.sh` : clé `layout=` de LXQt et démarrage automatique de `setxkbmap` | ⏳ |
+| Pièges classiques (`tools/savoirs.yaml`) et fiches (`docs/fiches/`) : rédigés de mémoire, à confronter aux sorties réelles (valeurs par défaut, formes exactes des `show`, messages) ; signaler toute affirmation contredite par le lab | ⏳ |
+| `tools/testbed.py --eve` : formule du port console EVE-NG (32768 + 128 × pod + id du nœud) et correspondance des ids avec ceux du `.unl` généré | ⏳ |
+| `tools/variante.py` : labs dont l'énoncé raisonne sur des valeurs (résumés, plages, calculs) après décalage ; VLAN voice/listes ; cohérence des schémas régénérés | ⏳ |
+| `tools/examen.py` : comportement si le dépôt est modifié pendant l'épreuve (`git status` montre la solution supprimée : ne pas commiter) | ⏳ |
+| `docs/pannes-sur-papier.md` : sorties `show` reconstituées, formes exactes à comparer avec IOL/IOS XE 17 | ⏳ |
 
 ## Tome 0
 
