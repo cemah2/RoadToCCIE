@@ -1,0 +1,210 @@
+id: '3.18'
+title: 'L2VPN : VPWS par LDP et EVPN VPWS entre IOS XR et IOS-XE'
+short: L2VPN-VPWS-EVPN
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 3.1
+- Hors CCIE EI · opérateur (SPCOR)
+nodes:
+  PE1:
+    kind: xrv9k
+    x: 320
+    y: 330
+    role: PE · IOS XR · 172.20.255.1
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.1/32
+      desc: Router-ID, NET 49.0001.1720.2025.5001.00
+    label_pos: right
+  P1:
+    kind: xrv9k
+    x: 640
+    y: 160
+    role: P · IOS XR · 172.20.255.11
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.11/32
+      desc: Router-ID, NET 49.0001.1720.2025.5011.00
+    label_pos: top
+  P2:
+    kind: iol-l3
+    x: 640
+    y: 500
+    role: P · IOS-XE · 172.20.255.12
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.12/32
+      desc: Router-ID, NET 49.0001.1720.2025.5012.00
+  PE2:
+    kind: iol-l3
+    x: 980
+    y: 160
+    role: PE · IOS-XE · 172.20.255.2
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.2/32
+      desc: Router-ID, NET 49.0001.1720.2025.5002.00
+  PE3:
+    kind: iol-l3
+    x: 980
+    y: 500
+    role: PE · IOS-XE · 172.20.255.3
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.3/32
+      desc: Router-ID, NET 49.0001.1720.2025.5003.00
+  CE-C1:
+    kind: iol-l3
+    x: 1260
+    y: 60
+    role: Client C, site 1 · 192.168.30.1
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.30.1.1/32
+      desc: Loopback
+  CE-C2:
+    kind: iol-l3
+    x: 1260
+    y: 500
+    role: Client C, site 2 · 192.168.30.2
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.30.2.1/32
+      desc: Loopback
+  CE-D1:
+    kind: iol-l3
+    x: 60
+    y: 220
+    role: Client D, site 1 · 192.168.40.1
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.40.1.1/32
+      desc: Loopback
+  CE-D2:
+    kind: iol-l3
+    x: 1260
+    y: 280
+    role: Client D, site 2 · 192.168.40.2
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.40.2.1/32
+      desc: Loopback
+  CE-E1:
+    kind: iol-l3
+    x: 60
+    y: 470
+    role: Client E, site 1 · 192.168.50.1
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.50.1.1/32
+      desc: Loopback
+  CE-E2:
+    kind: iol-l3
+    x: 880
+    y: 0
+    role: Client E, site 2 · 192.168.50.2
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.50.2.1/32
+      desc: Loopback
+groups:
+- name: TransitNet · AS 64500 · IS-IS niveau 2
+  nodes:
+  - PE1
+  - P1
+  - P2
+  - PE2
+  - PE3
+  color: orange
+  pad: 80
+links:
+- a: PE1:Gi0/0/0/0
+  b: P1:Gi0/0/0/0
+  style: routed
+  subnet: 172.20.0.0/31
+  a_ip: '.0'
+  b_ip: '.1'
+  a_dist: 48
+- a: PE1:Gi0/0/0/1
+  b: P2:e0/0
+  style: routed
+  subnet: 172.20.0.2/31
+  a_ip: '.0'
+  b_ip: '.1'
+  a_dist: 62
+- a: P1:Gi0/0/0/1
+  b: P2:e0/1
+  style: routed
+  subnet: 172.20.0.4/31
+  a_ip: '.0'
+  b_ip: '.1'
+- a: P1:Gi0/0/0/2
+  b: PE2:e0/0
+  style: routed
+  subnet: 172.20.0.6/31
+  a_ip: '.0'
+  b_ip: '.1'
+- a: P2:e0/2
+  b: PE2:e0/1
+  style: routed
+  subnet: 172.20.0.8/31
+  a_ip: '.0'
+  b_ip: '.1'
+  a_dist: 80
+- a: P2:e0/3
+  b: PE3:e0/0
+  style: routed
+  subnet: 172.20.0.10/31
+  a_ip: '.0'
+  b_ip: '.1'
+- a: PE2:e0/2
+  b: CE-C1:e0/0
+  style: wan
+  subnet: 192.168.30.0/24
+  b_ip: '.1'
+  show_subnet: false
+  label: VPWS pw-id 300
+- a: PE3:e0/1
+  b: CE-C2:e0/0
+  style: wan
+  subnet: 192.168.30.0/24
+  b_ip: '.2'
+  show_subnet: false
+  label: VPWS pw-id 300
+- a: PE1:Gi0/0/0/2
+  b: CE-D1:e0/0
+  style: wan
+  subnet: 192.168.40.0/24
+  b_ip: '.1'
+  show_subnet: false
+  label: VPWS pw-id 400
+- a: PE2:e0/3
+  b: CE-D2:e0/0
+  style: wan
+  subnet: 192.168.40.0/24
+  b_ip: '.2'
+  show_subnet: false
+  label: VPWS pw-id 400
+- a: PE1:Gi0/0/0/3
+  b: CE-E1:e0/0
+  style: wan
+  subnet: 192.168.50.0/24
+  b_ip: '.1'
+  show_subnet: false
+  label: EVPN VPWS, EVI 500
+- a: P1:Gi0/0/0/3
+  b: CE-E2:e0/0
+  style: wan
+  subnet: 192.168.50.0/24
+  b_ip: '.2'
+  show_subnet: false
+  label: EVPN VPWS, EVI 500
+  a_dist: 50
+  label_offset: 30
