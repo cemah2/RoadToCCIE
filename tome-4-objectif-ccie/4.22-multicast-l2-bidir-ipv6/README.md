@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 2.25 (multicast) et 4.05 (multicast avancé) ; lab 2.08 (OSPFv3) pour la partie IPv6
 > - **Au programme** : 17 tâches, 10 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 30 min · P3 ≈ 40 min · P4 ≈ 40 min · P5 ≈ 40 min · P6 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Multicast](../../docs/fiches/multicast.md) · [IPv6](../../docs/fiches/ipv6.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -147,6 +148,26 @@ Les hôtes (SRC, RCV1 à RCV3, H1, H2) sont des routeurs IOL utilisés comme pos
 **Tâche 16.** Configure le RP IPv6 **anycast** : l'adresse `2001:db8:ffff::99` portée par une Loopback99 sur R1 **et** R2, annoncée dans OSPFv3, déclarée RP statique pour `ff08::/16` sur les trois routeurs, et un ensemble anycast RP (`ipv6 pim anycast-rp`) qui lie R1 et R2. Depuis SRC, `ping ff08::1 repeat 5` : RCV1 et RCV2 répondent. Que montre `show ipv6 pim anycast-rp` ? Pourquoi n'a-t-on pas besoin de MSDP en IPv6, et que se passe-t-il quand R1 tombe (`shutdown` de Loopback99 sur R1) ?
 
 **Tâche 17.** *(Papier)* L'îlot de couche 2 passe en IPv6. Quel est l'équivalent d'IGMP snooping et du querier ? Quelle adresse source utilise une requête MLD, et pourquoi le switch n'a-t-il pas besoin d'une adresse IPv6 globale pour la générer ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Multicast** ([fiche](../../docs/fiches/multicast.md))
+>   - `ip multicast-routing` **et** `ip pim sparse-mode` sur **toutes** les interfaces du chemin, y compris celle vers la source et celle vers les récepteurs : une interface oubliée = échec RPF silencieux (`show ip mroute count`, compteur RPF failed).
+>   - L'échec RPF : le routeur attend le flux par l'interface de sa **meilleure route unicast vers la source** ; en cas de chemin asymétrique, `ip mroute` statique ou MBGP.
+>   - Un RP statique doit être configuré sur **tous** les routeurs PIM, y compris le RP lui-même (`ip pim rp-address`) ; Auto-RP a besoin de `autorp listener` (ou dense) pour que les groupes 224.0.1.39/40 se diffusent en sparse.
+>   - Sans récepteur enregistré, `show ip mroute` ne montre que `(*,G)` côté RP : un ping vers le groupe depuis la source ne « marche » pas s'il n'y a personne qui a envoyé de *join* ; `ip igmp join-group` sur une interface de test.
+>   - IGMP snooping sur un VLAN sans routeur PIM : il faut un **querier** (`ip igmp snooping querier`) sinon les entrées expirent et le flux est coupé après 260 s.
+>   - SSM (232/8) ignore le RP : les récepteurs doivent faire des *joins* IGMPv3 (S,G) ; un hôte IGMPv2 ne recevra jamais un flux SSM (sauf `ip igmp ssm-map`).
+>   - PIM bidirectionnel : `ip pim bidir-enable` sur tous les routeurs **avant** de déclarer le RP `bidir`, et il n'y a pas de (S,G) : ne cherche pas un arbre de source dans `show ip mroute`.
+> - **IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - `ipv6 unicast-routing` : sans lui, pas de RA envoyés, pas de routage, pas d'OSPFv3. Première chose à vérifier.
+>   - SLAAC n'a lieu que si le drapeau **A** du préfixe est à 1 et le préfixe est un /64 : un /120 sur l'interface ne sera jamais autoconfiguré.
+>   - Drapeaux M et O (`ipv6 nd managed-config-flag`, `other-config-flag`) : sans O, les hôtes SLAAC n'interrogent pas le DHCPv6 et n'ont pas de DNS.
+>   - Une adresse IPv6 statique sur un hôte ou un routeur a besoin d'une route par défaut vers l'adresse **lien-local** du routeur, avec l'interface : `ipv6 route ::/0 e0/0 fe80::1`.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

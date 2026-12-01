@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 2.38 (NETCONF, RESTCONF, YANG), lab 2.37 (Python)
 > - **Au programme** : 10 tâches, 5 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 25 min · P3 ≈ 1 h 35 · P4 ≈ 50 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Automatisation](../../docs/fiches/automatisation.md) · [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -96,6 +97,26 @@ Les scripts du lab 2.38 configurent un routeur à la fois, et rien ne garantit q
 **Tâche 9.** [`04_restconf_descriptions.py`](configs/solution/AUTO/programmabilite/04_restconf_descriptions.py) applique les descriptions de [`liens.yaml`](configs/solution/AUTO/programmabilite/liens.yaml) en `PATCH`, en parallèle. Lance-le deux fois : que fait la seconde exécution ? Pourquoi `PATCH` sur la feuille `description` plutôt que `PUT` sur l'interface ?
 
 **Tâche 10.** *(Papier)* Que manque-t-il à ce script de transaction pour un vrai parc (journalisation, reprise, sous-ensembles, durée du verrou) ? Que proposent des outils comme Nornir ou les contrôleurs (NSO, Catalyst Center) ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Automatisation** ([fiche](../../docs/fiches/automatisation.md))
+>   - RESTCONF/NETCONF exigent `ip http secure-server`, `restconf` / `netconf-yang`, un utilisateur **privilège 15** et `aaa authorization exec default local` : l'authentification seule donne un 401 ou un 403 sans détail.
+>   - Un *playbook* qui réapplique une configuration n'est idempotent que s'il compare l'état : `ios_config` avec `lines` est idempotent, `ios_command` ne l'est jamais ; `changed` à chaque passage = quelque chose cloche (souvent l'ordre ou les abréviations IOS).
+>   - Netmiko : `send_config_set` ne fait pas de `write memory` ; et une commande qui pose une question (`crypto key generate`, `reload`) bloque la lecture sans `expect_string`.
+>   - Ne mets **jamais** un secret dans le dépôt : `ansible-vault`, variables d'environnement, `.env` ignoré par Git. Un mot de passe de lab commité sera copié un jour dans une prod.
+>   - JSON n'accepte ni commentaires ni virgule finale ; YAML est sensible à l'indentation et `yes`/`no`/`on` sont des booléens (`description: yes` devient `True`) : guillemets dès qu'il y a un doute.
+>   - Sur IOS XE, le modèle YANG natif (`Cisco-IOS-XE-native`) change entre versions : un script écrit pour 17.3 peut casser en 17.9 ; valide avec `yang-explorer`/`pyang` et préfère OpenConfig quand il couvre le besoin.
+>   - EEM : un applet déclenché par Syslog qui génère lui-même un message Syslog correspondant boucle ; et `action … cli command` a besoin de `enable` puis `configure terminal` explicites.
+> - **Linux, Wireshark et virtualisation** ([fiche](../../docs/fiches/outils.md))
+>   - Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires.
+>   - Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre.
+>   - `ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif.
+>   - Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

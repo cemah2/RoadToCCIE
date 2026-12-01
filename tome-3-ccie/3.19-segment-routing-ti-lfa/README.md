@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 3.15 (même cœur)
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 55 min · P3 ≈ 1 h 45 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [MPLS et L3VPN](../../docs/fiches/mpls.md) · [Haute disponibilité et convergence](../../docs/fiches/fhrp.md) · [Conception et architecture](../../docs/fiches/conception.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -103,6 +104,30 @@ Importe `eve/Lab-3-19-SR-TI-LFA.zip` : le cœur est dans l'état final du lab 3.
 **Tâche 8.** Lance un `ping` rapide et continu de PE1 vers PE3 (`ping 172.20.255.3 source 172.20.255.1 count 10000` ou `repeat`), puis coupe le lien PE1–P2 **côté P2**. Combien de paquets perdus ? Que se passe-t-il pendant les quelques secondes qui suivent (secours, puis convergence d'IS-IS) ?
 
 **Tâche 9.** *(Papier)* TI-LFA protège-t-il **toutes** les destinations de PE1 contre la perte d'un de ses liens ? Quelles pannes, en revanche, ne peut-il couvrir pour joindre PE3 (pense à son unique lien) ? Que proposerais-tu ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **MPLS et L3VPN** ([fiche](../../docs/fiches/mpls.md))
+>   - LDP ne distribue des étiquettes que pour les préfixes **dans la table de routage** par l'IGP : une loopback de PE annoncée en /32 par OSPF mais résumée en /24 quelque part casse le LSP de bout en bout (sans message d'erreur, juste des paquets jetés sur le P).
+>   - Le prochain saut d'une route VPNv4 doit être joignable **par une route étiquetée** : `next-hop-self` sur les sessions iBGP VPNv4 si le PE utilise un lien eBGP, et MTU ≥ 1508 sur le cœur pour deux étiquettes.
+>   - Le `route-distinguisher` rend les préfixes uniques, le `route-target` décide qui importe : deux VRF avec le même RD et des RT différents fonctionnent, l'inverse aussi ; ne confonds pas en dépannage (`show bgp vpnv4 unicast all`).
+>   - Sur IOS XR, rien n'est actif avant `commit` ; et une politique de routage (`route-policy`) est obligatoire sur chaque session **eBGP** sinon aucune route n'est échangée (`pass` au minimum).
+>   - OSPF en PE-CE entre deux sites d'un même client : sans `domain-id` identique, les routes arrivent en externes (E2) ; et un lien de secours direct entre les sites crée la boucle que le bit DN est censé casser.
+>   - Segment Routing : le SRGB doit être identique sur tous les nœuds (ou l'index devient une étiquette différente selon le routeur) ; `prefix-sid index` et `absolute` ne se mélangent pas.
+> - **Haute disponibilité et convergence** ([fiche](../../docs/fiches/fhrp.md))
+>   - BFD doit être activé dans le protocole (`bfd all-interfaces` ou `neighbor … fall-over bfd`) **en plus** de `bfd interval` sur l'interface : l'un sans l'autre ne crée aucune session (`show bfd neighbors` vide).
+>   - BFD en mode écho a besoin que le voisin réponde aux paquets dont la source est l'adresse locale : `no ip redirects` sur l'interface, et uRPF strict le casse.
+>   - Les temporisateurs rapides (OSPF `hello 1 dead 3`, HSRP msec) ne servent à rien si le **lien physique** met 5 s à être détecté down (`carrier-delay`), ou si le switch intermédiaire masque la coupure : BFD existe pour ça.
+>   - LFA ne protège que si une **alternative sans boucle** existe topologiquement (triangle, pas carré) ; `show ip ospf rib` / `show ip route … repair-paths` le dit, pas la configuration.
+> - **Conception et architecture** ([fiche](../../docs/fiches/conception.md))
+>   - Répondre avec une technologie avant d'avoir listé les **contraintes** (budget, compétences, continuité de service, croissance) : en module Design, la justification vaut plus que le choix.
+>   - Oublier le plan de retour arrière et la fenêtre de maintenance dans une migration : une procédure sans critère de succès mesurable ni point de non-retour n'est pas une procédure.
+>   - Une redondance qui partage un point unique (deux liens dans la même gaine, deux opérateurs sur le même dernier kilomètre, deux cœurs sur la même alimentation) n'est pas une redondance.
+>   - Résumer les routes aux frontières **avant** de dessiner l'adressage : un plan d'adressage non hiérarchique rend tout résumé impossible après coup.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

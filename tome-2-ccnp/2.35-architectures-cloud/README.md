@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 1.1 (principes de conception, haute disponibilité), 1.2 (SD-WAN), 1.3 (SD-Access), 4.5 (Catalyst Center) ; 2.2.b (IPsec) pour la partie pratique
 > - **Avant de commencer** : Labs 2.13 à 2.16 (BGP), lab 2.22 (IKEv2 et VTI)
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [Conception et architecture](../../docs/fiches/conception.md) · [SD-WAN](../../docs/fiches/sdwan.md) · [BGP](../../docs/fiches/bgp.md) · [IPsec, IKEv2 et VTI](../../docs/fiches/ipsec.md) · [NX-OS et datacenter](../../docs/fiches/datacenter.md) · [Redondance de passerelle (HSRP/VRRP/GLBP)](../../docs/fiches/fhrp.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -133,6 +134,34 @@ La direction de NetCorp prépare son plan à cinq ans : un campus qui va tripler
 **Tâche 10.** Lance un *ping* continu de PC-HQ vers VM1, puis éteins `Ethernet0/0` de CLOUD (panne de l'extrémité 1). Combien de paquets perds-tu ? Quel mécanisme détecte la panne en premier ? Rallume l'interface : le trafic revient-il sur le tunnel 1 ?
 
 **Tâche 11.** *(Papier)* Pourquoi BGP plutôt que des routes statiques ? Pourquoi des adresses `169.254.0.0/16` dans les tunnels ? Que se passe-t-il si NetCorp annonce plus de 100 préfixes ? Pourquoi les deux tunnels n'utilisent-ils pas, ici, l'ECMP ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Conception et architecture** ([fiche](../../docs/fiches/conception.md))
+>   - Répondre avec une technologie avant d'avoir listé les **contraintes** (budget, compétences, continuité de service, croissance) : en module Design, la justification vaut plus que le choix.
+>   - Oublier le plan de retour arrière et la fenêtre de maintenance dans une migration : une procédure sans critère de succès mesurable ni point de non-retour n'est pas une procédure.
+>   - Une redondance qui partage un point unique (deux liens dans la même gaine, deux opérateurs sur le même dernier kilomètre, deux cœurs sur la même alimentation) n'est pas une redondance.
+>   - Résumer les routes aux frontières **avant** de dessiner l'adressage : un plan d'adressage non hiérarchique rend tout résumé impossible après coup.
+>   - SD-Access / SD-WAN ne remplacent pas la compréhension de LISP, VXLAN, OMP, IPsec : à l'examen, on te demande ce qui se passe quand ça ne marche pas.
+> - **SD-WAN** ([fiche](../../docs/fiches/sdwan.md))
+>   - Un WAN Edge ne joint rien sans **heure juste** et certificat valide : la première vérification est `show clock` et `show sdwan control connections` (colonne *state* et *error* : `CRTVERFL`, `DCONFAIL`, `BIDNTVRFD`).
+>   - Le `system-ip` est une identité, pas une adresse routée ; le `site-id` doit être le même sur tous les routeurs d'un site (sinon pas de tunnel IPsec entre eux… ce qui est voulu) et différent entre sites.
+>   - Une couleur **privée** suppose une connectivité directe entre les TLOC ; derrière un NAT, utilise une couleur publique ou `restrict` ; sinon les BFD restent `down` (`show sdwan bfd sessions`).
+>   - Une politique centralisée s'applique à une **liste de sites** et ne fait rien sans activation (`activate`) ; et une politique de contrôle (vSmart) qui filtre les TLOC coupe le plan de données en silence.
+> - **BGP** ([fiche](../../docs/fiches/bgp.md))
+>   - Session eBGP entre loopbacks : `ebgp-multihop` (ou `ttl-security hops`) **et** une route vers la loopback du voisin, sinon la session reste `Idle`/`Active`.
+>   - Session iBGP : les deux routeurs doivent se joindre par l'IGP et `update-source Loopback0` doit être des **deux** côtés ; sinon le TCP arrive d'une autre adresse et est refusé.
+>   - Une route iBGP sans `next-hop-self` garde le prochain saut eBGP : apparaît dans `show ip bgp` avec `r` ou sans `>`, invalide tant que le prochain saut n'est pas joignable.
+>   - Règle de *split horizon* iBGP : une route apprise d'un pair iBGP n'est pas renvoyée aux autres pairs iBGP ; il faut un maillage complet, des réflecteurs ou une confédération.
+> - **IPsec, IKEv2 et VTI** ([fiche](../../docs/fiches/ipsec.md))
+>   - Une crypto map ne monte le tunnel qu'au premier paquet **intéressant** (ACL) : `show crypto isakmp sa` vide avant un ping n'est pas une panne.
+>   - Les ACL de crypto map doivent être **miroirs** exacts des deux côtés ; un `any` d'un côté et un sous-réseau de l'autre = phase 2 échoue (`proxy identities not supported`).
+>   - Le NAT s'applique avant IPsec : exclure le trafic VPN de l'ACL de NAT (`deny ip LAN-A LAN-B` en tête), sinon les paquets sont traduits et ne correspondent plus à l'ACL de chiffrement.
+>   - VTI : le trafic est décidé par le **routage** (route statique ou IGP vers le tunnel), plus par une ACL ; oublier la route = tunnel up, rien ne passe.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus (partie B)
 

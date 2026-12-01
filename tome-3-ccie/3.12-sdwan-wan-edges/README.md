@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 3.11
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 1 h 05 · P2 ≈ 1 h 40 · P3 ≈ 1 h 05 · P4 ≈ 1 h 05 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [SD-WAN](../../docs/fiches/sdwan.md) · [IPsec, IKEv2 et VTI](../../docs/fiches/ipsec.md) · [Haute disponibilité et convergence](../../docs/fiches/fhrp.md) · [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -116,6 +117,34 @@ Les transports ne se joignent pas entre eux : un TLOC `mpls` ne peut parler qu'�
 **Tâche 8.** Sur les trois routeurs : VRF `10`, interface Gi3 dans le VPN 10, annonce des réseaux connectés dans OMP. Vérifie `show sdwan omp routes vrf 10` et, depuis PC-BDX, `ping 10.101.10.10`. Par quel TLOC le trafic sort-il de EDGE-BDX ?
 
 **Tâche 9.** Dans SD-WAN Manager, **Configuration > Devices** : les routeurs sont en mode *CLI*. Crée un modèle CLI à partir de la configuration d'EDGE-BDX et attache-le. Qu'est-ce qui change pour la suite ? *(Les labs 3.13 et 3.14 s'appuient sur des routeurs gérés par SD-WAN Manager.)*
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **SD-WAN** ([fiche](../../docs/fiches/sdwan.md))
+>   - Un WAN Edge ne joint rien sans **heure juste** et certificat valide : la première vérification est `show clock` et `show sdwan control connections` (colonne *state* et *error* : `CRTVERFL`, `DCONFAIL`, `BIDNTVRFD`).
+>   - Le `system-ip` est une identité, pas une adresse routée ; le `site-id` doit être le même sur tous les routeurs d'un site (sinon pas de tunnel IPsec entre eux… ce qui est voulu) et différent entre sites.
+>   - Une couleur **privée** suppose une connectivité directe entre les TLOC ; derrière un NAT, utilise une couleur publique ou `restrict` ; sinon les BFD restent `down` (`show sdwan bfd sessions`).
+>   - Une politique centralisée s'applique à une **liste de sites** et ne fait rien sans activation (`activate`) ; et une politique de contrôle (vSmart) qui filtre les TLOC coupe le plan de données en silence.
+>   - DIA : NAT sur l'interface transport **et** une route par défaut dans la VPN de service vers VPN 0 (`ip route vrf 1 0.0.0.0 0.0.0.0 vpn 0`) ; l'un sans l'autre = pas d'Internet local.
+> - **IPsec, IKEv2 et VTI** ([fiche](../../docs/fiches/ipsec.md))
+>   - Une crypto map ne monte le tunnel qu'au premier paquet **intéressant** (ACL) : `show crypto isakmp sa` vide avant un ping n'est pas une panne.
+>   - Les ACL de crypto map doivent être **miroirs** exacts des deux côtés ; un `any` d'un côté et un sous-réseau de l'autre = phase 2 échoue (`proxy identities not supported`).
+>   - Le NAT s'applique avant IPsec : exclure le trafic VPN de l'ACL de NAT (`deny ip LAN-A LAN-B` en tête), sinon les paquets sont traduits et ne correspondent plus à l'ACL de chiffrement.
+>   - VTI : le trafic est décidé par le **routage** (route statique ou IGP vers le tunnel), plus par une ACL ; oublier la route = tunnel up, rien ne passe.
+> - **Haute disponibilité et convergence** ([fiche](../../docs/fiches/fhrp.md))
+>   - BFD doit être activé dans le protocole (`bfd all-interfaces` ou `neighbor … fall-over bfd`) **en plus** de `bfd interval` sur l'interface : l'un sans l'autre ne crée aucune session (`show bfd neighbors` vide).
+>   - BFD en mode écho a besoin que le voisin réponde aux paquets dont la source est l'adresse locale : `no ip redirects` sur l'interface, et uRPF strict le casse.
+>   - Les temporisateurs rapides (OSPF `hello 1 dead 3`, HSRP msec) ne servent à rien si le **lien physique** met 5 s à être détecté down (`carrier-delay`), ou si le switch intermédiaire masque la coupure : BFD existe pour ça.
+>   - LFA ne protège que si une **alternative sans boucle** existe topologiquement (triangle, pas carré) ; `show ip ospf rib` / `show ip route … repair-paths` le dit, pas la configuration.
+> - **Linux, Wireshark et virtualisation** ([fiche](../../docs/fiches/outils.md))
+>   - Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires.
+>   - Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre.
+>   - `ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif.
+>   - Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

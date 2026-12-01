@@ -16,6 +16,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 1.4, 1.7, 2.1, 2.4, 2.5, 3.3, 3.4, 4.6, 4.7, 5.6
 > - **Avant de commencer** : [NetCorp 01](../netcorp-01-premier-bureau/) et labs 1.09 à 1.13
 > - **Au programme** : un cahier des charges en 6 parties, noté sur 100, 12 tests de validation
+> - **Fiches de révision** : [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [IPv6](../../docs/fiches/ipv6.md) · [Services IP (DHCP, DNS, NTP)](../../docs/fiches/services-ip.md) · [Conception et architecture](../../docs/fiches/conception.md) · [Sécurité de couche 2](../../docs/fiches/securite-l2.md) · [Spanning Tree](../../docs/fiches/spanning-tree.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -181,6 +182,34 @@ Ce lab est noté sur **100 points**. Une exigence non vérifiable par un test n'
 | F1 | **Avant toute modification**, rédige le plan de migration (section 1 de [`LIVRABLE.md`](LIVRABLE.md)) : étapes dans l'ordre, vérification après chaque étape, retour arrière, durée de coupure estimée. | 3 |
 | F2 | Exécute la recette et remplis le procès-verbal (section 2 de `LIVRABLE.md`). | 5 |
 | F3 | Sauvegarde, export des configurations dans EVE et nouvelle version dans ton dépôt Git. | 2 |
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+>   - En VTP serveur/client, un switch avec un numéro de révision supérieur écrase la base de VLAN de tout le domaine : passe les nouveaux switches en `transparent` ou remets la révision à zéro (changer le nom de domaine) avant de les raccorder.
+> - **IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - `ipv6 unicast-routing` : sans lui, pas de RA envoyés, pas de routage, pas d'OSPFv3. Première chose à vérifier.
+>   - SLAAC n'a lieu que si le drapeau **A** du préfixe est à 1 et le préfixe est un /64 : un /120 sur l'interface ne sera jamais autoconfiguré.
+>   - Drapeaux M et O (`ipv6 nd managed-config-flag`, `other-config-flag`) : sans O, les hôtes SLAAC n'interrogent pas le DHCPv6 et n'ont pas de DNS.
+>   - Une adresse IPv6 statique sur un hôte ou un routeur a besoin d'une route par défaut vers l'adresse **lien-local** du routeur, avec l'interface : `ipv6 route ::/0 e0/0 fe80::1`.
+> - **Services IP (DHCP, DNS, NTP)** ([fiche](../../docs/fiches/services-ip.md))
+>   - Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur).
+>   - `ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter.
+>   - Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais.
+>   - NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut.
+> - **Conception et architecture** ([fiche](../../docs/fiches/conception.md))
+>   - Répondre avec une technologie avant d'avoir listé les **contraintes** (budget, compétences, continuité de service, croissance) : en module Design, la justification vaut plus que le choix.
+>   - Oublier le plan de retour arrière et la fenêtre de maintenance dans une migration : une procédure sans critère de succès mesurable ni point de non-retour n'est pas une procédure.
+>   - Une redondance qui partage un point unique (deux liens dans la même gaine, deux opérateurs sur le même dernier kilomètre, deux cœurs sur la même alimentation) n'est pas une redondance.
+>   - Résumer les routes aux frontières **avant** de dessiner l'adressage : un plan d'adressage non hiérarchique rend tout résumé impossible après coup.
+<!-- labgen:pieges:end -->
 
 ## Recette (tests de validation)
 

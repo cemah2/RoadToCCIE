@@ -16,6 +16,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 1.7, 2.1, 2.2, 2.3, 2.5, 4.1, 4.3, 5.6
 > - **Avant de commencer** : Labs 1.01 à 1.08
 > - **Au programme** : un cahier des charges en 6 parties, noté sur 100, 10 tests de validation
+> - **Fiches de révision** : [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [Services IP (DHCP, DNS, NTP)](../../docs/fiches/services-ip.md) · [Spanning Tree](../../docs/fiches/spanning-tree.md) · [EtherChannel](../../docs/fiches/etherchannel.md) · [NAT / PAT](../../docs/fiches/nat.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -149,6 +150,34 @@ Ce lab est noté sur **100 points**, comme une recette client. Une exigence non 
 |---|---|---|
 | F1 | Exécute tous les tests de la recette ci-dessous et remplis le procès-verbal [`LIVRABLE.md`](LIVRABLE.md). | 6 |
 | F2 | Sauvegarde les configurations, exporte-les dans EVE (*Export all CFGs*) et versionne-les dans ton propre dépôt Git. | 4 |
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+>   - En VTP serveur/client, un switch avec un numéro de révision supérieur écrase la base de VLAN de tout le domaine : passe les nouveaux switches en `transparent` ou remets la révision à zéro (changer le nom de domaine) avant de les raccorder.
+> - **Services IP (DHCP, DNS, NTP)** ([fiche](../../docs/fiches/services-ip.md))
+>   - Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur).
+>   - `ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter.
+>   - Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais.
+>   - NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut.
+> - **Spanning Tree** ([fiche](../../docs/fiches/spanning-tree.md))
+>   - `spanning-tree portfast` sur un port vers un autre switch crée une boucle temporaire ; associe toujours PortFast à BPDU Guard (`spanning-tree portfast bpduguard default`).
+>   - Un port mis en `err-disabled` par BPDU Guard ne revient pas seul : `shutdown` / `no shutdown` ou `errdisable recovery cause bpduguard`.
+>   - La priorité de pont se règle par multiples de 4096 ; `spanning-tree vlan 10 root primary` recalcule la priorité **à l'instant t** et ne protège pas contre un futur switch de priorité plus basse : préfère Root Guard sur les ports vers l'accès.
+>   - En MST, région = nom + révision + **table VLAN→instance** identiques ; une seule différence (même un VLAN non utilisé) crée deux régions. Vérifie `show spanning-tree mst configuration` et son *digest*.
+> - **EtherChannel** ([fiche](../../docs/fiches/etherchannel.md))
+>   - `active`/`active` ou `active`/`passive` pour LACP, `desirable`/`auto` pour PAgP ; `on` des deux côtés seulement, et jamais `on` face à un protocole : le lien monte d'un côté et boucle.
+>   - Tous les ports membres doivent être identiques : vitesse, duplex, mode trunk/access, VLAN natif, liste de VLAN autorisés. Un écart suspend le port (`show etherchannel summary`, drapeau `s`).
+>   - Configure le `port-channel` (trunk, VLAN) sur l'interface logique **après** sa création ; une configuration posée sur un seul membre avant le `channel-group` crée l'incohérence.
+>   - En L3, `no switchport` sur les membres **avant** `channel-group`, puis l'adresse IP sur le port-channel, jamais sur un membre.
+<!-- labgen:pieges:end -->
 
 ## Recette (tests de validation)
 

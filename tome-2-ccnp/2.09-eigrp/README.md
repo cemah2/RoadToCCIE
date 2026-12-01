@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 1.06, labs 2.05 à 2.08
 > - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 20 min · P3 ≈ 35 min · P4 ≈ 1 h 10 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [EIGRP](../../docs/fiches/eigrp.md) · [Conception et architecture](../../docs/fiches/conception.md) · [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -108,6 +109,31 @@ Les interfaces IOL annoncent 10 Mb/s et un délai de 1000 µs ; les loopbacks 8 
 **Tâche 9.** Sur R4, résume les deux LAN en une seule route vers R2 et R3. Vérifie sur R1. Qu'est-ce que ce résumé change pour les requêtes ?
 
 **Tâche 10.** Authentifie toutes les adjacences en HMAC-SHA-256, en une seule commande par routeur. Pendant la manipulation, observe ce qui arrive quand un seul côté est configuré.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **EIGRP** ([fiche](../../docs/fiches/eigrp.md))
+>   - Les **valeurs K** doivent être identiques entre voisins ; et le numéro d'AS (ou le `autonomous-system` du mode nommé) aussi : sinon aucun voisin, sans message clair.
+>   - Le résumé automatique (`auto-summary`) est désactivé par défaut sur les IOS récents mais pas sur tous : vérifie `show ip protocols` avant de chercher ailleurs une route manquante.
+>   - `variance` ne répartit que sur des chemins qui satisfont la **condition de faisabilité** (RD < FD) : un chemin non faisable n'apparaît jamais, quelle que soit la variance.
+>   - Un routeur `eigrp stub` n'annonce que ses routes connectées et résumées : si un stub est au milieu d'un chemin (transit), les routes derrière lui disparaissent ; d'où le `leak-map`.
+>   - Le résumé sur interface (`ip summary-address eigrp`) crée une route vers `Null0` de distance 5 et **supprime** l'annonce des composants : sur un lien où les composants étaient nécessaires, le trafic est aspiré par le résumé.
+>   - Mode nommé : tout ce qui touche aux interfaces (authentification HMAC-SHA-256, `passive-interface`, temporisateurs, `summary-address`) est sous `af-interface <nom>` ou `af-interface default` ; la redistribution, `variance` et `maximum-paths` sont sous `topology base`. Relis la hiérarchie avant de taper.
+>   - Route en *Stuck-In-Active* : chercher le voisin qui ne répond pas à la requête (`show ip eigrp topology active`), souvent un lien saturé ou un routeur surchargé, pas la route elle-même.
+> - **Conception et architecture** ([fiche](../../docs/fiches/conception.md))
+>   - Répondre avec une technologie avant d'avoir listé les **contraintes** (budget, compétences, continuité de service, croissance) : en module Design, la justification vaut plus que le choix.
+>   - Oublier le plan de retour arrière et la fenêtre de maintenance dans une migration : une procédure sans critère de succès mesurable ni point de non-retour n'est pas une procédure.
+>   - Une redondance qui partage un point unique (deux liens dans la même gaine, deux opérateurs sur le même dernier kilomètre, deux cœurs sur la même alimentation) n'est pas une redondance.
+>   - Résumer les routes aux frontières **avant** de dessiner l'adressage : un plan d'adressage non hiérarchique rend tout résumé impossible après coup.
+> - **Linux, Wireshark et virtualisation** ([fiche](../../docs/fiches/outils.md))
+>   - Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires.
+>   - Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre.
+>   - `ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif.
+>   - Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

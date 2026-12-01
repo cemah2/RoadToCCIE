@@ -16,6 +16,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 : 3.2 (L3VPN, côté client), 1.5 (BGP), 2.2 (SD-WAN, conception) ; ENARSI v1.2 : 1.2 (redistribution), 1.11 (BGP)
 > - **Avant de commencer** : [NetCorp 08](../netcorp-08-le-datacenter/), labs 3.15 et 3.16 (MPLS, L3VPN), 3.11 à 3.14 (SD-WAN)
 > - **Au programme** : un cahier des charges en 4 parties, noté sur 100, 10 tests de validation
+> - **Fiches de révision** : [GRE et DMVPN](../../docs/fiches/dmvpn.md) · [BGP](../../docs/fiches/bgp.md) · [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [MPLS et L3VPN](../../docs/fiches/mpls.md) · [NX-OS et datacenter](../../docs/fiches/datacenter.md) · [Conception et architecture](../../docs/fiches/conception.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -315,6 +316,36 @@ Ce lab est noté sur **100 points**.
 | D1 | Plan d'intervention rédigé **avant** d'intervenir (section 2) : aucune coupure de plus de quelques secondes entre sites. | 5 |
 | D2 | Recette exécutée et procès-verbal rempli (section 3). | 6 |
 | D3 | Fiche du contrat TransitNet et nouvelle version dans ton dépôt Git. | 4 |
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **GRE et DMVPN** ([fiche](../../docs/fiches/dmvpn.md))
+>   - **Routage récursif** : annoncer le réseau de l'adresse de destination du tunnel **à travers** le tunnel le fait battre (`%TUN-5-RECURDOWN`) ; la route vers le pair doit toujours passer par le WAN physique (ou une front-door VRF).
+>   - MTU du tunnel GRE : 1476 (24 octets d'en-tête) ; avec IPsec, descends à 1400 et `ip tcp adjust-mss 1360`.
+>   - DMVPN phase 2 : les spokes doivent voir le **prochain saut d'origine** (EIGRP `no ip next-hop-self`, `no ip split-horizon`, OSPF en `broadcast` avec le hub DR, priorité 0 sur les spokes) ; en phase 3, c'est `ip nhrp redirect` (hub) + `ip nhrp shortcut` (spokes), et les résumés deviennent possibles.
+>   - `ip nhrp map multicast dynamic` sur le hub et `ip nhrp map multicast <hub NBMA>` sur les spokes : sans cela, aucun Hello IGP ne traverse le mGRE.
+>   - `ip nhrp network-id` identifie le nuage NHRP **localement** mais doit être cohérent dans la pratique ; et `tunnel key` doit être identique sur tous si on l'utilise (sinon les paquets sont jetés en silence).
+>   - Avec IPsec sur DMVPN : `tunnel protection ipsec profile … shared` dès qu'un routeur porte deux tunnels sur la même interface source.
+>   - Un spoke derrière un NAT : le hub voit son adresse NBMA traduite ; `show dmvpn detail` et `show ip nhrp` sur le hub montrent `(Claimed NBMA)` différente de l'enregistrée, c'est normal avec NAT-T.
+> - **BGP** ([fiche](../../docs/fiches/bgp.md))
+>   - Session eBGP entre loopbacks : `ebgp-multihop` (ou `ttl-security hops`) **et** une route vers la loopback du voisin, sinon la session reste `Idle`/`Active`.
+>   - Session iBGP : les deux routeurs doivent se joindre par l'IGP et `update-source Loopback0` doit être des **deux** côtés ; sinon le TCP arrive d'une autre adresse et est refusé.
+>   - Une route iBGP sans `next-hop-self` garde le prochain saut eBGP : apparaît dans `show ip bgp` avec `r` ou sans `>`, invalide tant que le prochain saut n'est pas joignable.
+>   - Règle de *split horizon* iBGP : une route apprise d'un pair iBGP n'est pas renvoyée aux autres pairs iBGP ; il faut un maillage complet, des réflecteurs ou une confédération.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+> - **MPLS et L3VPN** ([fiche](../../docs/fiches/mpls.md))
+>   - LDP ne distribue des étiquettes que pour les préfixes **dans la table de routage** par l'IGP : une loopback de PE annoncée en /32 par OSPF mais résumée en /24 quelque part casse le LSP de bout en bout (sans message d'erreur, juste des paquets jetés sur le P).
+>   - Le prochain saut d'une route VPNv4 doit être joignable **par une route étiquetée** : `next-hop-self` sur les sessions iBGP VPNv4 si le PE utilise un lien eBGP, et MTU ≥ 1508 sur le cœur pour deux étiquettes.
+>   - Le `route-distinguisher` rend les préfixes uniques, le `route-target` décide qui importe : deux VRF avec le même RD et des RT différents fonctionnent, l'inverse aussi ; ne confonds pas en dépannage (`show bgp vpnv4 unicast all`).
+>   - Sur IOS XR, rien n'est actif avant `commit` ; et une politique de routage (`route-policy`) est obligatoire sur chaque session **eBGP** sinon aucune route n'est échangée (`pass` au minimum).
+<!-- labgen:pieges:end -->
 
 ## Recette (tests de validation)
 

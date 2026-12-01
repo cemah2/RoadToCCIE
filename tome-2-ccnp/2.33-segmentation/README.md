@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 2.12 (VRF-Lite), lab 2.29 (ACL), lab 2.32 (ISE)
 > - **Au programme** : 12 tâches, 5 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 1 h 00 · P3 ≈ 1 h 20 · P4 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [VRF-Lite et segmentation](../../docs/fiches/vrf.md) · [Pare-feu (ASA, FortiGate)](../../docs/fiches/parefeu.md) · [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [NAT / PAT](../../docs/fiches/nat.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -144,6 +145,35 @@ Tout refus est journalisé. Les réponses aux flux autorisés passent automatiqu
 **Tâche 11.** *(Papier : MACsec)* Que chiffre MACsec, et entre quels équipements ? Quel est le rôle de MKA ? Pourquoi ne remplace-t-il pas IPsec ?
 
 **Tâche 12.** *(Papier : conception)* Qu'apporte un pare-feu de nouvelle génération (NGFW) par rapport au ZBFW de ce lab ? Où placerais-tu, dans l'architecture de NetCorp, la protection DNS (type Umbrella), l'analyse des flux NetFlow (lab 2.26), la protection des terminaux (EDR) et la posture d'ISE ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **VRF-Lite et segmentation** ([fiche](../../docs/fiches/vrf.md))
+>   - Attribuer une interface à une VRF (`vrf forwarding`) **efface son adresse IP** : remets-la juste après, dans la même session.
+>   - Chaque protocole doit être lancé dans la VRF : `router ospf 2 vrf CLIENT`, `address-family ipv4 vrf CLIENT` en BGP/EIGRP ; un `network` dans le processus global ne voit pas les interfaces de la VRF.
+>   - `ping`, `traceroute`, `telnet`, `show ip route` : tous ont besoin de `vrf NOM` ; un ping sans VRF qui échoue ne prouve rien.
+>   - La fuite de routes par `route-target import/export` n'a d'effet que si BGP est configuré avec les `address-family ipv4 vrf` concernées, même sans voisin ; sinon utilise des routes statiques inter-VRF (`ip route vrf A … <next-hop> global`).
+>   - Pare-feu à zones : tout trafic entre deux zones sans `zone-pair` est **jeté** ; le trafic vers le routeur lui-même (zone `self`) est permis par défaut jusqu'à ce qu'une zone-pair l'implique.
+>   - Une interface sans zone ne parle pas à une interface avec zone, même sans politique : affecte toutes les interfaces concernées.
+> - **Pare-feu (ASA, FortiGate)** ([fiche](../../docs/fiches/parefeu.md))
+>   - Sur l'ASA, le trafic d'un niveau de sécurité élevé vers un niveau bas passe sans ACL, l'inverse est bloqué ; dès qu'une ACL est appliquée en entrée d'une interface, elle **remplace** la règle de niveau (et le `deny any` implicite).
+>   - `same-security-traffic permit inter-interface` est nécessaire entre deux interfaces de même niveau ; `intra-interface` pour le *hairpin* (VPN vers VPN).
+>   - Le NAT ASA 8.3+ se dépanne dans l'ordre des sections (manuel, objet auto, manuel après) : `packet-tracer input inside tcp 10.1.1.10 1234 8.8.8.8 80` répond en une commande ; apprends-le par cœur.
+>   - ICMP n'est pas inspecté par défaut sur l'ASA : les pings sortent mais les réponses sont bloquées sans `inspect icmp` dans la politique globale.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+> - **NAT / PAT** ([fiche](../../docs/fiches/nat.md))
+>   - Sans `ip nat inside` **et** `ip nat outside` sur les bonnes interfaces, la règle existe mais rien n'est traduit : `show ip nat statistics` montre les interfaces.
+>   - L'ACL du NAT décrit le trafic à traduire : avec `permit ip any any`, le trafic entre LAN internes passe aussi par le NAT ; exclure les réseaux internes (`deny`) avant le `permit`.
+>   - `ip nat inside source list 1 interface e0/0 overload` : sans `overload`, un seul hôte à la fois sort (NAT dynamique un pour un sur une adresse).
+>   - Une traduction en cours bloque la suppression de la règle (`%Dynamic mapping in use`) : `clear ip nat translation *` d'abord.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

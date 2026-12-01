@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.5 (BGP), ENARSI 1.11, ENARSI 1.2
 > - **Avant de commencer** : Labs 2.13 à 2.17
 > - **Au programme** : 16 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [BGP](../../docs/fiches/bgp.md) · [EIGRP](../../docs/fiches/eigrp.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -125,6 +126,28 @@ Importe `eve/Lab-4-03-BGP-Profondeur.zip` et démarre tout. L'état initial est 
 **Tâche 15.** *(Lecture)* Sur R4, `show ip bgp neighbors 100.64.2.1 | include Four-octets` : les deux routeurs négocient-ils les AS de 4 octets ? Explique ce que verrait ISPB si R4 portait l'AS `4200000000` et qu'ISPB ne supportait pas les AS de 4 octets (`AS_TRANS`, `AS4_PATH`). Que change `bgp asnotation dot` à l'affichage de cet AS ?
 
 **Tâche 16.** Avec les expressions régulières, affiche sur R4 : les routes **originées** par l'AS 300 ; les routes qui ont **traversé** l'AS 200 sans en provenir ; les routes locales à la confédération. Écris ensuite une `ip as-path access-list` qui ne retient que les routes originées par un client direct d'ISPB (une seule AS après le 200), et applique-la en entrée sur la session ISPB de R4 **en plus** du filtre existant, sans couper la session.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **BGP** ([fiche](../../docs/fiches/bgp.md))
+>   - Session eBGP entre loopbacks : `ebgp-multihop` (ou `ttl-security hops`) **et** une route vers la loopback du voisin, sinon la session reste `Idle`/`Active`.
+>   - Session iBGP : les deux routeurs doivent se joindre par l'IGP et `update-source Loopback0` doit être des **deux** côtés ; sinon le TCP arrive d'une autre adresse et est refusé.
+>   - Une route iBGP sans `next-hop-self` garde le prochain saut eBGP : apparaît dans `show ip bgp` avec `r` ou sans `>`, invalide tant que le prochain saut n'est pas joignable.
+>   - Règle de *split horizon* iBGP : une route apprise d'un pair iBGP n'est pas renvoyée aux autres pairs iBGP ; il faut un maillage complet, des réflecteurs ou une confédération.
+>   - `network 203.0.113.0 mask 255.255.255.0` n'annonce que si **exactement** ce préfixe est dans la table de routage (d'où la route statique vers `Null0`).
+>   - Après un changement de route map ou de filtre : `clear ip bgp * soft` (ou `soft in`/`out`), jamais `clear ip bgp *` en production (la session tombe).
+>   - Les communautés ne partent pas par défaut : `neighbor … send-community [both]` sur **chaque** voisin concerné, sinon la politique de l'opérateur ne voit rien.
+>   - Ordre de choix : weight > local pref > local > AS-path le plus court > origine > MED > eBGP sur iBGP > métrique IGP vers le prochain saut > plus ancien > RID le plus bas. Le MED ne se compare qu'entre routes **du même AS voisin** (sauf `bgp always-compare-med`).
+>   - Un `aggregate-address` sans `summary-only` annonce le résumé **et** les composants ; avec `as-set`, le résumé hérite de toutes les communautés (dont éventuellement `no-export`).
+> - **EIGRP** ([fiche](../../docs/fiches/eigrp.md))
+>   - Les **valeurs K** doivent être identiques entre voisins ; et le numéro d'AS (ou le `autonomous-system` du mode nommé) aussi : sinon aucun voisin, sans message clair.
+>   - Le résumé automatique (`auto-summary`) est désactivé par défaut sur les IOS récents mais pas sur tous : vérifie `show ip protocols` avant de chercher ailleurs une route manquante.
+>   - `variance` ne répartit que sur des chemins qui satisfont la **condition de faisabilité** (RD < FD) : un chemin non faisable n'apparaît jamais, quelle que soit la variance.
+>   - Un routeur `eigrp stub` n'annonce que ses routes connectées et résumées : si un stub est au milieu d'un chemin (transit), les routes derrière lui disparaissent ; d'où le `leak-map`.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

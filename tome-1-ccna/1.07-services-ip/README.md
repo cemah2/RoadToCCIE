@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 1.02 et 1.06, Tome 0 (Linux)
 > - **Au programme** : 14 tâches, 9 tests de validation, 5 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 45 min · P2 ≈ 25 min · P3 ≈ 15 min · P4 ≈ 35 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Services IP (DHCP, DNS, NTP)](../../docs/fiches/services-ip.md) · [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -122,6 +123,25 @@ Le site a deux VLAN : les utilisateurs (VLAN 10) et un labo de tests (VLAN 20). 
 **Tâche 13.** Provoque des événements : désactive puis réactive l'interface e1/2 de SW1, et entre puis sors du mode configuration sur R1. Retrouve ces messages sur LNX1. Pour l'un d'eux, identifie la *facility*, la sévérité (nom et numéro), le mnémonique et le texte.
 
 **Tâche 14.** Sauvegarde les configurations.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Services IP (DHCP, DNS, NTP)** ([fiche](../../docs/fiches/services-ip.md))
+>   - Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur).
+>   - `ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter.
+>   - Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais.
+>   - NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut.
+>   - Les horodatages Syslog sont faux sans `service timestamps log datetime msec localtime show-timezone` et une horloge juste ; et `logging trap` fixe le niveau envoyé au serveur, pas celui de la console.
+>   - `ip domain-lookup` activé + pas de serveur DNS = chaque faute de frappe en CLI bloque 30 s : `no ip domain-lookup` en lab, ou `ip name-server` correct.
+> - **Linux, Wireshark et virtualisation** ([fiche](../../docs/fiches/outils.md))
+>   - Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires.
+>   - Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre.
+>   - `ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif.
+>   - Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 2.05 et 2.06
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 1 h 00 · P2 ≈ 1 h 00 · P3 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [OSPF](../../docs/fiches/ospf.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -99,6 +100,22 @@ NetCorp a racheté une usine. Son réseau OSPF (zone 2) a été raccordé au rou
 **Tâche 8.** Sur R1 seulement, empêche l'installation de la route vers la supervision (`192.168.42.0/24`). Compare la base OSPF et la table de routage de R1. Que voit R2 ?
 
 **Tâche 9.** *(Papier)* Pourquoi `distribute-list out` ne marche-t-il pas pour filtrer des routes OSPF internes ? Dans quel cas fonctionne-t-il ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **OSPF** ([fiche](../../docs/fiches/ospf.md))
+>   - Adjacence bloquée en `EXSTART`/`EXCHANGE` : presque toujours un écart de **MTU** (`ip ospf mtu-ignore` masque le problème, aligne les MTU à la place).
+>   - Pas de voisin du tout : zone, `hello`/`dead`, type de réseau, authentification, masque sur un réseau non-broadcast ou sous-réseau différent. `debug ip ospf adj` dit lequel.
+>   - Les deux côtés d'un lien doivent avoir le **même type de réseau** (broadcast ↔ point-to-point : voisins FULL mais routes absentes à cause des LSA de type 2 incohérents).
+>   - `network 10.0.0.0 0.0.0.255 area 0` utilise un masque **inversé** ; et une interface comptée dans deux `network` prend le premier qui correspond (le plus précis).
+>   - Dans une zone *stub* ou *totally stubby*, **tous** les routeurs de la zone doivent avoir `area X stub` ; un seul oublié et les adjacences tombent (bit E du Hello).
+>   - `default-information originate` n'injecte la route par défaut que si le routeur en possède une ; avec `always`, il l'annonce même sans, ce qui crée un trou noir si l'opérateur tombe.
+>   - `passive-interface default` coupe aussi les Hello sur les liens vers les voisins : il faut ensuite `no passive-interface` sur chacun d'eux.
+>   - Une route redistribuée en NSSA (type 7) n'est traduite en type 5 que par l'ABR qui a le **plus grand Router-ID** ; et l'adresse de transfert (FA) doit être joignable dans la zone 0, sinon la route est ignorée.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

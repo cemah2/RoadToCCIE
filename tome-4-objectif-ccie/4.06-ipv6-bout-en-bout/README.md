@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 1.12, 2.08, 2.19 et 2.30
 > - **Au programme** : 7 tâches, 7 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 1 h 45 · P3 ≈ 1 h 10 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [IPv6](../../docs/fiches/ipv6.md) · [OSPFv3](../../docs/fiches/ospf.md) · [Redistribution](../../docs/fiches/redistribution.md) · [ACL](../../docs/fiches/acl.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -104,6 +105,34 @@ Importe `eve/Lab-4-06-IPv6-Bout-En-Bout.zip` et démarre tout. L'état initial e
 **Tâche 6.** Le tunnel est `up/up` des deux côtés, mais OSPFv3 ne monte pas dessus. Trouve pourquoi et corrige en mode 6in4. Quelle est la MTU IPv6 du tunnel, et pourquoi compte-t-elle pour OSPFv3 ? Vérifie que PC2 joint PC1, SRV1 et `2001:db8:ffff::1`.
 
 **Tâche 7.** *(Papier)* Comment numéroter le siège pour qu'un changement de préfixe délégué ne demande aucune intervention sur SW1 ? Compare : délégation en cascade, adresses ULA avec NPTv6 en sortie, préfixe PI. Que faudrait-il pour que des postes **seulement IPv6** joignent des serveurs encore IPv4 ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - `ipv6 unicast-routing` : sans lui, pas de RA envoyés, pas de routage, pas d'OSPFv3. Première chose à vérifier.
+>   - SLAAC n'a lieu que si le drapeau **A** du préfixe est à 1 et le préfixe est un /64 : un /120 sur l'interface ne sera jamais autoconfiguré.
+>   - Drapeaux M et O (`ipv6 nd managed-config-flag`, `other-config-flag`) : sans O, les hôtes SLAAC n'interrogent pas le DHCPv6 et n'ont pas de DNS.
+>   - Une adresse IPv6 statique sur un hôte ou un routeur a besoin d'une route par défaut vers l'adresse **lien-local** du routeur, avec l'interface : `ipv6 route ::/0 e0/0 fe80::1`.
+>   - ICMPv6 ne se filtre pas comme ICMPv4 : bloquer NS/NA/RA (types 133 à 136) casse la résolution de voisins ; une ACL IPv6 contient implicitement `permit icmp nd-na/nd-ns` **seulement** si on n'ajoute pas de `deny ipv6 any any` explicite.
+>   - Les ACL IPv6 n'ont pas de masque inversé : `2001:db8::/32`, et `host` devient `/128`.
+>   - La délégation de préfixe (PD) attribue un préfixe au routeur client, qui doit encore le **découper** sur ses LAN (`ipv6 address PREFIXE ::1:0:0:0:1/64`).
+> - **Tunnels et transition IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - Tunnel 6in4 : `tunnel mode ipv6ip`, adresse IPv6 sur le tunnel, et une route IPv6 vers le tunnel ; la MTU est 1480, vérifie avec un ping de taille 1500 `df-bit`.
+>   - NAT64 avec état : le préfixe `64:ff9b::/96` doit être **routé** vers le routeur NAT64 depuis le côté IPv6, et un DNS64 doit synthétiser les AAAA ; sans DNS64, seuls les accès par adresse IPv4 littérale fonctionnent.
+> - **OSPFv3** ([fiche](../../docs/fiches/ospf.md))
+>   - OSPFv3 a besoin d'un Router-ID 32 bits : sans adresse IPv4 sur le routeur, il faut le fixer avec `router-id` ou le processus ne démarre pas.
+>   - Les adjacences OSPFv3 utilisent les adresses **lien-local** : deux routeurs peuvent être voisins sans aucun préfixe global commun, et un sous-réseau global différent n'est pas une erreur.
+>   - `ipv6 unicast-routing` est désactivé par défaut : sans lui, les SVI/interfaces ont des adresses IPv6 mais rien n'est routé ni annoncé.
+>   - En mode familles d'adresses (`router ospfv3`), l'instance IPv4 est indépendante de l'instance IPv6 : `ospfv3 1 ipv4 area 0` **et** `ospfv3 1 ipv6 area 0` sur chaque interface.
+> - **Redistribution** ([fiche](../../docs/fiches/redistribution.md))
+>   - En redistribuant **dans** EIGRP, sans `default-metric` ou `metric` dans la commande, les routes ne sont pas injectées (métrique infinie) ; OSPF prend 20 par défaut, EIGRP rien.
+>   - Redistribution mutuelle en deux points = boucle de routage ou mauvais chemin : marquer (`set tag`) à l'entrée et filtrer (`match tag` + `deny`) au retour, sur les deux routeurs.
+>   - Un protocole ne redistribue que les routes **présentes dans la table de routage** par le protocole source : si un préfixe est appris à la fois par EIGRP (distance 90) et OSPF (110), seule l'entrée EIGRP est dans la table, et `redistribute ospf` ne le verra pas ; raisonne toujours en distance administrative.
+>   - `redistribute connected` injecte toutes les interfaces, y compris le management et les loopbacks de test : utilise une route map.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

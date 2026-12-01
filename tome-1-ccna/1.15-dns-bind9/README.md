@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 0.04, 1.07 et 1.10 (préparation d'un serveur Linux)
 > - **Au programme** : 10 tâches, 8 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 45 min · P3 ≈ 45 min · P4 ≈ 30 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Services IP (DHCP, DNS, NTP)](../../docs/fiches/services-ip.md) · [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [ACL](../../docs/fiches/acl.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -119,6 +120,30 @@ Interroge `ftp.netcorp.lab`. Que se passe-t-il ? Corrige l'erreur. Le collègue 
 **Tâche 9.** Change l'adresse de `intranet` en `192.168.2.81` dans la zone, sans toucher au numéro de série, et recharge. Que répond DNS1 ? Remets la bonne adresse et incrémente le numéro de série. Que deviendrait le TTL (3 600 s) pour un client qui a interrogé le serveur juste avant la modification ?
 
 **Tâche 10.** Capture le trafic sur le lien DNS1–R1 pendant un `ping intranet` depuis R1 (lab 0.03). Quel protocole et quel port de transport utilise le DNS ? Dans quels cas utilise-t-il l'autre protocole ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Services IP (DHCP, DNS, NTP)** ([fiche](../../docs/fiches/services-ip.md))
+>   - Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur).
+>   - `ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter.
+>   - Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais.
+>   - NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut.
+>   - Les horodatages Syslog sont faux sans `service timestamps log datetime msec localtime show-timezone` et une horloge juste ; et `logging trap` fixe le niveau envoyé au serveur, pas celui de la console.
+>   - `ip domain-lookup` activé + pas de serveur DNS = chaque faute de frappe en CLI bloque 30 s : `no ip domain-lookup` en lab, ou `ip name-server` correct.
+> - **Linux, Wireshark et virtualisation** ([fiche](../../docs/fiches/outils.md))
+>   - Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires.
+>   - Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre.
+>   - `ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif.
+>   - Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports).
+> - **ACL** ([fiche](../../docs/fiches/acl.md))
+>   - Le `deny ip any any` implicite bloque aussi les protocoles de routage et le management : commence toute ACL d'interface par ce qu'il **faut** laisser passer (OSPF, HSRP, SSH depuis l'admin).
+>   - Une ACL étendue se place près de la **source**, une standard près de la destination ; une ACL `in` ne filtre pas le trafic émis par le routeur lui-même.
+>   - Ordre des lignes : la première correspondance gagne ; `show access-lists` affiche les compteurs par ligne, c'est le meilleur outil de dépannage. Ajouter une ligne sans numéro de séquence la met **à la fin**.
+>   - Le masque inversé : `0.0.0.255` = /24 ; `host 10.1.1.1` = `10.1.1.1 0.0.0.0` ; un masque discontinu est légal mais à proscrire.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

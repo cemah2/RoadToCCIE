@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 2.4, 3.3, 4.3, 4.6, 1.7, 5.6 (dépannage transverse)
 > - **Avant de commencer** : Labs 1.01 à 1.22, en particulier 1.07, 1.08, 1.09 et 1.22
 > - **Au programme** : 7 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [OSPF](../../docs/fiches/ospf.md) · [EIGRP](../../docs/fiches/eigrp.md) · [Redistribution](../../docs/fiches/redistribution.md) · [BGP](../../docs/fiches/bgp.md) · [GRE et DMVPN](../../docs/fiches/dmvpn.md) · [QoS](../../docs/fiches/qos.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -103,6 +104,20 @@ Tu prends ta première astreinte chez NetCorp. Le réseau du site a été modifi
 | 6 | Supervision | « Les journaux de SW2 ont une heure fausse. » |
 | 7 | Administrateur | « Depuis mon poste PC1, je ne joins pas SW2 (`10.1.99.12`), alors que SW1 le joint. » |
 | 8 | Comptabilité | « PC3, à la comptabilité, a reçu une adresse en `10.1.20.x`, et n'accède pas aux dossiers partagés de son service. » |
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Méthode de dépannage** ([fiche](../../docs/fiches/depannage.md))
+>   - Changer deux choses à la fois : si ça remarche, tu ne sais pas pourquoi ; si ça casse davantage, tu ne sais pas quoi défaire. Une action, une vérification, une note.
+>   - Partir de l'hypothèse avant des faits : le ticket dit « le VPN est tombé », la panne est un câble ; commence par `show ip interface brief`, `show cdp neighbors`, `show logging` **avant** toute commande spécifique.
+>   - Oublier le chemin de retour : un ping qui échoue se dépanne depuis les **deux** bouts (`traceroute` dans chaque sens) ; la moitié des « routes manquantes » manquent côté destination.
+>   - Un `debug` sans `debug condition` ni ACL sur un routeur chargé peut le faire tomber : `terminal monitor`, `logging buffered debugging`, et `undebug all` prêt dans le presse-papiers.
+>   - Croire la configuration plutôt que l'état : `show running-config` dit ce qu'on a voulu, `show … neighbor`, `show ip route`, `show interfaces` disent ce qui est. Dépanne l'état.
+>   - Ne pas revenir en arrière après une tentative infructueuse : chaque modification de test doit être annulée si elle n'a rien changé, sinon la « solution » finale en contient trois inutiles (et une future panne).
+<!-- labgen:pieges:end -->
 
 ## Vérifications finales
 

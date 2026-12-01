@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 1.08 (NAT), lab 2.29 (ACL), lab 2.33 (pare-feu à zones)
 > - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 1 h 20 · P3 ≈ 1 h 20 · P4 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [NAT / PAT](../../docs/fiches/nat.md) · [Pare-feu (ASA, FortiGate)](../../docs/fiches/parefeu.md) · [ACL](../../docs/fiches/acl.md) · [Adressage et routage statique](../../docs/fiches/routage-statique.md) · [Accès sécurisé et AAA](../../docs/fiches/aaa.md) · [QoS](../../docs/fiches/qos.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -123,6 +124,35 @@ Adresses publiques : `203.0.113.2` (ASA), `203.0.113.3` (serveur web publié), `
 **Tâche 11.** Configure SSH (depuis `10.1.20.0/24`, comptes locaux, délai de 10 minutes), la journalisation en mémoire, NTP sur IN-RTR, et uRPF sur `outside`. Connecte-toi depuis ADM.
 
 **Tâche 12.** *(Papier)* Différence entre le mode routé et le mode transparent ? À quoi servent les contextes multiples ? Compare ASA, Firepower Threat Defense (FTD), FortiGate et le pare-feu à zones d'IOS-XE (lab 2.33).
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **NAT / PAT** ([fiche](../../docs/fiches/nat.md))
+>   - Sans `ip nat inside` **et** `ip nat outside` sur les bonnes interfaces, la règle existe mais rien n'est traduit : `show ip nat statistics` montre les interfaces.
+>   - L'ACL du NAT décrit le trafic à traduire : avec `permit ip any any`, le trafic entre LAN internes passe aussi par le NAT ; exclure les réseaux internes (`deny`) avant le `permit`.
+>   - `ip nat inside source list 1 interface e0/0 overload` : sans `overload`, un seul hôte à la fois sort (NAT dynamique un pour un sur une adresse).
+>   - Une traduction en cours bloque la suppression de la règle (`%Dynamic mapping in use`) : `clear ip nat translation *` d'abord.
+>   - Le NAT statique de port (`ip nat inside source static tcp 10.1.1.10 80 203.0.113.5 80`) n'ouvre pas le trafic si une ACL entrante sur l'interface *outside* le bloque : l'ACL est évaluée **avant** la traduction en entrée (adresse publique) et **après** en sortie (adresse privée).
+>   - En NAT dans une VRF, la règle doit porter `vrf NOM` (et `match-in-vrf` si l'extérieur est dans la même VRF) : une règle sans VRF ne voit pas les paquets de la VRF.
+> - **Pare-feu (ASA, FortiGate)** ([fiche](../../docs/fiches/parefeu.md))
+>   - Sur l'ASA, le trafic d'un niveau de sécurité élevé vers un niveau bas passe sans ACL, l'inverse est bloqué ; dès qu'une ACL est appliquée en entrée d'une interface, elle **remplace** la règle de niveau (et le `deny any` implicite).
+>   - `same-security-traffic permit inter-interface` est nécessaire entre deux interfaces de même niveau ; `intra-interface` pour le *hairpin* (VPN vers VPN).
+>   - Le NAT ASA 8.3+ se dépanne dans l'ordre des sections (manuel, objet auto, manuel après) : `packet-tracer input inside tcp 10.1.1.10 1234 8.8.8.8 80` répond en une commande ; apprends-le par cœur.
+>   - ICMP n'est pas inspecté par défaut sur l'ASA : les pings sortent mais les réponses sont bloquées sans `inspect icmp` dans la politique globale.
+> - **ACL** ([fiche](../../docs/fiches/acl.md))
+>   - Le `deny ip any any` implicite bloque aussi les protocoles de routage et le management : commence toute ACL d'interface par ce qu'il **faut** laisser passer (OSPF, HSRP, SSH depuis l'admin).
+>   - Une ACL étendue se place près de la **source**, une standard près de la destination ; une ACL `in` ne filtre pas le trafic émis par le routeur lui-même.
+>   - Ordre des lignes : la première correspondance gagne ; `show access-lists` affiche les compteurs par ligne, c'est le meilleur outil de dépannage. Ajouter une ligne sans numéro de séquence la met **à la fin**.
+>   - Le masque inversé : `0.0.0.255` = /24 ; `host 10.1.1.1` = `10.1.1.1 0.0.0.0` ; un masque discontinu est légal mais à proscrire.
+> - **Adressage et routage statique** ([fiche](../../docs/fiches/routage-statique.md))
+>   - Une route statique vers une interface Ethernet sans prochain saut oblige le routeur à faire un ARP pour chaque destination : préfère `ip route … <next-hop>` ou `… <interface> <next-hop>`.
+>   - Une route flottante (`ip route … 10`) ne bascule que si la route principale **disparaît** de la table : un lien qui reste up mais ne transmet plus ne déclenche rien (d'où IP SLA et `track`).
+>   - Le routage est bidirectionnel : le ping échoue souvent parce que le **retour** n'a pas de route, pas l'aller. `traceroute` depuis les deux extrémités.
+>   - `ip route 0.0.0.0 0.0.0.0` n'est pas annoncé par les IGP sans `default-information originate` (OSPF) ou `redistribute static` / route par défaut en EIGRP.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 2.31 (ISE installé et configuré)
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 45 min · P2 ≈ 1 h 05 · P3 ≈ 1 h 05 · P4 ≈ 1 h 05 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Accès sécurisé et AAA](../../docs/fiches/aaa.md) · [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [Pratiques métier](../../docs/fiches/depannage.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -133,6 +134,31 @@ Ce lab part de l'état final du lab 2.31 (ISE installé, SW1 et R1 administrés 
 **Tâche 10.** *(Papier)* Pourquoi le CoA est-il indispensable dans une architecture de contrôle d'accès ? Quel port UDP utilise-t-il, dans quel sens ?
 
 **Tâche 11.** *(Papier)* Les déploiements 802.1X se font par étapes : mode surveillance (*monitor*), mode à impact limité (*low impact*), mode fermé (*closed*). Que fait chacun, et pourquoi ne pas passer directement en mode fermé ? Qu'aurait changé `authentication host-mode multi-auth` ou `multi-domain` ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Accès sécurisé et AAA** ([fiche](../../docs/fiches/aaa.md))
+>   - SSH exige `hostname` + `ip domain-name` **avant** `crypto key generate rsa modulus 2048`, puis `login local` et `transport input ssh` sur les lignes VTY.
+>   - `aaa new-model` change immédiatement l'authentification de **toutes** les lignes : garde une session ouverte et prépare `aaa authentication login default local` avant de le taper.
+>   - La liste de méthodes `group tacacs+ local` ne bascule sur `local` que si le serveur est **injoignable**, pas si le mot de passe est refusé : un mauvais secret partagé = plus personne ne rentre.
+>   - `enable secret` est hashé, `enable password` ne l'est pas ; et `service password-encryption` (type 7) se décode en une seconde : utilise les types 8 ou 9 (`algorithm-type scrypt`).
+>   - 802.1X sur un port : `authentication port-control auto` **et** `dot1x pae authenticator` ; l'un sans l'autre ne fait rien. Et le port doit être en `access`, jamais en trunk.
+>   - Avec MAB, l'adresse MAC est envoyée comme nom d'utilisateur **et** mot de passe en minuscules sans séparateur (`aabbccddeeff`) : vérifie le format attendu côté serveur.
+>   - Testez `test aaa group radius utilisateur motdepasse new-code` avant de brancher un vrai port : il dit si le secret partagé et la route de retour sont bons.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+> - **Pratiques métier** ([fiche](../../docs/fiches/depannage.md))
+>   - Un schéma sans date ni version n'est pas une documentation : indique la source de vérité (NetBox, Git) et la date de dernière vérification sur le terrain.
+>   - Une MOP sans **critères de succès mesurables** et sans point de non-retour ne permet ni de décider de continuer ni de décider de revenir en arrière.
+>   - Documenter après coup : la moitié des informations sont oubliées en 48 h ; le journal se remplit pendant l'intervention, pas le lendemain.
+>   - Une sortie d'IA ou de forum se **vérifie** sur un lab avant la production : les commandes inventées (ou d'une autre plateforme) ont une syntaxe plausible et ne fonctionnent pas.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

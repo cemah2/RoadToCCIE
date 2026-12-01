@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 4.1 (sécurité des équipements : CoPP, AAA), 4.2 (sécurité du réseau : commutation, routeurs, IPv6), ENCOR 5.1, ENARSI 3.1, ENARSI 3.3
 > - **Avant de commencer** : Labs 1.11, 2.27 à 2.29
 > - **Au programme** : 12 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [ACL](../../docs/fiches/acl.md) · [Sécurité de couche 2](../../docs/fiches/securite-l2.md) · [IPv6](../../docs/fiches/ipv6.md) · [Accès sécurisé et AAA](../../docs/fiches/aaa.md) · [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -115,6 +116,36 @@ Importe `eve/Lab-4-10-Securite-Infrastructure.zip` et démarre tout. Sur PC1 : `
 **Tâche 11.** Sur le port d'ATK uniquement, bloque l'émission de réponses DHCP (un serveur DHCP pirate, même si le *snooping* les jette déjà) et tout trafic vers le VLAN d'administration, avec une ACL **de port** appliquée sur ce port de couche 2 (PACL). Dans quel ordre s'appliquent PACL, VACL et ACL routée pour une trame qui entre par ce port et sort par la passerelle ? Quelle différence d'usage entre les trois ?
 
 **Tâche 12.** Le VLAN 10 passe en double pile : CORE annonce `2001:db8:10::/64` (SLAAC). Sur ACC, mets en place la sécurité du premier saut IPv6 : RA Guard (les ports d'accès sont des hôtes, le trunk vers CORE est le seul routeur autorisé), DHCPv6 Guard, la **table de liaison** IPv6 alimentée par l'écoute de ND et DHCPv6 (*IPv6 snooping* avec suivi des équipements), et le filtrage des adresses source IPv6 à partir de cette table. Vérifie `show ipv6 neighbors binding` après un `ping` IPv6 depuis PC1 (`ip auto` puis `ping 2001:db8:10::1`). Depuis ATK, tente d'envoyer des RA (`ipv6 nd ra ... ` : active `ipv6 unicast-routing` et une adresse sur ATK) : que montre `show ipv6 nd raguard` et les journaux d'ACC ? Quel est l'équivalent IPv4 de chacune de ces quatre protections (tâches 1 à 3 et 8) ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **ACL** ([fiche](../../docs/fiches/acl.md))
+>   - Le `deny ip any any` implicite bloque aussi les protocoles de routage et le management : commence toute ACL d'interface par ce qu'il **faut** laisser passer (OSPF, HSRP, SSH depuis l'admin).
+>   - Une ACL étendue se place près de la **source**, une standard près de la destination ; une ACL `in` ne filtre pas le trafic émis par le routeur lui-même.
+>   - Ordre des lignes : la première correspondance gagne ; `show access-lists` affiche les compteurs par ligne, c'est le meilleur outil de dépannage. Ajouter une ligne sans numéro de séquence la met **à la fin**.
+>   - Le masque inversé : `0.0.0.255` = /24 ; `host 10.1.1.1` = `10.1.1.1 0.0.0.0` ; un masque discontinu est légal mais à proscrire.
+>   - Pour le trafic de retour TCP, il faut `established` (ou une ACL réflexive / un pare-feu à états) : sinon la session sort mais la réponse est bloquée.
+>   - `ip verify unicast source reachable-via rx` (uRPF strict) casse le routage asymétrique : sur un double raccordement, utilise le mode `any` (loose).
+>   - CoPP : une classe sans `police` dans la `policy-map` laisse tout passer ; et il faut tester la politique en mode *transmit* (statistiques seules) avant de bloquer réellement, sous peine de perdre SSH.
+> - **Sécurité de couche 2** ([fiche](../../docs/fiches/securite-l2.md))
+>   - DHCP snooping sans `ip dhcp snooping trust` sur les ports **vers le serveur ou le relais** (trunks montants) bloque toute attribution : les offres arrivent par un port non fiable.
+>   - Avec DHCP snooping, le switch insère l'option 82 et met la *giaddr* à 0 : un relais ou serveur Cisco **rejette** ces requêtes sauf `no ip dhcp snooping information option` (ou `ip dhcp relay information trust-all` sur le relais).
+>   - DAI s'appuie sur la table de snooping : les hôtes en adresse **statique** sont rejetés tant qu'un `arp access-list` ne les autorise pas.
+>   - `switchport port-security` ne fait rien sans `switchport mode access` explicite (pas de `dynamic auto`) ; et une violation `shutdown` passe le port en err-disabled : surveille `show port-security interface`.
+> - **IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - `ipv6 unicast-routing` : sans lui, pas de RA envoyés, pas de routage, pas d'OSPFv3. Première chose à vérifier.
+>   - SLAAC n'a lieu que si le drapeau **A** du préfixe est à 1 et le préfixe est un /64 : un /120 sur l'interface ne sera jamais autoconfiguré.
+>   - Drapeaux M et O (`ipv6 nd managed-config-flag`, `other-config-flag`) : sans O, les hôtes SLAAC n'interrogent pas le DHCPv6 et n'ont pas de DNS.
+>   - Une adresse IPv6 statique sur un hôte ou un routeur a besoin d'une route par défaut vers l'adresse **lien-local** du routeur, avec l'interface : `ipv6 route ::/0 e0/0 fe80::1`.
+> - **Accès sécurisé et AAA** ([fiche](../../docs/fiches/aaa.md))
+>   - SSH exige `hostname` + `ip domain-name` **avant** `crypto key generate rsa modulus 2048`, puis `login local` et `transport input ssh` sur les lignes VTY.
+>   - `aaa new-model` change immédiatement l'authentification de **toutes** les lignes : garde une session ouverte et prépare `aaa authentication login default local` avant de le taper.
+>   - La liste de méthodes `group tacacs+ local` ne bascule sur `local` que si le serveur est **injoignable**, pas si le mot de passe est refusé : un mauvais secret partagé = plus personne ne rentre.
+>   - `enable secret` est hashé, `enable password` ne l'est pas ; et `service password-encryption` (type 7) se décode en une seconde : utilise les types 8 ou 9 (`algorithm-type scrypt`).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

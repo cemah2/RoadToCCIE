@@ -844,6 +844,67 @@ def _plain(s: str) -> str:
     return re.sub(r"\*\*([^*]+)\*\*", r"\1", s).replace("\\|", "|").strip()
 
 
+_SAVOIRS = None
+
+
+def savoirs() -> list[dict]:
+    global _SAVOIRS
+    if _SAVOIRS is None:
+        p = Path(__file__).with_name("savoirs.yaml")
+        _SAVOIRS = yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else []
+    return _SAVOIRS
+
+
+EXAM_RE = re.compile(r"Examen blanc|Session de dépannage|Tickets de dépannage|épreuve finale", re.I)
+
+
+def savoirs_du_lab(t: str, lab: Lab, maxi: int = 4) -> list[dict]:
+    """Entrées de savoirs.yaml rattachées au lab (titre + ligne Technologies), les plus pertinentes d'abord."""
+    techs = _header_row(t, "Technologies")
+    corpus = str(lab.y.get("title", "")) + " || " + (techs if techs else t)  # sans ligne Technologies : tout le README
+    exclus = set(lab.y.get("pieges_exclure") or [])
+    scored = []
+    for e in savoirs():
+        if e["id"] in exclus:
+            continue
+        hits = sum(len(re.findall(m, corpus, re.I)) for m in e["motifs"])
+        if hits:
+            scored.append((hits, e))
+    scored.sort(key=lambda x: -x[0])
+    if EXAM_RE.search(str(lab.y.get("title", ""))):  # épreuves : la méthode seulement, les fiches font le reste
+        voulu = "conception" if re.search(r"Design|conception", str(lab.y.get("title", ""))) else "depannage"
+        return [e for e in savoirs() if e["id"] == voulu and e["id"] not in exclus]
+    return [e for _, e in scored[:maxi]]
+
+
+def fiches_line(t: str, lab: Lab) -> str:
+    seen, out = set(), []
+    entries = savoirs_du_lab(t, lab, maxi=6)
+    if EXAM_RE.search(str(lab.y.get("title", ""))):
+        entries = [e for e in savoirs() if e["id"] in {"depannage", "ospf", "bgp", "eigrp", "redistribution", "dmvpn", "gre-dmvpn", "multicast", "qos"}][:6]
+    for e in entries:
+        f = e.get("fiche")
+        if f and f not in seen:
+            seen.add(f)
+            out.append(f"[{e['nom']}](../../docs/fiches/{f})")
+    return " · ".join(out)
+
+
+def pieges_block(t: str, lab: Lab) -> str:
+    entries = savoirs_du_lab(t, lab)
+    propres = lab.y.get("pieges") or []
+    if not entries and not propres:
+        return ""
+    out = ["## Pièges classiques", "", "> [!WARNING]", "> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies."]
+    if propres:
+        out.append("> - **Dans ce lab**")
+        out += [f">   - {p}" for p in propres]
+    for i, e in enumerate(entries):
+        out.append(f"> - **{e['nom']}** ([fiche](../../docs/fiches/{e['fiche']}))" if e.get("fiche") else f"> - **{e['nom']}**")
+        out += [f">   - {p}" for p in (e["pieges"] if i == 0 else e["pieges"][:4])]
+    return "\n".join(out)
+
+
 def recap_blocks(t: str, lab: Lab) -> tuple[str, str]:
     """Rend (encadré « en un coup d'œil », section « avant de clore »)."""
     techs = _split_top(_header_row(t, "Technologies"))
@@ -888,6 +949,9 @@ def recap_blocks(t: str, lab: Lab) -> tuple[str, str]:
     rythme = _rythme(t)
     if rythme:
         top.append("> - **Rythme conseillé** : " + rythme)
+    fiches = fiches_line(t, lab)
+    if fiches:
+        top.append("> - **Fiches de révision** : " + fiches + " · [pièges](#pièges-classiques) plus bas")
     top.append("> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))")
 
     bot = ["## Avant de clore ce lab", "", "> [!IMPORTANT]", "> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe."]
@@ -950,6 +1014,12 @@ def place_recap_markers(t: str) -> str:
         m = re.search(r"^# [^\n]+\n\n(?:\|[^\n]*\n)+", t, re.M)  # titre + tableau d'en-tête
         if m:
             t = t[:m.end()] + "\n<!-- labgen:apercu:start -->\n<!-- labgen:apercu:end -->\n" + t[m.end():]
+    if "<!-- labgen:pieges:start -->" not in t:
+        for h in ("## Vérifications", "## Recette", "## Les tickets", "## Indices", "## Conseils", "## Questions d'entretien", "## Méthode conseillée", "## Solution"):
+            i = t.find("\n" + h)
+            if i != -1:
+                t = t[:i].rstrip("\n") + "\n\n<!-- labgen:pieges:start -->\n<!-- labgen:pieges:end -->\n\n" + t[i:].lstrip("\n")
+                break
     if "<!-- labgen:bilan:start -->" not in t:
         for h in ("## Indices", "## Conseils", "## Pour aller plus loin", "## Questions d'entretien", "## Méthode conseillée", "## Solution"):
             i = t.find("\n" + h + "\n")
@@ -966,6 +1036,9 @@ def apply_recap(readme: Path, lab: Lab) -> None:
     top, bot = recap_blocks(t, lab)
     t = replace_block(t, "apercu", top)
     t = replace_block(t, "bilan", bot)
+    t = replace_block(t, "pieges", pieges_block(t, lab))
+    t = re.sub(r"\n{3,}<!-- labgen:pieges:start -->", "\n\n<!-- labgen:pieges:start -->", t)
+    t = re.sub(r"<!-- labgen:pieges:end -->\n(?!\n)", "<!-- labgen:pieges:end -->\n\n", t)
     t = re.sub(r"\n{3,}<!-- labgen:bilan:start -->", "\n\n<!-- labgen:bilan:start -->", t)
     t = re.sub(r"<!-- labgen:bilan:end -->\n(?!\n)", "<!-- labgen:bilan:end -->\n\n", t)
     readme.write_text(t, encoding="utf-8")
@@ -1008,6 +1081,50 @@ def build(lab_dir: Path, catalog: dict) -> None:
     if created:
         msg += f" (+ {len(created)} config(s) de base)"
     print(msg)
+
+
+def fiches_cmd(catalog: dict) -> None:
+    """Remplit, dans chaque fiche de révision, la liste des labs qui s'y rattachent, et l'index docs/fiches/README.md."""
+    fdir = ROOT / "docs" / "fiches"
+    if not fdir.exists():
+        return
+    par_fiche: dict[str, list[tuple[str, str, str]]] = {}
+    for d in all_labs():
+        lab = Lab(d, catalog)
+        readme = d / "README.md"
+        if not readme.exists():
+            continue
+        t = readme.read_text(encoding="utf-8")
+        for e in savoirs_du_lab(t, lab, maxi=6):
+            f = e.get("fiche")
+            if f:
+                rel = d.relative_to(ROOT).as_posix()
+                par_fiche.setdefault(f, []).append((str(lab.id), str(lab.y.get("title", "")), rel))
+    for f, labs in par_fiche.items():
+        fp = fdir / f
+        if not fp.exists():
+            continue
+        vus, lignes = set(), []
+        labs.sort(key=lambda x: [int(s) if s.isdigit() else s for s in re.split(r"(\d+)", ("2" if x[0].startswith("M.") else "1" if x[0].startswith("NC.") else "0") + x[0])])
+        for lid, title, rel in labs:
+            if lid in vus:
+                continue
+            vus.add(lid)
+            lignes.append(f"- [{lid} · {title}](../../{rel}/)")
+        fp.write_text(replace_block(fp.read_text(encoding="utf-8"), "fiche-labs", "\n".join(lignes)), encoding="utf-8")
+    # index
+    idx = fdir / "README.md"
+    if idx.exists():
+        rows = []
+        for e in savoirs():
+            f = e.get("fiche")
+            if not f or any(f == r[0] for r in rows):
+                continue
+            n = len({x[0] for x in par_fiche.get(f, [])})
+            rows.append((f, e["nom"], n))
+        body = "| Fiche | Thème | Labs rattachés |\n|---|---|---|\n" + "\n".join(f"| [{f}]({f}) | {nom} | {n} |" for f, nom, n in rows)
+        idx.write_text(replace_block(idx.read_text(encoding="utf-8"), "fiches-index", body), encoding="utf-8")
+    print(f"[labgen] Fiches de révision : {len(par_fiche)} fiches liées")
 
 
 def all_labs() -> list[Path]:
@@ -1068,6 +1185,7 @@ def main() -> None:
             build(t, catalog)
         catalog_cmd(catalog)
         if args.all:
+            fiches_cmd(catalog)
             revision_docs()
     elif args.cmd == "catalog":
         catalog_cmd(catalog)

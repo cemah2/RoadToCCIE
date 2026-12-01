@@ -112,3 +112,4 @@ groups:
   color: orange
   pad: 45
 paper: true
+pieges_exclure: [depannage]

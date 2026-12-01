@@ -1,0 +1,438 @@
+# Savoirs transverses du workbook : par technologie, les pièges classiques et la fiche de révision.
+#
+# Chaque entrée est rattachée à un lab quand l'un de ses `motifs` (expressions régulières, insensibles
+# à la casse) apparaît dans le titre du lab ou dans la ligne « Technologies » de son README.
+# labgen.py s'en sert pour :
+#   - l'encadré « Pièges classiques » (bloc labgen:pieges) de chaque lab ;
+#   - la ligne « Fiches de révision » de l'encadré « En un coup d'œil ».
+# Un lab peut ajouter ses propres pièges dans lab.yaml (clé `pieges:`) et exclure une entrée (`pieges_exclure: [id]`).
+# Rédigé à la main : vérifie une affirmation douteuse sur le lab avant de la corriger ici.
+
+- id: vlan-trunk
+  nom: VLAN et trunks
+  fiche: vlan-trunks.md
+  motifs: ['\bVLAN\b', '\btrunk', '802\.1Q', '\bDTP\b', '\bVTP\b']
+  pieges:
+    - "Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`."
+    - "Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence."
+    - "Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`."
+    - "`switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN."
+    - "En VTP serveur/client, un switch avec un numéro de révision supérieur écrase la base de VLAN de tout le domaine : passe les nouveaux switches en `transparent` ou remets la révision à zéro (changer le nom de domaine) avant de les raccorder."
+
+- id: inter-vlan
+  nom: Routage inter-VLAN
+  fiche: vlan-trunks.md
+  motifs: ['inter-VLAN', 'router-on-a-stick', '\bSVI\b', 'sous-interface']
+  pieges:
+    - "Une SVI reste `down/down` tant qu'aucun port actif n'appartient au VLAN (ou qu'un trunk ne l'autorise) : ce n'est pas un problème de configuration de la SVI."
+    - "Sur un switch L3, `ip routing` n'est pas activé par défaut sur toutes les plateformes : sans lui, les SVI répondent au ping mais le routage entre VLAN ne se fait pas."
+    - "En router-on-a-stick, `encapsulation dot1Q 10` se tape **avant** l'adresse IP sur la sous-interface, et le port physique doit être `no shutdown` sans adresse."
+    - "Le VLAN natif en router-on-a-stick se déclare avec `encapsulation dot1Q 1 native` ; sinon le trafic non étiqueté est ignoré."
+
+- id: stp
+  nom: Spanning Tree
+  fiche: spanning-tree.md
+  motifs: ['Spanning', '\bSTP\b', 'PVST', '\bMST\b', 'BPDU', 'Root Guard', 'Loop Guard', 'PortFast']
+  pieges:
+    - "`spanning-tree portfast` sur un port vers un autre switch crée une boucle temporaire ; associe toujours PortFast à BPDU Guard (`spanning-tree portfast bpduguard default`)."
+    - "Un port mis en `err-disabled` par BPDU Guard ne revient pas seul : `shutdown` / `no shutdown` ou `errdisable recovery cause bpduguard`."
+    - "La priorité de pont se règle par multiples de 4096 ; `spanning-tree vlan 10 root primary` recalcule la priorité **à l'instant t** et ne protège pas contre un futur switch de priorité plus basse : préfère Root Guard sur les ports vers l'accès."
+    - "En MST, région = nom + révision + **table VLAN→instance** identiques ; une seule différence (même un VLAN non utilisé) crée deux régions. Vérifie `show spanning-tree mst configuration` et son *digest*."
+    - "Une frontière MST / Rapid PVST+ : la racine CIST doit être dans la région MST, sinon les ports de frontière passent en `root inconsistent` (PVST Simulation)."
+    - "Rapid PVST+ ne converge vite que sur les liens point à point full-duplex ; un lien half-duplex est traité en `shared` et attend les temporisateurs classiques."
+
+- id: etherchannel
+  nom: EtherChannel
+  fiche: etherchannel.md
+  motifs: ['EtherChannel', '\bLACP\b', 'PAgP', 'port-channel', 'Port-channel']
+  pieges:
+    - "`active`/`active` ou `active`/`passive` pour LACP, `desirable`/`auto` pour PAgP ; `on` des deux côtés seulement, et jamais `on` face à un protocole : le lien monte d'un côté et boucle."
+    - "Tous les ports membres doivent être identiques : vitesse, duplex, mode trunk/access, VLAN natif, liste de VLAN autorisés. Un écart suspend le port (`show etherchannel summary`, drapeau `s`)."
+    - "Configure le `port-channel` (trunk, VLAN) sur l'interface logique **après** sa création ; une configuration posée sur un seul membre avant le `channel-group` crée l'incohérence."
+    - "En L3, `no switchport` sur les membres **avant** `channel-group`, puis l'adresse IP sur le port-channel, jamais sur un membre."
+    - "La répartition de charge se fait par flux (hachage) : un seul flux iperf n'utilisera jamais plus d'un lien ; ce n'est pas une panne."
+
+- id: adressage-statique
+  nom: Adressage et routage statique
+  fiche: routage-statique.md
+  motifs: ['routage statique', 'routes? statiques?', 'Adressage IPv4', 'plan d.adressage', 'route flottante']
+  pieges:
+    - "Une route statique vers une interface Ethernet sans prochain saut oblige le routeur à faire un ARP pour chaque destination : préfère `ip route … <next-hop>` ou `… <interface> <next-hop>`."
+    - "Une route flottante (`ip route … 10`) ne bascule que si la route principale **disparaît** de la table : un lien qui reste up mais ne transmet plus ne déclenche rien (d'où IP SLA et `track`)."
+    - "Le routage est bidirectionnel : le ping échoue souvent parce que le **retour** n'a pas de route, pas l'aller. `traceroute` depuis les deux extrémités."
+    - "`ip route 0.0.0.0 0.0.0.0` n'est pas annoncé par les IGP sans `default-information originate` (OSPF) ou `redistribute static` / route par défaut en EIGRP."
+    - "En IPv6, une route statique vers une adresse lien-local **doit** préciser l'interface de sortie : `ipv6 route ::/0 e0/0 fe80::1`."
+
+- id: ospf
+  nom: OSPF
+  fiche: ospf.md
+  motifs: ['\bOSPF(?!v3)', 'OSPFv2', '\bLSA\b', '\bNSSA\b', 'totally stubby']
+  pieges:
+    - "Adjacence bloquée en `EXSTART`/`EXCHANGE` : presque toujours un écart de **MTU** (`ip ospf mtu-ignore` masque le problème, aligne les MTU à la place)."
+    - "Pas de voisin du tout : zone, `hello`/`dead`, type de réseau, authentification, masque sur un réseau non-broadcast ou sous-réseau différent. `debug ip ospf adj` dit lequel."
+    - "Les deux côtés d'un lien doivent avoir le **même type de réseau** (broadcast ↔ point-to-point : voisins FULL mais routes absentes à cause des LSA de type 2 incohérents)."
+    - "`network 10.0.0.0 0.0.0.255 area 0` utilise un masque **inversé** ; et une interface comptée dans deux `network` prend le premier qui correspond (le plus précis)."
+    - "Dans une zone *stub* ou *totally stubby*, **tous** les routeurs de la zone doivent avoir `area X stub` ; un seul oublié et les adjacences tombent (bit E du Hello)."
+    - "`default-information originate` n'injecte la route par défaut que si le routeur en possède une ; avec `always`, il l'annonce même sans, ce qui crée un trou noir si l'opérateur tombe."
+    - "`passive-interface default` coupe aussi les Hello sur les liens vers les voisins : il faut ensuite `no passive-interface` sur chacun d'eux."
+    - "Une route redistribuée en NSSA (type 7) n'est traduite en type 5 que par l'ABR qui a le **plus grand Router-ID** ; et l'adresse de transfert (FA) doit être joignable dans la zone 0, sinon la route est ignorée."
+
+- id: ospfv3
+  nom: OSPFv3
+  fiche: ospf.md
+  motifs: ['OSPFv3', 'familles d.adresses', 'address-family ipv6']
+  pieges:
+    - "OSPFv3 a besoin d'un Router-ID 32 bits : sans adresse IPv4 sur le routeur, il faut le fixer avec `router-id` ou le processus ne démarre pas."
+    - "Les adjacences OSPFv3 utilisent les adresses **lien-local** : deux routeurs peuvent être voisins sans aucun préfixe global commun, et un sous-réseau global différent n'est pas une erreur."
+    - "`ipv6 unicast-routing` est désactivé par défaut : sans lui, les SVI/interfaces ont des adresses IPv6 mais rien n'est routé ni annoncé."
+    - "En mode familles d'adresses (`router ospfv3`), l'instance IPv4 est indépendante de l'instance IPv6 : `ospfv3 1 ipv4 area 0` **et** `ospfv3 1 ipv6 area 0` sur chaque interface."
+
+- id: eigrp
+  nom: EIGRP
+  fiche: eigrp.md
+  motifs: ['EIGRP', '\bDUAL\b', 'variance', 'leak-map']
+  pieges:
+    - "Les **valeurs K** doivent être identiques entre voisins ; et le numéro d'AS (ou le `autonomous-system` du mode nommé) aussi : sinon aucun voisin, sans message clair."
+    - "Le résumé automatique (`auto-summary`) est désactivé par défaut sur les IOS récents mais pas sur tous : vérifie `show ip protocols` avant de chercher ailleurs une route manquante."
+    - "`variance` ne répartit que sur des chemins qui satisfont la **condition de faisabilité** (RD < FD) : un chemin non faisable n'apparaît jamais, quelle que soit la variance."
+    - "Un routeur `eigrp stub` n'annonce que ses routes connectées et résumées : si un stub est au milieu d'un chemin (transit), les routes derrière lui disparaissent ; d'où le `leak-map`."
+    - "Le résumé sur interface (`ip summary-address eigrp`) crée une route vers `Null0` de distance 5 et **supprime** l'annonce des composants : sur un lien où les composants étaient nécessaires, le trafic est aspiré par le résumé."
+    - "Mode nommé : tout ce qui touche aux interfaces (authentification HMAC-SHA-256, `passive-interface`, temporisateurs, `summary-address`) est sous `af-interface <nom>` ou `af-interface default` ; la redistribution, `variance` et `maximum-paths` sont sous `topology base`. Relis la hiérarchie avant de taper."
+    - "Route en *Stuck-In-Active* : chercher le voisin qui ne répond pas à la requête (`show ip eigrp topology active`), souvent un lien saturé ou un routeur surchargé, pas la route elle-même."
+
+- id: redistribution
+  nom: Redistribution
+  fiche: redistribution.md
+  motifs: ['Redistribution', 'redistribu', 'étiquettes? de route', 'route-tag', 'match tag']
+  pieges:
+    - "En redistribuant **dans** EIGRP, sans `default-metric` ou `metric` dans la commande, les routes ne sont pas injectées (métrique infinie) ; OSPF prend 20 par défaut, EIGRP rien."
+    - "Redistribution mutuelle en deux points = boucle de routage ou mauvais chemin : marquer (`set tag`) à l'entrée et filtrer (`match tag` + `deny`) au retour, sur les deux routeurs."
+    - "Un protocole ne redistribue que les routes **présentes dans la table de routage** par le protocole source : si un préfixe est appris à la fois par EIGRP (distance 90) et OSPF (110), seule l'entrée EIGRP est dans la table, et `redistribute ospf` ne le verra pas ; raisonne toujours en distance administrative."
+    - "`redistribute connected` injecte toutes les interfaces, y compris le management et les loopbacks de test : utilise une route map."
+    - "Le `subnets` d'OSPF n'existe plus sur IOS XE récent (toujours implicite) mais reste nécessaire sur les IOS classiques : sans lui, seules les routes en classe pleine passent."
+    - "Les routes externes OSPF E2 gardent la métrique de redistribution tout au long du domaine : entre deux ASBR qui annoncent le même préfixe avec la même métrique, c'est le **coût vers l'ASBR** qui départage."
+
+- id: bgp
+  nom: BGP
+  fiche: bgp.md
+  motifs: ['\bBGP\b', 'eBGP', 'iBGP', 'AS-path', 'local preference', 'communaut', 'réflecteur', 'confédération']
+  pieges:
+    - "Session eBGP entre loopbacks : `ebgp-multihop` (ou `ttl-security hops`) **et** une route vers la loopback du voisin, sinon la session reste `Idle`/`Active`."
+    - "Session iBGP : les deux routeurs doivent se joindre par l'IGP et `update-source Loopback0` doit être des **deux** côtés ; sinon le TCP arrive d'une autre adresse et est refusé."
+    - "Une route iBGP sans `next-hop-self` garde le prochain saut eBGP : apparaît dans `show ip bgp` avec `r` ou sans `>`, invalide tant que le prochain saut n'est pas joignable."
+    - "Règle de *split horizon* iBGP : une route apprise d'un pair iBGP n'est pas renvoyée aux autres pairs iBGP ; il faut un maillage complet, des réflecteurs ou une confédération."
+    - "`network 203.0.113.0 mask 255.255.255.0` n'annonce que si **exactement** ce préfixe est dans la table de routage (d'où la route statique vers `Null0`)."
+    - "Après un changement de route map ou de filtre : `clear ip bgp * soft` (ou `soft in`/`out`), jamais `clear ip bgp *` en production (la session tombe)."
+    - "Les communautés ne partent pas par défaut : `neighbor … send-community [both]` sur **chaque** voisin concerné, sinon la politique de l'opérateur ne voit rien."
+    - "Ordre de choix : weight > local pref > local > AS-path le plus court > origine > MED > eBGP sur iBGP > métrique IGP vers le prochain saut > plus ancien > RID le plus bas. Le MED ne se compare qu'entre routes **du même AS voisin** (sauf `bgp always-compare-med`)."
+    - "Un `aggregate-address` sans `summary-only` annonce le résumé **et** les composants ; avec `as-set`, le résumé hérite de toutes les communautés (dont éventuellement `no-export`)."
+
+- id: ipv6
+  nom: IPv6
+  fiche: ipv6.md
+  motifs: ['IPv6', 'SLAAC', 'DHCPv6', 'EUI-64', 'NAT64', '6in4', 'double pile']
+  pieges:
+    - "`ipv6 unicast-routing` : sans lui, pas de RA envoyés, pas de routage, pas d'OSPFv3. Première chose à vérifier."
+    - "SLAAC n'a lieu que si le drapeau **A** du préfixe est à 1 et le préfixe est un /64 : un /120 sur l'interface ne sera jamais autoconfiguré."
+    - "Drapeaux M et O (`ipv6 nd managed-config-flag`, `other-config-flag`) : sans O, les hôtes SLAAC n'interrogent pas le DHCPv6 et n'ont pas de DNS."
+    - "Une adresse IPv6 statique sur un hôte ou un routeur a besoin d'une route par défaut vers l'adresse **lien-local** du routeur, avec l'interface : `ipv6 route ::/0 e0/0 fe80::1`."
+    - "ICMPv6 ne se filtre pas comme ICMPv4 : bloquer NS/NA/RA (types 133 à 136) casse la résolution de voisins ; une ACL IPv6 contient implicitement `permit icmp nd-na/nd-ns` **seulement** si on n'ajoute pas de `deny ipv6 any any` explicite."
+    - "Les ACL IPv6 n'ont pas de masque inversé : `2001:db8::/32`, et `host` devient `/128`."
+    - "La délégation de préfixe (PD) attribue un préfixe au routeur client, qui doit encore le **découper** sur ses LAN (`ipv6 address PREFIXE ::1:0:0:0:1/64`)."
+
+- id: dhcp-services
+  nom: Services IP (DHCP, DNS, NTP)
+  fiche: services-ip.md
+  motifs: ['DHCP(?!v6| snooping)', 'relais', '\bDNS\b', '\bNTP\b', 'Syslog', 'Services IP']
+  pieges:
+    - "Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur)."
+    - "`ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter."
+    - "Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais."
+    - "NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut."
+    - "Les horodatages Syslog sont faux sans `service timestamps log datetime msec localtime show-timezone` et une horloge juste ; et `logging trap` fixe le niveau envoyé au serveur, pas celui de la console."
+    - "`ip domain-lookup` activé + pas de serveur DNS = chaque faute de frappe en CLI bloque 30 s : `no ip domain-lookup` en lab, ou `ip name-server` correct."
+
+- id: nat
+  nom: NAT / PAT
+  fiche: nat.md
+  motifs: ['\bNAT\b', '\bPAT\b', 'NAT64']
+  pieges:
+    - "Sans `ip nat inside` **et** `ip nat outside` sur les bonnes interfaces, la règle existe mais rien n'est traduit : `show ip nat statistics` montre les interfaces."
+    - "L'ACL du NAT décrit le trafic à traduire : avec `permit ip any any`, le trafic entre LAN internes passe aussi par le NAT ; exclure les réseaux internes (`deny`) avant le `permit`."
+    - "`ip nat inside source list 1 interface e0/0 overload` : sans `overload`, un seul hôte à la fois sort (NAT dynamique un pour un sur une adresse)."
+    - "Une traduction en cours bloque la suppression de la règle (`%Dynamic mapping in use`) : `clear ip nat translation *` d'abord."
+    - "Le NAT statique de port (`ip nat inside source static tcp 10.1.1.10 80 203.0.113.5 80`) n'ouvre pas le trafic si une ACL entrante sur l'interface *outside* le bloque : l'ACL est évaluée **avant** la traduction en entrée (adresse publique) et **après** en sortie (adresse privée)."
+    - "En NAT dans une VRF, la règle doit porter `vrf NOM` (et `match-in-vrf` si l'extérieur est dans la même VRF) : une règle sans VRF ne voit pas les paquets de la VRF."
+
+- id: acl
+  nom: ACL
+  fiche: acl.md
+  motifs: ['\bACL', 'Listes de contrôle', 'listes de contrôle', 'uRPF', 'CoPP', 'iACL']
+  pieges:
+    - "Le `deny ip any any` implicite bloque aussi les protocoles de routage et le management : commence toute ACL d'interface par ce qu'il **faut** laisser passer (OSPF, HSRP, SSH depuis l'admin)."
+    - "Une ACL étendue se place près de la **source**, une standard près de la destination ; une ACL `in` ne filtre pas le trafic émis par le routeur lui-même."
+    - "Ordre des lignes : la première correspondance gagne ; `show access-lists` affiche les compteurs par ligne, c'est le meilleur outil de dépannage. Ajouter une ligne sans numéro de séquence la met **à la fin**."
+    - "Le masque inversé : `0.0.0.255` = /24 ; `host 10.1.1.1` = `10.1.1.1 0.0.0.0` ; un masque discontinu est légal mais à proscrire."
+    - "Pour le trafic de retour TCP, il faut `established` (ou une ACL réflexive / un pare-feu à états) : sinon la session sort mais la réponse est bloquée."
+    - "`ip verify unicast source reachable-via rx` (uRPF strict) casse le routage asymétrique : sur un double raccordement, utilise le mode `any` (loose)."
+    - "CoPP : une classe sans `police` dans la `policy-map` laisse tout passer ; et il faut tester la politique en mode *transmit* (statistiques seules) avant de bloquer réellement, sous peine de perdre SSH."
+
+- id: ssh-aaa
+  nom: Accès sécurisé et AAA
+  fiche: aaa.md
+  motifs: ['\bSSH\b', '\bAAA\b', 'RADIUS', 'TACACS', '802\.1X', '\bMAB\b', 'durcissement']
+  pieges:
+    - "SSH exige `hostname` + `ip domain-name` **avant** `crypto key generate rsa modulus 2048`, puis `login local` et `transport input ssh` sur les lignes VTY."
+    - "`aaa new-model` change immédiatement l'authentification de **toutes** les lignes : garde une session ouverte et prépare `aaa authentication login default local` avant de le taper."
+    - "La liste de méthodes `group tacacs+ local` ne bascule sur `local` que si le serveur est **injoignable**, pas si le mot de passe est refusé : un mauvais secret partagé = plus personne ne rentre."
+    - "`enable secret` est hashé, `enable password` ne l'est pas ; et `service password-encryption` (type 7) se décode en une seconde : utilise les types 8 ou 9 (`algorithm-type scrypt`)."
+    - "802.1X sur un port : `authentication port-control auto` **et** `dot1x pae authenticator` ; l'un sans l'autre ne fait rien. Et le port doit être en `access`, jamais en trunk."
+    - "Avec MAB, l'adresse MAC est envoyée comme nom d'utilisateur **et** mot de passe en minuscules sans séparateur (`aabbccddeeff`) : vérifie le format attendu côté serveur."
+    - "Testez `test aaa group radius utilisateur motdepasse new-code` avant de brancher un vrai port : il dit si le secret partagé et la route de retour sont bons."
+
+- id: securite-l2
+  nom: Sécurité de couche 2
+  fiche: securite-l2.md
+  motifs: ['DHCP snooping', '\bDAI\b', 'port-security', 'Port-security', 'IP Source Guard', 'storm-control', 'Sécurité L2', 'Sécurité de couche 2']
+  pieges:
+    - "DHCP snooping sans `ip dhcp snooping trust` sur les ports **vers le serveur ou le relais** (trunks montants) bloque toute attribution : les offres arrivent par un port non fiable."
+    - "Avec DHCP snooping, le switch insère l'option 82 et met la *giaddr* à 0 : un relais ou serveur Cisco **rejette** ces requêtes sauf `no ip dhcp snooping information option` (ou `ip dhcp relay information trust-all` sur le relais)."
+    - "DAI s'appuie sur la table de snooping : les hôtes en adresse **statique** sont rejetés tant qu'un `arp access-list` ne les autorise pas."
+    - "`switchport port-security` ne fait rien sans `switchport mode access` explicite (pas de `dynamic auto`) ; et une violation `shutdown` passe le port en err-disabled : surveille `show port-security interface`."
+    - "`sticky` apprend les adresses dans la *running-config* : sans `write memory`, tout est perdu au redémarrage."
+    - "Storm-control en pourcentage sur un port 1 Gb/s : `1.00` = 10 Mb/s de broadcast, largement au-dessus du légitime, mais une valeur trop basse coupe les mises à jour ARP d'un gros VLAN."
+
+- id: fhrp
+  nom: Redondance de passerelle (HSRP/VRRP/GLBP)
+  fiche: fhrp.md
+  motifs: ['HSRP', 'VRRP', 'GLBP', 'Redondance de passerelle', 'passerelle redondante', 'FHRP']
+  pieges:
+    - "Sans `preempt`, le routeur de priorité la plus haute ne reprend **pas** la main après son retour : HSRP n'est pas préemptif par défaut (VRRP l'est)."
+    - "Le `track` doit **décrémenter** la priorité en dessous de celle du secondaire : priorité 110 moins décrément 10 = 100 = priorité par défaut du voisin, égalité résolue par l'adresse IP la plus haute, pas forcément celui que tu veux."
+    - "HSRPv1 et HSRPv2 ne se parlent pas (adresses multicast et plages de groupes différentes) : même version des deux côtés."
+    - "Si STP ne fait pas racine le même switch que le routeur HSRP actif, le trafic fait un détour par le lien inter-cœurs : aligne racine STP et priorité HSRP par VLAN."
+    - "Avec HSRP, l'ARP de la passerelle virtuelle renvoie l'adresse MAC virtuelle `0000.0c07.acXX` : si les hôtes voient une MAC physique, le groupe n'est pas actif sur ce VLAN."
+    - "`standby 1 timers msec 200 msec 750` est nécessaire pour une convergence inférieure à la seconde ; les temporisateurs par défaut (3 s / 10 s) donnent 10 s de coupure."
+
+- id: ipsec
+  nom: IPsec, IKEv2 et VTI
+  fiche: ipsec.md
+  motifs: ['IPsec', 'IKEv2', 'IKEv1', 'crypto map', '\bVTI\b', 'FlexVPN', '\bVPN\b']
+  pieges:
+    - "Une crypto map ne monte le tunnel qu'au premier paquet **intéressant** (ACL) : `show crypto isakmp sa` vide avant un ping n'est pas une panne."
+    - "Les ACL de crypto map doivent être **miroirs** exacts des deux côtés ; un `any` d'un côté et un sous-réseau de l'autre = phase 2 échoue (`proxy identities not supported`)."
+    - "Le NAT s'applique avant IPsec : exclure le trafic VPN de l'ACL de NAT (`deny ip LAN-A LAN-B` en tête), sinon les paquets sont traduits et ne correspondent plus à l'ACL de chiffrement."
+    - "VTI : le trafic est décidé par le **routage** (route statique ou IGP vers le tunnel), plus par une ACL ; oublier la route = tunnel up, rien ne passe."
+    - "MTU : IPsec ajoute 50 à 73 octets ; mets `ip mtu 1400` et `ip tcp adjust-mss 1360` sur l'interface tunnel pour éviter la fragmentation et les sessions TCP figées."
+    - "IKEv2 : `crypto ikev2 profile` doit référencer un `keyring` **et** préciser `match identity remote` ; une identité qui ne correspond pas (adresse vs FQDN) se traduit par `AUTH_FAIL` sans autre explication."
+    - "Le `crypto ipsec profile` ne s'applique à l'interface tunnel qu'avec `tunnel protection ipsec profile` ; et `tunnel mode ipsec ipv4` pour une VTI (sinon GRE sur IPsec, 24 octets de plus)."
+
+- id: gre-dmvpn
+  nom: GRE et DMVPN
+  fiche: dmvpn.md
+  motifs: ['\bGRE\b', 'DMVPN', 'NHRP', 'mGRE', 'front-door']
+  pieges:
+    - "**Routage récursif** : annoncer le réseau de l'adresse de destination du tunnel **à travers** le tunnel le fait battre (`%TUN-5-RECURDOWN`) ; la route vers le pair doit toujours passer par le WAN physique (ou une front-door VRF)."
+    - "MTU du tunnel GRE : 1476 (24 octets d'en-tête) ; avec IPsec, descends à 1400 et `ip tcp adjust-mss 1360`."
+    - "DMVPN phase 2 : les spokes doivent voir le **prochain saut d'origine** (EIGRP `no ip next-hop-self`, `no ip split-horizon`, OSPF en `broadcast` avec le hub DR, priorité 0 sur les spokes) ; en phase 3, c'est `ip nhrp redirect` (hub) + `ip nhrp shortcut` (spokes), et les résumés deviennent possibles."
+    - "`ip nhrp map multicast dynamic` sur le hub et `ip nhrp map multicast <hub NBMA>` sur les spokes : sans cela, aucun Hello IGP ne traverse le mGRE."
+    - "`ip nhrp network-id` identifie le nuage NHRP **localement** mais doit être cohérent dans la pratique ; et `tunnel key` doit être identique sur tous si on l'utilise (sinon les paquets sont jetés en silence)."
+    - "Avec IPsec sur DMVPN : `tunnel protection ipsec profile … shared` dès qu'un routeur porte deux tunnels sur la même interface source."
+    - "Un spoke derrière un NAT : le hub voit son adresse NBMA traduite ; `show dmvpn detail` et `show ip nhrp` sur le hub montrent `(Claimed NBMA)` différente de l'enregistrée, c'est normal avec NAT-T."
+
+- id: qos
+  nom: QoS
+  fiche: qos.md
+  motifs: ['\bQoS\b', 'LLQ', 'policy-map', 'lissage', 'shaping', 'policing', 'frontière de confiance', 'DSCP']
+  pieges:
+    - "`priority` (LLQ) **police** la classe à la bande passante indiquée en cas de congestion : une voix dimensionnée trop juste perd des paquets en pointe ; `bandwidth` ne limite pas."
+    - "La QoS en sortie d'un routeur n'agit qu'en **congestion** : sur une interface Gigabit reliée à un lien opérateur de 20 Mb/s, il faut un `shape average 20000000` parent, puis la politique d'ordonnancement en enfant (QoS hiérarchique)."
+    - "`match dscp ef` dans une classe ne sert à rien si rien ne **marque** à la frontière de confiance ; et un switch d'accès remet souvent DSCP à 0 (`mls qos` non configuré ou `trust` absent)."
+    - "L'ordre des classes dans la `policy-map` compte pour la classification (première correspondance) ; `class-default` reçoit tout le reste et ne doit pas être oubliée dans le partage (`bandwidth remaining percent`)."
+    - "Le marquage d'un tunnel GRE/IPsec copie le ToS vers l'en-tête externe par défaut (`qos pre-classify` pour classer sur l'en-tête interne après chiffrement)."
+    - "`police` avec `conform-action transmit exceed-action drop` sans `violate-action` : en mode à deux couleurs (seau unique), tout ce qui dépasse le CIR + Bc est jeté ; dimensionne Bc à CIR/8 au moins pour TCP."
+
+- id: multicast
+  nom: Multicast
+  fiche: multicast.md
+  motifs: ['Multicast', '\bPIM', 'IGMP', '\bRPF\b', '\bSSM\b', 'MSDP', 'Auto-RP', '\bBSR\b', 'MLD']
+  pieges:
+    - "`ip multicast-routing` **et** `ip pim sparse-mode` sur **toutes** les interfaces du chemin, y compris celle vers la source et celle vers les récepteurs : une interface oubliée = échec RPF silencieux (`show ip mroute count`, compteur RPF failed)."
+    - "L'échec RPF : le routeur attend le flux par l'interface de sa **meilleure route unicast vers la source** ; en cas de chemin asymétrique, `ip mroute` statique ou MBGP."
+    - "Un RP statique doit être configuré sur **tous** les routeurs PIM, y compris le RP lui-même (`ip pim rp-address`) ; Auto-RP a besoin de `autorp listener` (ou dense) pour que les groupes 224.0.1.39/40 se diffusent en sparse."
+    - "Sans récepteur enregistré, `show ip mroute` ne montre que `(*,G)` côté RP : un ping vers le groupe depuis la source ne « marche » pas s'il n'y a personne qui a envoyé de *join* ; `ip igmp join-group` sur une interface de test."
+    - "IGMP snooping sur un VLAN sans routeur PIM : il faut un **querier** (`ip igmp snooping querier`) sinon les entrées expirent et le flux est coupé après 260 s."
+    - "SSM (232/8) ignore le RP : les récepteurs doivent faire des *joins* IGMPv3 (S,G) ; un hôte IGMPv2 ne recevra jamais un flux SSM (sauf `ip igmp ssm-map`)."
+    - "PIM bidirectionnel : `ip pim bidir-enable` sur tous les routeurs **avant** de déclarer le RP `bidir`, et il n'y a pas de (S,G) : ne cherche pas un arbre de source dans `show ip mroute`."
+
+- id: vrf
+  nom: VRF-Lite et segmentation
+  fiche: vrf.md
+  motifs: ['VRF', 'fuite de routes', 'routeur de fusion', 'pare-feu à zones', '\bZBF\b', 'Segmentation']
+  pieges:
+    - "Attribuer une interface à une VRF (`vrf forwarding`) **efface son adresse IP** : remets-la juste après, dans la même session."
+    - "Chaque protocole doit être lancé dans la VRF : `router ospf 2 vrf CLIENT`, `address-family ipv4 vrf CLIENT` en BGP/EIGRP ; un `network` dans le processus global ne voit pas les interfaces de la VRF."
+    - "`ping`, `traceroute`, `telnet`, `show ip route` : tous ont besoin de `vrf NOM` ; un ping sans VRF qui échoue ne prouve rien."
+    - "La fuite de routes par `route-target import/export` n'a d'effet que si BGP est configuré avec les `address-family ipv4 vrf` concernées, même sans voisin ; sinon utilise des routes statiques inter-VRF (`ip route vrf A … <next-hop> global`)."
+    - "Pare-feu à zones : tout trafic entre deux zones sans `zone-pair` est **jeté** ; le trafic vers le routeur lui-même (zone `self`) est permis par défaut jusqu'à ce qu'une zone-pair l'implique."
+    - "Une interface sans zone ne parle pas à une interface avec zone, même sans politique : affecte toutes les interfaces concernées."
+
+- id: ipsla-pbr
+  nom: IP SLA, routes suivies et PBR
+  fiche: ipsla-pbr.md
+  motifs: ['IP SLA', '\bPBR\b', 'routes? suivies?', 'suivi IP SLA', 'route flottante']
+  pieges:
+    - "`ip sla schedule 1 life forever start-time now` : sans la planification, la sonde est définie mais ne s'exécute jamais (`show ip sla statistics` à `0`)."
+    - "La sonde doit **sortir par le lien surveillé** : précise `source-interface`/`source-ip` et, si besoin, une route statique /32 vers la cible via ce lien, sinon elle emprunte le meilleur chemin et ne détecte rien."
+    - "`track 1 ip sla 1 reachability` (et non `state`) pour une sonde ICMP ; et ajoute `delay down 10 up 30` pour éviter le battement."
+    - "Une route statique suivie (`ip route … track 1`) disparaît quand le track tombe : la route flottante doit exister avec une distance plus grande, sinon trou noir."
+    - "PBR : `ip policy route-map` s'applique au trafic **entrant** sur l'interface des clients, pas au trafic émis par le routeur (`ip local policy` pour celui-ci) ; `set ip next-hop` sans `verify-availability` continue d'envoyer vers un prochain saut mort."
+    - "Une route map PBR sans clause `match` applique le `set` à tout le trafic entrant ; et un `deny` dans la route map renvoie au routage normal, il ne jette pas le paquet."
+
+- id: tunnels-ipv6
+  nom: Tunnels et transition IPv6
+  fiche: ipv6.md
+  motifs: ['6in4', 'tunnel ipv6', 'NAT64', 'transition']
+  pieges:
+    - "Tunnel 6in4 : `tunnel mode ipv6ip`, adresse IPv6 sur le tunnel, et une route IPv6 vers le tunnel ; la MTU est 1480, vérifie avec un ping de taille 1500 `df-bit`."
+    - "NAT64 avec état : le préfixe `64:ff9b::/96` doit être **routé** vers le routeur NAT64 depuis le côté IPv6, et un DNS64 doit synthétiser les AAAA ; sans DNS64, seuls les accès par adresse IPv4 littérale fonctionnent."
+
+- id: wifi
+  nom: Sans-fil
+  fiche: sans-fil.md
+  motifs: ['sans-fil', 'Sans-fil', 'sans fil', '9800', 'WPA', '802\.11', 'FlexConnect', 'itinérance', '\bRF\b', '\bWLC\b', '\bCAPWAP\b']
+  pieges:
+    - "Canaux 2,4 GHz : seuls 1, 6 et 11 ne se recouvrent pas ; deux AP voisins sur 1 et 3 se brouillent plus que deux AP sur le même canal (qui au moins se partagent le temps de parole)."
+    - "Un WLAN sur le 9800 n'émet qu'une fois associé à un *policy profile* dans un *policy tag* **et** si ce tag est appliqué à l'AP : le WLAN activé seul ne suffit pas."
+    - "Les AP joignent le contrôleur en CAPWAP (UDP 5246/5247) : découverte par DHCP option 43, DNS `CISCO-CAPWAP-CONTROLLER`, ou broadcast local ; une horloge fausse sur le WLC invalide les certificats et les AP ne joignent pas."
+    - "En mode central, le trafic client sort par le WLC (VLAN côté contrôleur) ; en FlexConnect local switching, par le trunk de l'AP : le VLAN doit exister sur le switch de l'AP."
+    - "WPA3-SAE n'est pas compatible avec un client WPA2 seul : prévois le mode de transition (WPA2+WPA3) tant que des clients anciens existent, et PMF en `optional`."
+    - "Une puissance d'émission maximale sur chaque AP **dégrade** l'itinérance : les clients restent collés à l'AP lointain ; ajuste puissance et seuil RSSI, pas seulement le nombre d'AP."
+
+- id: automatisation
+  nom: Automatisation
+  fiche: automatisation.md
+  motifs: ['Ansible', 'Netmiko', 'Python', 'NETCONF', 'RESTCONF', 'YANG', 'API REST', '\bJSON\b', 'idempotence', 'EEM', 'Guest Shell', 'télémétrie', 'gNMI', 'pyATS', 'Batfish', 'NetBox']
+  pieges:
+    - "RESTCONF/NETCONF exigent `ip http secure-server`, `restconf` / `netconf-yang`, un utilisateur **privilège 15** et `aaa authorization exec default local` : l'authentification seule donne un 401 ou un 403 sans détail."
+    - "Un *playbook* qui réapplique une configuration n'est idempotent que s'il compare l'état : `ios_config` avec `lines` est idempotent, `ios_command` ne l'est jamais ; `changed` à chaque passage = quelque chose cloche (souvent l'ordre ou les abréviations IOS)."
+    - "Netmiko : `send_config_set` ne fait pas de `write memory` ; et une commande qui pose une question (`crypto key generate`, `reload`) bloque la lecture sans `expect_string`."
+    - "Ne mets **jamais** un secret dans le dépôt : `ansible-vault`, variables d'environnement, `.env` ignoré par Git. Un mot de passe de lab commité sera copié un jour dans une prod."
+    - "JSON n'accepte ni commentaires ni virgule finale ; YAML est sensible à l'indentation et `yes`/`no`/`on` sont des booléens (`description: yes` devient `True`) : guillemets dès qu'il y a un doute."
+    - "Sur IOS XE, le modèle YANG natif (`Cisco-IOS-XE-native`) change entre versions : un script écrit pour 17.3 peut casser en 17.9 ; valide avec `yang-explorer`/`pyang` et préfère OpenConfig quand il couvre le besoin."
+    - "EEM : un applet déclenché par Syslog qui génère lui-même un message Syslog correspondant boucle ; et `action … cli command` a besoin de `enable` puis `configure terminal` explicites."
+
+- id: supervision
+  nom: Supervision et gestion
+  fiche: services-ip.md
+  motifs: ['SNMP', 'Supervision', 'NetFlow', 'SPAN', 'sauvegarde', 'LibreNMS', 'Grafana', 'gestion sécurisée', 'VRF de gestion']
+  pieges:
+    - "SNMPv3 : `snmp-server group … v3 priv` **puis** `snmp-server user … v3 auth sha … priv aes 128 …` ; l'utilisateur n'apparaît pas dans la *running-config* (c'est normal), vérifie avec `show snmp user`."
+    - "`snmp-server community public RO` sans ACL = lecture de toute la configuration depuis n'importe où ; et SNMPv2c ne chiffre rien."
+    - "Avec une VRF de gestion, chaque service doit la connaître : `logging host … vrf MGMT`, `ntp server … vrf MGMT` (ou `ntp source`), `snmp-server host … vrf MGMT`, `ip tftp source-interface`, `ip ssh source-interface`."
+    - "SPAN : une session a une seule destination ; le port de destination ne transmet plus de trafic normal ; et RSPAN exige un VLAN `remote-span` sur **tous** les switches traversés."
+    - "Flexible NetFlow : `flow record` + `flow exporter` + `flow monitor`, puis `ip flow monitor … input` sur l'interface ; oublier d'appliquer sur l'interface est l'erreur numéro un (`show flow monitor … cache` vide)."
+    - "La sauvegarde par `copy running-config tftp` sans `write memory` sauvegarde la configuration **courante**, pas celle qui redémarrera ; compare toujours avec `show archive config differences`."
+
+- id: depannage
+  nom: Méthode de dépannage
+  fiche: depannage.md
+  motifs: ['Dépannage', 'dépannage', 'Tickets', 'tickets', 'pannes', 'Réflexes', 'Session de dépannage']
+  pieges:
+    - "Changer deux choses à la fois : si ça remarche, tu ne sais pas pourquoi ; si ça casse davantage, tu ne sais pas quoi défaire. Une action, une vérification, une note."
+    - "Partir de l'hypothèse avant des faits : le ticket dit « le VPN est tombé », la panne est un câble ; commence par `show ip interface brief`, `show cdp neighbors`, `show logging` **avant** toute commande spécifique."
+    - "Oublier le chemin de retour : un ping qui échoue se dépanne depuis les **deux** bouts (`traceroute` dans chaque sens) ; la moitié des « routes manquantes » manquent côté destination."
+    - "Un `debug` sans `debug condition` ni ACL sur un routeur chargé peut le faire tomber : `terminal monitor`, `logging buffered debugging`, et `undebug all` prêt dans le presse-papiers."
+    - "Croire la configuration plutôt que l'état : `show running-config` dit ce qu'on a voulu, `show … neighbor`, `show ip route`, `show interfaces` disent ce qui est. Dépanne l'état."
+    - "Ne pas revenir en arrière après une tentative infructueuse : chaque modification de test doit être annulée si elle n'a rien changé, sinon la « solution » finale en contient trois inutiles (et une future panne)."
+
+- id: conception
+  nom: Conception et architecture
+  fiche: conception.md
+  motifs: ['Conception', 'conception', 'Architectures', 'Design', 'SD-Access', 'Atelier', 'Migration']
+  pieges:
+    - "Répondre avec une technologie avant d'avoir listé les **contraintes** (budget, compétences, continuité de service, croissance) : en module Design, la justification vaut plus que le choix."
+    - "Oublier le plan de retour arrière et la fenêtre de maintenance dans une migration : une procédure sans critère de succès mesurable ni point de non-retour n'est pas une procédure."
+    - "Une redondance qui partage un point unique (deux liens dans la même gaine, deux opérateurs sur le même dernier kilomètre, deux cœurs sur la même alimentation) n'est pas une redondance."
+    - "Résumer les routes aux frontières **avant** de dessiner l'adressage : un plan d'adressage non hiérarchique rend tout résumé impossible après coup."
+    - "SD-Access / SD-WAN ne remplacent pas la compréhension de LISP, VXLAN, OMP, IPsec : à l'examen, on te demande ce qui se passe quand ça ne marche pas."
+
+- id: ha-convergence
+  nom: Haute disponibilité et convergence
+  fiche: fhrp.md
+  motifs: ['\bBFD\b', 'convergence', 'Haute disponibilité', '\bLFA\b', '\bPIC\b', 'failover', '\bvPC\b']
+  pieges:
+    - "BFD doit être activé dans le protocole (`bfd all-interfaces` ou `neighbor … fall-over bfd`) **en plus** de `bfd interval` sur l'interface : l'un sans l'autre ne crée aucune session (`show bfd neighbors` vide)."
+    - "BFD en mode écho a besoin que le voisin réponde aux paquets dont la source est l'adresse locale : `no ip redirects` sur l'interface, et uRPF strict le casse."
+    - "Les temporisateurs rapides (OSPF `hello 1 dead 3`, HSRP msec) ne servent à rien si le **lien physique** met 5 s à être détecté down (`carrier-delay`), ou si le switch intermédiaire masque la coupure : BFD existe pour ça."
+    - "LFA ne protège que si une **alternative sans boucle** existe topologiquement (triangle, pas carré) ; `show ip ospf rib` / `show ip route … repair-paths` le dit, pas la configuration."
+    - "vPC : *peer-link* et *peer-keepalive* sur des liens distincts, mêmes VLAN autorisés des deux côtés, et toujours `vpc` **et** même numéro de port-channel sur les deux peers ; sinon `show vpc consistency-parameters` montre l'incohérence de type 1 qui suspend les VLAN."
+
+- id: nxos
+  nom: NX-OS et datacenter
+  fiche: datacenter.md
+  motifs: ['NX-OS', 'spine-leaf', '\bvPC\b', 'VXLAN', 'EVPN', 'passerelle anycast', 'datacenter', 'LISP']
+  pieges:
+    - "Sur NX-OS, rien n'existe sans `feature …` (`feature ospf`, `feature bgp`, `feature nv overlay`, `feature vn-segment-vlan-based`, `feature interface-vlan`) : la commande « inconnue » est juste une fonctionnalité non activée."
+    - "VXLAN : l'interface `nve1` a besoin de `source-interface loopback` **annoncée dans l'IGP**, et la MTU du sous-jacent doit être ≥ 1550 (9216 en pratique) ; le trafic passe sinon pour les petits paquets seulement."
+    - "En EVPN, `advertise-pip`/`anycast gateway` : la MAC de passerelle anycast (`fabric forwarding anycast-gateway-mac`) doit être **identique sur tous les leafs**, sinon les hôtes perdent la passerelle en changeant de leaf."
+    - "Route de type 5 absente : vérifie `advertise l2vpn evpn` sous la VRF **et** le `vni … l3` associé à la VRF ; le VNI L3 manquant est le cas numéro un."
+    - "En *flood and learn* multicast, chaque VNI doit être associé à un groupe (`mcast-group`) et PIM activé sur **tous** les liens de la fabric, y compris les loopbacks ; en *ingress replication*, les pairs sont listés à la main sur chaque VTEP."
+    - "LISP : la résolution d'un EID passe par le MS/MR ; sans route vers le RLOC du site distant dans le sous-jacent, la carte est reçue mais le trafic est jeté (`show lisp … map-cache` montre un RLOC *down*)."
+
+- id: mpls
+  nom: MPLS et L3VPN
+  fiche: mpls.md
+  motifs: ['MPLS', 'L3VPN', 'L2VPN', '\bLDP\b', 'IS-IS', 'Segment Routing', 'TI-LFA', 'VPWS', 'IOS XR']
+  pieges:
+    - "LDP ne distribue des étiquettes que pour les préfixes **dans la table de routage** par l'IGP : une loopback de PE annoncée en /32 par OSPF mais résumée en /24 quelque part casse le LSP de bout en bout (sans message d'erreur, juste des paquets jetés sur le P)."
+    - "Le prochain saut d'une route VPNv4 doit être joignable **par une route étiquetée** : `next-hop-self` sur les sessions iBGP VPNv4 si le PE utilise un lien eBGP, et MTU ≥ 1508 sur le cœur pour deux étiquettes."
+    - "Le `route-distinguisher` rend les préfixes uniques, le `route-target` décide qui importe : deux VRF avec le même RD et des RT différents fonctionnent, l'inverse aussi ; ne confonds pas en dépannage (`show bgp vpnv4 unicast all`)."
+    - "Sur IOS XR, rien n'est actif avant `commit` ; et une politique de routage (`route-policy`) est obligatoire sur chaque session **eBGP** sinon aucune route n'est échangée (`pass` au minimum)."
+    - "OSPF en PE-CE entre deux sites d'un même client : sans `domain-id` identique, les routes arrivent en externes (E2) ; et un lien de secours direct entre les sites crée la boucle que le bit DN est censé casser."
+    - "Segment Routing : le SRGB doit être identique sur tous les nœuds (ou l'index devient une étiquette différente selon le routeur) ; `prefix-sid index` et `absolute` ne se mélangent pas."
+
+- id: sdwan
+  nom: SD-WAN
+  fiche: sdwan.md
+  motifs: ['SD-WAN', '\bOMP\b', 'WAN Edge', 'vManage', 'vSmart', 'vBond', 'Catalyst 8000V', 'groupes de configuration']
+  pieges:
+    - "Un WAN Edge ne joint rien sans **heure juste** et certificat valide : la première vérification est `show clock` et `show sdwan control connections` (colonne *state* et *error* : `CRTVERFL`, `DCONFAIL`, `BIDNTVRFD`)."
+    - "Le `system-ip` est une identité, pas une adresse routée ; le `site-id` doit être le même sur tous les routeurs d'un site (sinon pas de tunnel IPsec entre eux… ce qui est voulu) et différent entre sites."
+    - "Une couleur **privée** suppose une connectivité directe entre les TLOC ; derrière un NAT, utilise une couleur publique ou `restrict` ; sinon les BFD restent `down` (`show sdwan bfd sessions`)."
+    - "Une politique centralisée s'applique à une **liste de sites** et ne fait rien sans activation (`activate`) ; et une politique de contrôle (vSmart) qui filtre les TLOC coupe le plan de données en silence."
+    - "DIA : NAT sur l'interface transport **et** une route par défaut dans la VPN de service vers VPN 0 (`ip route vrf 1 0.0.0.0 0.0.0.0 vpn 0`) ; l'un sans l'autre = pas d'Internet local."
+
+- id: parefeu
+  nom: Pare-feu (ASA, FortiGate)
+  fiche: parefeu.md
+  motifs: ['ASAv', '\bASA\b', 'FortiGate', 'pare-feu', 'niveaux de sécurité', 'VyOS']
+  pieges:
+    - "Sur l'ASA, le trafic d'un niveau de sécurité élevé vers un niveau bas passe sans ACL, l'inverse est bloqué ; dès qu'une ACL est appliquée en entrée d'une interface, elle **remplace** la règle de niveau (et le `deny any` implicite)."
+    - "`same-security-traffic permit inter-interface` est nécessaire entre deux interfaces de même niveau ; `intra-interface` pour le *hairpin* (VPN vers VPN)."
+    - "Le NAT ASA 8.3+ se dépanne dans l'ordre des sections (manuel, objet auto, manuel après) : `packet-tracer input inside tcp 10.1.1.10 1234 8.8.8.8 80` répond en une commande ; apprends-le par cœur."
+    - "ICMP n'est pas inspecté par défaut sur l'ASA : les pings sortent mais les réponses sont bloquées sans `inspect icmp` dans la politique globale."
+    - "FortiGate : une politique sans `nat enable` fait sortir le trafic avec l'adresse privée ; et l'ordre des politiques est **séquentiel**, une politique large placée en haut rend les suivantes mortes (colonnes de compteurs à surveiller)."
+    - "Interopérabilité IPsec : alignez précisément DH, PRF, durée de vie, PFS et surtout les **sélecteurs de trafic** (un /0 côté Fortinet vs un sous-réseau côté IOS = phase 2 en échec)."
+
+- id: linux-outils
+  nom: Linux, Wireshark et virtualisation
+  fiche: outils.md
+  motifs: ['Linux', 'Wireshark', 'Docker', 'conteneurs', 'Virtualisation', 'bind9', 'EVE-NG', 'CLI']
+  pieges:
+    - "Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires."
+    - "Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre."
+    - "`ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif."
+    - "Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports)."
+    - "bind9 : un enregistrement modifié sans incrémenter le **serial** de la zone n'est jamais transféré aux secondaires ; et `named-checkzone` avant `rndc reload`."
+
+- id: metier
+  nom: Pratiques métier
+  fiche: depannage.md
+  motifs: ['Documenter', '\bMOP\b', 'changement', 'conformité', 'entretien', 'Exploitation', "\bIA\b"]
+  pieges:
+    - "Un schéma sans date ni version n'est pas une documentation : indique la source de vérité (NetBox, Git) et la date de dernière vérification sur le terrain."
+    - "Une MOP sans **critères de succès mesurables** et sans point de non-retour ne permet ni de décider de continuer ni de décider de revenir en arrière."
+    - "Documenter après coup : la moitié des informations sont oubliées en 48 h ; le journal se remplit pendant l'intervention, pas le lendemain."
+    - "Une sortie d'IA ou de forum se **vérifie** sur un lab avant la production : les commandes inventées (ou d'une autre plateforme) ont une syntaxe plausible et ne fonctionnent pas."
+    - "En entretien, « je ne sais pas, mais voilà comment je le trouverais » vaut mieux qu'une invention : le recruteur teste la méthode autant que la mémoire."

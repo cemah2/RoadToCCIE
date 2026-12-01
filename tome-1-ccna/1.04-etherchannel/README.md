@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 1.01 à 1.03
 > - **Au programme** : 11 tâches, 8 tests de validation, 5 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 15 min · P3 ≈ 35 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [EtherChannel](../../docs/fiches/etherchannel.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -126,6 +127,19 @@ PC1 doit pinguer `10.255.0.1`.
 **Tâche 10.** Membre incompatible : sur SW2, configure le VLAN natif 1 directement sur l'interface membre e0/1 de Po1. Quel message apparaît ? Quel drapeau prend le membre ? Rétablis la configuration.
 
 **Tâche 11.** Sauvegarde les configurations.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **EtherChannel** ([fiche](../../docs/fiches/etherchannel.md))
+>   - `active`/`active` ou `active`/`passive` pour LACP, `desirable`/`auto` pour PAgP ; `on` des deux côtés seulement, et jamais `on` face à un protocole : le lien monte d'un côté et boucle.
+>   - Tous les ports membres doivent être identiques : vitesse, duplex, mode trunk/access, VLAN natif, liste de VLAN autorisés. Un écart suspend le port (`show etherchannel summary`, drapeau `s`).
+>   - Configure le `port-channel` (trunk, VLAN) sur l'interface logique **après** sa création ; une configuration posée sur un seul membre avant le `channel-group` crée l'incohérence.
+>   - En L3, `no switchport` sur les membres **avant** `channel-group`, puis l'adresse IP sur le port-channel, jamais sur un membre.
+>   - La répartition de charge se fait par flux (hachage) : un seul flux iperf n'utilisera jamais plus d'un lien ; ce n'est pas une panne.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

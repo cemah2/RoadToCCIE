@@ -14,6 +14,7 @@
 > - **Points du blueprint** : CCIE EI v1.1, module 2 : 1.1 (commutation), 1.2 à 1.4 (routage, redistribution), 3.3 (DMVPN, IPsec), 4.5 (redondance de passerelle)
 > - **Avant de commencer** : [La description d'Helios](../helios.md) ; labs 4.01 à 4.10
 > - **Au programme** : 9 tests de validation
+> - **Fiches de révision** : [OSPF](../../docs/fiches/ospf.md) · [EIGRP](../../docs/fiches/eigrp.md) · [Redistribution](../../docs/fiches/redistribution.md) · [BGP](../../docs/fiches/bgp.md) · [GRE et DMVPN](../../docs/fiches/dmvpn.md) · [QoS](../../docs/fiches/qos.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -175,6 +176,20 @@ Importe `eve/Lab-4-19-Deploy-1.zip` et démarre tout. L'état initial (le socle)
 - d'EIGRP vers OSPF, en externes de type 2 marquées 100, métrique 100 sur R1 et 200 sur R2.
 
 **6.2 (6 points).** Aucune route ne doit revenir dans le protocole d'où elle vient ; le résumé `10.0.0.0/8` n'entre pas dans OSPF ; les routes marquées 65010 (le datacenter vu par le MPLS, partie 2) n'entrent pas dans EIGRP.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Méthode de dépannage** ([fiche](../../docs/fiches/depannage.md))
+>   - Changer deux choses à la fois : si ça remarche, tu ne sais pas pourquoi ; si ça casse davantage, tu ne sais pas quoi défaire. Une action, une vérification, une note.
+>   - Partir de l'hypothèse avant des faits : le ticket dit « le VPN est tombé », la panne est un câble ; commence par `show ip interface brief`, `show cdp neighbors`, `show logging` **avant** toute commande spécifique.
+>   - Oublier le chemin de retour : un ping qui échoue se dépanne depuis les **deux** bouts (`traceroute` dans chaque sens) ; la moitié des « routes manquantes » manquent côté destination.
+>   - Un `debug` sans `debug condition` ni ACL sur un routeur chargé peut le faire tomber : `terminal monitor`, `logging buffered debugging`, et `undebug all` prêt dans le presse-papiers.
+>   - Croire la configuration plutôt que l'état : `show running-config` dit ce qu'on a voulu, `show … neighbor`, `show ip route`, `show interfaces` disent ce qui est. Dépanne l'état.
+>   - Ne pas revenir en arrière après une tentative infructueuse : chaque modification de test doit être annulée si elle n'a rien changé, sinon la « solution » finale en contient trois inutiles (et une future panne).
+<!-- labgen:pieges:end -->
 
 ## Vérifications de fin d'épreuve
 

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.1 (commutation), ENCOR 3.1.b, ENCOR 3.1.c
 > - **Avant de commencer** : Labs 2.01 à 2.03
 > - **Au programme** : 11 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [Spanning Tree](../../docs/fiches/spanning-tree.md) · [EtherChannel](../../docs/fiches/etherchannel.md) · [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -112,6 +113,30 @@ Importe `eve/Lab-4-09-MST-PVST.zip` et démarre tout. L'état initial est dans [
 **Tâche 10.** Le réseau doit transporter des trames de 1 600 octets (étiquettes supplémentaires d'une future encapsulation) dans la région MST. Règle la MTU de couche 2 des trois switchs, vérifie-la (`show system mtu`), et observe ce qu'il se passe pour la MTU des SVI et le moment où le changement s'applique. Pourquoi est-ce une opération à planifier ?
 
 **Tâche 11.** Sur SW3, fixe en dur l'adresse MAC de PC1 sur son port (entrée statique dans le VLAN 10 : relève la MAC avec `show ip` sur PC1 ou `show mac address-table interface Ethernet0/2`), et porte le vieillissement des adresses dynamiques à 10 minutes sur les trois switchs de la région. Que se passe-t-il si PC1 est déplacé sur un autre port ? Dans quel cas réel allonge-t-on le vieillissement des MAC, et en lien avec quel autre minuteur ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Spanning Tree** ([fiche](../../docs/fiches/spanning-tree.md))
+>   - `spanning-tree portfast` sur un port vers un autre switch crée une boucle temporaire ; associe toujours PortFast à BPDU Guard (`spanning-tree portfast bpduguard default`).
+>   - Un port mis en `err-disabled` par BPDU Guard ne revient pas seul : `shutdown` / `no shutdown` ou `errdisable recovery cause bpduguard`.
+>   - La priorité de pont se règle par multiples de 4096 ; `spanning-tree vlan 10 root primary` recalcule la priorité **à l'instant t** et ne protège pas contre un futur switch de priorité plus basse : préfère Root Guard sur les ports vers l'accès.
+>   - En MST, région = nom + révision + **table VLAN→instance** identiques ; une seule différence (même un VLAN non utilisé) crée deux régions. Vérifie `show spanning-tree mst configuration` et son *digest*.
+>   - Une frontière MST / Rapid PVST+ : la racine CIST doit être dans la région MST, sinon les ports de frontière passent en `root inconsistent` (PVST Simulation).
+>   - Rapid PVST+ ne converge vite que sur les liens point à point full-duplex ; un lien half-duplex est traité en `shared` et attend les temporisateurs classiques.
+> - **EtherChannel** ([fiche](../../docs/fiches/etherchannel.md))
+>   - `active`/`active` ou `active`/`passive` pour LACP, `desirable`/`auto` pour PAgP ; `on` des deux côtés seulement, et jamais `on` face à un protocole : le lien monte d'un côté et boucle.
+>   - Tous les ports membres doivent être identiques : vitesse, duplex, mode trunk/access, VLAN natif, liste de VLAN autorisés. Un écart suspend le port (`show etherchannel summary`, drapeau `s`).
+>   - Configure le `port-channel` (trunk, VLAN) sur l'interface logique **après** sa création ; une configuration posée sur un seul membre avant le `channel-group` crée l'incohérence.
+>   - En L3, `no switchport` sur les membres **avant** `channel-group`, puis l'adresse IP sur le port-channel, jamais sur un membre.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Modules M.01 et M.02 (le réseau Durand, OSPF et les deux opérateurs) ; labs 1.22 et 1.23 (dépannage) utiles
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 1 h 20 · P3 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Méthode de dépannage](../../docs/fiches/depannage.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -108,6 +109,20 @@ Le réseau est celui que tu as laissé à la fin de M.02 : OSPF, deux opérateur
 **Tâche 8.** Compare maintenant la configuration de chaque équipement à la sauvegarde de référence : à la main avec `show running-config | section …`, ou avec le script [`ecarts.py`](configs/solution/ADMIN/outils/ecarts.py) (à copier sur ADMIN avec [`equipements.yaml`](configs/solution/ADMIN/outils/equipements.yaml), à côté du dossier `reference/`). Reste-t-il une modification non annoncée, qui n'a encore causé aucun ticket ? Quel risque fait-elle courir, et que décides-tu ?
 
 **Tâche 9.** En deux ou trois phrases : qu'est-ce qui, dans le module M.04, empêchera que cela se reproduise, ou au moins permettra de le voir le jour même ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Méthode de dépannage** ([fiche](../../docs/fiches/depannage.md))
+>   - Changer deux choses à la fois : si ça remarche, tu ne sais pas pourquoi ; si ça casse davantage, tu ne sais pas quoi défaire. Une action, une vérification, une note.
+>   - Partir de l'hypothèse avant des faits : le ticket dit « le VPN est tombé », la panne est un câble ; commence par `show ip interface brief`, `show cdp neighbors`, `show logging` **avant** toute commande spécifique.
+>   - Oublier le chemin de retour : un ping qui échoue se dépanne depuis les **deux** bouts (`traceroute` dans chaque sens) ; la moitié des « routes manquantes » manquent côté destination.
+>   - Un `debug` sans `debug condition` ni ACL sur un routeur chargé peut le faire tomber : `terminal monitor`, `logging buffered debugging`, et `undebug all` prêt dans le presse-papiers.
+>   - Croire la configuration plutôt que l'état : `show running-config` dit ce qu'on a voulu, `show … neighbor`, `show ip route`, `show interfaces` disent ce qui est. Dépanne l'état.
+>   - Ne pas revenir en arrière après une tentative infructueuse : chaque modification de test doit être annulée si elle n'a rien changé, sinon la « solution » finale en contient trois inutiles (et une future panne).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

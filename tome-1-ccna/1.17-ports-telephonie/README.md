@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 2.2.a à 2.2.e (ports d'extrémité : postes, imprimantes et objets connectés, bornes Wi-Fi, téléphones, hyperviseurs, équipements réseau), 2.3 (LLDP), 1.7 (options DHCP)
 > - **Avant de commencer** : Labs 1.01, 1.02 et 1.07
 > - **Au programme** : 10 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [Spanning Tree](../../docs/fiches/spanning-tree.md) · [Services IP (DHCP, DNS, NTP)](../../docs/fiches/services-ip.md) · [QoS](../../docs/fiches/qos.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -107,6 +108,34 @@ NetCorp remplace ses vieux téléphones par des **téléphones IP**. Chaque bure
 **Tâche 9.** Un port de switch ne se configure pas pareil selon ce qu'on y branche. Sur les quatre ports libres `e2/0` à `e2/3` de SW1 (le nœud EVE a trois groupes de ports pour cela ; rien n'y est branché dans ce lab : ce sont des gabarits), prépare la configuration pour, dans l'ordre : une **borne Wi-Fi** pilotée par un contrôleur (ses SSID sont dans les VLAN 60 et 70, la borne elle-même se gère dans le VLAN 50) ; un **hyperviseur** dont les machines virtuelles sont dans les VLAN 10, 30 et 40 et qui étiquette lui-même les trames ; une **imprimante** du VLAN 30 ; une **caméra IP** (objet connecté) du VLAN 70, alimentée par le port. Pour chacun, justifie : accès ou trunk ? VLAN natif ? PortFast, BPDU Guard, port-security : oui ou non, et pourquoi ? Que faut-il savoir d'une borne en mode *FlexConnect* ou autonome avant de choisir ?
 
 **Tâche 10.** *(Papier)* Affiche `show interfaces e2/0 switchport` et `show spanning-tree interface e2/0 portfast` après ta configuration. Pourquoi `spanning-tree portfast trunk` est-il nécessaire sur le port de la borne et de l'hyperviseur, et quel risque prend-on avec BPDU Guard sur le port d'un hyperviseur ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+>   - En VTP serveur/client, un switch avec un numéro de révision supérieur écrase la base de VLAN de tout le domaine : passe les nouveaux switches en `transparent` ou remets la révision à zéro (changer le nom de domaine) avant de les raccorder.
+> - **Spanning Tree** ([fiche](../../docs/fiches/spanning-tree.md))
+>   - `spanning-tree portfast` sur un port vers un autre switch crée une boucle temporaire ; associe toujours PortFast à BPDU Guard (`spanning-tree portfast bpduguard default`).
+>   - Un port mis en `err-disabled` par BPDU Guard ne revient pas seul : `shutdown` / `no shutdown` ou `errdisable recovery cause bpduguard`.
+>   - La priorité de pont se règle par multiples de 4096 ; `spanning-tree vlan 10 root primary` recalcule la priorité **à l'instant t** et ne protège pas contre un futur switch de priorité plus basse : préfère Root Guard sur les ports vers l'accès.
+>   - En MST, région = nom + révision + **table VLAN→instance** identiques ; une seule différence (même un VLAN non utilisé) crée deux régions. Vérifie `show spanning-tree mst configuration` et son *digest*.
+> - **Services IP (DHCP, DNS, NTP)** ([fiche](../../docs/fiches/services-ip.md))
+>   - Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur).
+>   - `ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter.
+>   - Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais.
+>   - NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut.
+> - **QoS** ([fiche](../../docs/fiches/qos.md))
+>   - `priority` (LLQ) **police** la classe à la bande passante indiquée en cas de congestion : une voix dimensionnée trop juste perd des paquets en pointe ; `bandwidth` ne limite pas.
+>   - La QoS en sortie d'un routeur n'agit qu'en **congestion** : sur une interface Gigabit reliée à un lien opérateur de 20 Mb/s, il faut un `shape average 20000000` parent, puis la politique d'ordonnancement en enfant (QoS hiérarchique).
+>   - `match dscp ef` dans une classe ne sert à rien si rien ne **marque** à la frontière de confiance ; et un switch d'accès remet souvent DSCP à 0 (`mls qos` non configuré ou `trust` absent).
+>   - L'ordre des classes dans la `policy-map` compte pour la classification (première correspondance) ; `class-default` reçoit tout le reste et ne doit pas être oubliée dans le partage (`bandwidth remaining percent`).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

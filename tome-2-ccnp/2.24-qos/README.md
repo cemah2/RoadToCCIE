@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 2.11 (IP SLA), lab 2.13 (BGP)
 > - **Au programme** : 13 tâches, 6 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 50 min · P2 ≈ 1 h 05 · P3 ≈ 1 h 20 · P4 ≈ 15 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [QoS](../../docs/fiches/qos.md) · [IP SLA, routes suivies et PBR](../../docs/fiches/ipsla-pbr.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -149,6 +150,25 @@ policy-map PARENT
 3. Que devient la vidéo au-delà de 1 Mbit/s ?
 4. Lien saturé, VOIX et VIDEO à leur maximum : combien de débit pour CRITIQUE et pour le reste ?
 5. Dans `class-default`, qui est détruit en premier entre AF11 et AF13 quand la file se remplit ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **QoS** ([fiche](../../docs/fiches/qos.md))
+>   - `priority` (LLQ) **police** la classe à la bande passante indiquée en cas de congestion : une voix dimensionnée trop juste perd des paquets en pointe ; `bandwidth` ne limite pas.
+>   - La QoS en sortie d'un routeur n'agit qu'en **congestion** : sur une interface Gigabit reliée à un lien opérateur de 20 Mb/s, il faut un `shape average 20000000` parent, puis la politique d'ordonnancement en enfant (QoS hiérarchique).
+>   - `match dscp ef` dans une classe ne sert à rien si rien ne **marque** à la frontière de confiance ; et un switch d'accès remet souvent DSCP à 0 (`mls qos` non configuré ou `trust` absent).
+>   - L'ordre des classes dans la `policy-map` compte pour la classification (première correspondance) ; `class-default` reçoit tout le reste et ne doit pas être oubliée dans le partage (`bandwidth remaining percent`).
+>   - Le marquage d'un tunnel GRE/IPsec copie le ToS vers l'en-tête externe par défaut (`qos pre-classify` pour classer sur l'en-tête interne après chiffrement).
+>   - `police` avec `conform-action transmit exceed-action drop` sans `violate-action` : en mode à deux couleurs (seau unique), tout ce qui dépasse le CIR + Bc est jeté ; dimensionne Bc à CIR/8 au moins pour TCP.
+> - **IP SLA, routes suivies et PBR** ([fiche](../../docs/fiches/ipsla-pbr.md))
+>   - `ip sla schedule 1 life forever start-time now` : sans la planification, la sonde est définie mais ne s'exécute jamais (`show ip sla statistics` à `0`).
+>   - La sonde doit **sortir par le lien surveillé** : précise `source-interface`/`source-ip` et, si besoin, une route statique /32 vers la cible via ce lien, sinon elle emprunte le meilleur chemin et ne détecte rien.
+>   - `track 1 ip sla 1 reachability` (et non `state`) pour une sonde ICMP ; et ajoute `delay down 10 up 30` pour éviter le battement.
+>   - Une route statique suivie (`ip route … track 1`) disparaît quand le track tombe : la route flottante doit exister avec une distance plus grande, sinon trou noir.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

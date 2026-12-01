@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 0.03 (Wireshark) ; le lab 1.18 peut se faire avant ou après
 > - **Au programme** : 16 tâches, 7 tests de validation, 6 questions d'entretien · étude sur papier, sans lab EVE
 > - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 30 min · P3 ≈ 20 min · P4 ≈ 20 min · P5 ≈ 20 min · P6 ≈ 30 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Sans-fil](../../docs/fiches/sans-fil.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -98,6 +99,20 @@ L'étage fait **60 m × 25 m**, cloisons en plaques de plâtre, une cage d'ascen
 **Tâche 15.** Attribue les canaux 5 GHz et choisis la largeur (20, 40 ou 80 MHz) pour un étage de bureaux dense. Quels canaux 5 GHz exigent le **DFS**, et quel inconvénient cela apporte-t-il ? Si l'entreprise achète des bornes Wi-Fi 6E, qu'apporte la bande de 6 GHz à ce plan ?
 
 **Tâche 16.** Donne la liste des réglages que tu vérifies sur le contrôleur après l'installation (puissance d'émission, débits de base minimum, nombre de clients par borne, bande préférée) et explique l'effet de **désactiver les débits 1, 2 et 5,5 Mb/s** sur un réseau de bureaux.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Sans-fil** ([fiche](../../docs/fiches/sans-fil.md))
+>   - Canaux 2,4 GHz : seuls 1, 6 et 11 ne se recouvrent pas ; deux AP voisins sur 1 et 3 se brouillent plus que deux AP sur le même canal (qui au moins se partagent le temps de parole).
+>   - Un WLAN sur le 9800 n'émet qu'une fois associé à un *policy profile* dans un *policy tag* **et** si ce tag est appliqué à l'AP : le WLAN activé seul ne suffit pas.
+>   - Les AP joignent le contrôleur en CAPWAP (UDP 5246/5247) : découverte par DHCP option 43, DNS `CISCO-CAPWAP-CONTROLLER`, ou broadcast local ; une horloge fausse sur le WLC invalide les certificats et les AP ne joignent pas.
+>   - En mode central, le trafic client sort par le WLC (VLAN côté contrôleur) ; en FlexConnect local switching, par le trunk de l'AP : le VLAN doit exister sur le switch de l'AP.
+>   - WPA3-SAE n'est pas compatible avec un client WPA2 seul : prévois le mode de transition (WPA2+WPA3) tant que des clients anciens existent, et PMF en `optional`.
+>   - Une puissance d'émission maximale sur chaque AP **dégrade** l'itinérance : les clients restent collés à l'AP lointain ; ajuste puissance et seuil RSSI, pas seulement le nombre d'AP.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

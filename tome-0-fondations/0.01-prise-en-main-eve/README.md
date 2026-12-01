@@ -16,6 +16,7 @@
 > - **Avant de commencer** : EVE-NG Pro installé, images préparées ([docs/installation-eve.md](../../docs/installation-eve.md))
 > - **Au programme** : 12 tâches, 6 tests de validation, 3 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 20 min · P3 ≈ 30 min · P4 ≈ 10 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -110,6 +111,19 @@ Depuis LNX1, pingue R1, R2 et SW1.
 2. Pourquoi faut-il activer la **virtualisation imbriquée** pour EVE-NG dans Proxmox ?
 3. Un nœud IOL, un nœud QEMU, un nœud Docker : lequel est une VM, lequel est un conteneur, lequel est un simple processus Linux ?
 4. Pourquoi un nœud IOL consomme-t-il 5 à 10 fois moins de RAM qu'un Catalyst 8000V ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Linux, Wireshark et virtualisation** ([fiche](../../docs/fiches/outils.md))
+>   - Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires.
+>   - Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre.
+>   - `ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif.
+>   - Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports).
+>   - bind9 : un enregistrement modifié sans incrémenter le **serial** de la zone n'est jamais transféré aux secondaires ; et `named-checkzone` avant `rndc reload`.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

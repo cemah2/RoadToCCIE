@@ -118,6 +118,10 @@ Un stagiaire a demandé à un assistant IA la configuration de R3, le routeur du
 
 **Tâche 9.** Sauvegarde R3.
 
+<!-- labgen:pieges:start -->
+
+<!-- labgen:pieges:end -->
+
 ## Vérifications et résultats attendus
 
 | Vérification | Résultat attendu |

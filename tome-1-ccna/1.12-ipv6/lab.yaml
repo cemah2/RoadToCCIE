@@ -38,3 +38,4 @@ links:
   - {a: "R2:e0/2", b: "R3:e0/1", style: routed, a_dist: 16, ipv6: "2001:db8:23::/64", a_ip6: "::2", b_ip6: "::3"}
   - {a: "R2:e0/0", b: "CLIENT2:e0/0", ipv6: "2001:db8:200::/64", a_ip6: "::2", b_ip6: "dhcpv6"}
   - {a: "R3:e0/0", b: "CLIENT3:e0/0", ipv6: "2001:db8:300::/64", a_ip6: "::3", b_ip6: "dhcpv6"}
+pieges_exclure: [multicast]

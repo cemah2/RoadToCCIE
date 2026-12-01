@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 1.02 et 1.06
 > - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 40 min · P3 ≈ 25 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Redondance de passerelle (HSRP/VRRP/GLBP)](../../docs/fiches/fhrp.md) · [VLAN et trunks](../../docs/fiches/vlan-trunks.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -125,6 +126,25 @@ Le site a deux routeurs, R1 et R2, mais les postes n'ont qu'une passerelle par d
 | L'adresse virtuelle peut-elle être celle d'une interface ? | | |
 
 **Tâche 11.** Sauvegarde les configurations de R1 et R2.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Redondance de passerelle (HSRP/VRRP/GLBP)** ([fiche](../../docs/fiches/fhrp.md))
+>   - Sans `preempt`, le routeur de priorité la plus haute ne reprend **pas** la main après son retour : HSRP n'est pas préemptif par défaut (VRRP l'est).
+>   - Le `track` doit **décrémenter** la priorité en dessous de celle du secondaire : priorité 110 moins décrément 10 = 100 = priorité par défaut du voisin, égalité résolue par l'adresse IP la plus haute, pas forcément celui que tu veux.
+>   - HSRPv1 et HSRPv2 ne se parlent pas (adresses multicast et plages de groupes différentes) : même version des deux côtés.
+>   - Si STP ne fait pas racine le même switch que le routeur HSRP actif, le trafic fait un détour par le lien inter-cœurs : aligne racine STP et priorité HSRP par VLAN.
+>   - Avec HSRP, l'ARP de la passerelle virtuelle renvoie l'adresse MAC virtuelle `0000.0c07.acXX` : si les hôtes voient une MAC physique, le groupe n'est pas actif sur ce VLAN.
+>   - `standby 1 timers msec 200 msec 750` est nécessaire pour une convergence inférieure à la seconde ; les temporisateurs par défaut (3 s / 10 s) donnent 10 s de coupure.
+> - **VLAN et trunks** ([fiche](../../docs/fiches/vlan-trunks.md))
+>   - Un port en `switchport mode dynamic auto` des deux côtés ne formera **jamais** de trunk : au moins un côté doit être `desirable` ou `trunk`. Vérifie avec `show interfaces trunk`, pas seulement `show vlan`.
+>   - Le VLAN natif doit être identique aux deux extrémités d'un trunk (`%CDP-4-NATIVE_VLAN_MISMATCH`) ; sinon le trafic non étiqueté change de VLAN en silence.
+>   - Un VLAN qui n'existe pas dans la base du switch n'est pas transporté même s'il est autorisé sur le trunk : `show vlan brief` avant `show interfaces trunk`.
+>   - `switchport trunk allowed vlan 10` **remplace** la liste ; pour ajouter, c'est `allowed vlan add 10`. Erreur classique qui coupe tous les autres VLAN.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

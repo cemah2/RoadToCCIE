@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.3.b (NAT/PAT) ; ENARSI v1.2 1.7 (VRF-Lite) ; CCIE EI 4.5.d (NAT dans les VRF)
 > - **Avant de commencer** : Lab 1.08 (NAT), lab 2.12 (VRF-Lite)
 > - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [NAT / PAT](../../docs/fiches/nat.md) · [VRF-Lite et segmentation](../../docs/fiches/vrf.md) · [IPv6](../../docs/fiches/ipv6.md) · [Adressage et routage statique](../../docs/fiches/routage-statique.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -106,6 +107,33 @@ NetCorp héberge sur un même routeur Catalyst 8000V deux clients, A et B, qui u
 **Tâche 10.** Le client A doit joindre un serveur du client B (PC-B), alors que les deux clients utilisent `10.1.1.0/24`. Sans toucher aux PC, relie les deux VRF **à l'intérieur de R1** par une paire d'interfaces VASI (`vasileft1` dans `CLIENT-A`, `vasiright1` dans `CLIENT-B`, `192.0.2.0/30`), et fais en sorte que PC-A joigne PC-B à l'adresse `172.16.2.10` tandis que PC-B voit PC-A sous l'adresse `172.16.1.10`. Vérifie avec `ping 172.16.2.10` depuis PC-A, `show ip nat translations vrf CLIENT-A` et `vrf CLIENT-B`, et `show interfaces vasileft1`. Pourquoi une fuite de routes classique (`route-target`, ou `ip route vrf … global`) ne pouvait-elle pas résoudre ce cas ? Pourquoi faut-il traduire **des deux côtés** ?
 
 **Tâche 11.** *(Papier)* On te demande la même chose pour quarante clients, dont une dizaine ont le même plan d'adressage, et avec un pare-feu qui doit inspecter les échanges. Que proposerais-tu à la place des paires VASI, et qu'est-ce que VASI résout vraiment bien (un cas d'usage typique chez les opérateurs ou dans le SD-WAN) ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **NAT / PAT** ([fiche](../../docs/fiches/nat.md))
+>   - Sans `ip nat inside` **et** `ip nat outside` sur les bonnes interfaces, la règle existe mais rien n'est traduit : `show ip nat statistics` montre les interfaces.
+>   - L'ACL du NAT décrit le trafic à traduire : avec `permit ip any any`, le trafic entre LAN internes passe aussi par le NAT ; exclure les réseaux internes (`deny`) avant le `permit`.
+>   - `ip nat inside source list 1 interface e0/0 overload` : sans `overload`, un seul hôte à la fois sort (NAT dynamique un pour un sur une adresse).
+>   - Une traduction en cours bloque la suppression de la règle (`%Dynamic mapping in use`) : `clear ip nat translation *` d'abord.
+>   - Le NAT statique de port (`ip nat inside source static tcp 10.1.1.10 80 203.0.113.5 80`) n'ouvre pas le trafic si une ACL entrante sur l'interface *outside* le bloque : l'ACL est évaluée **avant** la traduction en entrée (adresse publique) et **après** en sortie (adresse privée).
+>   - En NAT dans une VRF, la règle doit porter `vrf NOM` (et `match-in-vrf` si l'extérieur est dans la même VRF) : une règle sans VRF ne voit pas les paquets de la VRF.
+> - **VRF-Lite et segmentation** ([fiche](../../docs/fiches/vrf.md))
+>   - Attribuer une interface à une VRF (`vrf forwarding`) **efface son adresse IP** : remets-la juste après, dans la même session.
+>   - Chaque protocole doit être lancé dans la VRF : `router ospf 2 vrf CLIENT`, `address-family ipv4 vrf CLIENT` en BGP/EIGRP ; un `network` dans le processus global ne voit pas les interfaces de la VRF.
+>   - `ping`, `traceroute`, `telnet`, `show ip route` : tous ont besoin de `vrf NOM` ; un ping sans VRF qui échoue ne prouve rien.
+>   - La fuite de routes par `route-target import/export` n'a d'effet que si BGP est configuré avec les `address-family ipv4 vrf` concernées, même sans voisin ; sinon utilise des routes statiques inter-VRF (`ip route vrf A … <next-hop> global`).
+> - **IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - `ipv6 unicast-routing` : sans lui, pas de RA envoyés, pas de routage, pas d'OSPFv3. Première chose à vérifier.
+>   - SLAAC n'a lieu que si le drapeau **A** du préfixe est à 1 et le préfixe est un /64 : un /120 sur l'interface ne sera jamais autoconfiguré.
+>   - Drapeaux M et O (`ipv6 nd managed-config-flag`, `other-config-flag`) : sans O, les hôtes SLAAC n'interrogent pas le DHCPv6 et n'ont pas de DNS.
+>   - Une adresse IPv6 statique sur un hôte ou un routeur a besoin d'une route par défaut vers l'adresse **lien-local** du routeur, avec l'interface : `ipv6 route ::/0 e0/0 fe80::1`.
+> - **Tunnels et transition IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - Tunnel 6in4 : `tunnel mode ipv6ip`, adresse IPv6 sur le tunnel, et une route IPv6 vers le tunnel ; la MTU est 1480, vérifie avec un ping de taille 1500 `df-bit`.
+>   - NAT64 avec état : le préfixe `64:ff9b::/96` doit être **routé** vers le routeur NAT64 depuis le côté IPv6, et un DNS64 doit synthétiser les AAAA ; sans DNS64, seuls les accès par adresse IPv4 littérale fonctionnent.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

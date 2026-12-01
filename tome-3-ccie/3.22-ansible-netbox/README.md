@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Labs 2.39 (Ansible) et 3.21 (NetBox), même réseau
 > - **Au programme** : 9 tâches, 7 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 1 h 20 · P3 ≈ 55 min · P4 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Automatisation](../../docs/fiches/automatisation.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -105,6 +106,21 @@ Première demande à traiter de cette façon : un VLAN 30 VISITEURS à l'agence 
 **Tâche 8.** `06_retour_netbox.yml` lit les faits des équipements (`ios_facts`) et enregistre dans NetBox le numéro de série et la version (champ personnalisé `version_logicielle`). Pourquoi ces données-là vont-elles du réseau vers NetBox, et pas l'inverse ?
 
 **Tâche 9.** `07_generer_configs.yml` génère la configuration complète de chaque équipement à partir de NetBox et d'un gabarit Jinja2, sans s'y connecter. Compare celle de R3 à sa configuration réelle : qu'est-ce qui manque encore dans NetBox pour que la génération soit complète (DHCP, OSPF…) ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Automatisation** ([fiche](../../docs/fiches/automatisation.md))
+>   - RESTCONF/NETCONF exigent `ip http secure-server`, `restconf` / `netconf-yang`, un utilisateur **privilège 15** et `aaa authorization exec default local` : l'authentification seule donne un 401 ou un 403 sans détail.
+>   - Un *playbook* qui réapplique une configuration n'est idempotent que s'il compare l'état : `ios_config` avec `lines` est idempotent, `ios_command` ne l'est jamais ; `changed` à chaque passage = quelque chose cloche (souvent l'ordre ou les abréviations IOS).
+>   - Netmiko : `send_config_set` ne fait pas de `write memory` ; et une commande qui pose une question (`crypto key generate`, `reload`) bloque la lecture sans `expect_string`.
+>   - Ne mets **jamais** un secret dans le dépôt : `ansible-vault`, variables d'environnement, `.env` ignoré par Git. Un mot de passe de lab commité sera copié un jour dans une prod.
+>   - JSON n'accepte ni commentaires ni virgule finale ; YAML est sensible à l'indentation et `yes`/`no`/`on` sont des booléens (`description: yes` devient `True`) : guillemets dès qu'il y a un doute.
+>   - Sur IOS XE, le modèle YANG natif (`Cisco-IOS-XE-native`) change entre versions : un script écrit pour 17.3 peut casser en 17.9 ; valide avec `yang-explorer`/`pyang` et préfère OpenConfig quand il couvre le besoin.
+>   - EEM : un applet déclenché par Syslog qui génère lui-même un message Syslog correspondant boucle ; et `action … cli command` a besoin de `enable` puis `configure terminal` explicites.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

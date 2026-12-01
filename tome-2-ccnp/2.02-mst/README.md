@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 1.05 (Rapid PVST+), lab 2.01
 > - **Au programme** : 12 tâches, 8 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 1 h 00 · P3 ≈ 30 min · P4 ≈ 45 min · P5 ≈ 15 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Spanning Tree](../../docs/fiches/spanning-tree.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -123,6 +124,20 @@ Le campus de Lyon compte six VLAN, bientôt une trentaine. Avec Rapid PVST+, cha
 ### Partie 5 : réglage fin
 
 **Tâche 12.** Sur AS2, fais passer le trafic de l'instance 0 par e0/2 (vers DS2) plutôt que par e0/1, **sans toucher aux priorités** et sans modifier les instances 1 et 2. Vérifie que l'instance 1 utilise toujours e0/1.
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Spanning Tree** ([fiche](../../docs/fiches/spanning-tree.md))
+>   - `spanning-tree portfast` sur un port vers un autre switch crée une boucle temporaire ; associe toujours PortFast à BPDU Guard (`spanning-tree portfast bpduguard default`).
+>   - Un port mis en `err-disabled` par BPDU Guard ne revient pas seul : `shutdown` / `no shutdown` ou `errdisable recovery cause bpduguard`.
+>   - La priorité de pont se règle par multiples de 4096 ; `spanning-tree vlan 10 root primary` recalcule la priorité **à l'instant t** et ne protège pas contre un futur switch de priorité plus basse : préfère Root Guard sur les ports vers l'accès.
+>   - En MST, région = nom + révision + **table VLAN→instance** identiques ; une seule différence (même un VLAN non utilisé) crée deux régions. Vérifie `show spanning-tree mst configuration` et son *digest*.
+>   - Une frontière MST / Rapid PVST+ : la racine CIST doit être dans la région MST, sinon les ports de frontière passent en `root inconsistent` (PVST Simulation).
+>   - Rapid PVST+ ne converge vite que sur les liens point à point full-duplex ; un lien half-duplex est traité en `shared` et attend les temporisateurs classiques.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

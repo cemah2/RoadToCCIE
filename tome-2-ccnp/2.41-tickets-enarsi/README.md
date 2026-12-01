@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENARSI : dépannage des protocoles de routage (OSPF, EIGRP, BGP), de la redistribution, des services (DHCP, NAT) et de la sécurité (ACL)
 > - **Avant de commencer** : Labs 2.05 à 2.17, 2.18, 2.29
 > - **Au programme** : 7 tests de validation
+> - **Fiches de révision** : [OSPF](../../docs/fiches/ospf.md) · [EIGRP](../../docs/fiches/eigrp.md) · [Redistribution](../../docs/fiches/redistribution.md) · [BGP](../../docs/fiches/bgp.md) · [GRE et DMVPN](../../docs/fiches/dmvpn.md) · [QoS](../../docs/fiches/qos.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -124,6 +125,20 @@ Tu es d'astreinte sur le réseau d'une filiale de NetCorp : un cœur OSPF, une a
 | Redistribution | `show ip route ospf`, `show ip route eigrp`, `show ip ospf database external`, `show ip eigrp topology` |
 | BGP | `show ip bgp summary`, `show ip bgp neighbors <ip> \| include state\|Last reset`, `show ip bgp`, `show ip prefix-list` |
 | Services | `show ip dhcp binding`, `show ip dhcp server statistics`, `show ip nat translations`, `show access-lists` |
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Méthode de dépannage** ([fiche](../../docs/fiches/depannage.md))
+>   - Changer deux choses à la fois : si ça remarche, tu ne sais pas pourquoi ; si ça casse davantage, tu ne sais pas quoi défaire. Une action, une vérification, une note.
+>   - Partir de l'hypothèse avant des faits : le ticket dit « le VPN est tombé », la panne est un câble ; commence par `show ip interface brief`, `show cdp neighbors`, `show logging` **avant** toute commande spécifique.
+>   - Oublier le chemin de retour : un ping qui échoue se dépanne depuis les **deux** bouts (`traceroute` dans chaque sens) ; la moitié des « routes manquantes » manquent côté destination.
+>   - Un `debug` sans `debug condition` ni ACL sur un routeur chargé peut le faire tomber : `terminal monitor`, `logging buffered debugging`, et `undebug all` prêt dans le presse-papiers.
+>   - Croire la configuration plutôt que l'état : `show running-config` dit ce qu'on a voulu, `show … neighbor`, `show ip route`, `show interfaces` disent ce qui est. Dépanne l'état.
+>   - Ne pas revenir en arrière après une tentative infructueuse : chaque modification de test doit être annulée si elle n'a rien changé, sinon la « solution » finale en contient trois inutiles (et une future panne).
+<!-- labgen:pieges:end -->
 
 ## Vérifications finales
 

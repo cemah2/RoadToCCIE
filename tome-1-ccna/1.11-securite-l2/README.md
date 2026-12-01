@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 4.7 (DHCP snooping, Dynamic ARP Inspection, port-security)
 > - **Avant de commencer** : Labs 1.01 et 1.07
 > - **Au programme** : 13 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [Sécurité de couche 2](../../docs/fiches/securite-l2.md) · [IPv6](../../docs/fiches/ipv6.md) · [Services IP (DHCP, DNS, NTP)](../../docs/fiches/services-ip.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -113,6 +114,30 @@ Les quatre PC obtiennent leur adresse par DHCP (`192.168.10.1` et suivantes, pas
 **Tâche 12.** Un poste en panne ou une boucle peuvent noyer le VLAN sous les diffusions. Sur les quatre ports d'accès, limite le trafic de **diffusion** entrant à 1 % de la bande passante du port, et demande au switch de signaler le dépassement (trap SNMP, journal) plutôt que de couper le port. Vérifie avec `show storm-control`. Simule une rafale depuis PC1 (`ping 192.168.10.255 -c 2000 -i 0.001`… ou simplement un `ping` de la diffusion en boucle) et observe le compteur. Quelle est l'autre action possible, et pourquoi ne pas l'activer sur un port qui alimente un petit switch ?
 
 **Tâche 13.** Le réseau passera bientôt en IPv6, et le stagiaire a déjà trouvé comment annoncer une fausse passerelle IPv6 (*Router Advertisement*) depuis son poste. Sans attendre, protège les quatre ports d'accès : seul l'uplink vers R1 a le droit d'émettre des annonces de routeur (**RA Guard**). Teste depuis PIRATE (active `ipv6 unicast-routing` et une adresse IPv6 sur `e0/0`, par exemple `2001:db8:10::254/64`) et observe sur SW1 `show ipv6 nd raguard` et les journaux. Quel est l'équivalent IPv4 de cette attaque, et de cette protection ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Sécurité de couche 2** ([fiche](../../docs/fiches/securite-l2.md))
+>   - DHCP snooping sans `ip dhcp snooping trust` sur les ports **vers le serveur ou le relais** (trunks montants) bloque toute attribution : les offres arrivent par un port non fiable.
+>   - Avec DHCP snooping, le switch insère l'option 82 et met la *giaddr* à 0 : un relais ou serveur Cisco **rejette** ces requêtes sauf `no ip dhcp snooping information option` (ou `ip dhcp relay information trust-all` sur le relais).
+>   - DAI s'appuie sur la table de snooping : les hôtes en adresse **statique** sont rejetés tant qu'un `arp access-list` ne les autorise pas.
+>   - `switchport port-security` ne fait rien sans `switchport mode access` explicite (pas de `dynamic auto`) ; et une violation `shutdown` passe le port en err-disabled : surveille `show port-security interface`.
+>   - `sticky` apprend les adresses dans la *running-config* : sans `write memory`, tout est perdu au redémarrage.
+>   - Storm-control en pourcentage sur un port 1 Gb/s : `1.00` = 10 Mb/s de broadcast, largement au-dessus du légitime, mais une valeur trop basse coupe les mises à jour ARP d'un gros VLAN.
+> - **IPv6** ([fiche](../../docs/fiches/ipv6.md))
+>   - `ipv6 unicast-routing` : sans lui, pas de RA envoyés, pas de routage, pas d'OSPFv3. Première chose à vérifier.
+>   - SLAAC n'a lieu que si le drapeau **A** du préfixe est à 1 et le préfixe est un /64 : un /120 sur l'interface ne sera jamais autoconfiguré.
+>   - Drapeaux M et O (`ipv6 nd managed-config-flag`, `other-config-flag`) : sans O, les hôtes SLAAC n'interrogent pas le DHCPv6 et n'ont pas de DNS.
+>   - Une adresse IPv6 statique sur un hôte ou un routeur a besoin d'une route par défaut vers l'adresse **lien-local** du routeur, avec l'interface : `ipv6 route ::/0 e0/0 fe80::1`.
+> - **Services IP (DHCP, DNS, NTP)** ([fiche](../../docs/fiches/services-ip.md))
+>   - Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur).
+>   - `ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter.
+>   - Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais.
+>   - NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

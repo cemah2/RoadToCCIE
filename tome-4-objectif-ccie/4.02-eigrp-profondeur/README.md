@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.3 (EIGRP), ENARSI 1.9, ENARSI 1.1
 > - **Avant de commencer** : Lab 2.09
 > - **Au programme** : 14 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [EIGRP](../../docs/fiches/eigrp.md) · [Redistribution](../../docs/fiches/redistribution.md) · [Conception et architecture](../../docs/fiches/conception.md) · [Linux, Wireshark et virtualisation](../../docs/fiches/outils.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -126,6 +127,36 @@ Importe `eve/Lab-4-02-EIGRP-Profondeur.zip` et démarre tout. L'état initial es
 **Tâche 13.** Réduis à une minute le temps pendant lequel R1, R2 et R5 attendent une réponse à leurs requêtes (`timers active-time`), et explique pourquoi ce réglage ne change rien au mécanisme SIA-Query de la tâche 11, mais change la durée de la panne. Quelle conception (tâches 5 et 8) rend ces deux réglages presque inutiles ?
 
 **Tâche 14.** R5 doit être redémarré. Avant le redémarrage, arrête EIGRP proprement sur R5 (arrêt gracieux, sans supprimer la configuration), observe sur R1 la vitesse à laquelle `10.5.0.0/16` disparaît et compare avec un `shutdown` brutal de l'interface : combien de temps les voisins attendent-ils dans chaque cas ? Remets EIGRP en service. Quel message EIGRP permet l'arrêt gracieux ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **EIGRP** ([fiche](../../docs/fiches/eigrp.md))
+>   - Les **valeurs K** doivent être identiques entre voisins ; et le numéro d'AS (ou le `autonomous-system` du mode nommé) aussi : sinon aucun voisin, sans message clair.
+>   - Le résumé automatique (`auto-summary`) est désactivé par défaut sur les IOS récents mais pas sur tous : vérifie `show ip protocols` avant de chercher ailleurs une route manquante.
+>   - `variance` ne répartit que sur des chemins qui satisfont la **condition de faisabilité** (RD < FD) : un chemin non faisable n'apparaît jamais, quelle que soit la variance.
+>   - Un routeur `eigrp stub` n'annonce que ses routes connectées et résumées : si un stub est au milieu d'un chemin (transit), les routes derrière lui disparaissent ; d'où le `leak-map`.
+>   - Le résumé sur interface (`ip summary-address eigrp`) crée une route vers `Null0` de distance 5 et **supprime** l'annonce des composants : sur un lien où les composants étaient nécessaires, le trafic est aspiré par le résumé.
+>   - Mode nommé : tout ce qui touche aux interfaces (authentification HMAC-SHA-256, `passive-interface`, temporisateurs, `summary-address`) est sous `af-interface <nom>` ou `af-interface default` ; la redistribution, `variance` et `maximum-paths` sont sous `topology base`. Relis la hiérarchie avant de taper.
+>   - Route en *Stuck-In-Active* : chercher le voisin qui ne répond pas à la requête (`show ip eigrp topology active`), souvent un lien saturé ou un routeur surchargé, pas la route elle-même.
+> - **Redistribution** ([fiche](../../docs/fiches/redistribution.md))
+>   - En redistribuant **dans** EIGRP, sans `default-metric` ou `metric` dans la commande, les routes ne sont pas injectées (métrique infinie) ; OSPF prend 20 par défaut, EIGRP rien.
+>   - Redistribution mutuelle en deux points = boucle de routage ou mauvais chemin : marquer (`set tag`) à l'entrée et filtrer (`match tag` + `deny`) au retour, sur les deux routeurs.
+>   - Un protocole ne redistribue que les routes **présentes dans la table de routage** par le protocole source : si un préfixe est appris à la fois par EIGRP (distance 90) et OSPF (110), seule l'entrée EIGRP est dans la table, et `redistribute ospf` ne le verra pas ; raisonne toujours en distance administrative.
+>   - `redistribute connected` injecte toutes les interfaces, y compris le management et les loopbacks de test : utilise une route map.
+> - **Conception et architecture** ([fiche](../../docs/fiches/conception.md))
+>   - Répondre avec une technologie avant d'avoir listé les **contraintes** (budget, compétences, continuité de service, croissance) : en module Design, la justification vaut plus que le choix.
+>   - Oublier le plan de retour arrière et la fenêtre de maintenance dans une migration : une procédure sans critère de succès mesurable ni point de non-retour n'est pas une procédure.
+>   - Une redondance qui partage un point unique (deux liens dans la même gaine, deux opérateurs sur le même dernier kilomètre, deux cœurs sur la même alimentation) n'est pas une redondance.
+>   - Résumer les routes aux frontières **avant** de dessiner l'adressage : un plan d'adressage non hiérarchique rend tout résumé impossible après coup.
+> - **Linux, Wireshark et virtualisation** ([fiche](../../docs/fiches/outils.md))
+>   - Dans EVE-NG, un nœud redémarré **perd** sa configuration si tu n'as pas fait `write memory` (startup-config) ; et *Export CFG* ne capture que la startup : les deux étapes sont nécessaires.
+>   - Un filtre d'affichage Wireshark (`ip.addr==`) n'est pas un filtre de capture (`host`) : le premier masque, le second ne capture pas ; en dépannage de volume, capture tout puis filtre.
+>   - `ip addr add` et `ip route add` sous Linux ne survivent pas au redémarrage ; passe par Netplan/NetworkManager/`/etc/network/interfaces` dès que c'est définitif.
+>   - Un conteneur Docker en réseau `bridge` est derrière un NAT : il sort mais n'est joignable qu'avec `-p` ; en `host`, il partage la pile réseau de la VM (et ses ports).
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

@@ -16,6 +16,7 @@
 > - **Points du blueprint** : ENCOR v1.2 : 4.1 (supervision), 6.7 (automatisation) ; CCIE EI v1.1 : 5.x (automatisation, Python, Ansible), 1.5 (BGP), 3.2 (L3VPN) ; dépannage de style CCIE sur l'ensemble du réseau
 > - **Avant de commencer** : [NetCorp 09](../netcorp-09-le-wan-operateur/), labs 3.21 à 3.26 (NetBox, Ansible, intégration continue, télémétrie, supervision)
 > - **Au programme** : un cahier des charges en 2 parties, noté sur 100, 9 tests de validation
+> - **Fiches de révision** : [OSPF](../../docs/fiches/ospf.md) · [EIGRP](../../docs/fiches/eigrp.md) · [Redistribution](../../docs/fiches/redistribution.md) · [BGP](../../docs/fiches/bgp.md) · [GRE et DMVPN](../../docs/fiches/dmvpn.md) · [QoS](../../docs/fiches/qos.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -292,6 +293,20 @@ Chaque signalement vaut 8 points : 6 pour la correction (sans contourner le prob
 | C1 | Livrable ([`LIVRABLE.md`](LIVRABLE.md)) : architecture de la plateforme, procédure d'exploitation (ajouter un routeur, changer un serveur de journaux), causes des pannes B1 à B5. | 8 |
 | C2 | Recette exécutée et procès-verbal rempli (section 4). | 8 |
 | C3 | Tout le code (données NetBox, playbooks, configurations Telegraf et Grafana) dans un dépôt Git, sans aucun secret en clair. | 4 |
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Méthode de dépannage** ([fiche](../../docs/fiches/depannage.md))
+>   - Changer deux choses à la fois : si ça remarche, tu ne sais pas pourquoi ; si ça casse davantage, tu ne sais pas quoi défaire. Une action, une vérification, une note.
+>   - Partir de l'hypothèse avant des faits : le ticket dit « le VPN est tombé », la panne est un câble ; commence par `show ip interface brief`, `show cdp neighbors`, `show logging` **avant** toute commande spécifique.
+>   - Oublier le chemin de retour : un ping qui échoue se dépanne depuis les **deux** bouts (`traceroute` dans chaque sens) ; la moitié des « routes manquantes » manquent côté destination.
+>   - Un `debug` sans `debug condition` ni ACL sur un routeur chargé peut le faire tomber : `terminal monitor`, `logging buffered debugging`, et `undebug all` prêt dans le presse-papiers.
+>   - Croire la configuration plutôt que l'état : `show running-config` dit ce qu'on a voulu, `show … neighbor`, `show ip route`, `show interfaces` disent ce qui est. Dépanne l'état.
+>   - Ne pas revenir en arrière après une tentative infructueuse : chaque modification de test doit être annulée si elle n'a rien changé, sinon la « solution » finale en contient trois inutiles (et une future panne).
+<!-- labgen:pieges:end -->
 
 ## Recette (tests de validation)
 

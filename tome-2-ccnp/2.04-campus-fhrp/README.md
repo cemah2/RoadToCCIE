@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 1.13 (HSRP et VRRP), labs 2.02 et 2.03
 > - **Au programme** : 12 tâches, 9 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 15 min · P2 ≈ 30 min · P3 ≈ 15 min · P4 ≈ 15 min · P5 ≈ 45 min · P6 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [Redondance de passerelle (HSRP/VRRP/GLBP)](../../docs/fiches/fhrp.md) · [IP SLA, routes suivies et PBR](../../docs/fiches/ipsla-pbr.md) · [EtherChannel](../../docs/fiches/etherchannel.md) · [Spanning Tree](../../docs/fiches/spanning-tree.md) · [Supervision et gestion](../../docs/fiches/services-ip.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -130,6 +131,35 @@ Loopback0 : DIST1 `10.255.0.1`, DIST2 `10.255.0.2`, CORE `10.255.0.3`. CORE port
 **Tâche 11.** Que se passe-t-il pour le routage de DIST1 pendant les 40 premières secondes ? Pourquoi cela n'a-t-il plus d'importance pour les PC une fois la bascule faite ?
 
 **Tâche 12.** Rétablis CORE e0/1. Dans quel ordre et après combien de temps chaque protocole revient-il à son état nominal ? Pourquoi un délai de préemption ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Redondance de passerelle (HSRP/VRRP/GLBP)** ([fiche](../../docs/fiches/fhrp.md))
+>   - Sans `preempt`, le routeur de priorité la plus haute ne reprend **pas** la main après son retour : HSRP n'est pas préemptif par défaut (VRRP l'est).
+>   - Le `track` doit **décrémenter** la priorité en dessous de celle du secondaire : priorité 110 moins décrément 10 = 100 = priorité par défaut du voisin, égalité résolue par l'adresse IP la plus haute, pas forcément celui que tu veux.
+>   - HSRPv1 et HSRPv2 ne se parlent pas (adresses multicast et plages de groupes différentes) : même version des deux côtés.
+>   - Si STP ne fait pas racine le même switch que le routeur HSRP actif, le trafic fait un détour par le lien inter-cœurs : aligne racine STP et priorité HSRP par VLAN.
+>   - Avec HSRP, l'ARP de la passerelle virtuelle renvoie l'adresse MAC virtuelle `0000.0c07.acXX` : si les hôtes voient une MAC physique, le groupe n'est pas actif sur ce VLAN.
+>   - `standby 1 timers msec 200 msec 750` est nécessaire pour une convergence inférieure à la seconde ; les temporisateurs par défaut (3 s / 10 s) donnent 10 s de coupure.
+> - **IP SLA, routes suivies et PBR** ([fiche](../../docs/fiches/ipsla-pbr.md))
+>   - `ip sla schedule 1 life forever start-time now` : sans la planification, la sonde est définie mais ne s'exécute jamais (`show ip sla statistics` à `0`).
+>   - La sonde doit **sortir par le lien surveillé** : précise `source-interface`/`source-ip` et, si besoin, une route statique /32 vers la cible via ce lien, sinon elle emprunte le meilleur chemin et ne détecte rien.
+>   - `track 1 ip sla 1 reachability` (et non `state`) pour une sonde ICMP ; et ajoute `delay down 10 up 30` pour éviter le battement.
+>   - Une route statique suivie (`ip route … track 1`) disparaît quand le track tombe : la route flottante doit exister avec une distance plus grande, sinon trou noir.
+> - **EtherChannel** ([fiche](../../docs/fiches/etherchannel.md))
+>   - `active`/`active` ou `active`/`passive` pour LACP, `desirable`/`auto` pour PAgP ; `on` des deux côtés seulement, et jamais `on` face à un protocole : le lien monte d'un côté et boucle.
+>   - Tous les ports membres doivent être identiques : vitesse, duplex, mode trunk/access, VLAN natif, liste de VLAN autorisés. Un écart suspend le port (`show etherchannel summary`, drapeau `s`).
+>   - Configure le `port-channel` (trunk, VLAN) sur l'interface logique **après** sa création ; une configuration posée sur un seul membre avant le `channel-group` crée l'incohérence.
+>   - En L3, `no switchport` sur les membres **avant** `channel-group`, puis l'adresse IP sur le port-channel, jamais sur un membre.
+> - **Spanning Tree** ([fiche](../../docs/fiches/spanning-tree.md))
+>   - `spanning-tree portfast` sur un port vers un autre switch crée une boucle temporaire ; associe toujours PortFast à BPDU Guard (`spanning-tree portfast bpduguard default`).
+>   - Un port mis en `err-disabled` par BPDU Guard ne revient pas seul : `shutdown` / `no shutdown` ou `errdisable recovery cause bpduguard`.
+>   - La priorité de pont se règle par multiples de 4096 ; `spanning-tree vlan 10 root primary` recalcule la priorité **à l'instant t** et ne protège pas contre un futur switch de priorité plus basse : préfère Root Guard sur les ports vers l'accès.
+>   - En MST, région = nom + révision + **table VLAN→instance** identiques ; une seule différence (même un VLAN non utilisé) crée deux régions. Vérifie `show spanning-tree mst configuration` et son *digest*.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

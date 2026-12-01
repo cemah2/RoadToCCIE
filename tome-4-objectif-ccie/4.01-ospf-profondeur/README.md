@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.4 (OSPFv2), ENARSI 1.10
 > - **Avant de commencer** : Labs 2.05 à 2.08
 > - **Au programme** : 14 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [OSPF](../../docs/fiches/ospf.md) · [GRE et DMVPN](../../docs/fiches/dmvpn.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -122,6 +123,27 @@ Importe `eve/Lab-4-01-OSPF-Profondeur.zip` et démarre tout. Les routeurs ont le
 **Tâche 13.** Pendant deux minutes après un redémarrage, R2 et R3 (les ABR) ne doivent attirer aucun trafic de transit tant que leurs tables ne sont pas complètes, sans pour autant être invisibles. Configure-le, puis vérifie avec `show ip ospf` et `show ip ospf database router` pendant les deux minutes qui suivent `clear ip ospf process` sur R3 : quelle métrique annoncent les liens de transit, et les loopbacks ?
 
 **Tâche 14.** Accélère la convergence de l'aire 0 : premier calcul SPF 50 ms après un changement, attente suivante 200 ms, maximum 5 s ; mêmes valeurs pour la génération des LSA ; une LSA identique reçue moins de 100 ms après la précédente est ignorée. Mesure l'effet avec `show ip ospf | section SPF` et un `shutdown` sur un lien de l'aire 0 (compteur `SPF algorithm executed`, horodatage dans `show ip ospf statistics`). Quel est le risque de temporisations trop courtes ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **OSPF** ([fiche](../../docs/fiches/ospf.md))
+>   - Adjacence bloquée en `EXSTART`/`EXCHANGE` : presque toujours un écart de **MTU** (`ip ospf mtu-ignore` masque le problème, aligne les MTU à la place).
+>   - Pas de voisin du tout : zone, `hello`/`dead`, type de réseau, authentification, masque sur un réseau non-broadcast ou sous-réseau différent. `debug ip ospf adj` dit lequel.
+>   - Les deux côtés d'un lien doivent avoir le **même type de réseau** (broadcast ↔ point-to-point : voisins FULL mais routes absentes à cause des LSA de type 2 incohérents).
+>   - `network 10.0.0.0 0.0.0.255 area 0` utilise un masque **inversé** ; et une interface comptée dans deux `network` prend le premier qui correspond (le plus précis).
+>   - Dans une zone *stub* ou *totally stubby*, **tous** les routeurs de la zone doivent avoir `area X stub` ; un seul oublié et les adjacences tombent (bit E du Hello).
+>   - `default-information originate` n'injecte la route par défaut que si le routeur en possède une ; avec `always`, il l'annonce même sans, ce qui crée un trou noir si l'opérateur tombe.
+>   - `passive-interface default` coupe aussi les Hello sur les liens vers les voisins : il faut ensuite `no passive-interface` sur chacun d'eux.
+>   - Une route redistribuée en NSSA (type 7) n'est traduite en type 5 que par l'ABR qui a le **plus grand Router-ID** ; et l'adresse de transfert (FA) doit être joignable dans la zone 0, sinon la route est ignorée.
+> - **GRE et DMVPN** ([fiche](../../docs/fiches/dmvpn.md))
+>   - **Routage récursif** : annoncer le réseau de l'adresse de destination du tunnel **à travers** le tunnel le fait battre (`%TUN-5-RECURDOWN`) ; la route vers le pair doit toujours passer par le WAN physique (ou une front-door VRF).
+>   - MTU du tunnel GRE : 1476 (24 octets d'en-tête) ; avec IPsec, descends à 1400 et `ip tcp adjust-mss 1360`.
+>   - DMVPN phase 2 : les spokes doivent voir le **prochain saut d'origine** (EIGRP `no ip next-hop-self`, `no ip split-horizon`, OSPF en `broadcast` avec le hub DR, priorité 0 sur les spokes) ; en phase 3, c'est `ip nhrp redirect` (hub) + `ip nhrp shortcut` (spokes), et les résumés deviennent possibles.
+>   - `ip nhrp map multicast dynamic` sur le hub et `ip nhrp map multicast <hub NBMA>` sur les spokes : sans cela, aucun Hello IGP ne traverse le mGRE.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

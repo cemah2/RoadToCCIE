@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 5.6 (Syslog), 5.4 (SNMP), 4.2 (transferts sécurisés avec SCP)
 > - **Avant de commencer** : Labs 0.04, 1.07 et 1.10
 > - **Au programme** : 13 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Fiches de révision** : [Supervision et gestion](../../docs/fiches/services-ip.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -114,6 +115,25 @@ L'équipe d'exploitation de NetCorp découvre les pannes par les appels des util
 **Tâche 12.** Sans attendre l'archive automatique, copie à la main la configuration courante de R1 vers LNX1 avec **SCP** (`copy running-config scp:`), puis récupère-la depuis LNX1 avec `scp` dans l'autre sens (le serveur SSH de R1 fait aussi serveur SCP : `ip scp server enable`). Fais la même chose en **SFTP** (`copy running-config sftp:`) et, pour la comparaison, en **TFTP** si un serveur est disponible sur LNX1. Pour chacun des trois : quel port, quel chiffrement, quelle authentification ? Lequel choisis-tu pour transférer une image IOS de 500 Mo, et pourquoi ?
 
 **Tâche 13.** Liste le contenu de la mémoire flash de R1 (`dir`), vérifie l'espace libre, puis transfère un fichier de LNX1 vers la flash (`copy scp: flash:`), vérifie son empreinte (`verify /md5 flash:<fichier>`) et supprime-le. Pourquoi vérifier l'empreinte d'une image avant de la déclarer image de démarrage (`boot system`) ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **Supervision et gestion** ([fiche](../../docs/fiches/services-ip.md))
+>   - SNMPv3 : `snmp-server group … v3 priv` **puis** `snmp-server user … v3 auth sha … priv aes 128 …` ; l'utilisateur n'apparaît pas dans la *running-config* (c'est normal), vérifie avec `show snmp user`.
+>   - `snmp-server community public RO` sans ACL = lecture de toute la configuration depuis n'importe où ; et SNMPv2c ne chiffre rien.
+>   - Avec une VRF de gestion, chaque service doit la connaître : `logging host … vrf MGMT`, `ntp server … vrf MGMT` (ou `ntp source`), `snmp-server host … vrf MGMT`, `ip tftp source-interface`, `ip ssh source-interface`.
+>   - SPAN : une session a une seule destination ; le port de destination ne transmet plus de trafic normal ; et RSPAN exige un VLAN `remote-span` sur **tous** les switches traversés.
+>   - Flexible NetFlow : `flow record` + `flow exporter` + `flow monitor`, puis `ip flow monitor … input` sur l'interface ; oublier d'appliquer sur l'interface est l'erreur numéro un (`show flow monitor … cache` vide).
+>   - La sauvegarde par `copy running-config tftp` sans `write memory` sauvegarde la configuration **courante**, pas celle qui redémarrera ; compare toujours avec `show archive config differences`.
+> - **Services IP (DHCP, DNS, NTP)** ([fiche](../../docs/fiches/services-ip.md))
+>   - Sans `ip helper-address` sur l'interface **côté clients**, le broadcast DHCP ne traverse pas le routeur ; et le serveur doit avoir une route de retour vers le sous-réseau des clients (l'adresse source du relais est l'interface du routeur).
+>   - `ip helper-address` relaie aussi TFTP, DNS, NetBIOS, TACACS, etc. (8 ports UDP) : `no ip forward-protocol udp …` pour limiter.
+>   - Le pool DHCP du routeur est choisi par le **sous-réseau de l'interface réceptrice** (ou du relais) : un pool dont le `network` ne correspond à aucune interface ne sert jamais.
+>   - NTP met plusieurs minutes à se synchroniser (`show ntp associations` : `*` devant le pair) ; `ntp master` sans source externe est une horloge locale, utile en lab, à stratum 8 par défaut.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 

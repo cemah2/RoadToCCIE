@@ -16,6 +16,7 @@
 > - **Avant de commencer** : Lab 3.13 (dans le **même** lab EVE), lab 2.24 (QoS)
 > - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
 > - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 1 h 20 · P3 ≈ 1 h 20 · P4 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
+> - **Fiches de révision** : [QoS](../../docs/fiches/qos.md) · [SD-WAN](../../docs/fiches/sdwan.md) · [NAT / PAT](../../docs/fiches/nat.md) · [IPsec, IKEv2 et VTI](../../docs/fiches/ipsec.md) · [VRF-Lite et segmentation](../../docs/fiches/vrf.md) · [Automatisation](../../docs/fiches/automatisation.md) · [pièges](#pièges-classiques) plus bas
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -124,6 +125,35 @@ Celui du lab 3.12. `198.51.100.1` (Loopback1 d'INET) représente Internet.
 **Tâche 10.** Depuis ADM, sans l'interface graphique : authentifie-toi auprès de SD-WAN Manager (`POST /j_security_check`, puis le jeton XSRF de `GET /dataservice/client/token`), et liste les équipements (`GET /dataservice/device`), les sessions BFD d'EDGE-BDX (`/dataservice/device/bfd/sessions`) et ses interfaces (`/dataservice/device/interface`). Fais-le une fois avec Postman ou `curl` (en gardant le cookie de session), puis avec le script [`sdwan_api.py`](configs/solution/ADM/sdwan_api.py). Pourquoi deux étapes d'authentification ? Que se passe-t-il si tu oublies l'en-tête `X-XSRF-TOKEN` sur un `GET` ? Et sur un `POST` ?
 
 **Tâche 11.** Modifie la description de `GigabitEthernet3` d'EDGE-BDX **par l'API**, à travers le groupe de configuration (profil *service*, parcelle d'interface Ethernet : `GET` de la parcelle, `PUT` avec la description modifiée, puis déploiement du groupe). Vérifie sur EDGE-BDX. Quelle différence entre les points d'entrée `/dataservice/device/...` (lecture d'état) et `/dataservice/v1/config-group/...` (configuration) ? Que renvoie l'API quand le déploiement est encore en cours, et comment suit-on une tâche asynchrone ?
+
+<!-- labgen:pieges:start -->
+## Pièges classiques
+
+> [!WARNING]
+> **À lire avant de commencer, à relire quand ça bloque.** Les erreurs ci-dessous reviennent dans neuf dépannages sur dix sur ces technologies.
+> - **QoS** ([fiche](../../docs/fiches/qos.md))
+>   - `priority` (LLQ) **police** la classe à la bande passante indiquée en cas de congestion : une voix dimensionnée trop juste perd des paquets en pointe ; `bandwidth` ne limite pas.
+>   - La QoS en sortie d'un routeur n'agit qu'en **congestion** : sur une interface Gigabit reliée à un lien opérateur de 20 Mb/s, il faut un `shape average 20000000` parent, puis la politique d'ordonnancement en enfant (QoS hiérarchique).
+>   - `match dscp ef` dans une classe ne sert à rien si rien ne **marque** à la frontière de confiance ; et un switch d'accès remet souvent DSCP à 0 (`mls qos` non configuré ou `trust` absent).
+>   - L'ordre des classes dans la `policy-map` compte pour la classification (première correspondance) ; `class-default` reçoit tout le reste et ne doit pas être oubliée dans le partage (`bandwidth remaining percent`).
+>   - Le marquage d'un tunnel GRE/IPsec copie le ToS vers l'en-tête externe par défaut (`qos pre-classify` pour classer sur l'en-tête interne après chiffrement).
+>   - `police` avec `conform-action transmit exceed-action drop` sans `violate-action` : en mode à deux couleurs (seau unique), tout ce qui dépasse le CIR + Bc est jeté ; dimensionne Bc à CIR/8 au moins pour TCP.
+> - **SD-WAN** ([fiche](../../docs/fiches/sdwan.md))
+>   - Un WAN Edge ne joint rien sans **heure juste** et certificat valide : la première vérification est `show clock` et `show sdwan control connections` (colonne *state* et *error* : `CRTVERFL`, `DCONFAIL`, `BIDNTVRFD`).
+>   - Le `system-ip` est une identité, pas une adresse routée ; le `site-id` doit être le même sur tous les routeurs d'un site (sinon pas de tunnel IPsec entre eux… ce qui est voulu) et différent entre sites.
+>   - Une couleur **privée** suppose une connectivité directe entre les TLOC ; derrière un NAT, utilise une couleur publique ou `restrict` ; sinon les BFD restent `down` (`show sdwan bfd sessions`).
+>   - Une politique centralisée s'applique à une **liste de sites** et ne fait rien sans activation (`activate`) ; et une politique de contrôle (vSmart) qui filtre les TLOC coupe le plan de données en silence.
+> - **NAT / PAT** ([fiche](../../docs/fiches/nat.md))
+>   - Sans `ip nat inside` **et** `ip nat outside` sur les bonnes interfaces, la règle existe mais rien n'est traduit : `show ip nat statistics` montre les interfaces.
+>   - L'ACL du NAT décrit le trafic à traduire : avec `permit ip any any`, le trafic entre LAN internes passe aussi par le NAT ; exclure les réseaux internes (`deny`) avant le `permit`.
+>   - `ip nat inside source list 1 interface e0/0 overload` : sans `overload`, un seul hôte à la fois sort (NAT dynamique un pour un sur une adresse).
+>   - Une traduction en cours bloque la suppression de la règle (`%Dynamic mapping in use`) : `clear ip nat translation *` d'abord.
+> - **IPsec, IKEv2 et VTI** ([fiche](../../docs/fiches/ipsec.md))
+>   - Une crypto map ne monte le tunnel qu'au premier paquet **intéressant** (ACL) : `show crypto isakmp sa` vide avant un ping n'est pas une panne.
+>   - Les ACL de crypto map doivent être **miroirs** exacts des deux côtés ; un `any` d'un côté et un sous-réseau de l'autre = phase 2 échoue (`proxy identities not supported`).
+>   - Le NAT s'applique avant IPsec : exclure le trafic VPN de l'ACL de NAT (`deny ip LAN-A LAN-B` en tête), sinon les paquets sont traduits et ne correspondent plus à l'ACL de chiffrement.
+>   - VTI : le trafic est décidé par le **routage** (route statique ou IGP vers le tunnel), plus par une ACL ; oublier la route = tunnel up, rien ne passe.
+<!-- labgen:pieges:end -->
 
 ## Vérifications et résultats attendus
 
