@@ -175,6 +175,21 @@ asav:
   symbol: firewall
   ram_estimate_mb: 2048
 
+nxos:
+  label: "Nexus 9000v NX-OS 10.5"
+  type: qemu
+  template: nxosv9k
+  image: nxosv9k-10.5.1-f
+  cpu: 2
+  ram: 8192
+  ethernet: 9
+  console: telnet
+  # 1re carte = mgmt0 : Eth1/1 est la 2e carte (index EVE 1)
+  iface: {format: "Eth1/{n}", first: 0}
+  icon: Switch L3.png
+  symbol: l3switch
+  ram_estimate_mb: 8192
+
 vyos:
   label: "VyOS Stream 2026.03"
   type: qemu

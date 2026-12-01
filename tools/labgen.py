@@ -104,6 +104,12 @@ def iface_long(kind_name: str, short: str) -> str:
         for pat, rep in rules:
             if re.match(pat, short, re.I):
                 return re.sub(pat, rep, short, flags=re.I)
+    if kind_name == "nxos":
+        for pat, rep in ((r"^Eth(\d+/\d+)(\.\d+)?$", r"Ethernet\1\2"), (r"^lo(\d+)$", r"loopback\1"),
+                         (r"^vl(\d+)$", r"Vlan\1"), (r"^po(\d+)$", r"port-channel\1"), (r"^nve(\d+)$", r"nve\1")):
+            if re.match(pat, short):
+                return re.sub(pat, rep, short)
+        return short
     for pat, rep in ((r"^Gi(\d+(?:/\d+)*)(\.\d+)?$", r"GigabitEthernet\1\2"), (r"^lo(\d+)$", r"Loopback\1"),
                      (r"^tu(\d+)$", r"Tunnel\1"), (r"^vl(\d+)$", r"Vlan\1")):
         if re.match(pat, short):

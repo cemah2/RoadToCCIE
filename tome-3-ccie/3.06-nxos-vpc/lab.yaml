@@ -1,0 +1,131 @@
+id: '3.06'
+title: 'NX-OS : prise en main et vPC'
+short: NXOS-vPC
+level: 4
+duration: 4 h
+certifications:
+- Hors CCIE EI · data center (DCCOR)
+nodes:
+  CORE:
+    kind: iol-l3
+    x: 450
+    y: 80
+    role: Cœur du campus
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.60.255.1/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.60.200.1/24
+      desc: Réseau du campus (simulé)
+  N9K-1:
+    kind: nxos
+    x: 230
+    y: 280
+    role: vPC primaire
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.60.255.11/32
+      desc: Router-ID
+    - if: vl10
+      ipv4: 10.60.10.252/24
+      desc: VLAN 10 (HSRP .254)
+    - if: vl20
+      ipv4: 10.60.20.252/24
+      desc: VLAN 20 (HSRP .254)
+    - if: vl3999
+      ipv4: 10.60.0.9/30
+      desc: OSPF entre les deux Nexus
+  N9K-2:
+    kind: nxos
+    x: 670
+    y: 280
+    role: vPC secondaire
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.60.255.12/32
+      desc: Router-ID
+    - if: vl10
+      ipv4: 10.60.10.253/24
+      desc: VLAN 10 (HSRP .254)
+    - if: vl20
+      ipv4: 10.60.20.253/24
+      desc: VLAN 20 (HSRP .254)
+    - if: vl3999
+      ipv4: 10.60.0.10/30
+      desc: OSPF entre les deux Nexus
+  ACC1:
+    kind: iol-l2
+    x: 450
+    y: 500
+    role: Switch d'accès (vPC 20)
+    label_pos: right
+  ORPH:
+    kind: vpcs
+    x: 230
+    y: 500
+    role: Orphelin · 10.60.10.20
+  SRV10:
+    kind: vpcs
+    x: 330
+    y: 680
+    role: VLAN 10 · 10.60.10.10
+  PC20:
+    kind: vpcs
+    x: 570
+    y: 680
+    role: VLAN 20 · 10.60.20.10
+links:
+- a: CORE:e0/0
+  b: N9K-1:Eth1/6
+  style: routed
+  subnet: 10.60.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_dist: 48
+- a: CORE:e0/1
+  b: N9K-2:Eth1/6
+  style: routed
+  subnet: 10.60.0.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_dist: 48
+- a: N9K-1:Eth1/1
+  b: N9K-2:Eth1/1
+  style: trunk
+  bundle: Po1 · peer-link
+  a_dist: 70
+  b_dist: 70
+- a: N9K-1:Eth1/2
+  b: N9K-2:Eth1/2
+  style: trunk
+  bundle: Po1 · peer-link
+  a_dist: 70
+  b_dist: 70
+- a: N9K-1:Eth1/3
+  b: N9K-2:Eth1/3
+  style: routed
+  subnet: 10.255.255.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: peer-keepalive (VRF KEEPALIVE)
+  label_offset: 48
+  a_dist: 70
+  b_dist: 70
+- a: N9K-1:Eth1/4
+  b: ACC1:e0/0
+  style: trunk
+  bundle: vPC 20
+- a: N9K-2:Eth1/4
+  b: ACC1:e0/1
+  style: trunk
+  bundle: vPC 20
+- a: N9K-1:Eth1/5
+  b: ORPH:eth0
+- a: ACC1:e0/2
+  b: SRV10:eth0
+- a: ACC1:e0/3
+  b: PC20:eth0
