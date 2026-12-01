@@ -35,4 +35,5 @@ Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switch
 | [4.06](4.06-ipv6-bout-en-bout/) | [IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4](4.06-ipv6-bout-en-bout/) | ★★★★★ | 4 h | CCIE EI 1.6, CCIE EI 5.3, ENARSI 1.10.a, ENCOR 3.3 |
 | [4.07](4.07-qos-bout-en-bout/) | [QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA](4.07-qos-bout-en-bout/) | ★★★★★ | 4 h | CCIE EI 4.6, ENCOR 1.6, ENARSI 2.2 |
 | [4.08](4.08-dmvpn-double-hub-fvrf/) | [DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3](4.08-dmvpn-double-hub-fvrf/) | ★★★★★ | 5 h | CCIE EI 3.2, CCIE EI 3.3, ENARSI 2.3, ENARSI 2.4 |
+| [4.09](4.09-commutation-mst-pvst/) | [Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections](4.09-commutation-mst-pvst/) | ★★★★★ | 4 h | CCIE EI 1.1, ENCOR 3.1.b, ENCOR 3.1.c |
 <!-- labgen:catalog:end -->

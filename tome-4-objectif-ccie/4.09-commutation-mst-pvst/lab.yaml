@@ -1,0 +1,139 @@
+id: '4.09'
+title: 'Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections'
+short: MST-PVST
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 1.1
+- ENCOR 3.1.b
+- ENCOR 3.1.c
+nodes:
+  SW1:
+    kind: iol-l2
+    x: 420
+    y: 120
+    role: MST · racine CIST et MST1
+    label_pos: left
+  SW2:
+    kind: iol-l2
+    x: 860
+    y: 120
+    role: MST · racine MST2
+    label_pos: right
+  SW3:
+    kind: iol-l2
+    x: 640
+    y: 300
+    role: MST · accès bâtiment A
+    label_pos: right
+  SW4:
+    kind: iol-l2
+    x: 300
+    y: 620
+    role: Rapid PVST+ · bâtiment B
+    label_pos: left
+  SW5:
+    kind: iol-l2
+    x: 980
+    y: 620
+    role: Rapid PVST+ · bâtiment B
+    label_pos: right
+  PC1:
+    kind: vpcs
+    x: 540
+    y: 440
+    role: VLAN 10 · 10.10.10.1
+    label_pos: bottom
+    addresses:
+    - if: eth0
+      ipv4: 10.10.10.1/24
+      desc: Poste de test
+  PC3:
+    kind: vpcs
+    x: 740
+    y: 440
+    role: VLAN 20 · 10.10.20.3
+    label_pos: bottom
+    addresses:
+    - if: eth0
+      ipv4: 10.10.20.3/24
+      desc: Poste de test
+  PC2:
+    kind: vpcs
+    x: 300
+    y: 790
+    role: VLAN 10 · 10.10.10.2
+    label_pos: bottom
+    addresses:
+    - if: eth0
+      ipv4: 10.10.10.2/24
+      desc: Poste de test
+  PC4:
+    kind: vpcs
+    x: 980
+    y: 790
+    role: VLAN 20 · 10.10.20.4
+    label_pos: bottom
+    addresses:
+    - if: eth0
+      ipv4: 10.10.20.4/24
+      desc: Poste de test
+groups:
+- name: Région MST CAMPUS
+  nodes:
+  - SW1
+  - SW2
+  - SW3
+  - PC1
+  - PC3
+  color: blue
+  pad: 55
+- name: Bâtiment B · Rapid PVST+
+  nodes:
+  - SW4
+  - SW5
+  - PC2
+  - PC4
+  color: orange
+  pad: 45
+links:
+- a: SW1:e0/0
+  b: SW2:e0/0
+  style: trunk
+  label: Po1 (LACP)
+  bundle: Po1
+- a: SW1:e0/1
+  b: SW2:e0/1
+  style: trunk
+  bundle: Po1
+- a: SW1:e0/2
+  b: SW3:e0/0
+  style: trunk
+- a: SW2:e0/2
+  b: SW3:e0/1
+  style: trunk
+  a_dist: 62
+- a: SW1:e0/3
+  b: SW4:e0/0
+  style: trunk
+  label: Frontière
+- a: SW2:e0/3
+  b: SW5:e0/0
+  style: trunk
+  label: Frontière
+- a: SW4:e0/1
+  b: SW5:e0/1
+  style: trunk
+  label: Lien du bâtiment B
+- a: SW3:e0/2
+  b: PC1:eth0
+  style: access
+- a: SW3:e0/3
+  b: PC3:eth0
+  style: access
+- a: SW4:e0/2
+  b: PC2:eth0
+  style: access
+- a: SW5:e0/2
+  b: PC4:eth0
+  style: access
