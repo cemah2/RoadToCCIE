@@ -165,6 +165,8 @@ Importe `eve/Lab-4-21-Examen-Complet.zip`, démarre tout et attends trois minute
 | Services et supervision | 5 | 4.20, section 6 |
 | Sécurité | 5 | 4.20, section 7 |
 
+Après la correction, remplis le [rapport de score](rapport-de-score.md) : un résultat par domaine du blueprint, les causes d'erreur et les trois labs à refaire avant le prochain essai. C'est lui qui dit si tu es prêt, pas le total.
+
 La correction se fait avec les tableaux de vérification de [4.19](../4.19-examen-blanc-deploy-1/) et de [4.20](../4.20-examen-blanc-deploy-2/), plus un test de résilience : coupe `Ethernet0/0` de R1 ; les agences, le siège et le datacenter doivent continuer de joindre Internet en IPv4 et de se joindre entre eux.
 
 <!-- labgen:bilan:start -->

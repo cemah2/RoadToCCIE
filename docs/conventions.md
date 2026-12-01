@@ -80,7 +80,25 @@ Dans le fil rouge NetCorp : 10 ADMIN, 20 USERS, 30 SERVEURS, 40 VOIX (à partir 
 
 Par défaut : utilisateur `admin`, mot de passe et enable secret indiqués dans l'énoncé (`Cisco!Lab` dans les labs techniques, `NetCorp!2026` dans le fil rouge). **Ce sont des mots de passe de lab** : ne les réutilise jamais ailleurs.
 
-## 8. Charte des schémas
+## 8. Syntaxe IOS XE : les formes retenues
+
+Les solutions utilisent la syntaxe d'IOS XE 17.x, celle des images IOL et Catalyst 8000V des labs, et celle attendue aux examens. Quand deux formes existent, le workbook retient la moderne ; l'ancienne n'apparaît que pour être reconnue (dans un état initial à corriger, ou un ticket).
+
+| Sujet | Forme retenue | Forme ancienne (à reconnaître, pas à écrire) |
+|---|---|---|
+| Secret d'enable et comptes | `enable algorithm-type scrypt secret …`, `username … algorithm-type scrypt secret …` (type 9) | `enable password`, `enable secret` type 5 (MD5), `username … password` (type 0 ou 7) |
+| Accès distant | `ip ssh version 2`, `transport input ssh`, `login local` ou AAA ; `ip ssh server algorithm …` pour durcir | Telnet (gardé seulement dans le lab 1.09, où il sert de service à filtrer) |
+| Authentification OSPF | `key chain` + `cryptographic-algorithm hmac-sha-256`, `ip ospf authentication key-chain` | `ip ospf authentication message-digest` + `message-digest-key … md5` |
+| Authentification EIGRP | mode nommé, `authentication mode hmac-sha-256` | mode classique, `authentication mode md5` |
+| Authentification BGP, HSRP, NTP | `neighbor … password` (MD5, seule option sur IOS XE) ; HSRP et NTP avec `key chain` ou `md5` | — |
+| IPsec | IKEv2 (`crypto ikev2 …`), VTI ou FlexVPN ; IKEv1 (`crypto isakmp`) seulement dans les labs d'interopérabilité et chez Durand (réseau hérité) | crypto map IKEv1 |
+| Images logicielles | `install add file … activate commit` (mode *install*) | `boot system flash:…` (mode *bundle*, qui disparaît après la 17.18) |
+| Sauvegardes et copies | `archive` + SCP ou SFTP, `copy … scp:` / `sftp:` | TFTP |
+| SNMP | SNMPv3 `authPriv` (SHA, AES) | SNMPv2c `community` (gardé pour illustrer ce qu'on ne fait plus) |
+| Syslog et heure | `service timestamps log datetime msec localtime show-timezone`, NTP authentifié | — |
+| Journaux de configuration | `archive log config` | — |
+
+## 9. Charte des schémas
 
 Les schémas sont générés automatiquement à partir de `lab.yaml` ([tools/labgen.py](../tools/labgen.py)).
 
