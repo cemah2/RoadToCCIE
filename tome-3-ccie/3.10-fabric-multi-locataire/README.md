@@ -1,0 +1,151 @@
+# Lab 3.10 · Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 5 h |
+| **Blueprint** | ENCOR v1.2 2.2.a (VRF) et 2.3.b (VXLAN) ; hors CCIE EI : data center (DCCOR, DCIE) |
+| **Prérequis** | Lab 3.09, lab 2.33 (segmentation et routeur de fusion) |
+| **Technologies** | Plusieurs VRF dans une fabric EVPN (une L3VNI par locataire), VNI de niveau 2 étendu entre leaves, routes de type 5 (préfixes), `redistribute direct` avec *route-map*, leaf de bordure en VRF-Lite (sous-interfaces 802.1Q, une session eBGP par VRF), route par défaut par locataire, routeur de fusion, prévention de boucle d'AS |
+
+## Contexte
+
+La fabric du lab 3.09 accueille un second **locataire** : une filiale de NetCorp, dont les serveurs ne doivent jamais parler directement à ceux de la maison mère. Chaque locataire a sa VRF de bout en bout dans la fabric, et ne rejoint l'extérieur, ou l'autre locataire, qu'en passant par le **leaf de bordure** et un **routeur de fusion** (demain, un pare-feu).
+
+## Objectifs
+
+- Ajouter un locataire complet (VRF, L3VNI, VLAN, passerelle *anycast*).
+- Annoncer des préfixes en routes de type 5 et lire la différence avec les routes de type 2.
+- Raccorder chaque VRF à l'extérieur en VRF-Lite sur un leaf de bordure.
+- Expliquer comment deux locataires communiquent, et pourquoi seulement par le routeur de fusion.
+
+## Topologie
+
+![Topologie du lab 3.10](topology.svg)
+
+<!-- labgen:resources:start -->
+**11 nœuds** : 4 × Nexus 9000v NX-OS 10.5, 6 × PC virtuel (VPCS), 1 × Routeur IOL-XE 17.15  
+**RAM estimée** : ~32.6 Go · Fichier EVE : [`eve/Lab-3-10-Fabric-Multi-Locataire.zip`](eve/Lab-3-10-Fabric-Multi-Locataire.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **SPINE1** | Ethernet1/1 | `10.70.10.0/31` | LEAF1 Eth1/1 |
+| **SPINE1** | Ethernet1/2 | `10.70.10.2/31` | LEAF2 Eth1/1 |
+| **SPINE1** | loopback0 | `10.70.0.1/32` | Router-ID |
+| **SPINE2** | Ethernet1/1 | `10.70.10.4/31` | LEAF1 Eth1/2 |
+| **SPINE2** | Ethernet1/2 | `10.70.10.6/31` | LEAF2 Eth1/2 |
+| **SPINE2** | loopback0 | `10.70.0.2/32` | Router-ID |
+| **LEAF1** | Ethernet1/1 | `10.70.10.1/31` | SPINE1 Eth1/1 |
+| **LEAF1** | Ethernet1/2 | `10.70.10.5/31` | SPINE2 Eth1/1 |
+| **LEAF1** | Ethernet1/5 | - | H1 eth0 |
+| **LEAF1** | Ethernet1/6 | - | H3 eth0 |
+| **LEAF1** | Ethernet1/7 | - | H5 eth0 |
+| **LEAF1** | Vlan10 | `10.80.10.1/24` | Passerelle anycast VLAN 10 (VRF TENANT-A) |
+| **LEAF1** | Vlan20 | `10.80.20.1/24` | Passerelle anycast VLAN 20 (VRF TENANT-A) |
+| **LEAF1** | Vlan30 | `10.90.30.1/24` | Passerelle anycast VLAN 30 (VRF TENANT-B) |
+| **LEAF1** | loopback0 | `10.70.0.11/32` | Router-ID |
+| **LEAF1** | loopback1 | `10.70.1.11/32` | Source VTEP (nve1) |
+| **LEAF2** | Ethernet1/1 | `10.70.10.3/31` | SPINE1 Eth1/2 |
+| **LEAF2** | Ethernet1/2 | `10.70.10.7/31` | SPINE2 Eth1/2 |
+| **LEAF2** | Ethernet1/5 | - | H2 eth0 |
+| **LEAF2** | Ethernet1/6 | - | H4 eth0 |
+| **LEAF2** | Ethernet1/7 | - | H6 eth0 |
+| **LEAF2** | Ethernet1/8 | - | EXT e0/0 |
+| **LEAF2** | Ethernet1/8.100 | `10.90.100.2/30` | Vers EXT, VRF TENANT-A |
+| **LEAF2** | Ethernet1/8.200 | `10.90.200.2/30` | Vers EXT, VRF TENANT-B |
+| **LEAF2** | Vlan10 | `10.80.10.1/24` | Passerelle anycast VLAN 10 (VRF TENANT-A) |
+| **LEAF2** | Vlan20 | `10.80.20.1/24` | Passerelle anycast VLAN 20 (VRF TENANT-A) |
+| **LEAF2** | Vlan30 | `10.90.30.1/24` | Passerelle anycast VLAN 30 (VRF TENANT-B) |
+| **LEAF2** | loopback0 | `10.70.0.12/32` | Router-ID |
+| **LEAF2** | loopback1 | `10.70.1.12/32` | Source VTEP (nve1) |
+| **H1** | eth0 | - | LEAF1 Eth1/5 |
+| **H3** | eth0 | - | LEAF1 Eth1/6 |
+| **H2** | eth0 | - | LEAF2 Eth1/5 |
+| **H4** | eth0 | - | LEAF2 Eth1/6 |
+| **H5** | eth0 | - | LEAF1 Eth1/7 |
+| **H6** | eth0 | - | LEAF2 Eth1/7 |
+| **EXT** | Ethernet0/0 | - | LEAF2 Eth1/8 |
+| **EXT** | Ethernet0/0.100 | `10.90.100.1/30` | Vers LEAF2, VRF TENANT-A |
+| **EXT** | Ethernet0/0.200 | `10.90.200.1/30` | Vers LEAF2, VRF TENANT-B |
+| **EXT** | Loopback1 | `198.51.100.1/24` | Internet (simulé) |
+<!-- labgen:addressing:end -->
+
+| Locataire | VRF, L3VNI | VLAN, L2VNI | Réseau | Serveurs |
+|---|---|---|---|---|
+| A (NetCorp) | `TENANT-A`, 50001 (VLAN 3001) | 10 → 10010, 20 → 10020 | `10.80.10.0/24`, `10.80.20.0/24` | H1 à H4 (lab 3.09) |
+| B (filiale) | `TENANT-B`, 50002 (VLAN 3002) | 30 → 10030 | `10.90.30.0/24`, passerelle *anycast* `.1` | H5 (LEAF1), H6 (LEAF2) |
+
+| Bordure | Valeur |
+|---|---|
+| LEAF2 Eth1/8 ↔ EXT e0/0 | Trunk 802.1Q : VLAN 100 pour `TENANT-A` (`10.90.100.0/30`), VLAN 200 pour `TENANT-B` (`10.90.200.0/30`) |
+| BGP | Fabric AS 65070, EXT AS 65100 ; une session par VRF ; EXT envoie une route par défaut |
+| Annonces vers EXT | `TENANT-A` : `10.80.0.0/16` jusqu'en `/24` ; `TENANT-B` : `10.90.30.0/24` ; jamais de `/32` |
+
+## Mise en place
+
+1. Importe `eve/Lab-3-10-Fabric-Multi-Locataire.zip` et démarre tous les nœuds (4 Nexus).
+2. Spines et leaves démarrent dans l'état final du lab 3.09 (locataire A complet). EXT est prêt. LEAF1 Eth1/7, LEAF2 Eth1/7 et Eth1/8 ne sont pas configurés.
+
+## Tâches
+
+### Partie 1 : le second locataire
+
+**Tâche 1.** Sur les deux leaves, crée la VRF `TENANT-B` (L3VNI 50002, VLAN 3002), le VLAN 30 (L2VNI 10030), sa passerelle *anycast* `10.90.30.1` et le port de H5 ou H6. Ajoute les VNI à `nve1` et à `evpn`. Depuis H5, `ping 10.90.30.16` (même VLAN, autre leaf) puis `ping 10.90.30.1`.
+
+**Tâche 2.** Depuis H5, `ping 10.80.10.11` (H1, locataire A). Pourquoi est-ce impossible ? Lis `show ip route vrf TENANT-B` et `show bgp l2vpn evpn` : quel élément empêche les routes de A d'entrer dans B ?
+
+### Partie 2 : les routes de type 5
+
+**Tâche 3.** Dans chaque VRF, redistribue les réseaux des SVI (et eux seuls) dans BGP. Lis `show bgp l2vpn evpn route-type 5` : que contient une route de type 5, et en quoi diffère-t-elle d'une route de type 2 ? Pourquoi a-t-on besoin des deux ?
+
+### Partie 3 : la bordure
+
+**Tâche 4.** Sur LEAF2, configure Eth1/8 et ses deux sous-interfaces, chacune dans sa VRF, puis une session eBGP par VRF vers EXT. N'accepte que la route par défaut ; n'annonce que les réseaux du locataire, sans `/32`. Vérifie `show bgp vrf all summary` sur LEAF2 et `show ip bgp` sur EXT.
+
+**Tâche 5.** Sur LEAF1, `show ip route 0.0.0.0/0 vrf TENANT-A`. D'où vient cette route, et sous quelle forme est-elle arrivée de LEAF2 ? Depuis H1, `ping 198.51.100.1`.
+
+**Tâche 6.** Depuis H5, `ping 10.80.10.11`, puis `trace 10.80.10.11`. Le chemin passe-t-il par EXT ? Pourquoi `TENANT-B` ne reçoit-il pas d'EXT la route précise `10.80.10.0/24`, alors qu'EXT la connaît ?
+
+**Tâche 7.** *(Papier)* Remplace EXT par un pare-feu : où mettre les règles entre locataires ? Quelles autres méthodes de fuite de routes entre VRF existent dans une fabric EVPN, et pourquoi le routeur de fusion reste-t-il le choix le plus courant ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show nve vni` (LEAF1) | 10010, 10020, 10030 `Up` ; 50001 et 50002 en `L3` |
+| `ping 10.90.30.16` (H5) | OK |
+| `show bgp l2vpn evpn route-type 5` (LEAF1) | Réseaux des SVI des deux leaves, et `0.0.0.0/0` de LEAF2, dans chaque VRF |
+| `show bgp vrf all summary` (LEAF2) | EXT établi dans `TENANT-A` et `TENANT-B` |
+| `show ip bgp` (EXT) | `10.80.10.0/24`, `10.80.20.0/24`, `10.90.30.0/24` ; aucun `/32` |
+| `trace 10.80.10.11` (H5) | Passe par `10.90.200.1` puis `10.90.100.2` (EXT) |
+
+## Indices
+
+<details>
+<summary>Tâche 6 : la boucle d'AS</summary>
+
+EXT apprend `10.80.10.0/24` de la session `TENANT-A` (chemin d'AS `65070`) et le réannonce à la session `TENANT-B`… qui appartient au même AS 65070.
+</details>
+
+## Pour aller plus loin
+
+- Mets une ACL sur EXT qui n'autorise entre locataires que HTTP et le *ping*.
+- Ajoute un second leaf de bordure et une seconde session vers EXT : la route par défaut est alors en ECMP dans la fabric.
+- Remplace la fuite par EXT par des *route-targets* importés croisés pour un réseau de services partagés (DNS, NTP) seulement.
+
+## Questions d'entretien
+
+1. Combien de L3VNI faut-il, et pourquoi une par VRF ?
+2. Différence entre une route EVPN de type 2 et de type 5 ?
+3. Qu'est-ce que le VRF-Lite sur un leaf de bordure ?
+4. Pourquoi deux locataires d'une même fabric ne se voient-ils pas ?
+5. Comment les faire communiquer de façon contrôlée ?
+6. Pourquoi filtrer les `/32` vers l'extérieur ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et [`configs/solution/`](configs/solution/).

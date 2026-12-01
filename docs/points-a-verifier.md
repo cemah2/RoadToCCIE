@@ -111,6 +111,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 3.07 | 4 Nexus 9000v simultanés (32 Go) ; `/31` et MTU 9216 sur Nexus 9000v ; `bfd` sous `router ospf` ; message exact d'une redistribution sans *route-map* ; `show routing hash` sur Nexus 9000v ; agrégat BGP construit depuis les routes OSPF redistribuées | ⏳ |
 | 3.08 | Underlay multicast PIM-SM et RP *anycast* pour VXLAN sur Nexus 9000v (plan de données VXLAN du 9000v) ; mélange multicast et `ingress-replication protocol static` sur une même `nve1` ; capture EVE sur un lien de Nexus ; sorties de `show nve vni` et `show nve peers` | ⏳ |
 | 3.09 | `suppress-arp` sur Nexus 9000v (TCAM) ; `advertise l2vpn evpn` encore accepté en 10.5 ; `ingress-replication protocol bgp` ; formats de `show l2route evpn mac all` et des routes de type 2 ; routage symétrique dans le plan de données du 9000v | ⏳ |
+| 3.10 | Sous-interfaces 802.1Q (`Ethernet1/8.100`) en VRF sur Nexus 9000v ; route par défaut eBGP réannoncée en type 5 ; rejet par boucle d'AS de la route de l'autre locataire ; `redistribute direct` en type 5 ; chemin réel du `trace` entre locataires | ⏳ |
 
 ## Fil rouge
 

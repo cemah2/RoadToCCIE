@@ -120,7 +120,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.07 | NX-OS : fabric spine-leaf, OSPF, BFD et BGP en bordure | ✅ |
 | 3.08 | VXLAN en flood and learn : multicast et réplication à la source | ✅ |
 | 3.09 | VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast | ✅ |
-| 3.10 | Fabric VXLAN EVPN multi-locataire | ⏳ |
+| 3.10 | Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure | ✅ |
 | | **→ NetCorp NC.09 : le datacenter** | ⏳ |
 | **SD-WAN Cisco** | | |
 | 3.11 | Contrôleurs SD-WAN et certificats | ⏳ |
