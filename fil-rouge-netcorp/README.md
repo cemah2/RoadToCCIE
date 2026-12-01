@@ -18,7 +18,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | NC.06 | La sécurisation | ISE : TACACS+ pour les administrateurs, 802.1X et MAB (Lyon fermé, Paris en surveillance) ; CoPP ; réseau invité en VRF | Lab 2.33 | ✅ Disponible |
 | NC.07 | Le rachat | Société de Grenoble sous EIGRP en `10.1.0.0/16` comme Lyon : redistribution mutuelle filtrée et étiquetée, double NAT statique | Lab 2.10 | ✅ Disponible |
 | NC.08 | Le datacenter | Fabric VXLAN EVPN à Paris, raccordée au campus en VRF-lite (OSPF, résumé étiqueté) ; supervision centralisée : Syslog et SNMPv3 | Lab 3.10 | ✅ Disponible |
-| NC.09 | Le WAN opérateur | MPLS L3VPN fourni par TransitNet, puis migration vers le SD-WAN | Lab 3.16 | ⏳ |
+| NC.09 | Le WAN opérateur | VPN MPLS de TransitNet entre Paris, Lyon et Bordeaux (eBGP, étanchéité, secours par la liaison louée et le DMVPN) ; étude de migration vers le SD-WAN | Lab 3.16 | ✅ Disponible |
 | NC.10 | L'automatisation | NetBox comme source de vérité, Ansible, télémétrie, puis mock final de style CCIE | Lab 3.26 | ⏳ |
 
 ## Conventions propres à NetCorp
@@ -42,4 +42,5 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | [NC.06](netcorp-06-la-securisation/) | [NetCorp 06 : la sécurisation](netcorp-06-la-securisation/) | ★★★★☆ | 8 h | ENCOR 5.1.b, ENCOR 5.2.b, ENCOR 2.2.a, ENCOR 5.4.b, CCIE EI 5.1 |
 | [NC.07](netcorp-07-le-rachat/) | [NetCorp 07 : le rachat](netcorp-07-le-rachat/) | ★★★★☆ | 8 h | ENARSI 1.2, ENARSI 1.4, ENARSI 1.1, ENCOR 3.3.b, CCIE EI 1.2 |
 | [NC.08](netcorp-08-le-datacenter/) | [NetCorp 08 : le datacenter](netcorp-08-le-datacenter/) | ★★★★★ | 8 h | ENCOR 2.3.b, ENCOR 2.2.a, ENARSI 1.2, ENCOR 4.1, Hors CCIE EI · data center (DCCOR) |
+| [NC.09](netcorp-09-le-wan-operateur/) | [NetCorp 09 : le WAN opérateur](netcorp-09-le-wan-operateur/) | ★★★★★ | 8 h | CCIE EI 3.1, ENARSI 1.2, ENARSI 1.11, CCIE EI 1.5, CCIE EI 2.1 |
 <!-- labgen:catalog:end -->
