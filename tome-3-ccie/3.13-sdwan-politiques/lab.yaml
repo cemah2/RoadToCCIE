@@ -2,7 +2,7 @@ id: '3.13'
 title: 'SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif)'
 short: SDWAN-Politiques
 level: 5
-duration: 5 h
+duration: 4 h
 certifications:
 - CCIE EI 2.4
 - CCIE EI 2.5

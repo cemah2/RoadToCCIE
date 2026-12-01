@@ -1,0 +1,105 @@
+id: '3.15'
+title: 'Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE'
+short: MPLS-ISIS-LDP
+level: 4
+duration: 4 h
+certifications:
+- CCIE EI 3.1
+- Hors CCIE EI · opérateur (SPCOR)
+nodes:
+  PE1:
+    kind: xrv9k
+    x: 140
+    y: 300
+    role: PE · IOS XR · 172.20.255.1
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.1/32
+      desc: Router-ID, NET 49.0001.1720.2025.5001.00
+    label_pos: left
+  P1:
+    kind: xrv9k
+    x: 460
+    y: 140
+    role: P · IOS XR · 172.20.255.11
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.11/32
+      desc: Router-ID, NET 49.0001.1720.2025.5011.00
+  P2:
+    kind: iol-l3
+    x: 460
+    y: 460
+    role: P · IOS-XE · 172.20.255.12
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.12/32
+      desc: Router-ID, NET 49.0001.1720.2025.5012.00
+  PE2:
+    kind: iol-l3
+    x: 800
+    y: 140
+    role: PE · IOS-XE · 172.20.255.2
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.2/32
+      desc: Router-ID, NET 49.0001.1720.2025.5002.00
+  PE3:
+    kind: iol-l3
+    x: 800
+    y: 460
+    role: PE · IOS-XE · 172.20.255.3
+    addresses:
+    - if: lo0
+      ipv4: 172.20.255.3/32
+      desc: Router-ID, NET 49.0001.1720.2025.5003.00
+groups:
+- name: TransitNet · AS 64500 · IS-IS niveau 2
+  nodes:
+  - PE1
+  - P1
+  - P2
+  - PE2
+  - PE3
+  color: orange
+  pad: 80
+links:
+- a: PE1:Gi0/0/0/0
+  b: P1:Gi0/0/0/0
+  style: routed
+  subnet: 172.20.0.0/31
+  a_ip: '.0'
+  b_ip: '.1'
+  a_dist: 48
+- a: PE1:Gi0/0/0/1
+  b: P2:e0/0
+  style: routed
+  subnet: 172.20.0.2/31
+  a_ip: '.0'
+  b_ip: '.1'
+  a_dist: 62
+- a: P1:Gi0/0/0/1
+  b: P2:e0/1
+  style: routed
+  subnet: 172.20.0.4/31
+  a_ip: '.0'
+  b_ip: '.1'
+- a: P1:Gi0/0/0/2
+  b: PE2:e0/0
+  style: routed
+  subnet: 172.20.0.6/31
+  a_ip: '.0'
+  b_ip: '.1'
+- a: P2:e0/2
+  b: PE2:e0/1
+  style: routed
+  subnet: 172.20.0.8/31
+  a_ip: '.0'
+  b_ip: '.1'
+  a_dist: 80
+- a: P2:e0/3
+  b: PE3:e0/0
+  style: routed
+  subnet: 172.20.0.10/31
+  a_ip: '.0'
+  b_ip: '.1'

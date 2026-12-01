@@ -128,7 +128,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.13 | SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif) | ✅ |
 | 3.14 | SD-WAN Cisco : groupes de configuration, accès Internet local et QoS | ✅ |
 | **L'opérateur TransitNet** | | |
-| 3.15 | Cœur MPLS : IS-IS et LDP (IOS XR et IOS-XE) | ⏳ |
+| 3.15 | Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE | ✅ |
 | 3.16 | MPLS L3VPN : TransitNet ouvre ses services | ⏳ |
 | | **→ NetCorp NC.09 : le WAN opérateur** | ⏳ |
 | 3.17 | L3VPN avancé : hub and spoke, extranet, Internet en VRF | ⏳ |

@@ -233,6 +233,21 @@ nxos:
   symbol: l3switch
   ram_estimate_mb: 8192
 
+xrv9k:
+  label: "IOS XRv 9000 24.3"
+  type: qemu
+  template: xrv9k
+  image: xrv9k-fullk9-24.3.1
+  cpu: 4
+  ram: 16384
+  ethernet: 7
+  console: telnet
+  # 1re carte = MgmtEth0/RP0/CPU0/0, 2e et 3e réservées par XRv 9000 : Gi0/0/0/0 est la 4e carte (index EVE 3)
+  iface: {format: "Gi0/0/0/{n}", first: -3, aliases: {Mgmt0: 0}}
+  icon: Router.png
+  symbol: router
+  ram_estimate_mb: 14000
+
 vyos:
   label: "VyOS Stream 2026.03"
   type: qemu
