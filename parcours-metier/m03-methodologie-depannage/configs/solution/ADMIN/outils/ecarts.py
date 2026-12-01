@@ -28,10 +28,11 @@ from netmiko import ConnectHandler
 
 ICI = Path(__file__).resolve().parent
 SECTIONS = ("hostname", "interface", "router ", "ip route", "ip nat", "ip access-list", "access-list", "ip sla",
-            "track", "spanning-tree", "no spanning-tree", "vlan", "ip dhcp", "crypto", "username", "enable",
+            "track", "spanning-tree", "no spanning-tree", "ip dhcp", "crypto", "username", "enable",
             "route-map", "ntp", "logging", "snmp-server", "aaa", "ip default-gateway", "ip ssh", "archive")
-DEFAUTS_IGNORES = {"spanning-tree mode pvst", "spanning-tree extend system-id",
-                   "vlan internal allocation policy ascending"}
+DEFAUTS_IGNORES = {"spanning-tree mode pvst", "spanning-tree extend system-id"}
+# Les VLAN ne sont pas compares : en mode VTP serveur (le defaut), ils sont dans vlan.dat et
+# n'apparaissent pas dans « show running-config ». On les verifie avec « show vlan brief ».
 INTERFACE_VIDE = {"no ip address", "shutdown"}  # interface inutilisee telle qu'IOS l'affiche
 NORMALISATIONS = [
     (re.compile(r"^(\s+)\d+ (permit|deny|remark) "), r"\1\2 "),     # numeros de sequence des ACL
