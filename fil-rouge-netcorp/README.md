@@ -21,6 +21,33 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | NC.09 | Le WAN opérateur | VPN MPLS de TransitNet entre Paris, Lyon et Bordeaux (eBGP, étanchéité, secours par la liaison louée et le DMVPN) ; étude de migration vers le SD-WAN | Lab 3.16 | ✅ Disponible |
 | NC.10 | L'automatisation et l'épreuve finale | Plateforme NetBox, Ansible et supervision du WAN sur PAR-SUP1 ; épreuve de dépannage de style CCIE (cinq pannes, deux heures) | Lab 3.26 | ✅ Disponible |
 
+## Le parcours en un schéma
+
+Les dix étapes s'intercalent dans les tomes : chaque flèche pointillée indique le lab après lequel l'étape se fait.
+
+```mermaid
+flowchart LR
+    subgraph T1["Tome 1 · CCNA"]
+        a1[1.08 NAT] -.-> N1([NC.01 Lyon])
+        a2[1.13 HSRP] -.-> N2([NC.02 Croissance])
+    end
+    subgraph T2["Tome 2 · CCNP"]
+        b1[2.09 EIGRP] -.-> N3([NC.03 Siège])
+        b2[2.10 Redistribution] -.-> N7([NC.07 Rachat])
+        b3[2.16 BGP double] -.-> N4([NC.04 Deux opérateurs])
+        b4[2.21 DMVPN + 3.03] -.-> N5([NC.05 Agences])
+        b5[2.33 Segmentation] -.-> N6([NC.06 Sécurisation])
+    end
+    subgraph T3["Tome 3 · CCIE et au-delà"]
+        c1[3.10 VXLAN EVPN] -.-> N8([NC.08 Datacenter])
+        c2[3.16 MPLS L3VPN] -.-> N9([NC.09 WAN opérateur])
+        c3[3.26 Supervision] -.-> N10([NC.10 Automatisation et épreuve finale])
+    end
+    N1 --> N2 --> N3 --> N4 --> N5 --> N6 --> N7 --> N8 --> N9 --> N10
+```
+
+L'ordre des étapes suit l'histoire de l'entreprise, pas strictement celui des labs : NC.07 (rachat, redistribution) se prépare avec le lab 2.10 mais se joue après NC.06, une fois le réseau sécurisé.
+
 ## Conventions propres à NetCorp
 
 - **Nommage** : `<SITE>-<RÔLE><n°>`, par exemple `LYO-RTR1`, `LYO-SW2` ou `PAR-CORE1`. Codes de site : LYO (Lyon), PAR (Paris, siège à partir de l'étape 3), agences BDX, LIL, NTE.
