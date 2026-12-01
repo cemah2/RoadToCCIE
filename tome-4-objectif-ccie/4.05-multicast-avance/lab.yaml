@@ -1,0 +1,208 @@
+id: '4.05'
+title: 'Multicast avancé : BSR, Auto-RP, SSM, MSDP et MBGP entre deux domaines'
+short: Multicast-Avance
+level: 5
+duration: 5 h
+certifications:
+- CCIE EI 4.4
+- ENARSI 1.12
+- ENCOR 3.3.d
+nodes:
+  SRCA:
+    kind: iol-l3
+    x: 70
+    y: 300
+    role: Source · 10.1.10.10
+    label_pos: bottom
+  A1:
+    kind: iol-l3
+    x: 260
+    y: 300
+    role: DR de la source
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.1/32
+      desc: Router-ID
+  A2:
+    kind: iol-l3
+    x: 470
+    y: 140
+    role: C-RP 239.1/16 · C-BSR
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.2/32
+      desc: Router-ID, C-RP principal, MSDP
+    - if: lo2
+      ipv4: 10.1.254.2/32
+      desc: C-RP de secours (239.2/16)
+  A3:
+    kind: iol-l3
+    x: 470
+    y: 460
+    role: C-RP 239.2/16 · C-BSR
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.3/32
+      desc: Router-ID, C-RP principal
+    - if: lo2
+      ipv4: 10.1.254.3/32
+      desc: C-RP de secours (239.1/16)
+  RCVA:
+    kind: iol-l3
+    x: 470
+    y: 650
+    role: Récepteur · 10.1.30.10
+    label_pos: right
+  A4:
+    kind: iol-l3
+    x: 690
+    y: 300
+    role: Bordure · AS 65001
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.4/32
+      desc: Router-ID
+  B1:
+    kind: iol-l3
+    x: 950
+    y: 300
+    role: Bordure · AS 65002
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.1/32
+      desc: Router-ID
+  B2:
+    kind: iol-l3
+    x: 1170
+    y: 140
+    role: RP Auto-RP · agent de mappage
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.2/32
+      desc: Router-ID, RP Auto-RP, MSDP
+  B3:
+    kind: iol-l3
+    x: 1170
+    y: 460
+    role: DR des récepteurs
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.2.255.3/32
+      desc: Router-ID
+  RCVB:
+    kind: iol-l3
+    x: 1170
+    y: 650
+    role: Récepteur · 10.2.30.10
+    label_pos: right
+groups:
+- name: Domaine A · AS 65001 · BSR
+  nodes:
+  - SRCA
+  - A1
+  - A2
+  - A3
+  - A4
+  - RCVA
+  color: blue
+  pad: 55
+- name: Domaine B · AS 65002 · Auto-RP
+  nodes:
+  - B1
+  - B2
+  - B3
+  - RCVB
+  color: orange
+  pad: 55
+links:
+- a: SRCA:e0/0
+  b: A1:e0/2
+  style: access
+  subnet: 10.1.10.0/24
+  a_ip: '.10'
+  b_ip: '.1'
+- a: A1:e0/0
+  b: A2:e0/0
+  style: routed
+  subnet: 10.1.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  a_dist: 62
+- a: A1:e0/1
+  b: A3:e0/0
+  style: routed
+  subnet: 10.1.0.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_dist: 62
+  label_offset: -30
+- a: A2:e0/1
+  b: A4:e0/0
+  style: routed
+  subnet: 10.1.0.8/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_dist: 62
+- a: A3:e0/1
+  b: A4:e0/1
+  style: routed
+  subnet: 10.1.0.12/30
+  a_ip: '.1'
+  b_ip: '.2'
+  a_dist: 62
+  b_dist: 62
+- a: A3:e0/2
+  b: RCVA:e0/0
+  style: access
+  subnet: 10.1.30.0/24
+  a_ip: '.1'
+  b_ip: '.10'
+- a: A4:e0/2
+  b: B1:e0/2
+  style: wan
+  subnet: 100.64.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: Unicast (sans PIM)
+  label_offset: -22
+- a: A4:e0/3
+  b: B1:e0/3
+  style: wan
+  subnet: 100.64.0.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: Multicast (PIM)
+  label_offset: 22
+- a: B1:e0/0
+  b: B2:e0/0
+  style: routed
+  subnet: 10.2.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  a_dist: 62
+- a: B2:e0/1
+  b: B3:e0/0
+  style: routed
+  subnet: 10.2.0.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: B1:e0/1
+  b: B3:e0/1
+  style: routed
+  subnet: 10.2.0.8/30
+  a_ip: '.1'
+  b_ip: '.2'
+  a_dist: 62
+- a: B3:e0/2
+  b: RCVB:e0/0
+  style: access
+  subnet: 10.2.30.0/24
+  a_ip: '.1'
+  b_ip: '.10'
