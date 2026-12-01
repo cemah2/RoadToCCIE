@@ -38,7 +38,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 1.14 | Chargement de la configuration de démarrage des Catalyst 8000V par EVE ; partie 5 : tableau des VPN (papier), rien à vérifier en lab | ⏳ |
 | 1.14 | IPsec IKEv2 sur Catalyst 8000V sans licence (débit limité) | ⏳ |
 | 1.15 | Installation de bind9 sur Lubuntu par Cloud0 | ⏳ |
-| 1.16 | SNMPv3 `authPriv` (AES 128) entre IOL-XE et `snmpwalk` de Lubuntu | ⏳ |
+| 1.16 | SNMPv3 `authPriv` (AES 128) entre IOL-XE et `snmpwalk` de Lubuntu ; partie 5 : `copy running-config sftp:` sur IOL, `ip scp server enable` (AAA requis), `verify /md5` | ⏳ |
 | 1.16 | `archive` avec `path scp://` et mot de passe dans l'URL | ⏳ |
 | 1.17 | Comportement du VLAN voix avec un « téléphone » simulé par un routeur IOL ; partie 5 : nœud SW1 à trois groupes de ports (`ethernet=3`) et interfaces `Ethernet2/x` ; `spanning-tree portfast trunk` sur IOL-L2 | ⏳ |
 | 1.18 | Nom du modèle EVE (`c9800cl`), installation depuis l'ISO, accès à l'interface web | ⏳ |

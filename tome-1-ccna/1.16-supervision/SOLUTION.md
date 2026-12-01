@@ -193,6 +193,45 @@ interface Ethernet0/1
 
 Avec une authentification AAA (lab 1.10), le champ `user` donne le **nom de l'administrateur** : on sait qui a fait quoi, et quand. `hidekeys` masque les mots de passe saisis dans les commandes journalisées.
 
+## Partie 5 : copier des fichiers vers et depuis l'équipement
+
+### Tâche 12
+
+```
+R1#copy running-config scp://admin@192.168.100.20/sauvegardes/R1-manuel.cfg
+Address or name of remote host [192.168.100.20]?
+Destination username [admin]?
+Destination filename [sauvegardes/R1-manuel.cfg]?
+Password:
+!!
+R1(config)#ip scp server enable
+admin@LNX1:~$ scp admin@10.255.0.1:running-config ./R1-depuis-lnx.cfg
+R1#copy running-config sftp://admin@192.168.100.20/sauvegardes/R1-sftp.cfg
+```
+
+| Protocole | Port | Chiffrement | Authentification | Usage |
+|---|---|---|---|---|
+| TFTP | UDP 69 | Aucun | Aucune | Réseau isolé, démarrage d'équipements vierges (PXE, téléphones) ; à proscrire pour une configuration |
+| SCP | TCP 22 (dans SSH) | Oui | Comme SSH (mot de passe ou clé) ; côté IOS, AAA requis pour le serveur SCP | Sauvegardes, transferts de petits fichiers depuis un script |
+| SFTP | TCP 22 (dans SSH) | Oui | Comme SSH | Même sécurité que SCP, mais un vrai protocole de fichiers : reprise, listage, droits ; recommandé par les éditeurs modernes à la place de SCP |
+| FTP | TCP 21 + données | Aucun (sauf FTPS) | Mot de passe en clair | Hérité ; encore utilisé pour les grosses images sur réseau d'administration isolé |
+| HTTPS | TCP 443 | Oui | Selon le serveur | `copy https://…` pour télécharger une image depuis un dépôt interne |
+
+Pour une image de 500 Mo : SFTP ou SCP depuis le réseau d'administration (TFTP est lent, sans reprise, et sa taille de bloc par défaut limite les gros fichiers sur les vieux serveurs) ; FTP reste acceptable sur un réseau isolé quand la vitesse prime.
+
+### Tâche 13
+
+```
+R1#dir flash:
+R1#copy scp://admin@192.168.100.20/images/test.bin flash:
+R1#verify /md5 flash:test.bin
+....Done!
+verify /md5 (flash:test.bin) = 1a2b3c...
+R1#delete flash:test.bin
+```
+
+L'empreinte (MD5 ou, mieux, SHA-512 : `verify /sha512`) se compare à celle publiée par le constructeur sur la page de téléchargement : une image tronquée par un transfert interrompu, ou modifiée (une image piégée est un scénario d'attaque réel), ne démarrerait pas, ou démarrerait avec une porte dérobée. On vérifie **avant** `boot system flash:<image>` et `write memory`, et on garde l'ancienne image en flash jusqu'au redémarrage réussi, pour pouvoir revenir en arrière depuis le ROMMON si besoin. Sur IOS XE récent, `install add file … activate commit` fait cette vérification lui-même.
+
 ## Réponses aux questions d'entretien
 
 1. 0 *emergencies*, 1 *alerts*, 2 *critical*, 3 *errors*, 4 *warnings*, 5 *notifications*, 6 *informational*, 7 *debugging*. Le serveur reçoit en général **informational** (6) : tout sauf le débogage.

@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Niveau** | ★★★☆☆ |
-| **Durée estimée** | 3 h |
+| **Durée estimée** | 3 h 30|
 | **Blueprint** | CCNA v2.0 : 5.6 (Syslog), 5.4 (SNMP), 4.2 (transferts sécurisés avec SCP) |
 | **Prérequis** | Labs 0.04, 1.07 et 1.10 |
-| **Technologies** | Niveaux de gravité Syslog, destinations des journaux, rsyslog (un fichier par équipement), SNMPv2c et SNMPv3 (`authPriv`), vues et groupes, OID et MIB, `snmpwalk`, traps et `snmptrapd`, `archive` (sauvegarde automatique par SCP, journal des modifications) |
+| **Technologies** | Niveaux de gravité Syslog, destinations des journaux, rsyslog (un fichier par équipement), SNMPv2c et SNMPv3 (`authPriv`), vues et groupes, OID et MIB, `snmpwalk`, traps et `snmptrapd`, `archive` (sauvegarde automatique par SCP, journal des modifications), copies SCP, SFTP et TFTP (`copy`, `ip scp server enable`), vérification d'empreinte (`verify /md5`) |
 
 ## Contexte
 
@@ -99,6 +99,12 @@ L'équipe d'exploitation de NetCorp découvre les pannes par les appels des util
 
 **Tâche 11.** Sauvegarde les configurations.
 
+### Partie 5 : copier des fichiers vers et depuis l'équipement (CCNA 4.2)
+
+**Tâche 12.** Sans attendre l'archive automatique, copie à la main la configuration courante de R1 vers LNX1 avec **SCP** (`copy running-config scp:`), puis récupère-la depuis LNX1 avec `scp` dans l'autre sens (le serveur SSH de R1 fait aussi serveur SCP : `ip scp server enable`). Fais la même chose en **SFTP** (`copy running-config sftp:`) et, pour la comparaison, en **TFTP** si un serveur est disponible sur LNX1. Pour chacun des trois : quel port, quel chiffrement, quelle authentification ? Lequel choisis-tu pour transférer une image IOS de 500 Mo, et pourquoi ?
+
+**Tâche 13.** Liste le contenu de la mémoire flash de R1 (`dir`), vérifie l'espace libre, puis transfère un fichier de LNX1 vers la flash (`copy scp: flash:`), vérifie son empreinte (`verify /md5 flash:<fichier>`) et supprime-le. Pourquoi vérifier l'empreinte d'une image avant de la déclarer image de démarrage (`boot system`) ?
+
 ## Vérifications et résultats attendus
 
 | Commande | Résultat attendu |
@@ -111,6 +117,7 @@ L'équipe d'exploitation de NetCorp découvre les pannes par les appels des util
 | `snmptrapd -f -Lo` pendant le `shutdown` | Un trap `linkDown` (`1.3.6.1.6.3.1.1.5.3`), puis un `linkUp` |
 | `ls /home/sauvegarde/sauvegardes/` | `R1-<date>-0`, `R2-…`, `SW1-…` |
 | `show archive log config all` | La commande de description, avec l'utilisateur et la ligne d'origine |
+| `dir flash:` et `verify /md5` (R1) | Fichier transféré présent, empreinte affichée, puis supprimé |
 
 ## Indices
 
@@ -155,7 +162,7 @@ archive
 - Passe aussi les **traps en SNMPv3** : il faut déclarer sur `snmptrapd` l'*engine ID* de chaque équipement (`show snmp engineID`).
 - Installe un vrai outil de supervision (LibreNMS ou Zabbix) : c'est le sujet du lab 3.26.
 - Mets les sauvegardes sous **Git** sur LNX1 et observe l'historique des modifications avec `git diff`.
-- Sauvegarde vers un serveur **SFTP** plutôt que SCP.
+- Fais pointer l'archive automatique (tâche 9) vers SFTP plutôt que SCP.
 
 ## Questions d'entretien
 
