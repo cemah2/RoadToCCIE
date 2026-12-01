@@ -27,6 +27,8 @@ jobs:
       - name: Construire le site
         run: python3 tools/site.py
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true     # active GitHub Pages (source : Actions) au premier passage
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site/public
