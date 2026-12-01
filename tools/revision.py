@@ -8,6 +8,11 @@ Tout est généré à partir des labs (lab.yaml, README.md, SOLUTION.md) :
   python3 tools/revision.py suivi       -> docs/suivi-progression.md (liste à cocher)
   python3 tools/revision.py all
 
+Et, sur TA copie remplie du suivi (hors dépôt) :
+
+  python3 tools/revision.py aujourdhui mon-suivi.md     -> les reprises du jour (répétition espacée)
+  python3 tools/revision.py durees mon-suivi.md         -> durée réelle vs prévue, labs à recalibrer
+
 Ces fichiers sont régénérés par « labgen.py build --all ».
 """
 import argparse
@@ -195,26 +200,164 @@ def cmd_suivi():
            "simplement « fait sans solution » / « avec solution »), l'auto-évaluation par technologie (A : sans aide, B : avec la "
            "documentation, C : pas encore ; les technologies sont listées dans l'encadré de fin de chaque lab), et ce qu'il reste à refaire. Un lab fait **avec** la "
            "solution n'est pas acquis : prévois de le refaire à l'aveugle deux à quatre semaines plus tard (voir "
-           "[la méthode](methode.md)).", ""]
+           "[la méthode](methode.md)).", "",
+           "Deux commandes lisent ta copie remplie : `python3 tools/revision.py aujourdhui mon-suivi.md` propose les "
+           "reprises du jour (3 jours après un C, 10 jours après un B, 30 jours après un A, puis l'intervalle double à "
+           "chaque reprise réussie) ; `python3 tools/revision.py durees mon-suivi.md` compare tes durées réelles aux "
+           "durées prévues et signale les labs à recalibrer. Formats acceptés : date `2026-12-01` ou `01/12/2026`, "
+           "durée réelle `2h30`, `2 h 30`, `150 min` ; plusieurs passages séparés par `;` dans les colonnes Date et Résultat.", ""]
     for t, label in TOPS:
         rows = [(d, y) for d, y in labs() if d.parent.name == t]
         if not rows:
             continue
-        out += [f"## {label}", "", "| Fait | Lab | Niveau | Durée prévue | Date | Résultat | Auto-éval. (A/B/C par techno) | À refaire / notes |",
-                "|---|---|---|---|---|---|---|---|"]
+        out += [f"## {label}", "", "| Fait | Lab | Niveau | Durée prévue | Durée réelle | Date | Résultat | Auto-éval. (A/B/C par techno) | À refaire / notes |",
+                "|---|---|---|---|---|---|---|---|---|"]
         for d, y in rows:
             rel = "../" + d.relative_to(ROOT).as_posix()
             stars = "★" * int(y.get("level", 1)) + "☆" * (5 - int(y.get("level", 1)))
-            out.append(f"| ☐ | [{y['id']}]({rel}/) {y['title']} | {stars} | {y.get('duration', '-')} | | | | |")
+            out.append(f"| ☐ | [{y['id']}]({rel}/) {y['title']} | {stars} | {y.get('duration', '-')} | | | | | |")
         out.append("")
     (DOCS / "suivi-progression.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
     print("[revision] docs/suivi-progression.md")
 
 
+# --------------------------------------------------------------------------- lecture d'un suivi rempli
+
+import datetime as _dt
+
+
+def _parse_date(s):
+    s = s.strip()
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d/%m/%y", "%d.%m.%Y"):
+        try:
+            return _dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def _parse_minutes(s):
+    """'2 h 30' / '2h30' / '2h' / '150 min' / '1:45' -> minutes ; None si vide."""
+    s = s.strip().lower().replace(",", ".")
+    if not s or s == "-":
+        return None
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*h(?:\s*(\d{1,2}))?\s*(?:min)?$", s)
+    if m:
+        return int(round(float(m.group(1)) * 60)) + int(m.group(2) or 0)
+    m = re.match(r"^(\d+)\s*(?:min|mn|m)$", s)
+    if m:
+        return int(m.group(1))
+    m = re.match(r"^(\d+):(\d{2})$", s)
+    if m:
+        return int(m.group(1)) * 60 + int(m.group(2))
+    return None
+
+
+def lire_suivi(path):
+    """Rend une liste de dict par lab : id, titre, prevu (min), reel (min), passages [(date, resultat)], eval (pire lettre), notes."""
+    rows = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 8 or cells[0] in ("Fait", "") or set(cells[0]) <= set("-: "):
+            continue
+        m = re.match(r"\[([^\]]+)\]\([^)]*\)\s*(.*)", cells[1])
+        if not m:
+            continue
+        lid, titre = m.group(1), m.group(2)
+        nouveau = len(cells) >= 9  # avec colonne Durée réelle
+        prevu = _parse_minutes(cells[3])
+        reel = _parse_minutes(cells[4]) if nouveau else None
+        dates = [d for d in (_parse_date(x) for x in cells[5 if nouveau else 4].split(";")) if d]
+        resultats = [x.strip() for x in cells[6 if nouveau else 5].split(";") if x.strip()]
+        segments = [s for s in cells[7 if nouveau else 6].upper().split(";") if s.strip()]
+        evals = re.findall(r"\b([ABC])\b", segments[-1]) if segments else []  # le dernier passage compte
+        notes = cells[8] if nouveau else cells[7]
+        fait = cells[0] not in ("☐", "")
+        if resultats and "avec solution" in resultats[-1].lower() and "C" not in evals:
+            evals.append("C")
+        pire = max(evals) if evals else None  # 'C' > 'B' > 'A'
+        rows.append({"id": lid, "titre": titre, "prevu": prevu, "reel": reel, "dates": sorted(dates),
+                     "resultats": resultats, "eval": pire, "notes": notes, "fait": fait or bool(dates)})
+    return rows
+
+
+INTERVALLES = {"C": 3, "B": 10, "A": 30}
+
+
+def cmd_aujourdhui(path, aujourdhui=None, maxi=3):
+    today = aujourdhui or _dt.date.today()
+    rows = lire_suivi(path)
+    faits = [r for r in rows if r["fait"] and r["dates"]]
+    dus = []
+    for r in faits:
+        base = INTERVALLES.get(r["eval"] or "B", 10)
+        # chaque reprise déjà faite double l'intervalle (répétition espacée simple)
+        intervalle = base * (2 ** max(0, len(r["dates"]) - 1))
+        echeance = r["dates"][-1] + _dt.timedelta(days=intervalle)
+        retard = (today - echeance).days
+        if retard >= 0:
+            dus.append((retard, r, echeance))
+    dus.sort(key=lambda x: (-x[0], x[1]["eval"] or "B"))
+    print(f"Reprises au {today:%d/%m/%Y} : {len(dus)} lab(s) dû(s) sur {len(faits)} fait(s).")
+    if not dus:
+        prochain = min(((r["dates"][-1] + _dt.timedelta(days=INTERVALLES.get(r["eval"] or "B", 10) * (2 ** max(0, len(r["dates"]) - 1))), r) for r in faits), default=None)
+        if prochain:
+            print(f"Rien à reprendre aujourd'hui. Prochaine échéance : {prochain[1]['id']} le {prochain[0]:%d/%m/%Y}.")
+        else:
+            print("Aucun lab daté dans ce suivi : remplis la colonne Date (et l'auto-évaluation) au fil des labs.")
+        return
+    print("À faire aujourd'hui, à l'aveugle (README seulement, pas de solution), dans cet ordre :\n")
+    for retard, r, ech in dus[:maxi]:
+        raison = {"C": "noté C (pas acquis)", "B": "noté B (avec la doc)", "A": "noté A (consolidation)"}.get(r["eval"] or "B")
+        print(f"  - {r['id']} {r['titre']}  — {raison}, {len(r['dates'])} passage(s), échéance {ech:%d/%m} ({"à l’heure" if retard == 0 else f"{retard} j de retard"})")
+        if r["notes"]:
+            print(f"      note : {r['notes']}")
+    if len(dus) > maxi:
+        print(f"\n  … et {len(dus) - maxi} autre(s) en attente : {', '.join(r['id'] for _, r, _ in dus[maxi:])}. Pas plus de {maxi} par jour : la régularité compte plus que le volume.")
+    print("\nAprès chaque reprise : nouvelle date (séparée par « ; »), nouvelle lettre. Un A deux fois de suite = lab acquis, l'intervalle double.")
+    print("Si une reprise est un C : refais le lab complet dans 3 jours, et relis la fiche de révision avant (docs/fiches/).")
+
+
+def cmd_durees(path):
+    rows = [r for r in lire_suivi(path) if r["prevu"] and r["reel"]]
+    if not rows:
+        print("Aucune durée réelle renseignée (colonne « Durée réelle », formats : 2h30, 2 h 30, 150 min).")
+        return
+    ratios = [r["reel"] / r["prevu"] for r in rows]
+    moy = sum(ratios) / len(ratios)
+    print(f"{len(rows)} lab(s) avec durée réelle. Ratio réel/prévu moyen : {moy:.2f} (1,00 = conforme).")
+    if moy > 1.3:
+        print("  → Tu mets en moyenne plus de 30 % de plus que prévu : prévois tes sessions avec ce coefficient, ce n'est pas un problème de niveau mais de planning.")
+    elif moy < 0.7:
+        print("  → Tu vas nettement plus vite que prévu : passe aux défis chronométrés (docs/defis.md) et aux variantes (tools/variante.py) pour garder de la marge de progression.")
+    ecarts = sorted(rows, key=lambda r: -(r["reel"] / r["prevu"]))
+    gros = [r for r in ecarts if r["reel"] / r["prevu"] > 1.3]
+    if gros:
+        print("\nLabs nettement plus longs que prévu (> +30 %) : à relire avant de les reprendre, et à noter dans docs/points-a-verifier.md si l'énoncé est en cause.")
+        for r in gros:
+            print(f"  - {r['id']} {r['titre']} : {r['reel']} min pour {r['prevu']} min prévues (×{r['reel'] / r['prevu']:.1f})")
+    courts = [r for r in ecarts if r["reel"] / r["prevu"] < 0.6]
+    if courts:
+        print("\nLabs nettement plus courts (< 60 %) : vérifie que toutes les parties et toutes les vérifications ont été faites.")
+        for r in courts:
+            print(f"  - {r['id']} {r['titre']} : {r['reel']} min pour {r['prevu']} min prévues")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["questions", "blueprint", "suivi", "all"])
+    ap.add_argument("cmd", choices=["questions", "blueprint", "suivi", "all", "aujourdhui", "durees"])
+    ap.add_argument("suivi", nargs="?", help="ta copie remplie de docs/suivi-progression.md (pour aujourdhui / durees)")
+    ap.add_argument("--date", help="simuler une autre date (AAAA-MM-JJ)")
     a = ap.parse_args()
+    if a.cmd in ("aujourdhui", "durees"):
+        chemin = a.suivi or (DOCS / "suivi-progression.md")
+        if a.cmd == "aujourdhui":
+            cmd_aujourdhui(chemin, _parse_date(a.date) if a.date else None)
+        else:
+            cmd_durees(chemin)
+        return
     if a.cmd in ("questions", "all"):
         cmd_questions()
     if a.cmd in ("blueprint", "all"):

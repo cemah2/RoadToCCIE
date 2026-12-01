@@ -6,3 +6,8 @@ __pycache__/
 configs/panne/
 .panne-en-cours.json
 verifications-*.md
+/*/*/inventaire.yaml
+/*/*/testbed.yaml
+variante-*/
+.examen/
+rapport-examen-*.md

@@ -5,6 +5,7 @@ Usage :
     python3 tools/panne.py tome-2-ccnp/2.05-ospf-multizone                 # choisit une panne, l'applique, écrit le secret
     python3 tools/panne.py tome-2-ccnp/2.05-ospf-multizone --nombre 3      # trois pannes à la fois
     python3 tools/panne.py tome-2-ccnp/2.05-ospf-multizone --lister        # pannes possibles sur ce lab (sans les appliquer)
+    python3 tools/panne.py tome-2-ccnp/2.05-ospf-multizone --type mtu,acl  # seulement ces types (pour rejouer une panne sur papier)
     python3 tools/panne.py --reveler                                       # affiche la ou les pannes de la dernière injection
 
 Fonctionnement : les pannes sont construites à partir de configs/solution/ (le réseau sain), par des
@@ -199,6 +200,7 @@ def main():
     ap.add_argument("--lister", action="store_true")
     ap.add_argument("--reveler", action="store_true")
     ap.add_argument("--graine", type=int, help="graine aléatoire, pour rejouer la même session")
+    ap.add_argument("--type", help="ne tirer que parmi ces types (noms de --lister, séparés par des virgules), ex. --type ospf-zone,mtu")
     a = ap.parse_args()
     if a.reveler:
         if not SECRET.exists():
@@ -211,6 +213,12 @@ def main():
     if not a.lab or not (a.lab / "configs" / "solution").exists():
         sys.exit("Indique un dossier de lab qui a un dossier configs/solution/.")
     cands = candidats(a.lab)
+    if a.type:
+        voulus = {x.strip() for x in a.type.split(",") if x.strip()}
+        inconnus = voulus - {n for n, _, _ in PANNES}
+        if inconnus:
+            sys.exit(f"Type(s) inconnu(s) : {', '.join(sorted(inconnus))}. Types possibles : {', '.join(n for n, _, _ in PANNES)}")
+        cands = [c for c in cands if c[1] in voulus]
     if a.lister:
         for eq, nom, desc, _ in cands:
             print(f"  {eq:16} {nom:16} {desc}")
