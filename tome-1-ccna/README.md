@@ -10,6 +10,8 @@ Ce tome couvre la partie pratique du **CCNA 200-301 v2.0** : commutation, routag
 
 Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Les labs 1.10, 1.15, 1.16, 1.18, 1.19 et 1.20 ont besoin d'un accès Internet pour leur poste Linux (réseau Cloud0 d'EVE). Les labs 1.14 (IPsec) et 1.20 (RESTCONF) utilisent des Catalyst 8000V (4 Go chacun), et le lab 1.18 un Catalyst 9800-CL (8 Go, image à récupérer).
 
+Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->

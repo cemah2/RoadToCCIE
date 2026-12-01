@@ -10,6 +10,8 @@ Ce tome couvre la partie pratique du **CCNP Enterprise** : l'examen commun **ENC
 
 Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.33) demande 16 Go à lui seul.
 
+Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->

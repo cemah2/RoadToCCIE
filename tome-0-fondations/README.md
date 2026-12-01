@@ -9,6 +9,8 @@ Avant le premier VLAN, il faut savoir se servir de ses outils. Ces quatre labs i
 
 Budget : 2 à 4 Go de RAM par lab. Compte une demi-journée pour l'ensemble si tu débutes.
 
+Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
+
 ## Labs
 
 <!-- labgen:catalog:start -->

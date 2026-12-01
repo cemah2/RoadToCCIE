@@ -24,6 +24,8 @@ Règles générales, sauf mention contraire dans l'énoncé : pas de route stati
 
 Budget : les approfondissements tiennent en 3 à 6 Go de RAM (routeurs et switchs IOL) ; la topologie Helios (dépannage et examens blancs) demande environ 9,5 Go. Les labs 4.11, 4.14 et 4.18 sont des études sur papier.
 
+Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->

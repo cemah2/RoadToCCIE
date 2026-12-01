@@ -12,6 +12,8 @@ Licences : le FortiGate tourne en licence d'essai gratuite, très limitée (3 in
 
 Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données 8 à 16 Go par Nexus 9000v, et le SD-WAN complet 24 Go ou plus (budget « L » de [l'installation](../docs/installation-eve.md)).
 
+Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->
