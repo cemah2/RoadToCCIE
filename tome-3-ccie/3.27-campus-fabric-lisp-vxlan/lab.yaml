@@ -1,0 +1,131 @@
+id: '3.27'
+title: Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main)
+short: Campus-Fabric
+level: 5
+duration: 5 h
+certifications:
+- ENCOR 1.2
+- ENCOR 2.3.c
+- Hors CCIE EI · SD-Access (ENSDA)
+nodes:
+  BCP1:
+    kind: cat9kv
+    x: 480
+    y: 140
+    role: Bordure et plan de contrôle (MS/MR, PxTR)
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.250.0.1/32
+      desc: RLOC
+    - if: Gi1/0/3
+      ipv4: 10.250.9.1/30
+      desc: Vers FUSION (VRF CAMPUS)
+  EDGE1:
+    kind: cat9kv
+    x: 260
+    y: 420
+    role: Edge · VTEP 10.250.0.2
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.250.0.2/32
+      desc: RLOC
+    - if: vl10
+      ipv4: 10.60.10.1/24
+      desc: Passerelle anycast VLAN 10 (VRF CAMPUS)
+    - if: vl20
+      ipv4: 10.60.20.1/24
+      desc: Passerelle anycast VLAN 20 (VRF CAMPUS)
+  EDGE2:
+    kind: cat9kv
+    x: 700
+    y: 420
+    role: Edge · VTEP 10.250.0.3
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.250.0.3/32
+      desc: RLOC
+    - if: vl10
+      ipv4: 10.60.10.1/24
+      desc: Passerelle anycast VLAN 10 (VRF CAMPUS)
+    - if: vl20
+      ipv4: 10.60.20.1/24
+      desc: Passerelle anycast VLAN 20 (VRF CAMPUS)
+  FUSION:
+    kind: iol-l3
+    x: 860
+    y: 140
+    role: Routeur de fusion · AS 65100
+    label_pos: right
+    addresses:
+    - if: lo1
+      ipv4: 198.51.100.1/24
+      desc: Services et Internet (simulés)
+  PC-A1:
+    kind: vpcs
+    x: 160
+    y: 620
+    role: VLAN 10 · 10.60.10.11
+  PC-B1:
+    kind: vpcs
+    x: 360
+    y: 620
+    role: VLAN 20 · 10.60.20.21
+  PC-A2:
+    kind: vpcs
+    x: 600
+    y: 620
+    role: VLAN 10 · 10.60.10.12
+  PC-B2:
+    kind: vpcs
+    x: 800
+    y: 620
+    role: VLAN 20 · 10.60.20.22
+groups:
+- name: Fabric du campus · LISP (plan de contrôle), VXLAN (plan de données), instance 4099
+  nodes:
+  - BCP1
+  - EDGE1
+  - EDGE2
+  - PC-A1
+  - PC-B1
+  - PC-A2
+  - PC-B2
+  color: teal
+  pad: 70
+links:
+- a: EDGE1:Gi1/0/3
+  b: PC-A1:eth0
+  a_dist: 58
+- a: EDGE1:Gi1/0/4
+  b: PC-B1:eth0
+  a_dist: 58
+- a: EDGE2:Gi1/0/3
+  b: PC-A2:eth0
+  a_dist: 58
+- a: EDGE2:Gi1/0/4
+  b: PC-B2:eth0
+  a_dist: 58
+- a: BCP1:Gi1/0/1
+  b: EDGE1:Gi1/0/1
+  style: routed
+  subnet: 10.250.1.0/31
+  a_ip: '.0'
+  b_ip: '.1'
+  label: Underlay IS-IS
+- a: BCP1:Gi1/0/2
+  b: EDGE2:Gi1/0/1
+  style: routed
+  subnet: 10.250.1.2/31
+  a_ip: '.0'
+  b_ip: '.1'
+  label: Underlay IS-IS
+- a: BCP1:Gi1/0/3
+  b: FUSION:e0/0
+  style: routed
+  subnet: 10.250.9.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: VRF CAMPUS, eBGP

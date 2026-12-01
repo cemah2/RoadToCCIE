@@ -60,7 +60,7 @@ Après chaque ajout : `/opt/unetlab/wrappers/unl_wrapper -a fixpermissions`.
 | Cisco ISE | `ise-3.4.0.608` (créé par le script à partir de `ise-3.4.0.608a.SPA.x86_64.iso`) | Tome 2 (802.1X), Tome 3 |
 | Nexus 9000v | `nxosv9k-10.5.1-f` | Tome 3 (data center) |
 | IOS XR 9000v | `xrv9k-fullk9-24.3.1` | Tome 3 (opérateur) |
-| Catalyst 9000v | `cat9kv-*` | Tome 3 |
+| Catalyst 9000v (UADP) | `cat9kv-17.15.1` (18 Go de RAM par commutateur) | Tome 3 (lab 3.27) |
 | SD-WAN Manager / Controller / Validator | `vtmgmt-20.9.9.1`, `vtsmart-20.9.9.1`, `vtbond-20.9.9.1` | Tome 3 |
 | WAN Edge | `c8000v-17-09-04a` (mode contrôleur), `vtedge-20.7.1` | Tome 3 |
 | Windows Server / Windows 11 (évaluation) | `winserver-2025-eval`, `win-11-ent-25h2` | Facultatif (AD, NPS) |

@@ -1,0 +1,142 @@
+# Lab 3.27 · Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main)
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 5 h |
+| **Blueprint** | ENCOR v1.2 1.2 (architecture SD-Access), 2.3.c (LISP) ; hors CCIE EI : SD-Access (ENSDA) |
+| **Prérequis** | Labs 3.08 à 3.10 (VXLAN), lab 3.15 (IS-IS) |
+| **Technologies** | Fabric de campus construite sans contrôleur : *underlay* IS-IS routé, *overlay* LISP (plan de contrôle : enregistrement, résolution, *map-cache*) et VXLAN (plan de données), rôles *edge*, *control plane* (MS/MR) et *border* (PxTR), VRF de fabric (instance 4099), passerelle *anycast*, `ip local-proxy-arp`, mobilité des hôtes (*dynamic-EID*), sortie de la fabric vers un routeur de fusion en eBGP |
+
+## Contexte
+
+Le campus de NetCorp grossit, et ses VLAN étendus sur plusieurs étages finissent par poser les problèmes habituels : boucles, diffusion, mobilité des postes, segmentation difficile. La direction a vu des présentations de **SD-Access** : une *fabric* dans laquelle chaque switch d'accès route, où les postes gardent leur adresse en changeant d'étage, et où les réseaux virtuels sont isolés.
+
+Avant d'acheter Catalyst Center, l'équipe veut comprendre ce qu'il configure : tu construis la fabric **à la main**, sur trois Catalyst 9000v. C'est ce que Catalyst Center génère derrière ses écrans.
+
+## Objectifs
+
+- Construire l'*underlay* et comprendre pourquoi il est entièrement routé.
+- Comprendre et configurer les trois rôles LISP de la fabric : *edge*, *control plane*, *border*.
+- Suivre un enregistrement, une résolution et un *map-cache*.
+- Faire sortir la fabric vers le reste du réseau, et observer la mobilité d'un hôte.
+
+## Topologie
+
+![Topologie du lab 3.27](topology.svg)
+
+<!-- labgen:resources:start -->
+**8 nœuds** : 3 × Catalyst 9000v 17.15, 1 × Routeur IOL-XE 17.15, 4 × PC virtuel (VPCS)  
+**RAM estimée** : ~47.5 Go · Fichier EVE : [`eve/Lab-3-27-Campus-Fabric.zip`](eve/Lab-3-27-Campus-Fabric.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **BCP1** | GigabitEthernet1/0/1 | `10.250.1.0/31` | EDGE1 Gi1/0/1 |
+| **BCP1** | GigabitEthernet1/0/2 | `10.250.1.2/31` | EDGE2 Gi1/0/1 |
+| **BCP1** | GigabitEthernet1/0/3 | `10.250.9.1/30` | FUSION e0/0 |
+| **BCP1** | GigabitEthernet1/0/3 | `10.250.9.1/30` | Vers FUSION (VRF CAMPUS) |
+| **BCP1** | Loopback0 | `10.250.0.1/32` | RLOC |
+| **EDGE1** | GigabitEthernet1/0/1 | `10.250.1.1/31` | BCP1 Gi1/0/1 |
+| **EDGE1** | GigabitEthernet1/0/3 | - | PC-A1 eth0 |
+| **EDGE1** | GigabitEthernet1/0/4 | - | PC-B1 eth0 |
+| **EDGE1** | Loopback0 | `10.250.0.2/32` | RLOC |
+| **EDGE1** | Vlan10 | `10.60.10.1/24` | Passerelle anycast VLAN 10 (VRF CAMPUS) |
+| **EDGE1** | Vlan20 | `10.60.20.1/24` | Passerelle anycast VLAN 20 (VRF CAMPUS) |
+| **EDGE2** | GigabitEthernet1/0/1 | `10.250.1.3/31` | BCP1 Gi1/0/2 |
+| **EDGE2** | GigabitEthernet1/0/3 | - | PC-A2 eth0 |
+| **EDGE2** | GigabitEthernet1/0/4 | - | PC-B2 eth0 |
+| **EDGE2** | Loopback0 | `10.250.0.3/32` | RLOC |
+| **EDGE2** | Vlan10 | `10.60.10.1/24` | Passerelle anycast VLAN 10 (VRF CAMPUS) |
+| **EDGE2** | Vlan20 | `10.60.20.1/24` | Passerelle anycast VLAN 20 (VRF CAMPUS) |
+| **FUSION** | Ethernet0/0 | `10.250.9.2/30` | BCP1 Gi1/0/3 |
+| **FUSION** | Loopback1 | `198.51.100.1/24` | Services et Internet (simulés) |
+| **PC-A1** | eth0 | - | EDGE1 Gi1/0/3 |
+| **PC-B1** | eth0 | - | EDGE1 Gi1/0/4 |
+| **PC-A2** | eth0 | - | EDGE2 Gi1/0/3 |
+| **PC-B2** | eth0 | - | EDGE2 Gi1/0/4 |
+<!-- labgen:addressing:end -->
+
+| Élément | Valeur |
+|---|---|
+| *Underlay* | IS-IS niveau 2, liens en `/31`, MTU système 9100 ; RLOC = Loopback0 (`10.250.0.1` à `.3`) |
+| *Overlay* | VRF `CAMPUS`, instance LISP **4099**, encapsulation VXLAN |
+| Réseaux de la fabric (EID) | VLAN 10 UTILISATEURS `10.60.10.0/24`, VLAN 20 IMPRIMANTES `10.60.20.0/24`, passerelle `.1` sur chaque *edge* |
+| Plan de contrôle | BCP1 : *map-server* et *map-resolver*, site `CAMPUS`, clé `Lisp!NC2026`, EID acceptés : `10.60.0.0/16` et plus précis |
+| Bordure | BCP1 : PxTR ; eBGP AS 65060 (VRF `CAMPUS`) vers FUSION AS 65100 ; la fabric annonce `10.60.0.0/16`, FUSION envoie la route par défaut et `198.51.100.0/24` |
+
+## Mise en place
+
+1. Importe `eve/Lab-3-27-Campus-Fabric.zip`. Chaque Catalyst 9000v demande 4 vCPU et **18 Go** de RAM, et met une dizaine de minutes à démarrer.
+2. Les ports de l'*underlay* sont adressés ; les VLAN existent sur les *edges* ; FUSION est configuré.
+
+## Tâches
+
+### Partie 1 : l'underlay
+
+**Tâche 1.** Configure IS-IS (niveau 2, liens point à point, loopbacks annoncées) sur les trois commutateurs. Vérifie que chaque RLOC joint les autres. Pourquoi une MTU de 9100 ? Pourquoi aucun VLAN ne traverse l'*underlay* ?
+
+### Partie 2 : le plan de contrôle
+
+**Tâche 2.** Sur BCP1, configure le *map-server* et le *map-resolver* : site `CAMPUS`, clé, EID acceptés. Vérifie `show lisp site`.
+
+### Partie 3 : les edges
+
+**Tâche 3.** Sur EDGE1 et EDGE2 : VRF `CAMPUS`, locator-set (Loopback0), service IPv4 en VXLAN vers le MS/MR, instance 4099 avec un *dynamic-EID* par réseau, et les SVI en passerelle *anycast* (même adresse IP et même MAC sur les deux *edges*). Pourquoi la même MAC ?
+
+**Tâche 4.** Fais un `ping` de PC-A1 vers sa passerelle. Que voit BCP1 dans `show lisp site detail` ? Et EDGE1 dans `show lisp instance-id 4099 dynamic-eid` ?
+
+**Tâche 5.** `ping 10.60.10.12` (PC-A2, même réseau, autre *edge*) depuis PC-A1. Le premier paquet est-il perdu ? Lis `show lisp instance-id 4099 ipv4 map-cache` sur EDGE1 avant et après. Pourquoi faut-il `ip local-proxy-arp` dans une fabric sans VLAN étendu ?
+
+**Tâche 6.** Capture le trafic entre BCP1 et EDGE2 pendant un `ping` de PC-B1 vers PC-B2 : en-têtes externes, port UDP, VNI. Quelle instance LISP retrouves-tu dans l'en-tête VXLAN ?
+
+### Partie 4 : la bordure
+
+**Tâche 7.** Sur BCP1 : PxTR, export des enregistrements dans la table de la VRF, eBGP vers FUSION avec un seul agrégat `10.60.0.0/16`. Sur les *edges*, la sortie par défaut vers la bordure (`use-petr`). Vérifie `ping 198.51.100.1` depuis PC-A1 et la table de FUSION.
+
+### Partie 5 : la mobilité
+
+**Tâche 8.** « Déplace » PC-A1 : éteins-le, puis donne son adresse (`10.60.10.11`) à PC-A2, branché sur EDGE2. Que deviennent l'enregistrement sur BCP1 et le *map-cache* de EDGE1 ? Qui prévient EDGE1, et comment (SMR) ? Remets les adresses d'origine.
+
+**Tâche 9.** *(Papier)* Que manque-t-il pour un vrai SD-Access : segmentation par groupes (SGT, politiques), réseau virtuel de niveau 2 (instance `service ethernet`), intégration du Wi-Fi, authentification 802.1X, automatisation par Catalyst Center ? Que change LISP *Pub/Sub* par rapport au modèle ci-dessus ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show isis neighbors` (BCP1) | EDGE1 et EDGE2 `UP` |
+| `show lisp site` (BCP1) | Site `CAMPUS`, EID `/32` des quatre PC enregistrés par leur *edge* |
+| `show lisp instance-id 4099 ipv4 map-cache` (EDGE1, après le *ping*) | `10.60.10.12/32` vers le RLOC `10.250.0.3` |
+| `ping 10.60.10.12` (PC-A1) | OK (le premier paquet peut être perdu) |
+| `ping 198.51.100.1` (PC-A1) | OK, par la bordure |
+| `show ip bgp` (FUSION) | `10.60.0.0/16` seul, appris de BCP1 |
+
+## Indices
+
+<details>
+<summary>Tâche 5 : pas de VLAN étendu</summary>
+
+PC-A1 croit que PC-A2 est sur le même segment et envoie une requête ARP. EDGE2 ne la verra jamais : aucune trame de niveau 2 ne traverse la fabric. C'est la passerelle locale qui doit répondre, puis router le paquet vers le bon RLOC.
+</details>
+
+## Pour aller plus loin
+
+- Ajoute un réseau virtuel `INVITES` (instance 4100, VRF à part) et vérifie l'isolation.
+- Ajoute l'instance de niveau 2 (`service ethernet`, `eid-table vlan`) pour les applications qui ont besoin de diffusion.
+- Remplace le modèle classique par LISP *Pub/Sub* (`route-import`, abonnement des *edges*).
+
+## Questions d'entretien
+
+1. Quels sont les rôles d'une fabric SD-Access, et que fait chacun ?
+2. Pourquoi LISP dans le plan de contrôle et VXLAN dans le plan de données ?
+3. Qu'est-ce qu'un EID, un RLOC, un *map-cache* ?
+4. Comment fonctionne la mobilité d'un hôte dans la fabric ?
+5. À quoi sert la bordure, et qu'est-ce qu'un PxTR ?
+6. Pourquoi une passerelle *anycast* ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et [`configs/solution/`](configs/solution/).

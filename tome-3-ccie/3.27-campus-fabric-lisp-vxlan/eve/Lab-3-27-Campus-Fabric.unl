@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-3-27-Campus-Fabric" id="1a90796a-918c-5df5-b7c6-88a87289be48" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 3.27 - Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main)</description>
+  <topology>
+    <nodes>
+      <node id="1" name="BCP1" type="qemu" template="cat9kv" image="cat9kv-17.15.1" console="telnet" cpu="4" ram="18432" ethernet="9" uuid="d7f7e251-fddf-5b60-933b-82e25115ca64" delay="0" icon="Switch L3.png" config="1" left="612" top="201">
+        <interface id="1" name="Gi1/0/1" type="ethernet" network_id="5"/>
+        <interface id="2" name="Gi1/0/2" type="ethernet" network_id="6"/>
+        <interface id="3" name="Gi1/0/3" type="ethernet" network_id="7"/>
+      </node>
+      <node id="2" name="EDGE1" type="qemu" template="cat9kv" image="cat9kv-17.15.1" console="telnet" cpu="4" ram="18432" ethernet="9" uuid="503691a3-0934-5673-9806-7310bae66cce" delay="0" icon="Switch L3.png" config="1" left="359" top="523">
+        <interface id="1" name="Gi1/0/1" type="ethernet" network_id="5"/>
+        <interface id="3" name="Gi1/0/3" type="ethernet" network_id="1"/>
+        <interface id="4" name="Gi1/0/4" type="ethernet" network_id="2"/>
+      </node>
+      <node id="3" name="EDGE2" type="qemu" template="cat9kv" image="cat9kv-17.15.1" console="telnet" cpu="4" ram="18432" ethernet="9" uuid="5b02508a-3044-5d35-854f-68f78ba64838" delay="0" icon="Switch L3.png" config="1" left="864" top="523">
+        <interface id="1" name="Gi1/0/1" type="ethernet" network_id="6"/>
+        <interface id="3" name="Gi1/0/3" type="ethernet" network_id="3"/>
+        <interface id="4" name="Gi1/0/4" type="ethernet" network_id="4"/>
+      </node>
+      <node id="4" name="FUSION" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="1049" top="201">
+        <interface id="0" name="e0/0" type="ethernet" network_id="7"/>
+      </node>
+      <node id="5" name="PC-A1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="244" top="753">
+        <interface id="0" name="eth0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="6" name="PC-B1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="473" top="753">
+        <interface id="0" name="eth0" type="ethernet" network_id="2"/>
+      </node>
+      <node id="7" name="PC-A2" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="750" top="753">
+        <interface id="0" name="eth0" type="ethernet" network_id="3"/>
+      </node>
+      <node id="8" name="PC-B2" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="979" top="753">
+        <interface id="0" name="eth0" type="ethernet" network_id="4"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-EDGE1-Gi1_0_3" left="301" top="638" visibility="0"/>
+      <network id="2" type="bridge" name="Net-EDGE1-Gi1_0_4" left="416" top="638" visibility="0"/>
+      <network id="3" type="bridge" name="Net-EDGE2-Gi1_0_3" left="807" top="638" visibility="0"/>
+      <network id="4" type="bridge" name="Net-EDGE2-Gi1_0_4" left="922" top="638" visibility="0"/>
+      <network id="5" type="bridge" name="Net-BCP1-Gi1_0_1" left="485" top="362" visibility="0"/>
+      <network id="6" type="bridge" name="Net-BCP1-Gi1_0_2" left="738" top="362" visibility="0"/>
+      <network id="7" type="bridge" name="Net-BCP1-Gi1_0_3" left="830" top="201" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">ISBMYWIgMy4yNyAtIEJDUDEsIGV0YXQgaW5pdGlhbCAodW5kZXJsYXkgYWRyZXNzZSwgc2FucyByb3V0YWdlKQpob3N0bmFtZSBCQ1AxCiEKbm8gaXAgZG9tYWluIGxvb2t1cAp1c2VybmFtZSBhZG1pbiBwcml2aWxlZ2UgMTUgYWxnb3JpdGhtLXR5cGUgc2NyeXB0IHNlY3JldCBOZXRDb3JwITIwMjYKIQpzeXN0ZW0gbXR1IDkxMDAKaXAgcm91dGluZwohCmludGVyZmFjZSBMb29wYmFjazAKIGRlc2NyaXB0aW9uIFJMT0MsIHJvdXRlci1pZCBJUy1JUwogaXAgYWRkcmVzcyAxMC4yNTAuMC4xIDI1NS4yNTUuMjU1LjI1NQohCmludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQxLzAvMQogZGVzY3JpcHRpb24gVW5kZXJsYXkgdmVycyBFREdFMQogbm8gc3dpdGNocG9ydAogaXAgYWRkcmVzcyAxMC4yNTAuMS4wIDI1NS4yNTUuMjU1LjI1NAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MS8wLzIKIGRlc2NyaXB0aW9uIFVuZGVybGF5IHZlcnMgRURHRTIKIG5vIHN3aXRjaHBvcnQKIGlwIGFkZHJlc3MgMTAuMjUwLjEuMiAyNTUuMjU1LjI1NS4yNTQKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEvMC8zCiBkZXNjcmlwdGlvbiBWZXJzIEZVU0lPTiBlMC8wIChzb3J0aWUgZGUgbGEgZmFicmljKQogbm8gc3dpdGNocG9ydAogbm8gc2h1dGRvd24KIQohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="2">ISBMYWIgMy4yNyAtIEVER0UxLCBldGF0IGluaXRpYWwgKHVuZGVybGF5IGFkcmVzc2UsIHNhbnMgcm91dGFnZSkKaG9zdG5hbWUgRURHRTEKIQpubyBpcCBkb21haW4gbG9va3VwCnVzZXJuYW1lIGFkbWluIHByaXZpbGVnZSAxNSBhbGdvcml0aG0tdHlwZSBzY3J5cHQgc2VjcmV0IE5ldENvcnAhMjAyNgohCnN5c3RlbSBtdHUgOTEwMAppcCByb3V0aW5nCiEKaW50ZXJmYWNlIExvb3BiYWNrMAogZGVzY3JpcHRpb24gUkxPQywgcm91dGVyLWlkIElTLUlTCiBpcCBhZGRyZXNzIDEwLjI1MC4wLjIgMjU1LjI1NS4yNTUuMjU1CiEKdmxhbiAxMAogbmFtZSBVVElMSVNBVEVVUlMKIQp2bGFuIDIwCiBuYW1lIElNUFJJTUFOVEVTCiEKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEvMC8xCiBkZXNjcmlwdGlvbiBVbmRlcmxheSB2ZXJzIEJDUDEKIG5vIHN3aXRjaHBvcnQKIGlwIGFkZHJlc3MgMTAuMjUwLjEuMSAyNTUuMjU1LjI1NS4yNTQKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEvMC8zCiBkZXNjcmlwdGlvbiBQQy1BMQogc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAxMAogc3dpdGNocG9ydCBtb2RlIGFjY2Vzcwogc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MS8wLzQKIGRlc2NyaXB0aW9uIFBDLUIxCiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDIwCiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiBzcGFubmluZy10cmVlIHBvcnRmYXN0CiBubyBzaHV0ZG93bgohCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="3">ISBMYWIgMy4yNyAtIEVER0UyLCBldGF0IGluaXRpYWwgKHVuZGVybGF5IGFkcmVzc2UsIHNhbnMgcm91dGFnZSkKaG9zdG5hbWUgRURHRTIKIQpubyBpcCBkb21haW4gbG9va3VwCnVzZXJuYW1lIGFkbWluIHByaXZpbGVnZSAxNSBhbGdvcml0aG0tdHlwZSBzY3J5cHQgc2VjcmV0IE5ldENvcnAhMjAyNgohCnN5c3RlbSBtdHUgOTEwMAppcCByb3V0aW5nCiEKaW50ZXJmYWNlIExvb3BiYWNrMAogZGVzY3JpcHRpb24gUkxPQywgcm91dGVyLWlkIElTLUlTCiBpcCBhZGRyZXNzIDEwLjI1MC4wLjMgMjU1LjI1NS4yNTUuMjU1CiEKdmxhbiAxMAogbmFtZSBVVElMSVNBVEVVUlMKIQp2bGFuIDIwCiBuYW1lIElNUFJJTUFOVEVTCiEKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEvMC8xCiBkZXNjcmlwdGlvbiBVbmRlcmxheSB2ZXJzIEJDUDEKIG5vIHN3aXRjaHBvcnQKIGlwIGFkZHJlc3MgMTAuMjUwLjEuMyAyNTUuMjU1LjI1NS4yNTQKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDEvMC8zCiBkZXNjcmlwdGlvbiBQQy1BMgogc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAxMAogc3dpdGNocG9ydCBtb2RlIGFjY2Vzcwogc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MS8wLzQKIGRlc2NyaXB0aW9uIFBDLUIyCiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDIwCiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiBzcGFubmluZy10cmVlIHBvcnRmYXN0CiBubyBzaHV0ZG93bgohCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="4">ISBMYWIgMy4yNyAtIEZVU0lPTiwgcm91dGV1ciBkZSBmdXNpb24gKGNvbmZpZ3VyZSkKaG9zdG5hbWUgRlVTSU9OCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmludGVyZmFjZSBMb29wYmFjazEKIGRlc2NyaXB0aW9uIFNlcnZpY2VzIGV0IEludGVybmV0IChzaW11bGVzKQogaXAgYWRkcmVzcyAxOTguNTEuMTAwLjEgMjU1LjI1NS4yNTUuMAohCmludGVyZmFjZSBFdGhlcm5ldDAvMAogZGVzY3JpcHRpb24gVmVycyBCQ1AxIEdpMS8wLzMgKFZSRiBDQU1QVVMgZGUgbGEgZmFicmljKQogaXAgYWRkcmVzcyAxMC4yNTAuOS4yIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQpyb3V0ZXIgYmdwIDY1MTAwCiBiZ3Agcm91dGVyLWlkIDE5OC41MS4xMDAuMQogYmdwIGxvZy1uZWlnaGJvci1jaGFuZ2VzCiBuZWlnaGJvciAxMC4yNTAuOS4xIHJlbW90ZS1hcyA2NTA2MAogIQogYWRkcmVzcy1mYW1pbHkgaXB2NAogIG5ldHdvcmsgMTk4LjUxLjEwMC4wCiAgbmVpZ2hib3IgMTAuMjUwLjkuMSBhY3RpdmF0ZQogIG5laWdoYm9yIDEwLjI1MC45LjEgZGVmYXVsdC1vcmlnaW5hdGUKIGV4aXQtYWRkcmVzcy1mYW1pbHkKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+      <config id="5">c2V0IHBjbmFtZSBQQy1BMQppcCAxMC42MC4xMC4xMS8yNCAxMC42MC4xMC4xCg==</config>
+      <config id="6">c2V0IHBjbmFtZSBQQy1CMQppcCAxMC42MC4yMC4yMS8yNCAxMC42MC4yMC4xCg==</config>
+      <config id="7">c2V0IHBjbmFtZSBQQy1BMgppcCAxMC42MC4xMC4xMi8yNCAxMC42MC4xMC4xCg==</config>
+      <config id="8">c2V0IHBjbmFtZSBQQy1CMgppcCAxMC42MC4yMC4yMi8yNCAxMC42MC4yMC4xCg==</config>
+    </configs>
+  </objects>
+</lab>

@@ -248,6 +248,21 @@ xrv9k:
   symbol: router
   ram_estimate_mb: 14000
 
+cat9kv:
+  label: "Catalyst 9000v 17.15"
+  type: qemu
+  template: cat9kv
+  image: cat9kv-17.15.1
+  cpu: 4
+  ram: 18432
+  ethernet: 9
+  console: telnet
+  # 1re carte = GigabitEthernet0/0 (gestion, VRF Mgmt-vrf) ; Gi1/0/1 est la 2e carte (index EVE 1)
+  iface: {format: "Gi1/0/{n}", first: 0, aliases: {Gi0/0: 0}}
+  icon: Switch L3.png
+  symbol: l3switch
+  ram_estimate_mb: 16000
+
 vyos:
   label: "VyOS Stream 2026.03"
   type: qemu

@@ -143,7 +143,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.25 | Programmabilité à l'échelle : transactions NETCONF et RESTCONF en parallèle | ✅ |
 | 3.26 | Supervision : LibreNMS, SNMPv3, Syslog et alertes | ✅ |
 | | **→ NetCorp NC.10 : l'automatisation et l'épreuve finale** | ✅ |
-| 3.27 | Campus fabric LISP/VXLAN sur Catalyst 9000v | ⏳ |
+| 3.27 | Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main) | ✅ |
 
 ## Tome 4 · Objectif CCIE
 
