@@ -1,0 +1,210 @@
+id: '3.12'
+title: 'SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V)'
+short: SDWAN-Edges
+level: 5
+duration: 5 h
+certifications:
+- CCIE EI 2.2
+- CCIE EI 2.3
+- ENCOR 1.2
+networks:
+  VPN512:
+    x: 270
+    y: 110
+    width: 460
+    label: VPN 512 · gestion
+    subnet: 192.168.255.0/24
+  VPN0:
+    x: 270
+    y: 380
+    width: 460
+    label: VPN 0 · contrôleurs
+    subnet: 172.16.0.0/24
+nodes:
+  ADM:
+    kind: linux-desktop
+    x: 270
+    y: 20
+    role: Poste d'admin · .100
+    label_pos: right
+  VMANAGE:
+    kind: vmanage
+    x: 110
+    y: 245
+    role: Manager · 10.255.0.1
+    label_pos: left
+    no_config: true
+  VBOND:
+    kind: vbond
+    x: 270
+    y: 245
+    role: Validator · 10.255.0.2
+    label_pos: right
+    no_config: true
+  VSMART:
+    kind: vsmart
+    x: 440
+    y: 245
+    role: Controller · 10.255.0.3
+    label_pos: right
+    no_config: true
+  DC-RTR:
+    kind: iol-l3
+    x: 270
+    y: 520
+    role: Passerelle · NTP
+    label_pos: left
+  INET:
+    kind: iol-isp
+    x: 640
+    y: 380
+    role: biz-internet
+    label_pos: top
+  MPLS:
+    kind: iol-isp
+    x: 640
+    y: 700
+    role: mpls
+    label_pos: bottom
+  EDGE-LYO:
+    kind: c8000v
+    x: 960
+    y: 280
+    role: site 1 · 10.255.1.1
+    label_pos: top
+    no_config: true
+  EDGE-PAR:
+    kind: c8000v
+    x: 960
+    y: 500
+    role: site 2 · 10.255.1.2
+    label_pos: bottom
+    no_config: true
+  EDGE-BDX:
+    kind: c8000v
+    x: 960
+    y: 720
+    role: site 11 · 10.255.1.11
+    label_pos: bottom
+    no_config: true
+  PC-LYO:
+    kind: vpcs
+    x: 1220
+    y: 280
+    role: VPN 10 · 10.101.10.10
+  PC-PAR:
+    kind: vpcs
+    x: 1220
+    y: 500
+    role: VPN 10 · 10.102.10.10
+  PC-BDX:
+    kind: vpcs
+    x: 1220
+    y: 720
+    role: VPN 10 · 10.111.10.10
+links:
+- a: ADM:e0
+  b: net:VPN512
+  subnet: 192.168.255.0/24
+  a_ip: '.100'
+  show_subnet: false
+- a: VMANAGE:eth1
+  b: net:VPN512
+  subnet: 192.168.255.0/24
+  a_ip: '.1'
+  show_subnet: false
+- a: VBOND:eth0
+  b: net:VPN512
+  subnet: 192.168.255.0/24
+  a_ip: '.2'
+  show_subnet: false
+- a: VSMART:eth1
+  b: net:VPN512
+  subnet: 192.168.255.0/24
+  a_ip: '.3'
+  show_subnet: false
+- a: VMANAGE:eth0
+  b: net:VPN0
+  subnet: 172.16.0.0/24
+  a_ip: '.1'
+  show_subnet: false
+- a: VBOND:ge0/0
+  b: net:VPN0
+  subnet: 172.16.0.0/24
+  a_ip: '.2'
+  show_subnet: false
+- a: VSMART:eth0
+  b: net:VPN0
+  subnet: 172.16.0.0/24
+  a_ip: '.3'
+  show_subnet: false
+- a: DC-RTR:e0/0
+  b: net:VPN0
+  subnet: 172.16.0.0/24
+  a_ip: '.254'
+  show_subnet: false
+- a: DC-RTR:e0/1
+  b: INET:e0/0
+  style: wan
+  subnet: 100.64.0.0/30
+  a_ip: '.2'
+  b_ip: '.1'
+- a: DC-RTR:e0/2
+  b: MPLS:e0/0
+  style: wan
+  subnet: 10.200.0.0/30
+  a_ip: '.2'
+  b_ip: '.1'
+- a: INET:e0/1
+  b: EDGE-LYO:Gi1
+  style: wan
+  subnet: 100.64.1.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+  a_dist: 40
+- a: INET:e0/2
+  b: EDGE-PAR:Gi1
+  style: wan
+  subnet: 100.64.2.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+  a_dist: 40
+- a: INET:e0/3
+  b: EDGE-BDX:Gi1
+  style: wan
+  subnet: 100.64.11.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+  a_dist: 40
+- a: MPLS:e0/1
+  b: EDGE-LYO:Gi2
+  style: wan
+  subnet: 10.200.1.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: MPLS:e0/2
+  b: EDGE-PAR:Gi2
+  style: wan
+  subnet: 10.200.2.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: EDGE-LYO:Gi3
+  b: PC-LYO:eth0
+  subnet: 10.101.10.0/24
+  a_ip: '.1'
+  b_ip: '.10'
+- a: EDGE-PAR:Gi3
+  b: PC-PAR:eth0
+  subnet: 10.102.10.0/24
+  a_ip: '.1'
+  b_ip: '.10'
+- a: EDGE-BDX:Gi3
+  b: PC-BDX:eth0
+  subnet: 10.111.10.0/24
+  a_ip: '.1'
+  b_ip: '.10'

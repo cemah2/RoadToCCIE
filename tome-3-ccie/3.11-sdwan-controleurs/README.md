@@ -56,6 +56,7 @@ Commun : `site-id` 1000, `organization-name` **`NETCORP-SDWAN`** (à l'identique
 ## Mise en place
 
 1. Importe `eve/Lab-3-11-SDWAN-Controleurs.zip`. Ce lab demande environ **24 Go** de RAM, dont 16 Go et 8 vCPU pour SD-WAN Manager.
+   **Conseil** : si tu comptes enchaîner les labs 3.12 à 3.14, fais plutôt ce lab dans le lab EVE du [3.12](../3.12-sdwan-wan-edges/), routeurs éteints : mêmes contrôleurs, mêmes adresses, et tu n'auras pas à refaire l'amorçage ni la PKI.
 2. Démarre d'abord **VMANAGE** : au premier démarrage, choisis le disque de données proposé, la *persona* `COMPUTE_AND_DATA`, puis attends la fin de l'initialisation (20 à 40 minutes) avant de te connecter. Démarre ensuite les autres nœuds.
 3. Premier accès à chaque contrôleur en console : `admin` / `admin`, puis nouveau mot de passe `NetCorp!2026`.
 4. ADM : `192.168.255.100/24` (voir le lab 3.03 pour `nmcli`), puis Firefox sur `https://192.168.255.1`.

@@ -28,4 +28,5 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 | [3.09](3.09-vxlan-bgp-evpn/) | [VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast](3.09-vxlan-bgp-evpn/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b |
 | [3.10](3.10-fabric-multi-locataire/) | [Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure](3.10-fabric-multi-locataire/) | ★★★★★ | 5 h | Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b |
 | [3.11](3.11-sdwan-controleurs/) | [SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle](3.11-sdwan-controleurs/) | ★★★★★ | 5 h | CCIE EI 2.1, CCIE EI 2.2, ENCOR 1.2 |
+| [3.12](3.12-sdwan-wan-edges/) | [SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V)](3.12-sdwan-wan-edges/) | ★★★★★ | 5 h | CCIE EI 2.2, CCIE EI 2.3, ENCOR 1.2 |
 <!-- labgen:catalog:end -->
