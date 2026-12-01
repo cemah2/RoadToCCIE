@@ -21,7 +21,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 42 / 42 |
 | [Tome 3 · CCIE et au-delà](tome-3-ccie/) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 27 / 27 |
 | [Tome 4 · Objectif CCIE](tome-4-objectif-ccie/) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 21 / 21 |
-| [Parcours Métier](parcours-metier/) | Documentation, changements, tickets, exploitation, entretiens | — | 2 / 5 |
+| [Parcours Métier](parcours-metier/) | Documentation, changements, tickets, exploitation, entretiens | — | 3 / 5 |
 | [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 10 / 10 |
 
 Le plan détaillé est dans la [feuille de route](docs/roadmap.md).

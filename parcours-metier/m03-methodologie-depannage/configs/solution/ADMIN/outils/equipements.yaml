@@ -1,0 +1,7 @@
+# Equipements du cabinet Durand et leur adresse d'administration (utilise par photo.py, et par les scripts de M.04)
+RTR-SIEGE: 10.10.255.1
+RTR-ANNEXE: 10.10.254.2
+SW-COEUR: 10.10.99.1
+SW-ETG1: 10.10.99.11
+SW-ETG2: 10.10.99.12
+SW-ACCUEIL: 10.10.99.13
