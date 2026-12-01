@@ -169,7 +169,11 @@ def cmd_blueprint():
            "v1.2, ENARSI 300-410, CCIE EI v1.1).", "",
            "Usage : avant un examen, parcours la colonne de ta certification et refais **sans solution** un lab par "
            "point où tu hésites ; après un échec à l'examen, le rapport de score donne les domaines faibles, cet index "
-           "donne les labs à refaire.", ""]
+           "donne les labs à refaire.", "",
+           "Couverture (décembre 2026) : les 29 points du CCNA v2.0, les 27 points d'ENCOR v1.2, les 25 points d'ENARSI v1.2 "
+           "et les 21 sections de l'épreuve CCIE EI v1.1 ont chacun au moins un lab. Deux limites à connaître : Catalyst Center "
+           "(ENCOR 4.5, ENARSI 4.7, CCIE EI 2.1.a) n'a pas d'image de lab gratuite, il est traité sur papier et par son API ; "
+           "le SD-Access complet (CCIE EI 2.1) est approché par la fabric LISP/VXLAN du lab 3.27, sans Catalyst Center.", ""]
     for fam in CERT_ORDER + ["Autres"]:
         if fam not in index:
             continue
