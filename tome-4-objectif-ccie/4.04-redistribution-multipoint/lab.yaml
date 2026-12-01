@@ -1,0 +1,162 @@
+id: '4.04'
+title: 'Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués'
+short: Redistribution-Multipoint
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 1.2
+- ENARSI 1.2
+- ENARSI 1.3
+nodes:
+  R1:
+    kind: iol-l3
+    x: 640
+    y: 110
+    role: OSPF · siège
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.1/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.1.1.1/24
+      desc: Utilisateurs du siège (OSPF)
+    - if: lo2
+      ipv4: 10.1.200.1/24
+      desc: Laboratoire (connecté, redistribué dans OSPF)
+  R2:
+    kind: iol-l3
+    x: 380
+    y: 290
+    role: Redistribution OSPF / EIGRP
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.2/32
+      desc: Router-ID
+  R3:
+    kind: iol-l3
+    x: 900
+    y: 290
+    role: Redistribution OSPF / EIGRP
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.3/32
+      desc: Router-ID
+  R4:
+    kind: iol-l3
+    x: 380
+    y: 480
+    role: EIGRP 100
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.4/32
+      desc: Router-ID
+  R5:
+    kind: iol-l3
+    x: 900
+    y: 480
+    role: EIGRP 100
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.5/32
+      desc: Router-ID
+  R6:
+    kind: iol-l3
+    x: 640
+    y: 650
+    role: EIGRP 100 / EIGRP 200
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.6/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.6.1.1/24
+      desc: Site de production (EIGRP)
+    - if: lo2
+      ipv4: 10.6.2.1/24
+      desc: Site de production (EIGRP)
+  PART:
+    kind: iol-isp
+    x: 1000
+    y: 650
+    role: Partenaire · EIGRP 200
+    label_pos: right
+    addresses:
+    - if: lo1
+      ipv4: 172.20.1.1/24
+      desc: Réseau du partenaire
+    - if: lo2
+      ipv4: 172.20.2.1/24
+      desc: Réseau du partenaire
+groups:
+- name: OSPF aire 0
+  nodes:
+  - R1
+  - R2
+  - R3
+  color: blue
+  pad: 60
+- name: EIGRP 100
+  nodes:
+  - R4
+  - R5
+  - R6
+  color: orange
+  pad: 60
+links:
+- a: R1:e0/0
+  b: R2:e0/0
+  style: routed
+  subnet: 10.0.12.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R1:e0/1
+  b: R3:e0/0
+  style: routed
+  subnet: 10.0.13.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R2:e0/1
+  b: R4:e0/0
+  style: routed
+  subnet: 10.0.24.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R3:e0/1
+  b: R5:e0/0
+  style: routed
+  subnet: 10.0.35.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R4:e0/1
+  b: R5:e0/1
+  style: routed
+  subnet: 10.0.45.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_dist: 75
+- a: R4:e0/2
+  b: R6:e0/0
+  style: routed
+  subnet: 10.0.46.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R5:e0/2
+  b: R6:e0/1
+  style: routed
+  subnet: 10.0.56.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  a_dist: 55
+  b_dist: 60
+- a: R6:e0/2
+  b: PART:e0/0
+  style: wan
+  subnet: 10.0.67.0/30
+  a_ip: '.1'
+  b_ip: '.2'

@@ -30,4 +30,5 @@ Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switch
 | [4.01](4.01-ospf-profondeur/) | [OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage](4.01-ospf-profondeur/) | ★★★★★ | 4 h | CCIE EI 1.4, ENARSI 1.10 |
 | [4.02](4.02-eigrp-profondeur/) | [EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette](4.02-eigrp-profondeur/) | ★★★★★ | 4 h | CCIE EI 1.3, ENARSI 1.9, ENARSI 1.1 |
 | [4.03](4.03-bgp-profondeur/) | [BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs](4.03-bgp-profondeur/) | ★★★★★ | 5 h | CCIE EI 1.5, ENARSI 1.11, ENARSI 1.2 |
+| [4.04](4.04-redistribution-multipoint/) | [Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués](4.04-redistribution-multipoint/) | ★★★★★ | 4 h | CCIE EI 1.2, ENARSI 1.2, ENARSI 1.3 |
 <!-- labgen:catalog:end -->
