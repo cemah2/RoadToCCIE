@@ -1,0 +1,5 @@
+! Panne 07 - a coller en mode configuration sur R1
+! Signalement : "Le ping vers 198.51.100.1 echoue depuis tous les postes, mais le web (www.example.lab) fonctionne. On nous dit que c est forcement le reseau."
+ip access-list extended FROM-INTERNET
+ no permit icmp any any echo-reply
+end

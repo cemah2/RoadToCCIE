@@ -1,0 +1,88 @@
+id: '1.26'
+title: 'Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux'
+short: Principes-WiFi
+level: 2
+duration: 2 h 30
+certifications:
+- CCNA 1.5
+- CCNA 1.1
+nodes:
+  WLC1:
+    kind: c9800cl
+    x: 640
+    y: 80
+    role: Contrôleur 9800 · CAPWAP
+    label_pos: right
+  SW1:
+    kind: iol-l2
+    x: 640
+    y: 260
+    role: Switch d'accès PoE · trunk vers les bornes
+    label_pos: right
+  AP1:
+    kind: iol-isp
+    x: 300
+    y: 440
+    role: Borne étage 1 ouest · 2,4 GHz ch. 6 · 5 GHz ch. 36
+    label_pos: bottom
+  AP2:
+    kind: iol-isp
+    x: 640
+    y: 440
+    role: Borne étage 1 centre · 2,4 GHz ch. 1 · 5 GHz ch. 44
+    label_pos: bottom
+  AP3:
+    kind: iol-isp
+    x: 980
+    y: 440
+    role: Borne étage 1 est · 2,4 GHz ch. 11 · 5 GHz ch. 100
+    label_pos: bottom
+  STA:
+    kind: linux-desktop
+    x: 470
+    y: 620
+    role: Portable · f4:5c:89:3e:12:ab
+    label_pos: bottom
+  ROGUE:
+    kind: vpcs
+    x: 1200
+    y: 620
+    role: Borne pirate « NetCorp-Staff » ouverte · ch. 11
+    label_pos: bottom
+links:
+- a: WLC1:Gi2
+  b: SW1:e0/0
+  style: trunk
+  label: Trunk VLAN 10,30,99
+- a: SW1:e0/1
+  b: AP1:e0/0
+  style: access
+  label: Accès VLAN 99 · PoE
+- a: SW1:e0/2
+  b: AP2:e0/0
+  style: access
+  label: Accès VLAN 99 · PoE
+- a: SW1:e0/3
+  b: AP3:e0/0
+  style: access
+  label: Accès VLAN 99 · PoE
+- a: AP1:e0/1
+  b: STA:eth0
+  style: wan
+  label: 802.11 · −55 → −80 dBm
+- a: AP3:e0/1
+  b: STA:eth1
+  style: wan
+  label: 802.11 · −52 dBm après itinérance
+groups:
+- name: Étage 1 · 60 m × 25 m · cloisons placo, cage d'ascenseur au centre
+  nodes:
+  - AP1
+  - AP2
+  - AP3
+  - STA
+  - ROGUE
+  color: green
+  pad: 60
+logical_view: false
+paper: true

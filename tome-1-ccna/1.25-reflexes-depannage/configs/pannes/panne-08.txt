@@ -1,0 +1,5 @@
+! Panne 08 - a coller en mode configuration sur R1
+! Signalement : "Plus d Internet pour tout le site, meme depuis le routeur."
+no ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 0.0.0.0 0.0.0.0 203.0.113.5
+end

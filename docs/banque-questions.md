@@ -7,7 +7,7 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 | Partie | Questions |
 |---|---|
 | [Tome 0 · Fondations](#tome-0-fondations) | 18 |
-| [Tome 1 · CCNA](#tome-1-ccna) | 130 |
+| [Tome 1 · CCNA](#tome-1-ccna) | 142 |
 | [Tome 2 · CCNP Enterprise](#tome-2-ccnp-enterprise) | 240 |
 | [Tome 3 · CCIE et au-delà](#tome-3-ccie-et-au-delà) | 162 |
 | [Tome 4 · Objectif CCIE](#tome-4-objectif-ccie) | 77 |
@@ -1039,6 +1039,88 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
    </details>
 
 [Solution complète](../tome-1-ccna/1.23-tickets-ccna/SOLUTION.md)
+
+### 1.25 · [Réflexes de dépannage : dix mini-pannes en cinq minutes](../tome-1-ccna/1.25-reflexes-depannage/)
+
+1. Un utilisateur dit « je n'ai plus de réseau ». Quelles sont les trois premières questions que vous lui posez, et pourquoi ?
+   <details><summary>Réponse</summary>
+
+   *Depuis quand ? Qu'est-ce qui marche encore ? Êtes-vous le seul ?* La première situe un changement, la deuxième isole la couche (adresse ? passerelle ? interne ? externe ?), la troisième donne le périmètre (poste, VLAN, site). Trois réponses, et l'on sait déjà où regarder.
+
+   </details>
+2. Comment distinguez-vous en une commande un problème de routage d'un problème de NAT sur un routeur de bordure ?
+   <details><summary>Réponse</summary>
+
+   `show ip nat translations` pendant un test : des entrées apparaissent, le NAT traduit ; aucune entrée alors que `show ip route` connaît la destination et que le routeur lui-même sort, le NAT ne voit pas le trafic (interface `inside`/`outside` manquante, ACL de la règle). `show ip nat statistics` résume tout en un écran.
+
+   </details>
+3. Le ping échoue mais le web fonctionne : que concluez-vous, et que répondez-vous à celui qui dit « c'est le réseau » ?
+   <details><summary>Réponse</summary>
+
+   Le chemin aller-retour fonctionne pour le TCP ; seul l'ICMP est filtré quelque part (ACL de retour sans `echo-reply`, pare-feu, politique du serveur distant). Ce n'est pas une panne, et le ping n'est pas un test de service. Réponse : « le réseau achemine ; voici la règle qui bloque le ping, voulez-vous que je l'ouvre ? »
+
+   </details>
+4. Pourquoi une panne de relais DHCP n'est-elle visible qu'au bout de plusieurs heures, voire de plusieurs jours ?
+   <details><summary>Réponse</summary>
+
+   Les postes gardent leur bail (souvent 8 jours, renouvelé à la moitié) et ne redemandent rien : la panne ne touche que les renouvellements qui échouent et les nouveaux arrivants. Elle apparaît le lundi matin, après les redémarrages du week-end.
+
+   </details>
+5. Quelle différence de symptôme entre une SVI éteinte et un VLAN retiré d'un trunk ?
+   <details><summary>Réponse</summary>
+
+   SVI éteinte : les postes ont une adresse (bail existant) et pingent entre eux dans le VLAN, mais pas la passerelle ni au-delà ; le trunk porte toujours le VLAN. VLAN retiré du trunk : les postes du switch d'accès ne joignent plus rien hors de leur switch, pas même la passerelle, et le DHCP échoue aussi ; les postes du même VLAN sur le switch de distribution fonctionnent.
+
+   </details>
+6. Que notez-vous dans le ticket une fois la panne corrigée, et pourquoi la « première commande passée » y a-t-elle sa place ?
+   <details><summary>Réponse</summary>
+
+   Cause réelle (pas « redémarré »), modification faite, test de preuve et son résultat, durée, et la première commande passée : relue à froid, elle dit si le diagnostic a été direct ou hésitant, et c'est elle que l'équipe réutilisera dans sa checklist de premier niveau.
+
+   </details>
+
+[Solution complète](../tome-1-ccna/1.25-reflexes-depannage/SOLUTION.md)
+
+### 1.26 · [Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux](../tome-1-ccna/1.26-principes-sans-fil/)
+
+1. Pourquoi n'utilise-t-on que les canaux 1, 6 et 11 en 2,4 GHz, et pourquoi le 5 GHz n'a-t-il pas ce problème ?
+   <details><summary>Réponse</summary>
+
+   En 2,4 GHz, les canaux sont espacés de 5 MHz mais une transmission occupe 20 MHz : deux canaux ne sont indépendants que s'ils sont séparés d'au moins cinq numéros, d'où 1, 6 et 11 (13 canaux en Europe, 1, 5, 9, 13 est aussi possible mais incompatible avec les voisins en 1/6/11). En 5 GHz, les canaux numérotés sont déjà espacés de 20 MHz : aucun chevauchement entre canaux adjacents.
+
+   </details>
+2. Un utilisateur a « cinq barres » et un débit catastrophique. Quelles causes envisagez-vous ?
+   <details><summary>Réponse</summary>
+
+   Les « barres » ne mesurent que la puissance reçue. Causes possibles : interférences (SNR faible malgré un bon RSSI : micro-ondes, Bluetooth, voisin sur le même canal), cellule saturée (trop de clients, temps d'antenne partagé), débits lents d'un client éloigné qui ralentissent toute la cellule, canal large sur une bande encombrée, trames de gestion à bas débit, ou tout simplement un problème en amont de la borne (uplink, DHCP, DNS, WAN).
+
+   </details>
+3. Décrivez ce qui se passe entre le moment où un portable voit un SSID et celui où il a une adresse IP.
+   <details><summary>Réponse</summary>
+
+   Balayage (balises reçues ou requêtes de sondage), choix d'une borne, authentification 802.11 ouverte (deux trames), association (requête et réponse, avec l'AID), authentification de sécurité (poignée de main EAPOL à quatre messages pour WPA2-PSK ; SAE puis EAPOL pour WPA3 ; 802.1X/EAP puis EAPOL en entreprise), puis le trafic de couche 3 habituel : DHCP (découverte, offre, requête, accusé), ARP de la passerelle, DNS.
+
+   </details>
+4. Quelle est la différence entre WPA2-PSK et WPA3-SAE pour l'utilisateur, et pour l'attaquant ?
+   <details><summary>Réponse</summary>
+
+   Pour l'utilisateur, rien ne change (un mot de passe). Pour l'attaquant, tout : en WPA2-PSK, une capture de la poignée de main permet une attaque par dictionnaire hors ligne ; en WPA3-SAE, chaque essai de mot de passe exige un échange en direct avec la borne, le secret de session est éphémère (*forward secrecy*) et les trames de gestion sont protégées.
+
+   </details>
+5. À quoi servent les trames de gestion protégées (802.11w), et quelle attaque empêchent-elles ?
+   <details><summary>Réponse</summary>
+
+   Elles authentifient et chiffrent les trames de gestion unicast (désauthentification, dissociation, action) et protègent les diffusions par un code d'intégrité : un attaquant ne peut plus déconnecter un client en forgeant une désauthentification, attaque qui sert au déni de service et à forcer une nouvelle poignée de main à capturer.
+
+   </details>
+6. Comment une borne pirate qui annonce votre SSID est-elle détectée, et que faites-vous ?
+   <details><summary>Réponse</summary>
+
+   Les bornes écoutent les autres canaux en arrière-plan et le contrôleur compare les BSSID entendus à ceux qu'il gère : un BSSID inconnu qui annonce un SSID de l'entreprise est classé pirate (*rogue*), localisé par triangulation des puissances reçues, et peut être confiné (désauthentification de ses clients, uniquement si l'on est sûr qu'il usurpe le réseau de l'entreprise). On vérifie ensuite s'il est branché sur le réseau filaire (détection par la MAC côté switch, ou par un test de connectivité) : c'est le cas grave, à débrancher sur-le-champ.
+
+   </details>
+
+[Solution complète](../tome-1-ccna/1.26-principes-sans-fil/SOLUTION.md)
 
 ## Tome 2 · CCNP Enterprise
 

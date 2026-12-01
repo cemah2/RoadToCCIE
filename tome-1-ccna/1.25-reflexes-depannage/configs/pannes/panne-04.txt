@@ -1,0 +1,5 @@
+! Panne 04 - a coller en mode configuration sur SW1
+! Signalement : "Les postes de la compta qui redemarrent n obtiennent plus d adresse. Ceux restes allumes fonctionnent." (fais "ip dhcp -r" sur PC3)
+interface Vlan10
+ no ip helper-address 10.1.0.1
+end

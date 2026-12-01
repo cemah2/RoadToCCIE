@@ -74,6 +74,8 @@ flowchart LR
 | [1.22](1.22-depannage-l2/) | [Dépannage des interfaces et de la couche 2](1.22-depannage-l2/) | ★★☆☆☆ | 2 h | CCNA 2.4, CCNA 2.1, CCNA 4.7, CCNA 1.1, CCNA 1.6 |
 | [1.23](1.23-tickets-ccna/) | [Tickets de dépannage CCNA](1.23-tickets-ccna/) | ★★★☆☆ | 3 h | CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7 |
 | [1.24](1.24-examen-blanc-ccna/) | [Examen blanc pratique CCNA : l'agence de Bordeaux](1.24-examen-blanc-ccna/) | ★★★☆☆ | 3 h | CCNA (tout le blueprint) |
+| [1.25](1.25-reflexes-depannage/) | [Réflexes de dépannage : dix mini-pannes en cinq minutes](1.25-reflexes-depannage/) | ★★☆☆☆ | 1 h 30 | CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7 |
+| [1.26](1.26-principes-sans-fil/) | [Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux](1.26-principes-sans-fil/) | ★★☆☆☆ | 2 h 30 | CCNA 1.5, CCNA 1.1 |
 <!-- labgen:catalog:end -->
 
 ## Et ensuite ?

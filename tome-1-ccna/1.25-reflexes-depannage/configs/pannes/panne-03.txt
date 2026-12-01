@@ -1,0 +1,5 @@
+! Panne 03 - a coller en mode configuration sur SW1
+! Signalement : "PC2 a bien une adresse IP, mais ne joint plus rien, meme pas sa passerelle."
+interface Vlan20
+ shutdown
+end

@@ -18,7 +18,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | Tome | Contenu | Certification | Labs |
 |---|---|---|---|
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
-| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 24 / 24 |
+| [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 26 / 26 |
 | [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 42 / 42 |
 | [Tome 3 · CCIE et au-delà](tome-3-ccie/) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 27 / 27 |
 | [Tome 4 · Objectif CCIE](tome-4-objectif-ccie/) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 22 / 22 |
@@ -46,6 +46,7 @@ Un lab fait solution ouverte ne s'apprend pas. La page [**Comment apprendre avec
 | [Index par blueprint](docs/index-blueprint.md) | Pour chaque point d'examen (CCNA, ENCOR, ENARSI, CCIE EI), les labs qui le travaillent : révision ciblée avant un examen |
 | [Suivi de progression](docs/suivi-progression.md) et [journal de lab](docs/modeles/journal-de-lab.md) | À copier chez toi : ce qui est fait, ce qui est acquis, ce qu'il faut refaire |
 | [Commandes de vérification](docs/commandes-de-verification.md) | Les `show` et `debug` qui comptent, par domaine, avec ce qu'il faut y regarder : à garder sous la main en dépannage |
+| [Défis sans énoncé](docs/defis.md) | Douze reprises à l'aveugle chronométrées, avec un critère de réussite objectif : la preuve qu'une technologie est acquise |
 | [Glossaire anglais-français](docs/glossaire.md) | Les termes qu'on lit en anglais dans la documentation et qu'on dit en français en réunion, avec le lab où chacun apparaît |
 
 ## Comment est organisé un lab
@@ -100,6 +101,8 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [1.22](tome-1-ccna/1.22-depannage-l2/) | [Dépannage des interfaces et de la couche 2](tome-1-ccna/1.22-depannage-l2/) | ★★☆☆☆ | 2 h | CCNA 2.4, CCNA 2.1, CCNA 4.7, CCNA 1.1, CCNA 1.6 |
 | [1.23](tome-1-ccna/1.23-tickets-ccna/) | [Tickets de dépannage CCNA](tome-1-ccna/1.23-tickets-ccna/) | ★★★☆☆ | 3 h | CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7 |
 | [1.24](tome-1-ccna/1.24-examen-blanc-ccna/) | [Examen blanc pratique CCNA : l'agence de Bordeaux](tome-1-ccna/1.24-examen-blanc-ccna/) | ★★★☆☆ | 3 h | CCNA (tout le blueprint) |
+| [1.25](tome-1-ccna/1.25-reflexes-depannage/) | [Réflexes de dépannage : dix mini-pannes en cinq minutes](tome-1-ccna/1.25-reflexes-depannage/) | ★★☆☆☆ | 1 h 30 | CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7 |
+| [1.26](tome-1-ccna/1.26-principes-sans-fil/) | [Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux](tome-1-ccna/1.26-principes-sans-fil/) | ★★☆☆☆ | 2 h 30 | CCNA 1.5, CCNA 1.1 |
 | [2.01](tome-2-ccnp/2.01-trunks-vtp/) | [Trunks et VTP : DTP, VTPv3 et VLAN étendus](tome-2-ccnp/2.01-trunks-vtp/) | ★★★☆☆ | 2 h 30 | ENCOR 3.1.a, CCIE EI 1.1.c |
 | [2.02](tome-2-ccnp/2.02-mst/) | [MST : région, instances et interopérabilité avec Rapid PVST+](tome-2-ccnp/2.02-mst/) | ★★★☆☆ | 3 h | ENCOR 3.1.c, CCIE EI 1.1.e |
 | [2.03](tome-2-ccnp/2.03-protections-stp/) | [Spanning tree : optimisation, protections et dépannage](tome-2-ccnp/2.03-protections-stp/) | ★★★☆☆ | 2 h 30 | ENCOR 3.1.c, CCIE EI 1.1.e |

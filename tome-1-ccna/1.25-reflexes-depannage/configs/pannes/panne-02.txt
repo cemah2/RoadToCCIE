@@ -1,0 +1,5 @@
+! Panne 02 - a coller en mode configuration sur SW2
+! Signalement : "Tout le service RH est coupe. La compta travaille normalement."
+interface Ethernet0/1
+ switchport trunk allowed vlan 10,99
+end

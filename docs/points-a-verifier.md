@@ -49,6 +49,8 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 1.20 | RESTCONF sur Catalyst 8000V 17.9 (`restconf`, PATCH sur `ietf-interfaces`) | ⏳ |
 | 1.22 | Messages `NATIVE_VLAN_MISMATCH` et blocage PVID sur IOL-L2 ; partie 3 : commandes macOS (`wdutil info`, `ipconfig set en0 DHCP`) et Windows (`Get-NetIPConfiguration`) citées | ⏳ |
 | 1.23 | Panne OSPF par désaccord de minuteries, relais DHCP vers l'adresse du lien | ⏳ |
+| 1.25 | Les dix pannes injectées dans `configs/initial` démarrent bien dans l'état décrit ; symptômes observables en moins de cinq minutes chacune ; `panne.py` compatible avec ce lab | ⏳ |
+| 1.26 | Captures 802.11 générées avec Scapy (en-tête Radiotap, champs RSN, EAPOL, SAE) : lisibles par Wireshark 4.x et `tshark` avec les filtres de l'énoncé ; valeurs de `wlan_radio.channel` et `wlan_radio.signal_dbm` ; sous-type de réassociation et champ *Current AP* | ⏳ |
 
 ## Tome 2
 

@@ -39,6 +39,8 @@ Copie ce fichier hors du dépôt (ou dans une branche à toi) et coche au fur et
 | ☐ | [1.22](../tome-1-ccna/1.22-depannage-l2/) Dépannage des interfaces et de la couche 2 | ★★☆☆☆ | 2 h | | | | |
 | ☐ | [1.23](../tome-1-ccna/1.23-tickets-ccna/) Tickets de dépannage CCNA | ★★★☆☆ | 3 h | | | | |
 | ☐ | [1.24](../tome-1-ccna/1.24-examen-blanc-ccna/) Examen blanc pratique CCNA : l'agence de Bordeaux | ★★★☆☆ | 3 h | | | | |
+| ☐ | [1.25](../tome-1-ccna/1.25-reflexes-depannage/) Réflexes de dépannage : dix mini-pannes en cinq minutes | ★★☆☆☆ | 1 h 30 | | | | |
+| ☐ | [1.26](../tome-1-ccna/1.26-principes-sans-fil/) Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux | ★★☆☆☆ | 2 h 30 | | | | |
 
 ## Tome 2 · CCNP Enterprise
 

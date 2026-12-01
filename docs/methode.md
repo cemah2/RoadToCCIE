@@ -27,7 +27,7 @@ Quel que soit le point d'entrée, le [Parcours Métier](../parcours-metier/) et 
 4. **Vérifier** chaque tâche avec les commandes de la section « Vérifications » avant de passer à la suivante. Une tâche non vérifiée n'est pas faite.
 5. **Comparer** ta configuration à `configs/solution/` et ta démarche à `SOLUTION.md`. Les différences sont la matière à apprendre : pourquoi la solution fait-elle autrement ? Est-ce que ta façon marche aussi, ou marche par hasard ?
 6. **Noter** dans ton [journal de lab](modeles/journal-de-lab.md) : ce qui t'a bloqué, l'erreur commise, la commande que tu ne connaissais pas, la question d'entretien ratée. Trois lignes suffisent. C'est ce journal que tu relis avant un examen ou un entretien, pas les 133 énoncés.
-7. **Refaire plus tard**, à l'aveugle (topologie et énoncé seulement, sans solution ni indice), deux à quatre semaines après. Si tu le refais sans bloquer, le lab est acquis. Sinon, note-le et recommence dans un mois. Le [suivi de progression](suivi-progression.md) sert à cela.
+7. **Refaire plus tard**, à l'aveugle (topologie et énoncé seulement, sans solution ni indice), deux à quatre semaines après. Si tu le refais sans bloquer, le lab est acquis. Sinon, note-le et recommence dans un mois. Le [suivi de progression](suivi-progression.md) sert à cela, et les [défis sans énoncé](defis.md) donnent à cette reprise un livrable précis et un chronomètre.
 
 ## 2. Les questions d'entretien, à voix haute
 

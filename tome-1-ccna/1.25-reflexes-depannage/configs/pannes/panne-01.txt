@@ -1,0 +1,5 @@
+! Panne 01 - a coller en mode configuration sur SW2
+! Signalement : "PC1 n a plus de reseau depuis qu il a redemarre ce matin." (fais "ip dhcp -r" sur PC1 apres avoir colle)
+interface Ethernet1/0
+ switchport access vlan 11
+end

@@ -1,0 +1,5 @@
+! Panne 05 - a coller en mode configuration sur R1
+! Signalement : "Plus d Internet pour tout le site depuis une minute. Le serveur de fichiers repond." (attends 40 secondes apres avoir colle)
+router ospf 1
+ passive-interface Ethernet0/0
+end

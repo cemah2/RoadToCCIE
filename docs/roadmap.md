@@ -43,6 +43,9 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0** (premières session
 | 1.22 | Dépannage des interfaces et de la couche 2 | 2.4 | ✅ |
 | 1.23 | Tickets de dépannage CCNA | Tout | ✅ |
 | 1.24 | Examen blanc pratique CCNA : l'agence de Bordeaux | Tout | ✅ |
+| **Compléments** | | | |
+| 1.25 | Réflexes de dépannage : dix mini-pannes en cinq minutes (à faire avant 1.23) | 2.4, 3.1, 4.3 | ✅ |
+| 1.26 | Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux (papier et captures) | 1.5 | ✅ |
 
 ## Tome 2 · CCNP Enterprise (ENCOR et ENARSI)
 

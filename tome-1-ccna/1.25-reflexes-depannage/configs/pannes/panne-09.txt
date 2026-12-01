@@ -1,0 +1,4 @@
+! Panne 09 - a coller en mode configuration sur R1
+! Signalement : "PC2 n arrive plus a obtenir d adresse. Les postes de la compta, si." (fais "ip dhcp -r" sur PC2)
+ip dhcp excluded-address 10.1.20.1 10.1.20.254
+end

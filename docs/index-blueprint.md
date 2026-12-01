@@ -10,13 +10,13 @@ Couverture (décembre 2026) : les 29 points du CCNA v2.0, les 27 points d'ENCOR 
 
 | Point | Labs |
 |---|---|
-| 1.1 | [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2") |
+| 1.1 | [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2"), [1.26](../tome-1-ccna/1.26-principes-sans-fil/ "Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux") |
 | 1.2 | [0.01](../tome-0-fondations/0.01-prise-en-main-eve/ "Prise en main d'EVE-NG et réseau de management"), [1.19](../tome-1-ccna/1.19-virtualisation/ "Virtualisation et conteneurs : VM, Docker et réseaux virtuels") |
 | 1.3 | [1.05](../tome-1-ccna/1.05-adressage-statique/ "Adressage IPv4/IPv6 et routage statique") |
 | 1.4 | [1.05](../tome-1-ccna/1.05-adressage-statique/ "Adressage IPv4/IPv6 et routage statique"), [1.12](../tome-1-ccna/1.12-ipv6/ "IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
-| 1.5 | [1.18](../tome-1-ccna/1.18-sans-fil/ "Réseaux sans fil : notions RF et contrôleur 9800-CL") |
+| 1.5 | [1.18](../tome-1-ccna/1.18-sans-fil/ "Réseaux sans fil : notions RF et contrôleur 9800-CL"), [1.26](../tome-1-ccna/1.26-principes-sans-fil/ "Principes du sans-fil : RF, trames 802.11, sécurité WPA2/WPA3 et plan de canaux") |
 | 1.6 | [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2") |
-| 1.7 | [1.07](../tome-1-ccna/1.07-services-ip/ "Services IP : DHCP et relais, DNS, NTP, Syslog"), [1.12](../tome-1-ccna/1.12-ipv6/ "IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3"), [1.15](../tome-1-ccna/1.15-dns-bind9/ "Un vrai serveur DNS : bind9"), [1.17](../tome-1-ccna/1.17-ports-telephonie/ "Ports d'extrémité et téléphonie IP"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/ "NetCorp 01 : le premier bureau de Lyon") |
+| 1.7 | [1.07](../tome-1-ccna/1.07-services-ip/ "Services IP : DHCP et relais, DNS, NTP, Syslog"), [1.12](../tome-1-ccna/1.12-ipv6/ "IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3"), [1.15](../tome-1-ccna/1.15-dns-bind9/ "Un vrai serveur DNS : bind9"), [1.17](../tome-1-ccna/1.17-ports-telephonie/ "Ports d'extrémité et téléphonie IP"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [1.25](../tome-1-ccna/1.25-reflexes-depannage/ "Réflexes de dépannage : dix mini-pannes en cinq minutes"), [NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/ "NetCorp 01 : le premier bureau de Lyon") |
 | 2.1 | [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2") |
 | 2.1.a | [1.02](../tome-1-ccna/1.02-inter-vlan/ "Routage inter-VLAN : router-on-a-stick puis switch L3"), [1.04](../tome-1-ccna/1.04-etherchannel/ "EtherChannel : LACP, PAgP et statique, en L2 et en L3") |
 | 2.1.b | [1.01](../tome-1-ccna/1.01-vlans-trunks/ "VLAN, trunks 802.1Q et CDP/LLDP") |
@@ -25,7 +25,7 @@ Couverture (décembre 2026) : les 29 points du CCNA v2.0, les 27 points d'ENCOR 
 | 2.2 | [1.17](../tome-1-ccna/1.17-ports-telephonie/ "Ports d'extrémité et téléphonie IP") |
 | 2.2.a | [1.01](../tome-1-ccna/1.01-vlans-trunks/ "VLAN, trunks 802.1Q et CDP/LLDP") |
 | 2.3 | [1.01](../tome-1-ccna/1.01-vlans-trunks/ "VLAN, trunks 802.1Q et CDP/LLDP"), [1.17](../tome-1-ccna/1.17-ports-telephonie/ "Ports d'extrémité et téléphonie IP"), [M.01](../parcours-metier/m01-documenter-un-reseau/ "Documenter un réseau : schémas, plans d'adressage, NetBox") |
-| 2.4 | [0.02](../tome-0-fondations/0.02-cli-ios-xe/ "La CLI Cisco IOS-XE"), [0.03](../tome-0-fondations/0.03-wireshark/ "Analyser le trafic avec Wireshark"), [0.04](../tome-0-fondations/0.04-linux-reseau/ "Linux pour l'ingénieur réseau"), [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA") |
+| 2.4 | [0.02](../tome-0-fondations/0.02-cli-ios-xe/ "La CLI Cisco IOS-XE"), [0.03](../tome-0-fondations/0.03-wireshark/ "Analyser le trafic avec Wireshark"), [0.04](../tome-0-fondations/0.04-linux-reseau/ "Linux pour l'ingénieur réseau"), [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [1.25](../tome-1-ccna/1.25-reflexes-depannage/ "Réflexes de dépannage : dix mini-pannes en cinq minutes") |
 | 2.5 | [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
 | 2.5.a | [1.03](../tome-1-ccna/1.03-rapid-pvst/ "Spanning Tree : Rapid PVST+ et protections") |
 | 2.5.b | [1.03](../tome-1-ccna/1.03-rapid-pvst/ "Spanning Tree : Rapid PVST+ et protections") |
@@ -34,7 +34,7 @@ Couverture (décembre 2026) : les 29 points du CCNA v2.0, les 27 points d'ENCOR 
 | 2.x | [NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/ "NetCorp 01 : le premier bureau de Lyon") |
 | 3.1 | [1.02](../tome-1-ccna/1.02-inter-vlan/ "Routage inter-VLAN : router-on-a-stick puis switch L3"), [1.05](../tome-1-ccna/1.05-adressage-statique/ "Adressage IPv4/IPv6 et routage statique"), [1.06](../tome-1-ccna/1.06-ospfv2/ "OSPFv2 en zone unique"), [1.12](../tome-1-ccna/1.12-ipv6/ "IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3") |
 | 3.2 | [1.05](../tome-1-ccna/1.05-adressage-statique/ "Adressage IPv4/IPv6 et routage statique") |
-| 3.3 | [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
+| 3.3 | [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [1.25](../tome-1-ccna/1.25-reflexes-depannage/ "Réflexes de dépannage : dix mini-pannes en cinq minutes"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
 | 3.3.a | [1.06](../tome-1-ccna/1.06-ospfv2/ "OSPFv2 en zone unique") |
 | 3.3.b | [1.06](../tome-1-ccna/1.06-ospfv2/ "OSPFv2 en zone unique") |
 | 3.3.c | [1.06](../tome-1-ccna/1.06-ospfv2/ "OSPFv2 en zone unique") |
@@ -42,10 +42,10 @@ Couverture (décembre 2026) : les 29 points du CCNA v2.0, les 27 points d'ENCOR 
 | 3.4 | [1.13](../tome-1-ccna/1.13-hsrp-vrrp/ "Redondance de passerelle : HSRP et VRRP"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
 | 4.1 | [0.02](../tome-0-fondations/0.02-cli-ios-xe/ "La CLI Cisco IOS-XE"), [1.10](../tome-1-ccna/1.10-aaa-radius/ "Accès sécurisé : SSH, AAA local et RADIUS"), [NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/ "NetCorp 01 : le premier bureau de Lyon") |
 | 4.2 | [0.04](../tome-0-fondations/0.04-linux-reseau/ "Linux pour l'ingénieur réseau"), [1.10](../tome-1-ccna/1.10-aaa-radius/ "Accès sécurisé : SSH, AAA local et RADIUS"), [1.16](../tome-1-ccna/1.16-supervision/ "Supervision : Syslog, SNMP et sauvegarde des configurations") |
-| 4.3 | [1.08](../tome-1-ccna/1.08-nat-pat/ "NAT statique, NAT dynamique et PAT"), [1.14](../tome-1-ccna/1.14-vpn-ipsec/ "VPN IPsec site à site : crypto map et VTI"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/ "NetCorp 01 : le premier bureau de Lyon") |
+| 4.3 | [1.08](../tome-1-ccna/1.08-nat-pat/ "NAT statique, NAT dynamique et PAT"), [1.14](../tome-1-ccna/1.14-vpn-ipsec/ "VPN IPsec site à site : crypto map et VTI"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [1.25](../tome-1-ccna/1.25-reflexes-depannage/ "Réflexes de dépannage : dix mini-pannes en cinq minutes"), [NC.01](../fil-rouge-netcorp/netcorp-01-premier-bureau/ "NetCorp 01 : le premier bureau de Lyon") |
 | 4.4 | [1.07](../tome-1-ccna/1.07-services-ip/ "Services IP : DHCP et relais, DNS, NTP, Syslog"), [1.15](../tome-1-ccna/1.15-dns-bind9/ "Un vrai serveur DNS : bind9"), [3.26](../tome-3-ccie/3.26-supervision-librenms/ "Supervision : LibreNMS, SNMPv3, Syslog et alertes") |
 | 4.5 | [1.14](../tome-1-ccna/1.14-vpn-ipsec/ "VPN IPsec site à site : crypto map et VTI") |
-| 4.6 | [1.09](../tome-1-ccna/1.09-acl/ "Listes de contrôle d'accès IPv4"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
+| 4.6 | [1.09](../tome-1-ccna/1.09-acl/ "Listes de contrôle d'accès IPv4"), [1.23](../tome-1-ccna/1.23-tickets-ccna/ "Tickets de dépannage CCNA"), [1.25](../tome-1-ccna/1.25-reflexes-depannage/ "Réflexes de dépannage : dix mini-pannes en cinq minutes"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
 | 4.7 | [1.11](../tome-1-ccna/1.11-securite-l2/ "Sécurité L2 : DHCP snooping, DAI et port-security"), [1.22](../tome-1-ccna/1.22-depannage-l2/ "Dépannage des interfaces et de la couche 2"), [NC.02](../fil-rouge-netcorp/netcorp-02-la-croissance/ "NetCorp 02 : la croissance") |
 | 5.1 | [1.21](../tome-1-ccna/1.21-ia-ingenieur-reseau/ "L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger") |
 | 5.2 | [1.21](../tome-1-ccna/1.21-ia-ingenieur-reseau/ "L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger") |

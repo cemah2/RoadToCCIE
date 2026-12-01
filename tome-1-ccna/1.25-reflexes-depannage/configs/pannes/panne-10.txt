@@ -1,0 +1,5 @@
+! Panne 10 - a coller en mode configuration sur SW1
+! Signalement : "Le serveur de fichiers SRV1 est injoignable depuis tous les postes. Il est allume et personne n y a touche."
+interface Vlan30
+ ip address 10.1.30.253 255.255.255.0
+end
