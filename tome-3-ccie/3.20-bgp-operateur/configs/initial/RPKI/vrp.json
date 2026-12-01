@@ -1,0 +1,8 @@
+{
+  "roas": [
+    { "prefix": "192.0.2.0/24",    "maxLength": 24, "asn": "AS65001" },
+    { "prefix": "198.51.100.0/24", "maxLength": 24, "asn": "AS65300" },
+    { "prefix": "100.100.0.0/16",  "maxLength": 16, "asn": "AS65400" },
+    { "prefix": "198.18.0.0/15",   "maxLength": 15, "asn": "AS64500" }
+  ]
+}

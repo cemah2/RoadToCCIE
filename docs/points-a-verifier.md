@@ -121,6 +121,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 3.17 | Acceptation par un PE spoke IOS-XE (iBGP) d'une route dont le chemin contient 64500 ; `allowas-in 1` sous l'`address-family` du voisin de VRF sur IOS XR ; sous-interfaces `encapsulation dot1q` sur XRv 9000 ; import local entre VRF du même PE avec `export map` additive ; ordre `import map` / RT ; sorties de `traceroute` à travers le hub | ⏳ |
 | 3.18 | `xconnect … encapsulation mpls` sur une interface IOL (EoMPLS en mode port) et sa réécriture éventuelle en `l2vpn xconnect context` ; syntaxe EVPN VPWS d'IOS XR 24.3 (`neighbor evpn evi … target … source …`) et nécessité d'un bloc `evpn` ; MTU annoncée par XR avec `mtu 1600` ; sortie `show bgp l2vpn evpn` ; *control word* par défaut entre XR et XE | ⏳ |
 | 3.19 | SR-MPLS et TI-LFA sur IOL-XE 17.15 (`connected-prefix-sid-map`, `prefix-sid-map advertise-local`, `set-attributes` / `sr-label-preferred`, `fast-reroute ti-lfa level-2`) ; commutation MPLS après retrait de LDP sur IOL ; sorties `show isis fast-reroute … detail` (XR) et `show isis database verbose` ; secours calculé (P1, puis `16002`, `16003`) | ⏳ |
+| 3.20 | Installation de StayRTR par `go install` et options (`-cache` fichier local, `-checktime`, `-verify`, `-refresh`) ; format JSON des VRP ; `bgp rpki server tcp … refresh` et `match rpki invalid` sur IOL ; exclusion par défaut des routes invalides du meilleur chemin ; RPL d'IOS XR (`community matches-any`, `send-community-ebgp`) ; état RPKI de la route par défaut | ⏳ |
 
 ## Fil rouge
 

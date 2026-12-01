@@ -134,7 +134,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.17 | L3VPN avancé : hub and spoke, extranet et Internet en VRF | ✅ |
 | 3.18 | L2VPN : VPWS par LDP et EVPN VPWS entre IOS XR et IOS-XE | ✅ |
 | 3.19 | Segment Routing et TI-LFA sur le cœur de TransitNet | ✅ |
-| 3.20 | BGP opérateur : RR hiérarchiques, RPKI, communautés | ⏳ |
+| 3.20 | BGP opérateur : réflecteurs hiérarchiques, communautés et RPKI | ✅ |
 | **Automatisation et supervision** | | |
 | 3.21 | NetBox, source de vérité | ⏳ |
 | 3.22 | Ansible piloté par NetBox | ⏳ |
