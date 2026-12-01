@@ -819,8 +819,17 @@ def main() -> None:
                 die(f"{t}/lab.yaml introuvable")
             build(t, catalog)
         catalog_cmd(catalog)
+        if args.all:
+            revision_docs()
     elif args.cmd == "catalog":
         catalog_cmd(catalog)
+        revision_docs()
+
+
+def revision_docs() -> None:
+    """Régénère les documents de révision (banque de questions, index par blueprint, suivi)."""
+    import subprocess
+    subprocess.run([sys.executable, str(Path(__file__).with_name("revision.py")), "all"], check=False)
 
 
 if __name__ == "__main__":

@@ -67,6 +67,8 @@ python3 tools/labgen.py catalog                         # catalogues des README 
 
 `build` produit `topology.svg`, `eve/*.unl` et `eve/*.zip`, crée une configuration de base pour chaque équipement qui n'en a pas, et remplit les blocs générés des README (entre les marqueurs `<!-- labgen:… -->`, à ne pas éditer à la main).
 
+`build --all` et `catalog` régénèrent aussi les documents de révision avec [`tools/revision.py`](../tools/revision.py) : la [banque de questions](banque-questions.md) (et son export Anki `banque-questions.tsv`), l'[index par blueprint](index-blueprint.md) et le [suivi de progression](suivi-progression.md). Ils sont tirés des sections « Questions d'entretien » et « Réponses aux questions d'entretien » des labs (listes numérotées, même nombre d'items des deux côtés) et du champ `certifications` de `lab.yaml`.
+
 ### Adapter les labs à ton serveur
 
 Si une image porte un autre nom chez toi, modifie le champ `image` du type d'équipement dans `tools/eve-images.yaml`, puis lance `build --all`. Tous les labs sont régénérés avec le bon nom.

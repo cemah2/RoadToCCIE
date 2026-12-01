@@ -36,6 +36,16 @@ Le plan détaillé est dans la [feuille de route](docs/roadmap.md).
 
 Commence par le [lab 0.01](tome-0-fondations/0.01-prise-en-main-eve/), même si tu connais déjà EVE-NG : il pose le réseau de management et le cycle de vie des configurations utilisés partout ensuite.
 
+## Comment apprendre (et pas seulement faire)
+
+Un lab fait solution ouverte ne s'apprend pas. La page [**Comment apprendre avec ce workbook**](docs/methode.md) décrit le cycle à suivre (prévoir, faire sans solution, vérifier, comparer, noter, refaire à l'aveugle), le rythme réaliste selon ta situation, les jalons et quoi faire quand on est bloqué. Trois outils l'accompagnent :
+
+| Outil | Usage |
+|---|---|
+| [Banque de questions](docs/banque-questions.md) | Les 645 questions d'entretien du workbook, réponses repliées ; export [Anki](docs/banque-questions.tsv) pour la révision espacée |
+| [Index par blueprint](docs/index-blueprint.md) | Pour chaque point d'examen (CCNA, ENCOR, ENARSI, CCIE EI), les labs qui le travaillent : révision ciblée avant un examen |
+| [Suivi de progression](docs/suivi-progression.md) et [journal de lab](docs/modeles/journal-de-lab.md) | À copier chez toi : ce qui est fait, ce qui est acquis, ce qu'il faut refaire |
+
 ## Comment est organisé un lab
 
 ```
