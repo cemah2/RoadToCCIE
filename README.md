@@ -29,7 +29,7 @@ Le plan détaillé est dans la [feuille de route](docs/roadmap.md).
 
 ## Démarrage rapide
 
-1. **Prépare ta plateforme** : EVE-NG Pro (ou Community pour les Tomes 0 et 1), avec les images listées dans [docs/installation-eve.md](docs/installation-eve.md).
+1. **Prépare ta plateforme** : EVE-NG Pro (ou Community pour les Tomes 0 et 1), avec les images listées dans [docs/installation-eve.md](docs/installation-eve.md) (et, en bas de cette page, les problèmes classiques et leurs remèdes).
 2. **Lis les [conventions](docs/conventions.md)** : nommage, plan d'adressage, règles du jeu et légende des schémas.
 3. **Importe un lab** : télécharge le fichier `eve/Lab-*.zip` du lab, puis dans EVE-NG **File manager › Import**.
 4. **Suis l'énoncé** (`README.md` du lab), vérifie tes résultats, puis compare avec `SOLUTION.md`.

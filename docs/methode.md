@@ -33,7 +33,7 @@ Quel que soit le point d'entrée, le [Parcours Métier](../parcours-metier/) et 
 
 Chaque lab se termine par des questions. Réponds-y **à voix haute, sans notes**, comme devant un recruteur, puis seulement ouvre la réponse. Parler oblige à structurer ; lire la réponse en se disant « oui, je savais » n'apprend rien.
 
-La [banque de questions](banque-questions.md) rassemble les 645 questions du workbook, réponses repliées, et le fichier [`banque-questions.tsv`](banque-questions.tsv) s'importe dans Anki (menu *Importer*, séparateur tabulation, champs : recto, verso, étiquettes) pour une révision espacée : dix minutes par jour valent mieux que trois heures la veille de l'examen.
+La [banque de questions](banque-questions.md) rassemble les 645 questions du workbook, réponses repliées, et le fichier [`banque-questions.tsv`](banque-questions.tsv) s'importe dans Anki (menu *Importer*, séparateur tabulation, option « autoriser le HTML dans les champs » cochée, champs : recto, verso, étiquettes) pour une révision espacée : dix minutes par jour valent mieux que trois heures la veille de l'examen.
 
 ## 3. Le rythme
 

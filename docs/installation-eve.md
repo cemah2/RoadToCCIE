@@ -130,3 +130,24 @@ Conseils :
 3. Ouvre le lab : nœuds, liens, positions et configurations initiales sont déjà en place.
 
 Si un nœud ne démarre pas, vérifie que le nom de l'image dans `tools/eve-images.yaml` correspond à celui de ton serveur. Corrige-le, puis régénère les labs : `python3 tools/labgen.py build --all` (voir [format des labs](format-des-labs.md)).
+
+## 6. Quand ça ne marche pas : les problèmes classiques
+
+Les points ci-dessous viennent de l'expérience courante d'EVE-NG ; les détails propres à ta version sont dans la documentation d'EVE-NG. Vérifie d'abord les journaux d'EVE (`/opt/unetlab/data/Logs/`) et la commande `/opt/unetlab/wrappers/unl_wrapper -a fixpermissions`, qui règle une bonne partie des problèmes de démarrage de nœuds.
+
+| Symptôme | Causes fréquentes | Que faire |
+|---|---|---|
+| Un nœud IOL ne démarre pas, ou s'arrête aussitôt | Fichier de licence IOL absent ou invalide ; nom d'image différent de celui du lab ; permissions | Vérifie `iourc`, le nom exact du fichier `.bin` dans `/opt/unetlab/addons/iol/bin/`, lance `fixpermissions`, puis regarde le journal du nœud (`/opt/unetlab/tmp/<pod>/<lab>/<id>/`) |
+| Nœud QEMU (Linux, FortiGate, c8000v) qui ne démarre pas | Dossier d'image mal nommé (`linux-ubuntu-24.04/` et non `ubuntu/`), disque mal nommé (`virtioa.qcow2`, `hda.qcow2` selon le type), RAM insuffisante sur l'hôte | Respecte les noms de dossier et de disque attendus par chaque modèle ; vérifie la RAM libre (`free -g`) |
+| Tous les nœuds QEMU sont très lents | Virtualisation imbriquée (nested) désactivée sur Proxmox, ou type de CPU de la VM EVE sans VMX | Type de CPU `host` pour la VM EVE, module `kvm_intel` avec `nested=1` sur Proxmox ; dans EVE, `cat /proc/cpuinfo \| grep vmx` doit répondre |
+| La console d'un nœud ne s'ouvre pas | Pas de client telnet associé au navigateur (console native), ou pare-feu | Utilise la console HTML5 d'EVE, ou installe le pack client EVE-NG sur ton poste |
+| Un PC VPCS n'obtient pas d'adresse DHCP | Le nœud a démarré avant le serveur ; port d'accès dans le mauvais VLAN ; snooping | `ip dhcp` sur le VPCS une fois le réseau prêt ; `show vlan brief` sur le switch |
+| Les deux côtés d'un lien ne voient pas le `shutdown` | Normal : dans EVE, un `shutdown` d'un côté ne fait pas tomber l'interface d'en face | Pour simuler une panne de lien, désactive les deux extrémités (ou supprime le lien) |
+| La configuration de départ n'est pas chargée | Nœud déjà démarré une fois avant l'import ; configuration de démarrage désactivée sur le nœud | **Wipe** du nœud, vérifie que *Startup-config* est sur *On* dans ses propriétés, redémarre |
+| Mes modifications disparaissent au redémarrage | `write memory` oublié ; nœud recréé | `write memory`, puis **Export CFG** pour les conserver dans le lab |
+| Le poste Linux n'a pas Internet | Cloud0 non relié à un pont qui sort sur Internet ; pas de DHCP sur ce réseau | Sur Proxmox, Cloud0 d'EVE correspond au premier pont de la VM EVE (`pnet0`) : il doit être sur un réseau avec DHCP et sortie Internet |
+| Clavier en QWERTY dans une console graphique | Disposition non prise en compte par VNC | Voir la section « Clavier AZERTY » plus haut |
+| « Lab is locked » ou nœuds impossibles à supprimer | Processus résiduels d'un lab arrêté brutalement | Arrête tous les nœuds, puis `unl_wrapper -a stopall` si besoin, et `fixpermissions` |
+| Deux labs importés se gênent (adresses en double sur Cloud0) | Plusieurs labs démarrés qui utilisent le même réseau de management | Arrête les labs inutilisés : les postes de management des labs partagent le même Cloud0 |
+
+Si un lab du workbook ne se comporte pas comme sa solution l'annonce alors que la plateforme est saine, regarde d'abord les [points à vérifier](points-a-verifier.md) : ce sont les comportements qui n'ont pas encore été confirmés sur une vraie plateforme.

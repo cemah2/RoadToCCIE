@@ -195,10 +195,12 @@ def cmd_suivi():
         rows = [(d, y) for d, y in labs() if d.parent.name == t]
         if not rows:
             continue
-        out += [f"## {label}", "", "| Fait | Lab | Date | Résultat | À refaire / notes |", "|---|---|---|---|---|"]
+        out += [f"## {label}", "", "| Fait | Lab | Niveau | Durée prévue | Date | Résultat | À refaire / notes |",
+                "|---|---|---|---|---|---|---|"]
         for d, y in rows:
             rel = "../" + d.relative_to(ROOT).as_posix()
-            out.append(f"| ☐ | [{y['id']}]({rel}/) {y['title']} | | | |")
+            stars = "★" * int(y.get("level", 1)) + "☆" * (5 - int(y.get("level", 1)))
+            out.append(f"| ☐ | [{y['id']}]({rel}/) {y['title']} | {stars} | {y.get('duration', '-')} | | | |")
         out.append("")
     (DOCS / "suivi-progression.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
     print("[revision] docs/suivi-progression.md")
