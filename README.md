@@ -45,6 +45,7 @@ Un lab fait solution ouverte ne s'apprend pas. La page [**Comment apprendre avec
 | [Banque de questions](docs/banque-questions.md) | Les 645 questions d'entretien du workbook, réponses repliées ; export [Anki](docs/banque-questions.tsv) pour la révision espacée |
 | [Index par blueprint](docs/index-blueprint.md) | Pour chaque point d'examen (CCNA, ENCOR, ENARSI, CCIE EI), les labs qui le travaillent : révision ciblée avant un examen |
 | [Suivi de progression](docs/suivi-progression.md) et [journal de lab](docs/modeles/journal-de-lab.md) | À copier chez toi : ce qui est fait, ce qui est acquis, ce qu'il faut refaire |
+| [Glossaire anglais-français](docs/glossaire.md) | Les termes qu'on lit en anglais dans la documentation et qu'on dit en français en réunion, avec le lab où chacun apparaît |
 
 ## Comment est organisé un lab
 

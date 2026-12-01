@@ -11,9 +11,9 @@ nodes:
     y: 90
     role: "Routeur (passerelle en partie A)"
     addresses:
-      - {if: e0/0.10, ipv4: 192.168.10.254/24, desc: "Partie A : passerelle VLAN 10"}
-      - {if: e0/0.20, ipv4: 192.168.20.254/24, desc: "Partie A : passerelle VLAN 20"}
-      - {if: e0/0.30, ipv4: 192.168.30.254/24, desc: "Partie A : passerelle VLAN 30"}
+      - {if: e0/0.10, ipv4: 192.168.10.254/24, desc: "Partie A : passerelle VLAN 10", check: false}
+      - {if: e0/0.20, ipv4: 192.168.20.254/24, desc: "Partie A : passerelle VLAN 20", check: false}
+      - {if: e0/0.30, ipv4: 192.168.30.254/24, desc: "Partie A : passerelle VLAN 30", check: false}
       - {if: lo0, ipv4: 10.255.0.1/32, desc: "Simule un serveur distant"}
   SW1:
     kind: iol-l3sw

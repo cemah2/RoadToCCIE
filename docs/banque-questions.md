@@ -15,7 +15,7 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
 ## Tome 0 · Fondations
 
-### 0.01 · [Prise en main d'EVE-NG et réseau de management](tome-0-fondations/0.01-prise-en-main-eve/)
+### 0.01 · [Prise en main d'EVE-NG et réseau de management](../tome-0-fondations/0.01-prise-en-main-eve/)
 
 1. Quelle est la différence entre un hyperviseur de type 1 et de type 2 ?
    <details><summary>Réponse</summary>
@@ -36,9 +36,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-0-fondations/0.01-prise-en-main-eve/SOLUTION.md)
+[Solution complète](../tome-0-fondations/0.01-prise-en-main-eve/SOLUTION.md)
 
-### 0.02 · [La CLI Cisco IOS-XE](tome-0-fondations/0.02-cli-ios-xe/)
+### 0.02 · [La CLI Cisco IOS-XE](../tome-0-fondations/0.02-cli-ios-xe/)
 
 1. Quelle est la différence entre `enable password` et `enable secret` ?
    <details><summary>Réponse</summary>
@@ -71,9 +71,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-0-fondations/0.02-cli-ios-xe/SOLUTION.md)
+[Solution complète](../tome-0-fondations/0.02-cli-ios-xe/SOLUTION.md)
 
-### 0.03 · [Analyser le trafic avec Wireshark](tome-0-fondations/0.03-wireshark/)
+### 0.03 · [Analyser le trafic avec Wireshark](../tome-0-fondations/0.03-wireshark/)
 
 1. Que contient un en-tête Ethernet II ?
    <details><summary>Réponse</summary>
@@ -106,9 +106,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-0-fondations/0.03-wireshark/SOLUTION.md)
+[Solution complète](../tome-0-fondations/0.03-wireshark/SOLUTION.md)
 
-### 0.04 · [Linux pour l'ingénieur réseau](tome-0-fondations/0.04-linux-reseau/)
+### 0.04 · [Linux pour l'ingénieur réseau](../tome-0-fondations/0.04-linux-reseau/)
 
 1. Quelle commande Linux remplace `ifconfig`, `route` et `arp` ?
    <details><summary>Réponse</summary>
@@ -141,11 +141,11 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-0-fondations/0.04-linux-reseau/SOLUTION.md)
+[Solution complète](../tome-0-fondations/0.04-linux-reseau/SOLUTION.md)
 
 ## Tome 1 · CCNA
 
-### 1.01 · [VLAN, trunks 802.1Q et CDP/LLDP](tome-1-ccna/1.01-vlans-trunks/)
+### 1.01 · [VLAN, trunks 802.1Q et CDP/LLDP](../tome-1-ccna/1.01-vlans-trunks/)
 
 1. Quelle est la différence entre un port d'accès et un port trunk ?
    <details><summary>Réponse</summary>
@@ -178,9 +178,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.01-vlans-trunks/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.01-vlans-trunks/SOLUTION.md)
 
-### 1.02 · [Routage inter-VLAN : router-on-a-stick puis switch L3](tome-1-ccna/1.02-inter-vlan/)
+### 1.02 · [Routage inter-VLAN : router-on-a-stick puis switch L3](../tome-1-ccna/1.02-inter-vlan/)
 
 1. Quels sont les avantages et les inconvénients du router-on-a-stick ?
    <details><summary>Réponse</summary>
@@ -213,9 +213,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.02-inter-vlan/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.02-inter-vlan/SOLUTION.md)
 
-### 1.03 · [Spanning Tree : Rapid PVST+ et protections](tome-1-ccna/1.03-rapid-pvst/)
+### 1.03 · [Spanning Tree : Rapid PVST+ et protections](../tome-1-ccna/1.03-rapid-pvst/)
 
 1. Comment le pont racine est-il élu ? Comment forcer le choix ?
    <details><summary>Réponse</summary>
@@ -248,9 +248,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.03-rapid-pvst/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.03-rapid-pvst/SOLUTION.md)
 
-### 1.04 · [EtherChannel : LACP, PAgP et statique, en L2 et en L3](tome-1-ccna/1.04-etherchannel/)
+### 1.04 · [EtherChannel : LACP, PAgP et statique, en L2 et en L3](../tome-1-ccna/1.04-etherchannel/)
 
 1. Quels paramètres doivent être identiques sur les membres d'un EtherChannel ?
    <details><summary>Réponse</summary>
@@ -283,9 +283,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.04-etherchannel/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.04-etherchannel/SOLUTION.md)
 
-### 1.05 · [Adressage IPv4/IPv6 et routage statique](tome-1-ccna/1.05-adressage-statique/)
+### 1.05 · [Adressage IPv4/IPv6 et routage statique](../tome-1-ccna/1.05-adressage-statique/)
 
 1. Qu'est-ce que la distance administrative ? Citez celles du connecté, du statique et d'OSPF.
    <details><summary>Réponse</summary>
@@ -318,9 +318,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.05-adressage-statique/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.05-adressage-statique/SOLUTION.md)
 
-### 1.06 · [OSPFv2 en zone unique](tome-1-ccna/1.06-ospfv2/)
+### 1.06 · [OSPFv2 en zone unique](../tome-1-ccna/1.06-ospfv2/)
 
 1. Citez les états d'une adjacence OSPF dans l'ordre.
    <details><summary>Réponse</summary>
@@ -353,9 +353,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.06-ospfv2/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.06-ospfv2/SOLUTION.md)
 
-### 1.07 · [Services IP : DHCP et relais, DNS, NTP, Syslog](tome-1-ccna/1.07-services-ip/)
+### 1.07 · [Services IP : DHCP et relais, DNS, NTP, Syslog](../tome-1-ccna/1.07-services-ip/)
 
 1. Décris les quatre messages d'un échange DHCP (DORA).
    <details><summary>Réponse</summary>
@@ -388,9 +388,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.07-services-ip/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.07-services-ip/SOLUTION.md)
 
-### 1.08 · [NAT statique, NAT dynamique et PAT](tome-1-ccna/1.08-nat-pat/)
+### 1.08 · [NAT statique, NAT dynamique et PAT](../tome-1-ccna/1.08-nat-pat/)
 
 1. Quelle est la différence entre NAT statique, NAT dynamique et PAT ?
    <details><summary>Réponse</summary>
@@ -423,9 +423,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.08-nat-pat/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.08-nat-pat/SOLUTION.md)
 
-### 1.09 · [Listes de contrôle d'accès IPv4](tome-1-ccna/1.09-acl/)
+### 1.09 · [Listes de contrôle d'accès IPv4](../tome-1-ccna/1.09-acl/)
 
 1. Quelle est la différence entre une ACL standard et une ACL étendue ? Où place-t-on chacune ?
    <details><summary>Réponse</summary>
@@ -464,9 +464,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.09-acl/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.09-acl/SOLUTION.md)
 
-### 1.10 · [Accès sécurisé : SSH, AAA local et RADIUS](tome-1-ccna/1.10-aaa-radius/)
+### 1.10 · [Accès sécurisé : SSH, AAA local et RADIUS](../tome-1-ccna/1.10-aaa-radius/)
 
 1. Que signifient les trois A de AAA ?
    <details><summary>Réponse</summary>
@@ -505,9 +505,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.10-aaa-radius/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.10-aaa-radius/SOLUTION.md)
 
-### 1.11 · [Sécurité L2 : DHCP snooping, DAI et port-security](tome-1-ccna/1.11-securite-l2/)
+### 1.11 · [Sécurité L2 : DHCP snooping, DAI et port-security](../tome-1-ccna/1.11-securite-l2/)
 
 1. Comment fonctionne une attaque par serveur DHCP pirate ? Et une attaque par épuisement DHCP (*starvation*) ?
    <details><summary>Réponse</summary>
@@ -546,9 +546,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.11-securite-l2/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.11-securite-l2/SOLUTION.md)
 
-### 1.12 · [IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3](tome-1-ccna/1.12-ipv6/)
+### 1.12 · [IPv6 : EUI-64, SLAAC, DHCPv6 et OSPFv3](../tome-1-ccna/1.12-ipv6/)
 
 1. Quelles sont les différences entre une adresse globale, une link-local et une *unique local* ?
    <details><summary>Réponse</summary>
@@ -587,9 +587,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.12-ipv6/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.12-ipv6/SOLUTION.md)
 
-### 1.13 · [Redondance de passerelle : HSRP et VRRP](tome-1-ccna/1.13-hsrp-vrrp/)
+### 1.13 · [Redondance de passerelle : HSRP et VRRP](../tome-1-ccna/1.13-hsrp-vrrp/)
 
 1. À quoi sert un protocole de redondance de premier saut ?
    <details><summary>Réponse</summary>
@@ -628,9 +628,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.13-hsrp-vrrp/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.13-hsrp-vrrp/SOLUTION.md)
 
-### 1.14 · [VPN IPsec site à site : crypto map et VTI](tome-1-ccna/1.14-vpn-ipsec/)
+### 1.14 · [VPN IPsec site à site : crypto map et VTI](../tome-1-ccna/1.14-vpn-ipsec/)
 
 1. Quels services de sécurité IPsec apporte-t-il ?
    <details><summary>Réponse</summary>
@@ -669,9 +669,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.14-vpn-ipsec/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.14-vpn-ipsec/SOLUTION.md)
 
-### 1.15 · [Un vrai serveur DNS : bind9](tome-1-ccna/1.15-dns-bind9/)
+### 1.15 · [Un vrai serveur DNS : bind9](../tome-1-ccna/1.15-dns-bind9/)
 
 1. Quelle est la différence entre un serveur DNS faisant autorité et un serveur récursif ?
    <details><summary>Réponse</summary>
@@ -710,9 +710,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.15-dns-bind9/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.15-dns-bind9/SOLUTION.md)
 
-### 1.16 · [Supervision : Syslog, SNMP et sauvegarde des configurations](tome-1-ccna/1.16-supervision/)
+### 1.16 · [Supervision : Syslog, SNMP et sauvegarde des configurations](../tome-1-ccna/1.16-supervision/)
 
 1. Citez les huit niveaux de gravité Syslog. Quel niveau envoie-t-on en général au serveur ?
    <details><summary>Réponse</summary>
@@ -751,9 +751,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.16-supervision/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.16-supervision/SOLUTION.md)
 
-### 1.17 · [Ports d'extrémité et téléphonie IP](tome-1-ccna/1.17-ports-telephonie/)
+### 1.17 · [Ports d'extrémité et téléphonie IP](../tome-1-ccna/1.17-ports-telephonie/)
 
 1. Comment un téléphone IP et un PC partagent-ils un même port de switch ?
    <details><summary>Réponse</summary>
@@ -792,9 +792,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.17-ports-telephonie/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.17-ports-telephonie/SOLUTION.md)
 
-### 1.18 · [Réseaux sans fil : notions RF et contrôleur 9800-CL](tome-1-ccna/1.18-sans-fil/)
+### 1.18 · [Réseaux sans fil : notions RF et contrôleur 9800-CL](../tome-1-ccna/1.18-sans-fil/)
 
 1. Quelles différences entre les bandes de 2,4, 5 et 6 GHz ?
    <details><summary>Réponse</summary>
@@ -833,9 +833,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.18-sans-fil/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.18-sans-fil/SOLUTION.md)
 
-### 1.19 · [Virtualisation et conteneurs : VM, Docker et réseaux virtuels](tome-1-ccna/1.19-virtualisation/)
+### 1.19 · [Virtualisation et conteneurs : VM, Docker et réseaux virtuels](../tome-1-ccna/1.19-virtualisation/)
 
 1. Quelle est la différence entre un hyperviseur de type 1 et de type 2 ?
    <details><summary>Réponse</summary>
@@ -874,9 +874,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.19-virtualisation/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.19-virtualisation/SOLUTION.md)
 
-### 1.20 · [Gestion du réseau : JSON, API REST et Ansible](tome-1-ccna/1.20-automatisation/)
+### 1.20 · [Gestion du réseau : JSON, API REST et Ansible](../tome-1-ccna/1.20-automatisation/)
 
 1. Quelle est la différence entre le plan de contrôle et le plan de données ?
    <details><summary>Réponse</summary>
@@ -915,9 +915,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.20-automatisation/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.20-automatisation/SOLUTION.md)
 
-### 1.21 · [L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger](tome-1-ccna/1.21-ia-ingenieur-reseau/)
+### 1.21 · [L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger](../tome-1-ccna/1.21-ia-ingenieur-reseau/)
 
 1. Quelle est la différence entre l'apprentissage automatique et l'IA générative ?
    <details><summary>Réponse</summary>
@@ -956,9 +956,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.21-ia-ingenieur-reseau/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.21-ia-ingenieur-reseau/SOLUTION.md)
 
-### 1.22 · [Dépannage des interfaces et de la couche 2](tome-1-ccna/1.22-depannage-l2/)
+### 1.22 · [Dépannage des interfaces et de la couche 2](../tome-1-ccna/1.22-depannage-l2/)
 
 1. Décrivez votre méthode de dépannage quand un utilisateur n'a « plus de réseau ».
    <details><summary>Réponse</summary>
@@ -997,9 +997,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.22-depannage-l2/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.22-depannage-l2/SOLUTION.md)
 
-### 1.23 · [Tickets de dépannage CCNA](tome-1-ccna/1.23-tickets-ccna/)
+### 1.23 · [Tickets de dépannage CCNA](../tome-1-ccna/1.23-tickets-ccna/)
 
 1. Un utilisateur a une adresse en `169.254.x.x`. Qu'en déduisez-vous ?
    <details><summary>Réponse</summary>
@@ -1038,11 +1038,11 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-1-ccna/1.23-tickets-ccna/SOLUTION.md)
+[Solution complète](../tome-1-ccna/1.23-tickets-ccna/SOLUTION.md)
 
 ## Tome 2 · CCNP Enterprise
 
-### 2.01 · [Trunks et VTP : DTP, VTPv3 et VLAN étendus](tome-2-ccnp/2.01-trunks-vtp/)
+### 2.01 · [Trunks et VTP : DTP, VTPv3 et VLAN étendus](../tome-2-ccnp/2.01-trunks-vtp/)
 
 1. Que se passe-t-il entre deux ports en *dynamic auto* ? Et entre *trunk* et *access* ?
    <details><summary>Réponse</summary>
@@ -1081,9 +1081,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.01-trunks-vtp/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.01-trunks-vtp/SOLUTION.md)
 
-### 2.02 · [MST : région, instances et interopérabilité avec Rapid PVST+](tome-2-ccnp/2.02-mst/)
+### 2.02 · [MST : région, instances et interopérabilité avec Rapid PVST+](../tome-2-ccnp/2.02-mst/)
 
 1. Pourquoi passer de Rapid PVST+ à MST ? Quels inconvénients ?
    <details><summary>Réponse</summary>
@@ -1122,9 +1122,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.02-mst/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.02-mst/SOLUTION.md)
 
-### 2.03 · [Spanning tree : optimisation, protections et dépannage](tome-2-ccnp/2.03-protections-stp/)
+### 2.03 · [Spanning tree : optimisation, protections et dépannage](../tome-2-ccnp/2.03-protections-stp/)
 
 1. Que fait PortFast, et pourquoi ne faut-il jamais l'activer sur un port vers un switch ?
    <details><summary>Réponse</summary>
@@ -1163,9 +1163,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.03-protections-stp/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.03-protections-stp/SOLUTION.md)
 
-### 2.04 · [Campus : HSRP avec suivi IP SLA, VRRPv3 et GLBP](tome-2-ccnp/2.04-campus-fhrp/)
+### 2.04 · [Campus : HSRP avec suivi IP SLA, VRRPv3 et GLBP](../tome-2-ccnp/2.04-campus-fhrp/)
 
 1. Compare HSRP, VRRP et GLBP : standard, rôles, adresses MAC virtuelles, partage de charge.
    <details><summary>Réponse</summary>
@@ -1204,9 +1204,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.04-campus-fhrp/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.04-campus-fhrp/SOLUTION.md)
 
-### 2.05 · [OSPF multizone : rôles des routeurs et types de LSA](tome-2-ccnp/2.05-ospf-multizone/)
+### 2.05 · [OSPF multizone : rôles des routeurs et types de LSA](../tome-2-ccnp/2.05-ospf-multizone/)
 
 1. Quels sont les types de LSA 1 à 5, qui les génère et quelle est leur portée ?
    <details><summary>Réponse</summary>
@@ -1245,9 +1245,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.05-ospf-multizone/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.05-ospf-multizone/SOLUTION.md)
 
-### 2.06 · [OSPF : zones stub, totally stubby, NSSA et résumés](tome-2-ccnp/2.06-ospf-zones-speciales/)
+### 2.06 · [OSPF : zones stub, totally stubby, NSSA et résumés](../tome-2-ccnp/2.06-ospf-zones-speciales/)
 
 1. Quelles différences entre *stub*, *totally stubby*, NSSA et *totally NSSA* ?
    <details><summary>Réponse</summary>
@@ -1286,9 +1286,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.06-ospf-zones-speciales/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.06-ospf-zones-speciales/SOLUTION.md)
 
-### 2.07 · [OSPF : lien virtuel, authentification et filtrage](tome-2-ccnp/2.07-ospf-securite-filtrage/)
+### 2.07 · [OSPF : lien virtuel, authentification et filtrage](../tome-2-ccnp/2.07-ospf-securite-filtrage/)
 
 1. Dans quels cas utilise-t-on un lien virtuel ? Quelles restrictions sur la zone de transit ?
    <details><summary>Réponse</summary>
@@ -1327,9 +1327,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.07-ospf-securite-filtrage/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.07-ospf-securite-filtrage/SOLUTION.md)
 
-### 2.08 · [OSPFv3 avec familles d'adresses (IPv4 et IPv6)](tome-2-ccnp/2.08-ospfv3-af/)
+### 2.08 · [OSPFv3 avec familles d'adresses (IPv4 et IPv6)](../tome-2-ccnp/2.08-ospfv3-af/)
 
 1. Quelles différences entre OSPFv2 et OSPFv3 ?
    <details><summary>Réponse</summary>
@@ -1368,9 +1368,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.08-ospfv3-af/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.08-ospfv3-af/SOLUTION.md)
 
-### 2.09 · [EIGRP classique puis nommé : DUAL, partage inégal, stub et résumés](tome-2-ccnp/2.09-eigrp/)
+### 2.09 · [EIGRP classique puis nommé : DUAL, partage inégal, stub et résumés](../tome-2-ccnp/2.09-eigrp/)
 
 1. Explique FD, RD, successeur, successeur faisable et condition de faisabilité.
    <details><summary>Réponse</summary>
@@ -1409,9 +1409,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.09-eigrp/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.09-eigrp/SOLUTION.md)
 
-### 2.10 · [Redistribution mutuelle et contrôle des routes](tome-2-ccnp/2.10-redistribution/)
+### 2.10 · [Redistribution mutuelle et contrôle des routes](../tome-2-ccnp/2.10-redistribution/)
 
 1. Pourquoi faut-il une métrique d'amorçage en EIGRP, et pas en OSPF ?
    <details><summary>Réponse</summary>
@@ -1450,9 +1450,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.10-redistribution/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.10-redistribution/SOLUTION.md)
 
-### 2.11 · [Deux opérateurs : IP SLA, routes suivies, NAT par route map et PBR](tome-2-ccnp/2.11-pbr-ipsla/)
+### 2.11 · [Deux opérateurs : IP SLA, routes suivies, NAT par route map et PBR](../tome-2-ccnp/2.11-pbr-ipsla/)
 
 1. Comment détecter la panne d'un opérateur quand le lien local reste *up* ?
    <details><summary>Réponse</summary>
@@ -1491,9 +1491,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.11-pbr-ipsla/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.11-pbr-ipsla/SOLUTION.md)
 
-### 2.12 · [VRF-Lite : tables de routage séparées et fuite de routes](tome-2-ccnp/2.12-vrf-lite/)
+### 2.12 · [VRF-Lite : tables de routage séparées et fuite de routes](../tome-2-ccnp/2.12-vrf-lite/)
 
 1. Qu'est-ce qu'une VRF ? Qu'est-ce que VRF-Lite par rapport à MPLS L3VPN ?
    <details><summary>Réponse</summary>
@@ -1532,9 +1532,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.12-vrf-lite/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.12-vrf-lite/SOLUTION.md)
 
-### 2.13 · [BGP : sessions eBGP et iBGP](tome-2-ccnp/2.13-bgp-sessions/)
+### 2.13 · [BGP : sessions eBGP et iBGP](../tome-2-ccnp/2.13-bgp-sessions/)
 
 1. Différences entre eBGP et iBGP (TTL, prochain saut, distance administrative, réannonce) ?
    <details><summary>Réponse</summary>
@@ -1573,9 +1573,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.13-bgp-sessions/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.13-bgp-sessions/SOLUTION.md)
 
-### 2.14 · [BGP : attributs et choix du meilleur chemin](tome-2-ccnp/2.14-bgp-attributs/)
+### 2.14 · [BGP : attributs et choix du meilleur chemin](../tome-2-ccnp/2.14-bgp-attributs/)
 
 1. Récite l'algorithme de choix du meilleur chemin BGP.
    <details><summary>Réponse</summary>
@@ -1614,9 +1614,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.14-bgp-attributs/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.14-bgp-attributs/SOLUTION.md)
 
-### 2.15 · [BGP : filtrage, listes de préfixes, AS-path et communautés](tome-2-ccnp/2.15-bgp-filtrage/)
+### 2.15 · [BGP : filtrage, listes de préfixes, AS-path et communautés](../tome-2-ccnp/2.15-bgp-filtrage/)
 
 1. Qu'est-ce qu'une fuite de route (*route leak*) ? Comment un client multiconnecté l'évite-t-il ?
    <details><summary>Réponse</summary>
@@ -1655,9 +1655,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.15-bgp-filtrage/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.15-bgp-filtrage/SOLUTION.md)
 
-### 2.16 · [BGP : double raccordement Internet en double pile](tome-2-ccnp/2.16-bgp-double-raccordement/)
+### 2.16 · [BGP : double raccordement Internet en double pile](../tome-2-ccnp/2.16-bgp-double-raccordement/)
 
 1. Défaut seul, routes partielles ou table complète : comment choisir ?
    <details><summary>Réponse</summary>
@@ -1696,9 +1696,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.16-bgp-double-raccordement/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.16-bgp-double-raccordement/SOLUTION.md)
 
-### 2.17 · [BGP : réflecteurs de routes et MP-BGP IPv6](tome-2-ccnp/2.17-bgp-rr-ipv6/)
+### 2.17 · [BGP : réflecteurs de routes et MP-BGP IPv6](../tome-2-ccnp/2.17-bgp-rr-ipv6/)
 
 1. Pourquoi les réflecteurs de routes existent-ils ? Quelle règle assouplissent-ils ?
    <details><summary>Réponse</summary>
@@ -1737,9 +1737,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.17-bgp-rr-ipv6/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.17-bgp-rr-ipv6/SOLUTION.md)
 
-### 2.18 · [NAT avancée : NAT dans les VRF et NAT64](tome-2-ccnp/2.18-nat-avancee/)
+### 2.18 · [NAT avancée : NAT dans les VRF et NAT64](../tome-2-ccnp/2.18-nat-avancee/)
 
 1. Comment la NAT distingue-t-elle deux adresses identiques venant de deux VRF ?
    <details><summary>Réponse</summary>
@@ -1778,9 +1778,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.18-nat-avancee/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.18-nat-avancee/SOLUTION.md)
 
-### 2.19 · [IPv6 avancé : délégation de préfixe, options DHCPv6 et tunnel 6in4](tome-2-ccnp/2.19-ipv6-avance/)
+### 2.19 · [IPv6 avancé : délégation de préfixe, options DHCPv6 et tunnel 6in4](../tome-2-ccnp/2.19-ipv6-avance/)
 
 1. Qu'est-ce que la délégation de préfixe DHCPv6 ? Qui l'utilise ?
    <details><summary>Réponse</summary>
@@ -1819,9 +1819,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.19-ipv6-avance/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.19-ipv6-avance/SOLUTION.md)
 
-### 2.20 · [Tunnels GRE : routage par-dessus, routage récursif et MTU](tome-2-ccnp/2.20-gre/)
+### 2.20 · [Tunnels GRE : routage par-dessus, routage récursif et MTU](../tome-2-ccnp/2.20-gre/)
 
 1. Qu'est-ce que le routage récursif dans un tunnel ? Comment l'éviter ?
    <details><summary>Réponse</summary>
@@ -1860,9 +1860,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.20-gre/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.20-gre/SOLUTION.md)
 
-### 2.21 · [DMVPN : phases 1, 2 et 3, protégé par IPsec](tome-2-ccnp/2.21-dmvpn/)
+### 2.21 · [DMVPN : phases 1, 2 et 3, protégé par IPsec](../tome-2-ccnp/2.21-dmvpn/)
 
 1. Que sont mGRE et NHRP ? Quel est le rôle de chacun ?
    <details><summary>Réponse</summary>
@@ -1901,9 +1901,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.21-dmvpn/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.21-dmvpn/SOLUTION.md)
 
-### 2.22 · [IPsec avancé : VTI, IKEv2 et FlexVPN](tome-2-ccnp/2.22-ipsec-flexvpn/)
+### 2.22 · [IPsec avancé : VTI, IKEv2 et FlexVPN](../tome-2-ccnp/2.22-ipsec-flexvpn/)
 
 1. Quelles sont les phases d'IKEv2 (IKE_SA_INIT, IKE_AUTH) ? Qu'est-ce qu'une *child SA* ?
    <details><summary>Réponse</summary>
@@ -1942,9 +1942,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.22-ipsec-flexvpn/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.22-ipsec-flexvpn/SOLUTION.md)
 
-### 2.23 · [Dépannage des VPN : DMVPN, NHRP, IKEv2 et IPsec](tome-2-ccnp/2.23-depannage-vpn/)
+### 2.23 · [Dépannage des VPN : DMVPN, NHRP, IKEv2 et IPsec](../tome-2-ccnp/2.23-depannage-vpn/)
 
 1. Quelle méthode suis-tu pour dépanner un tunnel IPsec ?
    <details><summary>Réponse</summary>
@@ -1983,9 +1983,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.23-depannage-vpn/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.23-depannage-vpn/SOLUTION.md)
 
-### 2.24 · [QoS : classification, marquage, files d'attente et lissage](tome-2-ccnp/2.24-qos/)
+### 2.24 · [QoS : classification, marquage, files d'attente et lissage](../tome-2-ccnp/2.24-qos/)
 
 1. Quels sont les trois modèles de QoS ? Lequel est utilisé en entreprise ?
    <details><summary>Réponse</summary>
@@ -2024,9 +2024,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.24-qos/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.24-qos/SOLUTION.md)
 
-### 2.25 · [Multicast : IGMP, PIM-SM, RPF et SSM](tome-2-ccnp/2.25-multicast/)
+### 2.25 · [Multicast : IGMP, PIM-SM, RPF et SSM](../tome-2-ccnp/2.25-multicast/)
 
 1. Pourquoi le multicast plutôt que l'unicast ou le *broadcast* ?
    <details><summary>Réponse</summary>
@@ -2065,9 +2065,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.25-multicast/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.25-multicast/SOLUTION.md)
 
-### 2.26 · [Observer le trafic : SPAN, RSPAN, ERSPAN, Flexible NetFlow et debug conditionnel](tome-2-ccnp/2.26-span-netflow/)
+### 2.26 · [Observer le trafic : SPAN, RSPAN, ERSPAN, Flexible NetFlow et debug conditionnel](../tome-2-ccnp/2.26-span-netflow/)
 
 1. Différence entre SPAN, RSPAN et ERSPAN ?
    <details><summary>Réponse</summary>
@@ -2106,9 +2106,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.26-span-netflow/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.26-span-netflow/SOLUTION.md)
 
-### 2.27 · [Gestion sécurisée : VRF de gestion, SSH, NTP authentifié, Syslog et SNMPv3 avancés](tome-2-ccnp/2.27-gestion-securisee/)
+### 2.27 · [Gestion sécurisée : VRF de gestion, SSH, NTP authentifié, Syslog et SNMPv3 avancés](../tome-2-ccnp/2.27-gestion-securisee/)
 
 1. Pourquoi une VRF de gestion ? Quels services faut-il rendre « VRF-aware » ?
    <details><summary>Réponse</summary>
@@ -2147,9 +2147,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.27-gestion-securisee/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.27-gestion-securisee/SOLUTION.md)
 
-### 2.28 · [AAA avancé : TACACS+ et RADIUS avec des serveurs Linux](tome-2-ccnp/2.28-aaa-tacacs-radius/)
+### 2.28 · [AAA avancé : TACACS+ et RADIUS avec des serveurs Linux](../tome-2-ccnp/2.28-aaa-tacacs-radius/)
 
 1. Que signifient les trois A d'AAA ?
    <details><summary>Réponse</summary>
@@ -2188,9 +2188,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.28-aaa-tacacs-radius/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.28-aaa-tacacs-radius/SOLUTION.md)
 
-### 2.29 · [Protéger l'infrastructure : ACL avancées, uRPF et CoPP](tome-2-ccnp/2.29-acl-urpf-copp/)
+### 2.29 · [Protéger l'infrastructure : ACL avancées, uRPF et CoPP](../tome-2-ccnp/2.29-acl-urpf-copp/)
 
 1. Où placer une ACL étendue ? Une ACL standard ?
    <details><summary>Réponse</summary>
@@ -2229,9 +2229,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.29-acl-urpf-copp/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.29-acl-urpf-copp/SOLUTION.md)
 
-### 2.30 · [IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard](tome-2-ccnp/2.30-ipv6-fhs/)
+### 2.30 · [IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard](../tome-2-ccnp/2.30-ipv6-fhs/)
 
 1. Pourquoi l'IPv6 sur un réseau « IPv4 seulement » est-il quand même un risque ?
    <details><summary>Réponse</summary>
@@ -2270,9 +2270,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.30-ipv6-fhs/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.30-ipv6-fhs/SOLUTION.md)
 
-### 2.31 · [Cisco ISE : déploiement et administration des équipements (TACACS+)](tome-2-ccnp/2.31-ise-premiers-pas/)
+### 2.31 · [Cisco ISE : déploiement et administration des équipements (TACACS+)](../tome-2-ccnp/2.31-ise-premiers-pas/)
 
 1. Quelles sont les *personas* d'ISE ?
    <details><summary>Réponse</summary>
@@ -2311,9 +2311,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.31-ise-premiers-pas/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.31-ise-premiers-pas/SOLUTION.md)
 
-### 2.32 · [Contrôle d'accès au réseau : 802.1X, MAB et VLAN dynamiques avec ISE](tome-2-ccnp/2.32-dot1x-mab-ise/)
+### 2.32 · [Contrôle d'accès au réseau : 802.1X, MAB et VLAN dynamiques avec ISE](../tome-2-ccnp/2.32-dot1x-mab-ise/)
 
 1. Quels sont les trois rôles de 802.1X ? Quel protocole entre chacun ?
    <details><summary>Réponse</summary>
@@ -2352,9 +2352,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.32-dot1x-mab-ise/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.32-dot1x-mab-ise/SOLUTION.md)
 
-### 2.33 · [Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones](tome-2-ccnp/2.33-segmentation/)
+### 2.33 · [Segmentation : VRF-Lite, routeur de fusion et pare-feu à zones](../tome-2-ccnp/2.33-segmentation/)
 
 1. Qu'est-ce que VRF-Lite ? Différence avec MPLS L3VPN ?
    <details><summary>Réponse</summary>
@@ -2393,9 +2393,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.33-segmentation/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.33-segmentation/SOLUTION.md)
 
-### 2.34 · [Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect](tome-2-ccnp/2.34-sans-fil-9800/)
+### 2.34 · [Sans-fil avancé : WPA3, itinérance entre contrôleurs, ancre invités et FlexConnect](../tome-2-ccnp/2.34-sans-fil-9800/)
 
 1. Qu'est-ce que CAPWAP ? Quels ports ?
    <details><summary>Réponse</summary>
@@ -2434,9 +2434,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.34-sans-fil-9800/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.34-sans-fil-9800/SOLUTION.md)
 
-### 2.35 · [Architectures : conception, SD-Access, SD-WAN et raccordement au cloud](tome-2-ccnp/2.35-architectures-cloud/)
+### 2.35 · [Architectures : conception, SD-Access, SD-WAN et raccordement au cloud](../tome-2-ccnp/2.35-architectures-cloud/)
 
 1. Différence entre une architecture à deux et à trois niveaux ?
    <details><summary>Réponse</summary>
@@ -2475,9 +2475,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.35-architectures-cloud/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.35-architectures-cloud/SOLUTION.md)
 
-### 2.36 · [Virtualisation du réseau : LISP et VXLAN](tome-2-ccnp/2.36-lisp-vxlan/)
+### 2.36 · [Virtualisation du réseau : LISP et VXLAN](../tome-2-ccnp/2.36-lisp-vxlan/)
 
 1. Que signifient EID et RLOC ?
    <details><summary>Réponse</summary>
@@ -2516,9 +2516,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.36-lisp-vxlan/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.36-lisp-vxlan/SOLUTION.md)
 
-### 2.37 · [Python et Netmiko : inventaire, sauvegarde, déploiement et conformité](tome-2-ccnp/2.37-python-netmiko/)
+### 2.37 · [Python et Netmiko : inventaire, sauvegarde, déploiement et conformité](../tome-2-ccnp/2.37-python-netmiko/)
 
 1. Pourquoi un environnement virtuel ?
    <details><summary>Réponse</summary>
@@ -2557,9 +2557,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.37-python-netmiko/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.37-python-netmiko/SOLUTION.md)
 
-### 2.38 · [NETCONF, RESTCONF et YANG](tome-2-ccnp/2.38-netconf-restconf-yang/)
+### 2.38 · [NETCONF, RESTCONF et YANG](../tome-2-ccnp/2.38-netconf-restconf-yang/)
 
 1. Qu'est-ce que YANG ? Différence entre un modèle IETF et un modèle natif ?
    <details><summary>Réponse</summary>
@@ -2598,9 +2598,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.38-netconf-restconf-yang/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.38-netconf-restconf-yang/SOLUTION.md)
 
-### 2.39 · [Ansible pour le réseau : inventaire, coffre-fort, modules de ressources et idempotence](tome-2-ccnp/2.39-ansible/)
+### 2.39 · [Ansible pour le réseau : inventaire, coffre-fort, modules de ressources et idempotence](../tome-2-ccnp/2.39-ansible/)
 
 1. Qu'est-ce qu'un inventaire, un *playbook*, une tâche, un module, un rôle ?
    <details><summary>Réponse</summary>
@@ -2639,9 +2639,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.39-ansible/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.39-ansible/SOLUTION.md)
 
-### 2.40 · [Automatisation embarquée : EEM, Guest Shell et télémétrie](tome-2-ccnp/2.40-eem-guestshell-telemetrie/)
+### 2.40 · [Automatisation embarquée : EEM, Guest Shell et télémétrie](../tome-2-ccnp/2.40-eem-guestshell-telemetrie/)
 
 1. Qu'est-ce qu'EEM ? Cite trois types d'événements et trois types d'actions.
    <details><summary>Réponse</summary>
@@ -2680,11 +2680,11 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-2-ccnp/2.40-eem-guestshell-telemetrie/SOLUTION.md)
+[Solution complète](../tome-2-ccnp/2.40-eem-guestshell-telemetrie/SOLUTION.md)
 
 ## Tome 3 · CCIE et au-delà
 
-### 3.01 · [ASAv : interfaces, niveaux de sécurité, NAT et politiques](tome-3-ccie/3.01-asav-nat-politiques/)
+### 3.01 · [ASAv : interfaces, niveaux de sécurité, NAT et politiques](../tome-3-ccie/3.01-asav-nat-politiques/)
 
 1. Que signifient les niveaux de sécurité ? Que se passe-t-il entre deux interfaces de même niveau ?
    <details><summary>Réponse</summary>
@@ -2723,9 +2723,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.01-asav-nat-politiques/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.01-asav-nat-politiques/SOLUTION.md)
 
-### 3.02 · [ASAv : VPN site à site IKEv2 et haute disponibilité (failover)](tome-3-ccie/3.02-asav-vpn-ha/)
+### 3.02 · [ASAv : VPN site à site IKEv2 et haute disponibilité (failover)](../tome-3-ccie/3.02-asav-vpn-ha/)
 
 1. Pourquoi faut-il une exemption de NAT pour un VPN sur un ASA ?
    <details><summary>Réponse</summary>
@@ -2764,9 +2764,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.02-asav-vpn-ha/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.02-asav-vpn-ha/SOLUTION.md)
 
-### 3.03 · [FortiGate : politiques, NAT, publication et VPN IPsec vers IOS-XE](tome-3-ccie/3.03-fortigate-politiques-vpn/)
+### 3.03 · [FortiGate : politiques, NAT, publication et VPN IPsec vers IOS-XE](../tome-3-ccie/3.03-fortigate-politiques-vpn/)
 
 1. Que fait un FortiGate d'un flux qu'aucune politique n'autorise ? Comment le prouver ?
    <details><summary>Réponse</summary>
@@ -2805,9 +2805,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.03-fortigate-politiques-vpn/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.03-fortigate-politiques-vpn/SOLUTION.md)
 
-### 3.04 · [FortiGate : SD-WAN à deux opérateurs et profils de sécurité](tome-3-ccie/3.04-fortigate-sdwan-profils/)
+### 3.04 · [FortiGate : SD-WAN à deux opérateurs et profils de sécurité](../tome-3-ccie/3.04-fortigate-sdwan-profils/)
 
 1. Qu'est-ce qu'une zone SD-WAN, un membre, une mesure SLA, une règle ?
    <details><summary>Réponse</summary>
@@ -2846,9 +2846,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.04-fortigate-sdwan-profils/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.04-fortigate-sdwan-profils/SOLUTION.md)
 
-### 3.05 · [Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS](tome-3-ccie/3.05-interop-ipsec-bgp/)
+### 3.05 · [Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS](../tome-3-ccie/3.05-interop-ipsec-bgp/)
 
 1. Quels paramètres faut-il aligner pour monter IPsec entre deux constructeurs ?
    <details><summary>Réponse</summary>
@@ -2881,9 +2881,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.05-interop-ipsec-bgp/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.05-interop-ipsec-bgp/SOLUTION.md)
 
-### 3.06 · [NX-OS : prise en main et vPC](tome-3-ccie/3.06-nxos-vpc/)
+### 3.06 · [NX-OS : prise en main et vPC](../tome-3-ccie/3.06-nxos-vpc/)
 
 1. Rôle du *peer-link* et du *peer-keepalive* ? Pourquoi ne pas les mettre sur les mêmes liens ?
    <details><summary>Réponse</summary>
@@ -2922,9 +2922,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.06-nxos-vpc/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.06-nxos-vpc/SOLUTION.md)
 
-### 3.07 · [NX-OS : fabric spine-leaf, OSPF, BFD et BGP en bordure](tome-3-ccie/3.07-nxos-ospf-bgp/)
+### 3.07 · [NX-OS : fabric spine-leaf, OSPF, BFD et BGP en bordure](../tome-3-ccie/3.07-nxos-ospf-bgp/)
 
 1. Qu'est-ce qu'une architecture spine-leaf ? Pourquoi pas de lien entre spines ?
    <details><summary>Réponse</summary>
@@ -2963,9 +2963,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.07-nxos-ospf-bgp/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.07-nxos-ospf-bgp/SOLUTION.md)
 
-### 3.08 · [VXLAN en flood and learn : multicast et réplication à la source](tome-3-ccie/3.08-vxlan-flood-learn/)
+### 3.08 · [VXLAN en flood and learn : multicast et réplication à la source](../tome-3-ccie/3.08-vxlan-flood-learn/)
 
 1. Qu'est-ce qu'un VTEP ? Et un VNI ?
    <details><summary>Réponse</summary>
@@ -3004,9 +3004,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.08-vxlan-flood-learn/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.08-vxlan-flood-learn/SOLUTION.md)
 
-### 3.09 · [VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast](tome-3-ccie/3.09-vxlan-bgp-evpn/)
+### 3.09 · [VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast](../tome-3-ccie/3.09-vxlan-bgp-evpn/)
 
 1. Que transporte une route EVPN de type 2 ? De type 3 ? De type 5 ?
    <details><summary>Réponse</summary>
@@ -3045,9 +3045,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.09-vxlan-bgp-evpn/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.09-vxlan-bgp-evpn/SOLUTION.md)
 
-### 3.10 · [Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure](tome-3-ccie/3.10-fabric-multi-locataire/)
+### 3.10 · [Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure](../tome-3-ccie/3.10-fabric-multi-locataire/)
 
 1. Combien de L3VNI faut-il, et pourquoi une par VRF ?
    <details><summary>Réponse</summary>
@@ -3086,9 +3086,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.10-fabric-multi-locataire/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.10-fabric-multi-locataire/SOLUTION.md)
 
-### 3.11 · [SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle](tome-3-ccie/3.11-sdwan-controleurs/)
+### 3.11 · [SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle](../tome-3-ccie/3.11-sdwan-controleurs/)
 
 1. Rôles du Manager, du Validator et du Controller ?
    <details><summary>Réponse</summary>
@@ -3127,9 +3127,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.11-sdwan-controleurs/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.11-sdwan-controleurs/SOLUTION.md)
 
-### 3.12 · [SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V)](tome-3-ccie/3.12-sdwan-wan-edges/)
+### 3.12 · [SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V)](../tome-3-ccie/3.12-sdwan-wan-edges/)
 
 1. Pourquoi un routeur doit-il figurer dans une liste autorisée avant de rejoindre le SD-WAN ?
    <details><summary>Réponse</summary>
@@ -3168,9 +3168,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.12-sdwan-wan-edges/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.12-sdwan-wan-edges/SOLUTION.md)
 
-### 3.13 · [SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif)](tome-3-ccie/3.13-sdwan-politiques/)
+### 3.13 · [SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif)](../tome-3-ccie/3.13-sdwan-politiques/)
 
 1. Différence entre politique de contrôle et politique de données ?
    <details><summary>Réponse</summary>
@@ -3209,9 +3209,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.13-sdwan-politiques/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.13-sdwan-politiques/SOLUTION.md)
 
-### 3.14 · [SD-WAN Cisco : groupes de configuration, accès Internet local et QoS](tome-3-ccie/3.14-sdwan-config-groups-dia-qos/)
+### 3.14 · [SD-WAN Cisco : groupes de configuration, accès Internet local et QoS](../tome-3-ccie/3.14-sdwan-config-groups-dia-qos/)
 
 1. Modèles de fonctions, modèles d'équipement, groupes de configuration : quelles différences ?
    <details><summary>Réponse</summary>
@@ -3250,9 +3250,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.14-sdwan-config-groups-dia-qos/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.14-sdwan-config-groups-dia-qos/SOLUTION.md)
 
-### 3.15 · [Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE](tome-3-ccie/3.15-mpls-isis-ldp/)
+### 3.15 · [Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE](../tome-3-ccie/3.15-mpls-isis-ldp/)
 
 1. Qu'est-ce qu'un NET, et que contient-il ?
    <details><summary>Réponse</summary>
@@ -3297,9 +3297,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.15-mpls-isis-ldp/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.15-mpls-isis-ldp/SOLUTION.md)
 
-### 3.16 · [MPLS L3VPN : TransitNet ouvre ses services](tome-3-ccie/3.16-mpls-l3vpn/)
+### 3.16 · [MPLS L3VPN : TransitNet ouvre ses services](../tome-3-ccie/3.16-mpls-l3vpn/)
 
 1. Différence entre RD et RT ?
    <details><summary>Réponse</summary>
@@ -3338,9 +3338,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.16-mpls-l3vpn/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.16-mpls-l3vpn/SOLUTION.md)
 
-### 3.17 · [L3VPN avancé : hub and spoke, extranet et Internet en VRF](tome-3-ccie/3.17-l3vpn-avance/)
+### 3.17 · [L3VPN avancé : hub and spoke, extranet et Internet en VRF](../tome-3-ccie/3.17-l3vpn-avance/)
 
 1. Comment construire un *hub and spoke* avec des RT ? Pourquoi deux VRF sur le PE du hub ?
    <details><summary>Réponse</summary>
@@ -3379,9 +3379,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.17-l3vpn-avance/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.17-l3vpn-avance/SOLUTION.md)
 
-### 3.18 · [L2VPN : VPWS par LDP et EVPN VPWS entre IOS XR et IOS-XE](tome-3-ccie/3.18-l2vpn-vpws-evpn/)
+### 3.18 · [L2VPN : VPWS par LDP et EVPN VPWS entre IOS XR et IOS-XE](../tome-3-ccie/3.18-l2vpn-vpws-evpn/)
 
 1. Qu'est-ce qu'un *pseudowire* et comment est-il signalé par LDP ?
    <details><summary>Réponse</summary>
@@ -3420,9 +3420,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.18-l2vpn-vpws-evpn/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.18-l2vpn-vpws-evpn/SOLUTION.md)
 
-### 3.19 · [Segment Routing et TI-LFA sur le cœur de TransitNet](tome-3-ccie/3.19-segment-routing-ti-lfa/)
+### 3.19 · [Segment Routing et TI-LFA sur le cœur de TransitNet](../tome-3-ccie/3.19-segment-routing-ti-lfa/)
 
 1. Différence entre *prefix-SID* et *adjacency-SID* ?
    <details><summary>Réponse</summary>
@@ -3461,9 +3461,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.19-segment-routing-ti-lfa/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.19-segment-routing-ti-lfa/SOLUTION.md)
 
-### 3.20 · [BGP opérateur : réflecteurs hiérarchiques, communautés et RPKI](tome-3-ccie/3.20-bgp-operateur/)
+### 3.20 · [BGP opérateur : réflecteurs hiérarchiques, communautés et RPKI](../tome-3-ccie/3.20-bgp-operateur/)
 
 1. Que contiennent `originator-id` et `cluster-list`, et à quoi servent-ils ?
    <details><summary>Réponse</summary>
@@ -3502,9 +3502,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.20-bgp-operateur/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.20-bgp-operateur/SOLUTION.md)
 
-### 3.21 · [NetBox, source de vérité du réseau](tome-3-ccie/3.21-netbox-source-de-verite/)
+### 3.21 · [NetBox, source de vérité du réseau](../tome-3-ccie/3.21-netbox-source-de-verite/)
 
 1. Pourquoi une source de vérité, alors que la configuration des équipements existe déjà ?
    <details><summary>Réponse</summary>
@@ -3543,9 +3543,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.21-netbox-source-de-verite/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.21-netbox-source-de-verite/SOLUTION.md)
 
-### 3.22 · [Ansible piloté par NetBox](tome-3-ccie/3.22-ansible-netbox/)
+### 3.22 · [Ansible piloté par NetBox](../tome-3-ccie/3.22-ansible-netbox/)
 
 1. Inventaire statique ou dynamique : avantages et risques ?
    <details><summary>Réponse</summary>
@@ -3584,9 +3584,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.22-ansible-netbox/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.22-ansible-netbox/SOLUTION.md)
 
-### 3.23 · [Intégration continue réseau : Git, Batfish et pyATS](tome-3-ccie/3.23-ci-reseau/)
+### 3.23 · [Intégration continue réseau : Git, Batfish et pyATS](../tome-3-ccie/3.23-ci-reseau/)
 
 1. Qu'apporte Git à l'automatisation réseau, au-delà de la sauvegarde ?
    <details><summary>Réponse</summary>
@@ -3625,9 +3625,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.23-ci-reseau/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.23-ci-reseau/SOLUTION.md)
 
-### 3.24 · [Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana](tome-3-ccie/3.24-telemetrie-gnmi/)
+### 3.24 · [Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana](../tome-3-ccie/3.24-telemetrie-gnmi/)
 
 1. Différence entre télémétrie *dial-in* et *dial-out* ?
    <details><summary>Réponse</summary>
@@ -3666,9 +3666,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.24-telemetrie-gnmi/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.24-telemetrie-gnmi/SOLUTION.md)
 
-### 3.25 · [Programmabilité à l'échelle : transactions NETCONF et RESTCONF en parallèle](tome-3-ccie/3.25-netconf-restconf-echelle/)
+### 3.25 · [Programmabilité à l'échelle : transactions NETCONF et RESTCONF en parallèle](../tome-3-ccie/3.25-netconf-restconf-echelle/)
 
 1. À quoi sert la base candidate ?
    <details><summary>Réponse</summary>
@@ -3707,9 +3707,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.25-netconf-restconf-echelle/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.25-netconf-restconf-echelle/SOLUTION.md)
 
-### 3.26 · [Supervision : LibreNMS, SNMPv3, Syslog et alertes](tome-3-ccie/3.26-supervision-librenms/)
+### 3.26 · [Supervision : LibreNMS, SNMPv3, Syslog et alertes](../tome-3-ccie/3.26-supervision-librenms/)
 
 1. Qu'apporte SNMPv3 par rapport à SNMPv2c ?
    <details><summary>Réponse</summary>
@@ -3748,9 +3748,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.26-supervision-librenms/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.26-supervision-librenms/SOLUTION.md)
 
-### 3.27 · [Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main)](tome-3-ccie/3.27-campus-fabric-lisp-vxlan/)
+### 3.27 · [Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main)](../tome-3-ccie/3.27-campus-fabric-lisp-vxlan/)
 
 1. Quels sont les rôles d'une fabric SD-Access, et que fait chacun ?
    <details><summary>Réponse</summary>
@@ -3789,11 +3789,11 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-3-ccie/3.27-campus-fabric-lisp-vxlan/SOLUTION.md)
+[Solution complète](../tome-3-ccie/3.27-campus-fabric-lisp-vxlan/SOLUTION.md)
 
 ## Tome 4 · Objectif CCIE
 
-### 4.01 · [OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage](tome-4-objectif-ccie/4.01-ospf-profondeur/)
+### 4.01 · [OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage](../tome-4-objectif-ccie/4.01-ospf-profondeur/)
 
 1. Décris les types de LSA 1 à 7 et l'endroit où chacun circule.
    <details><summary>Réponse</summary>
@@ -3832,9 +3832,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.01-ospf-profondeur/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.01-ospf-profondeur/SOLUTION.md)
 
-### 4.02 · [EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette](tome-4-objectif-ccie/4.02-eigrp-profondeur/)
+### 4.02 · [EIGRP en profondeur : mode nommé, stub et leak-map, variance, résumés et filtrage par étiquette](../tome-4-objectif-ccie/4.02-eigrp-profondeur/)
 
 1. Qu'est-ce que la condition de faisabilité, et pourquoi garantit-elle l'absence de boucle ?
    <details><summary>Réponse</summary>
@@ -3873,9 +3873,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.02-eigrp-profondeur/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.02-eigrp-profondeur/SOLUTION.md)
 
-### 4.03 · [BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs](tome-4-objectif-ccie/4.03-bgp-profondeur/)
+### 4.03 · [BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs](../tome-4-objectif-ccie/4.03-bgp-profondeur/)
 
 1. Pourquoi faut-il `ebgp-multihop` entre deux pairs de confédération qui utilisent leurs loopbacks ?
    <details><summary>Réponse</summary>
@@ -3914,9 +3914,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.03-bgp-profondeur/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.03-bgp-profondeur/SOLUTION.md)
 
-### 4.04 · [Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués](tome-4-objectif-ccie/4.04-redistribution-multipoint/)
+### 4.04 · [Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués](../tome-4-objectif-ccie/4.04-redistribution-multipoint/)
 
 1. Pourquoi la redistribution mutuelle en plusieurs points crée-t-elle des boucles ?
    <details><summary>Réponse</summary>
@@ -3955,9 +3955,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.04-redistribution-multipoint/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.04-redistribution-multipoint/SOLUTION.md)
 
-### 4.05 · [Multicast avancé : BSR, Auto-RP, SSM, MSDP et MBGP entre deux domaines](tome-4-objectif-ccie/4.05-multicast-avance/)
+### 4.05 · [Multicast avancé : BSR, Auto-RP, SSM, MSDP et MBGP entre deux domaines](../tome-4-objectif-ccie/4.05-multicast-avance/)
 
 1. Comparer BSR et Auto-RP : transport des messages, sécurité, interopérabilité.
    <details><summary>Réponse</summary>
@@ -3996,9 +3996,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.05-multicast-avance/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.05-multicast-avance/SOLUTION.md)
 
-### 4.06 · [IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4](tome-4-objectif-ccie/4.06-ipv6-bout-en-bout/)
+### 4.06 · [IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4](../tome-4-objectif-ccie/4.06-ipv6-bout-en-bout/)
 
 1. Que signifient les drapeaux M, O et A, et quelles combinaisons rencontre-t-on ?
    <details><summary>Réponse</summary>
@@ -4037,9 +4037,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.06-ipv6-bout-en-bout/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.06-ipv6-bout-en-bout/SOLUTION.md)
 
-### 4.07 · [QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA](tome-4-objectif-ccie/4.07-qos-bout-en-bout/)
+### 4.07 · [QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA](../tome-4-objectif-ccie/4.07-qos-bout-en-bout/)
 
 1. Qu'est-ce qu'une frontière de confiance, et où la placer ?
    <details><summary>Réponse</summary>
@@ -4078,9 +4078,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.07-qos-bout-en-bout/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.07-qos-bout-en-bout/SOLUTION.md)
 
-### 4.08 · [DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3](tome-4-objectif-ccie/4.08-dmvpn-double-hub-fvrf/)
+### 4.08 · [DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3](../tome-4-objectif-ccie/4.08-dmvpn-double-hub-fvrf/)
 
 1. Qu'est-ce qu'une front-door VRF, et que règle-t-elle ?
    <details><summary>Réponse</summary>
@@ -4119,9 +4119,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.08-dmvpn-double-hub-fvrf/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.08-dmvpn-double-hub-fvrf/SOLUTION.md)
 
-### 4.09 · [Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections](tome-4-objectif-ccie/4.09-commutation-mst-pvst/)
+### 4.09 · [Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections](../tome-4-objectif-ccie/4.09-commutation-mst-pvst/)
 
 1. Qu'est-ce qui définit une région MST ?
    <details><summary>Réponse</summary>
@@ -4160,9 +4160,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.09-commutation-mst-pvst/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.09-commutation-mst-pvst/SOLUTION.md)
 
-### 4.10 · [Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF](tome-4-objectif-ccie/4.10-securite-infrastructure/)
+### 4.10 · [Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF](../tome-4-objectif-ccie/4.10-securite-infrastructure/)
 
 1. Que fait le DHCP snooping, et que construit-il pour DAI et IP Source Guard ?
    <details><summary>Réponse</summary>
@@ -4201,9 +4201,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.10-securite-infrastructure/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.10-securite-infrastructure/SOLUTION.md)
 
-### 4.12 · [Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite](tome-4-objectif-ccie/4.12-migration-sans-coupure/)
+### 4.12 · [Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite](../tome-4-objectif-ccie/4.12-migration-sans-coupure/)
 
 1. Comment migrer d'un IGP à un autre sans coupure ?
    <details><summary>Réponse</summary>
@@ -4236,9 +4236,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.12-migration-sans-coupure/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.12-migration-sans-coupure/SOLUTION.md)
 
-### 4.13 · [Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC](tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/)
+### 4.13 · [Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC](../tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/)
 
 1. Qu'est-ce que BFD, et pourquoi le préférer à des minuteurs de protocole réduits ?
    <details><summary>Réponse</summary>
@@ -4277,11 +4277,11 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/SOLUTION.md)
+[Solution complète](../tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/SOLUTION.md)
 
 ## Parcours Métier
 
-### M.01 · [Documenter un réseau : schémas, plans d'adressage, NetBox](parcours-metier/m01-documenter-un-reseau/)
+### M.01 · [Documenter un réseau : schémas, plans d'adressage, NetBox](../parcours-metier/m01-documenter-un-reseau/)
 
 1. Tu arrives dans un réseau sans documentation. Par quoi commences-tu ?
    <details><summary>Réponse</summary>
@@ -4320,9 +4320,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](parcours-metier/m01-documenter-un-reseau/SOLUTION.md)
+[Solution complète](../parcours-metier/m01-documenter-un-reseau/SOLUTION.md)
 
-### M.02 · [Gérer un changement : MOP, fenêtre de maintenance, retour arrière](parcours-metier/m02-gerer-un-changement/)
+### M.02 · [Gérer un changement : MOP, fenêtre de maintenance, retour arrière](../parcours-metier/m02-gerer-un-changement/)
 
 1. Qu'est-ce qu'une MOP, et que contient une bonne MOP ?
    <details><summary>Réponse</summary>
@@ -4361,9 +4361,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](parcours-metier/m02-gerer-un-changement/SOLUTION.md)
+[Solution complète](../parcours-metier/m02-gerer-un-changement/SOLUTION.md)
 
-### M.03 · [Méthodologie de dépannage et gestion des tickets](parcours-metier/m03-methodologie-depannage/)
+### M.03 · [Méthodologie de dépannage et gestion des tickets](../parcours-metier/m03-methodologie-depannage/)
 
 1. Un utilisateur dit : « Internet ne marche pas. » Que fais-tu, dans l'ordre ?
    <details><summary>Réponse</summary>
@@ -4402,9 +4402,9 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](parcours-metier/m03-methodologie-depannage/SOLUTION.md)
+[Solution complète](../parcours-metier/m03-methodologie-depannage/SOLUTION.md)
 
-### M.04 · [Exploitation et conformité : sauvegardes, audits, durcissement](parcours-metier/m04-exploitation-conformite/)
+### M.04 · [Exploitation et conformité : sauvegardes, audits, durcissement](../parcours-metier/m04-exploitation-conformite/)
 
 1. Comment sauvegardes-tu les configurations de 200 équipements ? Et comment sais-tu que tes sauvegardes sont bonnes ?
    <details><summary>Réponse</summary>
@@ -4443,4 +4443,4 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 
    </details>
 
-[Solution complète](parcours-metier/m04-exploitation-conformite/SOLUTION.md)
+[Solution complète](../parcours-metier/m04-exploitation-conformite/SOLUTION.md)

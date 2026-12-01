@@ -69,6 +69,15 @@ python3 tools/labgen.py catalog                         # catalogues des README 
 
 `build --all` et `catalog` régénèrent aussi les documents de révision avec [`tools/revision.py`](../tools/revision.py) : la [banque de questions](banque-questions.md) (et son export Anki `banque-questions.tsv`), l'[index par blueprint](index-blueprint.md) et le [suivi de progression](suivi-progression.md). Ils sont tirés des sections « Questions d'entretien » et « Réponses aux questions d'entretien » des labs (listes numérotées, même nombre d'items des deux côtés) et du champ `certifications` de `lab.yaml`.
 
+### Vérifier la cohérence
+
+```bash
+python3 tools/verifier.py tome-1-ccna/1.06-ospfv2   # un lab
+python3 tools/verifier.py --all                     # tout le dépôt
+```
+
+[`tools/verifier.py`](../tools/verifier.py) contrôle qu'un lab est cohérent avec lui-même : adresses du schéma présentes dans les configurations, fichiers EVE lisibles, liens Markdown valides, scripts shell corrects. Il ne remplace pas un passage dans EVE-NG (voir [points à vérifier](points-a-verifier.md)), mais il attrape les erreurs de recopie. Une adresse d'étape intermédiaire, absente de la solution finale, se marque `check: false` dans `lab.yaml`.
+
 ### Adapter les labs à ton serveur
 
 Si une image porte un autre nom chez toi, modifie le champ `image` du type d'équipement dans `tools/eve-images.yaml`, puis lance `build --all`. Tous les labs sont régénérés avec le bon nom.

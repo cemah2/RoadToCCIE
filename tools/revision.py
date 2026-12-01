@@ -119,7 +119,7 @@ def cmd_questions():
             continue
         out += [f"## {label}", ""]
         for _, d, lid, title, pairs in rows:
-            rel = d.relative_to(ROOT).as_posix()
+            rel = "../" + d.relative_to(ROOT).as_posix()
             out += [f"### {lid} · [{title}]({rel}/)", ""]
             for i, (q, a) in enumerate(pairs, 1):
                 total += 1
@@ -158,7 +158,7 @@ def split_cert(c):
 def cmd_blueprint():
     index = defaultdict(lambda: defaultdict(list))
     for d, y in labs():
-        rel = d.relative_to(ROOT).as_posix()
+        rel = "../" + d.relative_to(ROOT).as_posix()
         for c in y.get("certifications", []):
             fam, pt = split_cert(str(c))
             index[fam][pt].append((str(y["id"]), y["title"], rel))
@@ -197,7 +197,7 @@ def cmd_suivi():
             continue
         out += [f"## {label}", "", "| Fait | Lab | Date | Résultat | À refaire / notes |", "|---|---|---|---|---|"]
         for d, y in rows:
-            rel = d.relative_to(ROOT).as_posix()
+            rel = "../" + d.relative_to(ROOT).as_posix()
             out.append(f"| ☐ | [{y['id']}]({rel}/) {y['title']} | | | |")
         out.append("")
     (DOCS / "suivi-progression.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
