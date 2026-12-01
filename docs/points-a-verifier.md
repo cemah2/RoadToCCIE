@@ -130,6 +130,12 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 3.26 | Exemple `examples/compose` de librenms/docker (fichier `.env`, port 8000, conteneurs Syslog et snmptrapd, port 514 libre) ; commandes `lnms device:add --v3 …`, `lnms user:add` ; noms des champs dans le constructeur de règles (`ospf_nbrs.ospfNbrState`, `ports.ifAlias`) ; `lldp run` sur IOL-L2 ; interruptions SNMPv3 vers snmptrapd (engineID) | ⏳ |
 | 3.27 | Image Catalyst 9000v 17.15 dans EVE (gabarit `cat9kv`, 18 Go, ordre des cartes, plan de données VXLAN) ; syntaxe LISP 17.x (`locator-set`, `service ipv4`, `dynamic-eid`, `lisp mobility`, `route-export site-registrations`, `use-petr`) ; `ip local-proxy-arp` et trafic dans le même sous-réseau entre *edges* sans instance de niveau 2 ; `redistribute lisp` dans BGP de VRF ; sorties `show lisp site detail` et `map-cache` | ⏳ |
 
+## Tome 4
+
+| Lab | Point | État |
+|---|---|---|
+| 4.01 | Incohérence point à point / broadcast sur IOL (adjacence FULL sans routes) ; états affichés avec une MTU différente (`EXSTART`/`EXCHANGE`) ; syntaxe `area 1 nssa translate type7 always suppress-fa` ; adresse de transfert d'une type 7 avec prochain saut sur une interface OSPF sans voisin ; `ip ospf prefix-suppression` sur un segment multi-accès (masque /32 dans la LSA de réseau) ; HMAC-SHA-256 sur `Tunnel0` ; élection du traducteur quand R4 devient ABR par GRE | ⏳ |
+
 ## Fil rouge
 
 | Étape | Point | État |

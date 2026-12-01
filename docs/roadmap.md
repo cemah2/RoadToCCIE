@@ -150,7 +150,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | Lab | Titre | Statut |
 |---|---|---|
 | **Approfondissements** | | |
-| 4.01 | OSPF en profondeur | ⏳ |
+| 4.01 | OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage | ✅ |
 | 4.02 | EIGRP en profondeur | ⏳ |
 | 4.03 | BGP en profondeur | ⏳ |
 | 4.04 | Redistribution multipoint complexe | ⏳ |

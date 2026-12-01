@@ -9,6 +9,7 @@ labgen.py - générateur des labs RoadToCCIE
   * les blocs générés du README (plan d'adressage, ressources)
 
 Il produit aussi le catalogue des labs dans les README (labgen.py catalog).
+Un lab marqué « paper: true » est une étude sur papier : seul le schéma est produit.
 
 Usage :
   python3 tools/labgen.py build tome-1-ccna/1.01-vlans-trunks
@@ -733,6 +734,15 @@ def resources_block(lab: Lab) -> str:
 
 def build(lab_dir: Path, catalog: dict) -> None:
     lab = Lab(lab_dir, catalog)
+    if lab.y.get("paper"):  # étude sur papier : schéma seul, pas de lab EVE
+        (lab_dir / "topology.svg").write_text(render_svg(lab), encoding="utf-8")
+        readme = lab_dir / "README.md"
+        if readme.exists():
+            t = readme.read_text(encoding="utf-8")
+            t = replace_block(t, "resources", "> Étude sur papier : le schéma décrit le réseau du scénario, il n'y a pas de lab EVE à importer.")
+            readme.write_text(t, encoding="utf-8")
+        print(f"[labgen] Lab {lab.id} : topology.svg (étude sur papier)")
+        return
     created = ensure_initial_configs(lab)
     (lab_dir / "topology.svg").write_text(render_svg(lab), encoding="utf-8")
     eve = lab_dir / "eve"

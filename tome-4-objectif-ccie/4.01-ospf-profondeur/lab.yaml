@@ -1,0 +1,176 @@
+id: '4.01'
+title: 'OSPF en profondeur : NSSA, adresse de transfert, aires isolées et filtrage'
+short: OSPF-Profondeur
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 1.4
+- ENARSI 1.10
+nodes:
+  R1:
+    kind: iol-l3
+    x: 380
+    y: 250
+    role: Aire 0 · DR attendu
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.1/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.0.10.1/24
+      desc: Utilisateurs du siège (aire 0)
+  R2:
+    kind: iol-l3
+    x: 640
+    y: 250
+    role: ABR 0/1
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.2/32
+      desc: Router-ID
+  R3:
+    kind: iol-l3
+    x: 900
+    y: 250
+    role: ABR 0/1
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.3/32
+      desc: Router-ID
+  R4:
+    kind: iol-l3
+    x: 640
+    y: 560
+    role: Aire 1 (NSSA) · vers l'aire 2
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.4/32
+      desc: Router-ID
+  R5:
+    kind: iol-l3
+    x: 900
+    y: 560
+    role: ASBR NSSA
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.5/32
+      desc: Router-ID
+  EXT:
+    kind: iol-isp
+    x: 1240
+    y: 560
+    role: Partenaire · 172.16.0.0/16
+    label_pos: right
+    addresses:
+    - if: lo1
+      ipv4: 172.16.1.1/24
+      desc: Réseau partenaire
+    - if: lo2
+      ipv4: 172.16.2.1/24
+      desc: Réseau partenaire
+  R6:
+    kind: iol-l3
+    x: 300
+    y: 560
+    role: Aire 2 · utilisateurs
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.6/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.2.60.1/24
+      desc: Utilisateurs de l'aire 2
+groups:
+- name: Aire 0
+  nodes:
+  - R1
+  - R2
+  - R3
+  color: blue
+  pad: 60
+- name: Aire 1 · NSSA
+  nodes:
+  - R4
+  - R5
+  color: orange
+  pad: 80
+- name: Aire 2
+  nodes:
+  - R6
+  color: green
+  pad: 60
+networks:
+  LAN:
+    x: 640
+    y: 110
+    width: 620
+    label: Segment de transit de l'aire 0 · 10.0.123.0/24
+    color: '#1e88e5'
+links:
+- a: R1:e0/0
+  b: net:LAN
+  style: routed
+  subnet: 10.0.123.0/24
+  a_ip: '.1'
+  b_ip: null
+  show_subnet: false
+- a: R2:e0/0
+  b: net:LAN
+  style: routed
+  subnet: 10.0.123.0/24
+  a_ip: '.2'
+  b_ip: null
+  show_subnet: false
+- a: R3:e0/0
+  b: net:LAN
+  style: routed
+  subnet: 10.0.123.0/24
+  a_ip: '.3'
+  b_ip: null
+  show_subnet: false
+- a: R2:e0/1
+  b: R4:e0/0
+  style: routed
+  subnet: 10.1.24.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R3:e0/1
+  b: R5:e0/0
+  style: routed
+  subnet: 10.1.35.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R4:e0/1
+  b: R5:e0/1
+  style: routed
+  subnet: 10.1.45.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R5:e0/2
+  b: EXT:e0/0
+  style: wan
+  subnet: 10.1.56.0/29
+  a_ip: '.1'
+  b_ip: '.6'
+  label: Interconnexion partenaire
+- a: R4:e0/2
+  b: R6:e0/0
+  style: routed
+  subnet: 10.2.46.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R2:tu0
+  b: R4:tu0
+  style: tunnel
+  subnet: 10.0.24.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: GRE · aire 0 (à créer)
+  show_subnet: false
+  label_offset: 150
