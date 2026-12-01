@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-3-11-SDWAN-Controleurs" id="86d2799f-34d9-5564-a06e-d19cd2027af0" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 3.11 - SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle</description>
+  <topology>
+    <nodes>
+      <node id="1" name="DC-RTR" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="600" top="155">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="VMANAGE" type="qemu" template="vtmgmt" image="vtmgmt-20.9.9.1" console="telnet" cpu="8" ram="16384" ethernet="2" uuid="f3d10e6d-9cbe-5fa0-975c-a60f2b9c74f5" delay="0" icon="Server.png" config="0" left="313" top="511">
+        <interface id="0" name="eth0" type="ethernet" network_id="1"/>
+        <interface id="1" name="eth1" type="ethernet" network_id="2"/>
+      </node>
+      <node id="3" name="VBOND" type="qemu" template="vtbond" image="vtbond-20.9.9.1" console="telnet" cpu="2" ram="2048" ethernet="3" uuid="871f39a3-7dc1-5430-b58a-9df235374e4c" delay="0" icon="Server.png" config="0" left="600" top="511">
+        <interface id="0" name="eth0" type="ethernet" network_id="2"/>
+        <interface id="1" name="ge0/0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="4" name="VSMART" type="qemu" template="vtsmart" image="vtsmart-20.9.9.1" console="telnet" cpu="2" ram="4096" ethernet="2" uuid="0eef564a-d135-5b16-b9c5-f996f7367cdf" delay="0" icon="Server.png" config="0" left="910" top="511">
+        <interface id="0" name="eth0" type="ethernet" network_id="1"/>
+        <interface id="1" name="eth1" type="ethernet" network_id="2"/>
+      </node>
+      <node id="5" name="ADM" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="a7186b79-75ed-5595-8ea0-195e2cbaa077" delay="0" icon="Server.png" config="0" left="600" top="844">
+        <interface id="0" name="e0" type="ethernet" network_id="2"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="VPN0" left="600" top="339" visibility="1"/>
+      <network id="2" type="bridge" name="VPN512" left="600" top="684" visibility="1"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">aG9zdG5hbWUgREMtUlRSCiEKbm8gaXAgZG9tYWluIGxvb2t1cAohCmNsb2NrIHRpbWV6b25lIENFVCAxIDAKY2xvY2sgc3VtbWVyLXRpbWUgQ0VTVCByZWN1cnJpbmcgbGFzdCBTdW4gTWFyIDI6MDAgbGFzdCBTdW4gT2N0IDM6MDAKIQppbnRlcmZhY2UgRXRoZXJuZXQwLzAKIGRlc2NyaXB0aW9uIFZQTiAwIGRlcyBjb250cm9sZXVycyBTRC1XQU4KIGlwIGFkZHJlc3MgMTcyLjE2LjAuMjU0IDI1NS4yNTUuMjU1LjAKIG5vIHNodXRkb3duCiEKISBTb3VyY2UgZGUgdGVtcHMgZGVzIGNvbnRyb2xldXJzIDogbGVzIGNlcnRpZmljYXRzIGV4aWdlbnQgZGVzIGhvcmxvZ2VzIGp1c3RlcwpudHAgbWFzdGVyIDMKIQpsaW5lIGNvbiAwCiBleGVjLXRpbWVvdXQgMCAwCiBsb2dnaW5nIHN5bmNocm9ub3VzCiEKZW5kCg==</config>
+    </configs>
+  </objects>
+</lab>

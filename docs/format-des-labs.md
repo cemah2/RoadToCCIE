@@ -109,4 +109,4 @@ groups:                            # zones colorées sur le schéma
 | `show_subnet`, `show_host`, `show_ipv6` | Afficher ou masquer ces informations sur le schéma |
 | `a_side`, `b_side`, `a_dist`, `b_dist`, `label_offset` | Ajustements de placement des étiquettes |
 
-Les interfaces suivent le nommage du type d'équipement : `e0/0` à `e3/3` pour IOL, `eth0` pour VPCS, `Gi1` pour c8000v, `port1` pour FortiGate, `e0` pour Linux.
+Les interfaces suivent le nommage du type d'équipement : `e0/0` à `e3/3` pour IOL, `eth0` pour VPCS, `Gi1` pour c8000v, `port1` pour FortiGate, `e0` pour Linux, `Eth1/1` pour Nexus, `eth0` pour les contrôleurs SD-WAN (et `eth0` puis `ge0/0` pour le Validator).

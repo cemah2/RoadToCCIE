@@ -87,6 +87,8 @@ def iface_index(kind: dict, name: str) -> int:
         if y > 3:
             die(f"interface IOL '{name}' : 4 ports par groupe (y = 0..3)")
         return x + y * 16
+    if name in scheme.get("aliases", {}):
+        return int(scheme["aliases"][name])
     fmt, first = scheme["format"], scheme.get("first", 0)
     pattern = "^" + re.escape(fmt).replace(r"\{n\}", r"(\d+)") + "$"
     m = re.match(pattern, name)

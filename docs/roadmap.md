@@ -123,7 +123,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.10 | Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure | ✅ |
 | | **→ NetCorp NC.09 : le datacenter** | ⏳ |
 | **SD-WAN Cisco** | | |
-| 3.11 | Contrôleurs SD-WAN et certificats | ⏳ |
+| 3.11 | SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle | ✅ |
 | 3.12 | Raccordement des WAN Edges (c8000v) | ⏳ |
 | 3.13 | Politiques centralisées : contrôle, données, AAR | ⏳ |
 | 3.14 | Groupes de configuration, QoS et accès Internet local | ⏳ |

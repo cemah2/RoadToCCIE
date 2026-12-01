@@ -112,6 +112,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 3.08 | Underlay multicast PIM-SM et RP *anycast* pour VXLAN sur Nexus 9000v (plan de données VXLAN du 9000v) ; mélange multicast et `ingress-replication protocol static` sur une même `nve1` ; capture EVE sur un lien de Nexus ; sorties de `show nve vni` et `show nve peers` | ⏳ |
 | 3.09 | `suppress-arp` sur Nexus 9000v (TCAM) ; `advertise l2vpn evpn` encore accepté en 10.5 ; `ingress-replication protocol bgp` ; formats de `show l2route evpn mac all` et des routes de type 2 ; routage symétrique dans le plan de données du 9000v | ⏳ |
 | 3.10 | Sous-interfaces 802.1Q (`Ethernet1/8.100`) en VRF sur Nexus 9000v ; route par défaut eBGP réannoncée en type 5 ; rejet par boucle d'AS de la route de l'autre locataire ; `redistribute direct` en type 5 ; chemin réel du `trace` entre locataires | ⏳ |
+| 3.11 | Modèles EVE `vtmgmt`, `vtsmart`, `vtbond` (noms d'interfaces, `eth0` puis `ge0/0` pour le Validator) ; premier démarrage de SD-WAN Manager 20.9 (disque, *persona*, 16 Go suffisants ?) ; chemin exact des menus de la PKI d'entreprise en 20.9 ; `request execute vpn 512 scp` ; codes d'erreur de `show control connections-history` | ⏳ |
 
 ## Fil rouge
 

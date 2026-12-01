@@ -1,0 +1,24 @@
+id: "3.11"
+title: "SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle"
+short: "SDWAN-Controleurs"
+level: 5
+duration: "5 h"
+certifications: [CCIE EI 2.1, CCIE EI 2.2, ENCOR 1.2]
+networks:
+  VPN0: {x: 470, y: 260, width: 660, label: "VPN 0 · transport des contrôleurs", subnet: 172.16.0.0/24}
+  VPN512: {x: 470, y: 560, width: 660, label: "VPN 512 · gestion", subnet: 192.168.255.0/24}
+nodes:
+  DC-RTR: {kind: iol-l3, x: 470, y: 100, role: "Passerelle du datacenter · NTP", label_pos: right}
+  VMANAGE: {kind: vmanage, x: 220, y: 410, role: "SD-WAN Manager · 10.255.0.1", label_pos: left, no_config: true}
+  VBOND: {kind: vbond, x: 470, y: 410, role: "SD-WAN Validator · 10.255.0.2", label_pos: right, no_config: true}
+  VSMART: {kind: vsmart, x: 740, y: 410, role: "SD-WAN Controller · 10.255.0.3", label_pos: right, no_config: true}
+  ADM: {kind: linux-desktop, x: 470, y: 700, role: "Poste d'admin · 192.168.255.100"}
+links:
+  - {a: "DC-RTR:e0/0", b: "net:VPN0", subnet: 172.16.0.0/24, a_ip: ".254", show_subnet: false}
+  - {a: "VMANAGE:eth0", b: "net:VPN0", subnet: 172.16.0.0/24, a_ip: ".1", show_subnet: false}
+  - {a: "VBOND:ge0/0", b: "net:VPN0", subnet: 172.16.0.0/24, a_ip: ".2", show_subnet: false}
+  - {a: "VSMART:eth0", b: "net:VPN0", subnet: 172.16.0.0/24, a_ip: ".3", show_subnet: false}
+  - {a: "VMANAGE:eth1", b: "net:VPN512", subnet: 192.168.255.0/24, a_ip: ".1", show_subnet: false}
+  - {a: "VBOND:eth0", b: "net:VPN512", subnet: 192.168.255.0/24, a_ip: ".2", show_subnet: false}
+  - {a: "VSMART:eth1", b: "net:VPN512", subnet: 192.168.255.0/24, a_ip: ".3", show_subnet: false}
+  - {a: "ADM:e0", b: "net:VPN512", subnet: 192.168.255.0/24, a_ip: ".100", show_subnet: false}

@@ -175,6 +175,49 @@ asav:
   symbol: firewall
   ram_estimate_mb: 2048
 
+vmanage:
+  label: "SD-WAN Manager 20.9"
+  type: qemu
+  template: vtmgmt
+  image: vtmgmt-20.9.9.1
+  cpu: 8
+  ram: 16384
+  ethernet: 2
+  console: telnet
+  iface: {format: "eth{n}", first: 0}
+  icon: Server.png
+  symbol: server
+  ram_estimate_mb: 16384
+
+vsmart:
+  label: "SD-WAN Controller 20.9"
+  type: qemu
+  template: vtsmart
+  image: vtsmart-20.9.9.1
+  cpu: 2
+  ram: 4096
+  ethernet: 2
+  console: telnet
+  iface: {format: "eth{n}", first: 0}
+  icon: Server.png
+  symbol: server
+  ram_estimate_mb: 4096
+
+vbond:
+  label: "SD-WAN Validator 20.9"
+  type: qemu
+  template: vtbond
+  image: vtbond-20.9.9.1
+  cpu: 2
+  ram: 2048
+  ethernet: 3
+  console: telnet
+  # 1re carte = eth0 (gestion, VPN 512), puis ge0/0, ge0/1
+  iface: {format: "ge0/{n}", first: -1, aliases: {eth0: 0}}
+  icon: Server.png
+  symbol: server
+  ram_estimate_mb: 2048
+
 nxos:
   label: "Nexus 9000v NX-OS 10.5"
   type: qemu
