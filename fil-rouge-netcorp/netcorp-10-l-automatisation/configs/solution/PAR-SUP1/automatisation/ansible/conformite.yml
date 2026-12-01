@@ -1,0 +1,33 @@
+# NetCorp 10 - A2 : controle de conformite au standard NetCorp, rapport dans rapports/
+- name: Conformite des routeurs
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Lire la configuration
+      cisco.ios.ios_command:
+        commands: show running-config
+      register: conf
+      changed_when: false
+
+    - name: Evaluer les regles
+      ansible.builtin.set_fact:
+        regles:
+          ssh_version_2: "{{ 'ip ssh version 2' in conf.stdout[0] }}"
+          pas_de_telnet: "{{ conf.stdout[0] is not search('transport input .*telnet') }}"
+          acces_restreint: "{{ conf.stdout[0] is search('line vty[^!]*access-class MGMT-ACCESS in') }}"
+          banniere: "{{ banniere in conf.stdout[0] }}"
+          journaux: "{{ syslog | map('regex_replace', '^', 'logging host ') | select('in', conf.stdout[0]) | list | length == syslog | length }}"
+          snmp_v3_seulement: "{{ conf.stdout[0] is not search('snmp-server community') }}"
+
+    - name: Ecrire le rapport
+      ansible.builtin.template:
+        src: rapport.md.j2
+        dest: "rapports/conformite.md"
+      delegate_to: localhost
+      run_once: true
+
+    - name: Echouer si une regle n'est pas respectee
+      ansible.builtin.assert:
+        that: regles.values() | list | min
+        fail_msg: "{{ inventory_hostname }} : {{ regles | dict2items | rejectattr('value') | map(attribute='key') | join(', ') }}"
+        quiet: true

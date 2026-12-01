@@ -1,0 +1,84 @@
+{
+  "uid": "netcorp-wan",
+  "title": "NetCorp · WAN",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "tags": [
+    "netcorp",
+    "wan"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Débit des liens WAN",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx-wan"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influx-wan"
+          },
+          "query": "from(bucket: \"wan\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"interface\" and (r._field == \"octets_entrants\" or r._field == \"octets_sortants\"))\n  |> filter(fn: (r) => r.description =~ /MPLS|Internet|Liaison|DMVPN/)\n  |> derivative(unit: 1s, nonNegative: true)\n  |> map(fn: (r) => ({ r with _value: float(v: r._value) * 8.0 }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\", \"routeur\", \"nom\"])"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "state-timeline",
+      "title": "État des liens WAN",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx-wan"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influx-wan"
+          },
+          "query": "from(bucket: \"wan\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"interface\" and r._field == \"etat\")\n  |> filter(fn: (r) => r.description =~ /MPLS|Internet|Liaison|DMVPN/)\n  |> map(fn: (r) => ({ r with _value: if r._value == 1 then \"up\" else \"down\" }))\n  |> keep(columns: [\"_time\", \"_value\", \"routeur\", \"nom\"])"
+        }
+      ]
+    }
+  ]
+}

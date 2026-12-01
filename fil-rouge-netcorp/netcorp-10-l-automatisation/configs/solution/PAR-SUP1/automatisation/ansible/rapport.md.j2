@@ -1,0 +1,12 @@
+# Conformité du standard NetCorp
+
+Généré par `conformite.yml` le {{ now(utc=false).strftime('%d/%m/%Y %H:%M') }}.
+
+{% set noms = hostvars[ansible_play_hosts_all[0]].regles.keys() | list %}
+| Routeur | {{ noms | join(' | ') }} |
+|---|{% for n in noms %}---|{% endfor %}
+
+{% for h in ansible_play_hosts_all | sort %}
+| {{ h }} | {% for n in noms %}{{ 'oui' if hostvars[h].regles[n] else '**NON**' }} | {% endfor %}
+
+{% endfor %}

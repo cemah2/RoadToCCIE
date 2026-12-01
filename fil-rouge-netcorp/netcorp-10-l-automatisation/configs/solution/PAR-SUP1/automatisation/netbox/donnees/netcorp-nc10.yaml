@@ -1,0 +1,144 @@
+# NetCorp 10 - les routeurs de bordure et d'agences dans NetBox (charge par peupler_netbox.py)
+sites:
+- name: Lyon
+  slug: lyon
+- name: Paris
+  slug: paris
+- name: Bordeaux
+  slug: bordeaux
+- name: Nantes
+  slug: nantes
+- name: Lille
+  slug: lille
+fabricants:
+- name: Cisco
+  slug: cisco
+plateformes:
+- name: Cisco IOS-XE
+  slug: cisco-ios
+  fabricant: cisco
+roles:
+- name: Routeur de bordure
+  slug: routeur-bordure
+  color: 1565c0
+- name: Routeur d'agence
+  slug: routeur-agence
+  color: 2e7d32
+types:
+- model: IOL-XE L3
+  slug: iol-xe-l3
+  fabricant: cisco
+  interfaces:
+  - Ethernet0/0
+  - Ethernet0/1
+  - Ethernet0/2
+  - Ethernet0/3
+  - Ethernet1/0
+  - Ethernet1/1
+  - Ethernet1/2
+  - Ethernet1/3
+equipements:
+- name: PAR-RTR1
+  type: iol-xe-l3
+  role: routeur-bordure
+  site: paris
+  plateforme: cisco-ios
+- name: PAR-RTR2
+  type: iol-xe-l3
+  role: routeur-bordure
+  site: paris
+  plateforme: cisco-ios
+- name: LYO-RTR1
+  type: iol-xe-l3
+  role: routeur-bordure
+  site: lyon
+  plateforme: cisco-ios
+- name: BDX-RTR1
+  type: iol-xe-l3
+  role: routeur-agence
+  site: bordeaux
+  plateforme: cisco-ios
+- name: NTE-RTR1
+  type: iol-xe-l3
+  role: routeur-agence
+  site: nantes
+  plateforme: cisco-ios
+- name: LIL-RTR1
+  type: iol-xe-l3
+  role: routeur-agence
+  site: lille
+  plateforme: cisco-ios
+vlans: []
+prefixes:
+- prefix: 10.2.255.0/24
+  description: Loopbacks de Paris
+  site: paris
+- prefix: 10.1.255.0/24
+  description: Loopbacks de Lyon
+  site: lyon
+- prefix: 172.21.0.0/16
+  description: Raccordements MPLS TransitNet
+interfaces:
+  PAR-RTR1:
+    Loopback0:
+      type: virtual
+      ip: 10.2.255.1/32
+      primaire: true
+    Ethernet0/1:
+      description: Internet ISP1
+    Ethernet0/3:
+      description: Liaison louee Lyon-Paris
+    Ethernet1/0:
+      description: MPLS TransitNet (TN-PE1)
+  PAR-RTR2:
+    Loopback0:
+      type: virtual
+      ip: 10.2.255.6/32
+      primaire: true
+    Ethernet0/1:
+      description: Internet ISP2
+  LYO-RTR1:
+    Loopback0:
+      type: virtual
+      ip: 10.1.255.1/32
+      primaire: true
+    Ethernet0/1:
+      description: Internet ISP1
+    Ethernet0/3:
+      description: Liaison louee Lyon-Paris
+    Ethernet1/1:
+      description: MPLS TransitNet (TN-PE2)
+  BDX-RTR1:
+    Loopback0:
+      type: virtual
+      ip: 10.11.255.1/32
+      primaire: true
+    Ethernet0/0:
+      description: Internet ISP1
+    Ethernet0/2:
+      description: MPLS TransitNet (TN-PE3)
+  NTE-RTR1:
+    Loopback0:
+      type: virtual
+      ip: 10.13.255.1/32
+      primaire: true
+    Ethernet0/0:
+      description: Internet ISP1
+  LIL-RTR1:
+    Loopback0:
+      type: virtual
+      ip: 10.12.255.1/32
+      primaire: true
+    Ethernet0/0:
+      description: Internet ISP2
+cables: []
+contexte_standard:
+  name: supervision-netcorp
+  data:
+    syslog:
+    - 10.1.30.10
+    - 10.2.100.10
+    snmp_hote: 10.2.100.10
+    snmp_utilisateur: supervision
+    domaine: netcorp.lab
+    banniere: Acces reserve au personnel autorise de NetCorp. Toute connexion est journalisee.

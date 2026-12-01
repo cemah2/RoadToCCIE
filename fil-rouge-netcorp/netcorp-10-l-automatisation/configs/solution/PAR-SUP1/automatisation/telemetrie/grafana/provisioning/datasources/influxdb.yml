@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: InfluxDB WAN
+    uid: influx-wan
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    isDefault: true
+    jsonData: {version: Flux, organization: netcorp, defaultBucket: wan}
+    secureJsonData: {token: jeton-wan-netcorp}

@@ -1,0 +1,50 @@
+# NetCorp 10 - A2 : journaux et SNMPv3 vers PAR-SUP1, sur tous les routeurs de NetBox
+- name: Supervision NetCorp
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Serveurs de journaux (contexte NetBox)
+      cisco.ios.ios_config:
+        lines: "{{ syslog | map('regex_replace', '^', 'logging host ') | list + ['logging origin-id hostname'] }}"
+
+    - name: ACL et vue SNMP
+      cisco.ios.ios_config:
+        parents: ip access-list standard SNMP-SUPERVISION
+        lines:
+          - "permit host {{ snmp_hote }}"
+          - "deny   any log"
+
+    - name: Groupe, localisation et interruptions
+      cisco.ios.ios_config:
+        lines:
+          - snmp-server view NETCORP-VUE iso included
+          - snmp-server group SUPERVISION v3 priv read NETCORP-VUE access SNMP-SUPERVISION
+          - "snmp-server location {{ sites[0] | default('NetCorp') | title }}"
+          - snmp-server contact reseau@netcorp.lab
+          - snmp-server ifindex persist
+          - snmp-server trap-source Loopback0
+          - snmp-server enable traps snmp linkdown linkup coldstart
+          - snmp-server enable traps config
+
+    # L'utilisateur SNMPv3 n'apparait pas dans la configuration : ios_config le repousserait a chaque passage.
+    - name: Utilisateurs SNMPv3 existants
+      cisco.ios.ios_command:
+        commands: show snmp user
+      register: utilisateurs
+      changed_when: false
+
+    - name: Utilisateur SNMPv3 (seulement s'il manque)
+      cisco.ios.ios_config:
+        lines: "snmp-server user {{ snmp_utilisateur }} SUPERVISION v3 auth sha {{ snmp_mot_de_passe }} priv aes 128 {{ snmp_mot_de_passe }}"
+      when: "('User name: ' ~ snmp_utilisateur) not in utilisateurs.stdout[0]"
+      no_log: true
+
+    - name: Destinataire des interruptions
+      cisco.ios.ios_config:
+        lines: "snmp-server host {{ snmp_hote }} version 3 priv {{ snmp_utilisateur }}"
+
+    - name: "CoPP des routeurs qui en ont une, SNMP dans la classe de gestion"
+      cisco.ios.ios_config:
+        parents: ip access-list extended COPP-GESTION
+        lines: "permit udp host {{ snmp_hote }} any eq snmp"
+      when: "'routeur-bordure' in device_roles"

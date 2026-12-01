@@ -1,0 +1,3 @@
+# NetCorp 10 - a copier en vault.yml puis a chiffrer (ansible-vault encrypt vault.yml)
+vault_mot_de_passe: "NetCorp!2026"
+vault_snmp: "Snmp!NC2026"

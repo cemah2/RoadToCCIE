@@ -19,7 +19,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | NC.07 | Le rachat | Société de Grenoble sous EIGRP en `10.1.0.0/16` comme Lyon : redistribution mutuelle filtrée et étiquetée, double NAT statique | Lab 2.10 | ✅ Disponible |
 | NC.08 | Le datacenter | Fabric VXLAN EVPN à Paris, raccordée au campus en VRF-lite (OSPF, résumé étiqueté) ; supervision centralisée : Syslog et SNMPv3 | Lab 3.10 | ✅ Disponible |
 | NC.09 | Le WAN opérateur | VPN MPLS de TransitNet entre Paris, Lyon et Bordeaux (eBGP, étanchéité, secours par la liaison louée et le DMVPN) ; étude de migration vers le SD-WAN | Lab 3.16 | ✅ Disponible |
-| NC.10 | L'automatisation | NetBox comme source de vérité, Ansible, télémétrie, puis mock final de style CCIE | Lab 3.26 | ⏳ |
+| NC.10 | L'automatisation et l'épreuve finale | Plateforme NetBox, Ansible et supervision du WAN sur PAR-SUP1 ; épreuve de dépannage de style CCIE (cinq pannes, deux heures) | Lab 3.26 | ✅ Disponible |
 
 ## Conventions propres à NetCorp
 
@@ -43,4 +43,5 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | [NC.07](netcorp-07-le-rachat/) | [NetCorp 07 : le rachat](netcorp-07-le-rachat/) | ★★★★☆ | 8 h | ENARSI 1.2, ENARSI 1.4, ENARSI 1.1, ENCOR 3.3.b, CCIE EI 1.2 |
 | [NC.08](netcorp-08-le-datacenter/) | [NetCorp 08 : le datacenter](netcorp-08-le-datacenter/) | ★★★★★ | 8 h | ENCOR 2.3.b, ENCOR 2.2.a, ENARSI 1.2, ENCOR 4.1, Hors CCIE EI · data center (DCCOR) |
 | [NC.09](netcorp-09-le-wan-operateur/) | [NetCorp 09 : le WAN opérateur](netcorp-09-le-wan-operateur/) | ★★★★★ | 8 h | CCIE EI 3.1, ENARSI 1.2, ENARSI 1.11, CCIE EI 1.5, CCIE EI 2.1 |
+| [NC.10](netcorp-10-l-automatisation/) | [NetCorp 10 : l'automatisation et l'épreuve finale](netcorp-10-l-automatisation/) | ★★★★★ | 8 h | ENCOR 6.7, ENCOR 4.1, CCIE EI 4.1, CCIE EI 1.5, CCIE EI 3.1 |
 <!-- labgen:catalog:end -->

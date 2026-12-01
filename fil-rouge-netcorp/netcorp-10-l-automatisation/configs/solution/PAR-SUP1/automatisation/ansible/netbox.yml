@@ -1,0 +1,13 @@
+# NetCorp 10 - inventaire dynamique : routeurs actifs de NetBox (jeton dans NETBOX_TOKEN)
+plugin: netbox.netbox.nb_inventory
+api_endpoint: http://127.0.0.1:8000
+validate_certs: false
+query_filters:
+  - status: active
+group_by:
+  - sites
+  - device_roles
+config_context: true
+flatten_config_context: true
+compose:
+  ansible_network_os: "'cisco.ios.ios'"
