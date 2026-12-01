@@ -1,0 +1,112 @@
+id: '4.07'
+title: 'QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA'
+short: QoS-Bout-En-Bout
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 4.6
+- ENCOR 1.6
+- ENARSI 2.2
+nodes:
+  PCBR:
+    kind: iol-l3
+    x: 90
+    y: 180
+    role: Poste · 10.10.10.10
+    label_pos: top
+  PHBR:
+    kind: iol-l3
+    x: 90
+    y: 440
+    role: Téléphone · 10.10.20.20
+    label_pos: bottom
+  BR:
+    kind: iol-l3
+    x: 330
+    y: 310
+    role: Agence · accès 2 Mb/s
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.1/32
+      desc: Router-ID
+  PE:
+    kind: iol-isp
+    x: 640
+    y: 480
+    role: Opérateur · limite à 2 Mb/s
+    label_pos: bottom
+  HQ:
+    kind: iol-l3
+    x: 950
+    y: 310
+    role: Siège · accès 10 Mb/s
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.255.0.2/32
+      desc: Router-ID
+  SRV:
+    kind: iol-l3
+    x: 1200
+    y: 310
+    role: Serveurs · 10.20.10.10
+    label_pos: bottom
+groups:
+- name: Agence
+  nodes:
+  - PCBR
+  - PHBR
+  - BR
+  color: green
+  pad: 80
+- name: Siège
+  nodes:
+  - HQ
+  - SRV
+  color: blue
+  pad: 60
+links:
+- a: PCBR:e0/0
+  b: BR:e0/1
+  style: access
+  subnet: 10.10.10.0/24
+  a_ip: '.10'
+  b_ip: '.1'
+  label: Données
+- a: PHBR:e0/0
+  b: BR:e0/2
+  style: access
+  subnet: 10.10.20.0/24
+  a_ip: '.20'
+  b_ip: '.1'
+  label: Voix
+- a: BR:e0/0
+  b: PE:e0/0
+  style: wan
+  subnet: 198.51.100.0/30
+  a_ip: '.2'
+  b_ip: '.1'
+  label: CIR 2 Mb/s
+  a_dist: 70
+- a: PE:e0/1
+  b: HQ:e0/0
+  style: wan
+  subnet: 198.51.100.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: CIR 10 Mb/s
+  b_dist: 70
+- a: HQ:e0/1
+  b: SRV:e0/0
+  style: access
+  subnet: 10.20.10.0/24
+  a_ip: '.1'
+  b_ip: '.10'
+- a: BR:tu0
+  b: HQ:tu0
+  style: tunnel
+  subnet: 10.255.255.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: GRE · OSPF

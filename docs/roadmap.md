@@ -156,7 +156,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 4.04 | Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués | ✅ |
 | 4.05 | Multicast avancé : BSR, Auto-RP, SSM, MSDP et MBGP entre deux domaines | ✅ |
 | 4.06 | IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4 | ✅ |
-| 4.07 | QoS de bout en bout | ⏳ |
+| 4.07 | QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA | ✅ |
 | 4.08 | DMVPN double hub et front-door VRF | ⏳ |
 | 4.09 | Commutation en profondeur : interopérabilité MST/PVST+ | ⏳ |
 | 4.10 | Sécurité de l'infrastructure en profondeur | ⏳ |
