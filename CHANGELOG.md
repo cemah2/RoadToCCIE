@@ -20,6 +20,8 @@ Convention : **Nouveau** (lab ou document ajouté), **Enrichi** (tâches ajouté
 - `tools/variante.py` : variante renumérotée d'un lab (adresses, VLAN, AS), schéma et fichier EVE régénérés.
 - `tools/testbed.py` : inventaire `verif_lab.py` et testbed pyATS depuis `lab.yaml`.
 - `tools/panne.py --type` : choisir les types de pannes (pour rejouer une panne sur papier en vrai).
+- `tools/site.py` + `.github/workflows/pages.yml` : site MkDocs Material (recherche, navigation par tome) publié sur GitHub Pages.
+- `tools/pdf.py` + `.github/workflows/pdf.yml` : export PDF des études papier, des pannes sur papier et des fiches.
 
 ## 2026-12 · Révision après analyse des blueprints
 

@@ -1,0 +1,34 @@
+name: PDF des études papier
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tome-*/**/README.md"
+      - "parcours-metier/**/README.md"
+      - "docs/pannes-sur-papier.md"
+      - "docs/fiches/**"
+      - "tools/pdf.py"
+  workflow_dispatch:
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core > /dev/null
+          pip install -r tools/requirements.txt markdown weasyprint
+      - name: Études papier, pannes sur papier, fiches
+        run: |
+          python3 tools/pdf.py --papier --solution docs/pannes-sur-papier.md
+          python3 tools/pdf.py docs/fiches/*.md --sortie _pdf/fiches
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roadtoccie-pdf
+          path: _pdf/
+          retention-days: 30

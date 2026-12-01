@@ -111,6 +111,18 @@ python3 tools/revision.py aujourdhui mon-suivi.md   |   python3 tools/revision.p
 
 [`tools/testbed.py`](../tools/testbed.py) produit, d'après `lab.yaml`, l'inventaire de `verif_lab.py` et un testbed pyATS (identifiants par variables d'environnement `LAB_USER`, `LAB_MDP`, `LAB_ENABLE`), soit par les consoles Telnet d'EVE (port = 32768 + 128 × pod + id du nœud), soit par les adresses de management du lab en SSH.
 
+### Site web et PDF
+
+```bash
+pip install mkdocs-material && python3 tools/site.py --servir      # site local avec recherche (http://127.0.0.1:8000)
+pip install markdown weasyprint && python3 tools/pdf.py --papier   # études papier en PDF dans _pdf/
+python3 tools/pdf.py docs/fiches/ospf.md tome-2-ccnp/2.14-bgp-attributs --solution
+```
+
+[`tools/site.py`](../tools/site.py) construit un site MkDocs Material à partir du dépôt tel quel (copie dans `_site/src`, navigation par tome tirée des `lab.yaml`, encadrés GitHub convertis en admonitions, Mermaid rendu) : recherche plein texte, lecture confortable depuis l'écran EVE ou un téléphone. Il est publié sur GitHub Pages par `.github/workflows/pages.yml` à chaque push (dans les réglages du dépôt, *Pages → Source : GitHub Actions*).
+
+[`tools/pdf.py`](../tools/pdf.py) exporte en PDF A4 (WeasyPrint) un lab, une fiche, un document : schéma SVG intégré, encadrés, `<details>` ouverts, liens vers GitHub. `.github/workflows/pdf.yml` produit à chaque push un artefact `roadtoccie-pdf` avec les études papier, leurs solutions, les pannes sur papier et les fiches.
+
 ### Encadré « Pièges classiques »
 
 Le bloc `labgen:pieges` est généré par `labgen.py build` à partir de [`tools/savoirs.yaml`](../tools/savoirs.yaml) : chaque entrée (une technologie) a des motifs cherchés dans le titre et la ligne Technologies du lab, une liste de pièges rédigés à la main, et la fiche de révision associée (`docs/fiches/`). Un lab reçoit au plus quatre entrées (la première en entier, les suivantes limitées à quatre pièges) ; les épreuves (examens blancs, sessions de dépannage, tickets) ne reçoivent que l'entrée « Méthode de dépannage » (« Conception » pour le module Design). Dans `lab.yaml` : `pieges:` (liste) ajoute des pièges propres au lab, `pieges_exclure: [id]` écarte une entrée mal rattachée. Les fiches reçoivent en retour la liste des labs rattachés (bloc `labgen:fiche-labs`) et l'index `docs/fiches/README.md` est mis à jour.

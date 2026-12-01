@@ -11,3 +11,5 @@ verifications-*.md
 variante-*/
 .examen/
 rapport-examen-*.md
+_site/
+_pdf/

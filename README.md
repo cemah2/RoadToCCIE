@@ -54,6 +54,7 @@ Un lab fait solution ouverte ne s'apprend pas. La page [**Comment apprendre avec
 | [Pannes sur papier](docs/pannes-sur-papier.md) | Vingt diagnostics sur sorties `show`, sans lab, dix minutes chacun |
 | [Carte des dépendances](docs/carte-des-dependances.md) | Qui suppose quoi, en schéma par tome et en table |
 | `tools/revision.py aujourdhui` | Répétition espacée sur ta copie du suivi : les reprises dues aujourd'hui, d'après tes dates et tes notes A/B/C ; `durees` compare tes temps réels aux durées prévues |
+| [Site web](https://cemah2.github.io/RoadToCCIE/) et PDF | Le workbook avec recherche plein texte (GitHub Pages, construit par `tools/site.py`) ; études papier, fiches et pannes sur papier en PDF (`tools/pdf.py`, artefact de l'intégration continue) |
 | `tools/examen.py`, `tools/variante.py`, `tools/testbed.py` | Mode examen (chronomètre, solution sous scellé, rapport) ; variante renumérotée d'un lab ; inventaire `verif_lab` et testbed pyATS d'un lab |
 
 ## Comment est organisé un lab

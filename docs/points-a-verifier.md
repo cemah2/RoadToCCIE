@@ -17,6 +17,8 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | `tools/variante.py` : labs dont l'énoncé raisonne sur des valeurs (résumés, plages, calculs) après décalage ; VLAN voice/listes ; cohérence des schémas régénérés | ⏳ |
 | `tools/examen.py` : comportement si le dépôt est modifié pendant l'épreuve (`git status` montre la solution supprimée : ne pas commiter) | ⏳ |
 | `docs/pannes-sur-papier.md` : sorties `show` reconstituées, formes exactes à comparer avec IOL/IOS XE 17 | ⏳ |
+| Site GitHub Pages : activer *Settings → Pages → Source : GitHub Actions* si le déploiement échoue ; rendu des `<details>` de la banque de questions et des tableaux larges sur mobile | ⏳ |
+| Workflow PDF : installation de Pango sur le runner, polices DejaVu, rendu des SVG larges (schémas de 4.18/4.14) | ⏳ |
 
 ## Tome 0
 
