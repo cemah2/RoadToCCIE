@@ -118,7 +118,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | **Data center** | | |
 | 3.06 | NX-OS : prise en main et vPC | ✅ |
 | 3.07 | NX-OS : fabric spine-leaf, OSPF, BFD et BGP en bordure | ✅ |
-| 3.08 | VXLAN en flood and learn | ⏳ |
+| 3.08 | VXLAN en flood and learn : multicast et réplication à la source | ✅ |
 | 3.09 | VXLAN BGP EVPN | ⏳ |
 | 3.10 | Fabric VXLAN EVPN multi-locataire | ⏳ |
 | | **→ NetCorp NC.09 : le datacenter** | ⏳ |

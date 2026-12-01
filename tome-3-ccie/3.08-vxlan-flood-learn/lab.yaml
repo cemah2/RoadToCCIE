@@ -1,0 +1,24 @@
+id: "3.08"
+title: "VXLAN en flood and learn : multicast et réplication à la source"
+short: "VXLAN-FL"
+level: 4
+duration: "4 h"
+certifications: [Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b]
+nodes:
+  SPINE1: {kind: nxos, x: 250, y: 110, role: "Spine · RP anycast", label_pos: left, addresses: [{if: lo0, ipv4: 10.70.0.1/32, desc: "Router-ID"}, {if: lo100, ipv4: 10.70.0.100/32, desc: "RP anycast (partagé)"}]}
+  SPINE2: {kind: nxos, x: 650, y: 110, role: "Spine · RP anycast", label_pos: right, addresses: [{if: lo0, ipv4: 10.70.0.2/32, desc: "Router-ID"}, {if: lo100, ipv4: 10.70.0.100/32, desc: "RP anycast (partagé)"}]}
+  LEAF1: {kind: nxos, x: 250, y: 400, role: "VTEP 10.70.1.11", label_pos: left, addresses: [{if: lo0, ipv4: 10.70.0.11/32, desc: "Router-ID"}, {if: lo1, ipv4: 10.70.1.11/32, desc: "Source VTEP (nve1)"}]}
+  LEAF2: {kind: nxos, x: 650, y: 400, role: "VTEP 10.70.1.12", label_pos: right, addresses: [{if: lo0, ipv4: 10.70.0.12/32, desc: "Router-ID"}, {if: lo1, ipv4: 10.70.1.12/32, desc: "Source VTEP (nve1)"}]}
+  H1: {kind: vpcs, x: 150, y: 610, role: "VLAN 10 · 10.80.10.11"}
+  H3: {kind: vpcs, x: 350, y: 610, role: "VLAN 20 · 10.80.20.13"}
+  H2: {kind: vpcs, x: 550, y: 610, role: "VLAN 10 · 10.80.10.12"}
+  H4: {kind: vpcs, x: 750, y: 610, role: "VLAN 20 · 10.80.20.14"}
+links:
+  - {a: "SPINE1:Eth1/1", b: "LEAF1:Eth1/1", style: routed, subnet: 10.70.10.0/31, a_ip: ".0", b_ip: ".1"}
+  - {a: "SPINE1:Eth1/2", b: "LEAF2:Eth1/1", style: routed, subnet: 10.70.10.2/31, a_ip: ".0", b_ip: ".1", show_subnet: false}
+  - {a: "SPINE2:Eth1/1", b: "LEAF1:Eth1/2", style: routed, subnet: 10.70.10.4/31, a_ip: ".0", b_ip: ".1", show_subnet: false}
+  - {a: "SPINE2:Eth1/2", b: "LEAF2:Eth1/2", style: routed, subnet: 10.70.10.6/31, a_ip: ".0", b_ip: ".1"}
+  - {a: "LEAF1:Eth1/5", b: "H1:eth0"}
+  - {a: "LEAF1:Eth1/6", b: "H3:eth0"}
+  - {a: "LEAF2:Eth1/5", b: "H2:eth0"}
+  - {a: "LEAF2:Eth1/6", b: "H4:eth0"}

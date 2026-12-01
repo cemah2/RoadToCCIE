@@ -109,6 +109,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 3.05 | Syntaxe VyOS Stream 2026.03 (`vpn ipsec interface`, `connection-type initiate`, `authentication psk … id`, `vti … ip adjust-mss`, `show vpn ike sa`) ; BGP eBGP sans politique sur VyOS (`ebgp-requires-policy`) ; DES accepté ou non par strongSwan de VyOS ; routes BGP non comptées dans la limite de 3 routes du FortiGate d'essai ; VyOS sans configuration de démarrage importée par EVE | ⏳ |
 | 3.06 | Nexus 9000v 10.5 dans EVE : import de la configuration de démarrage, POAP, mode L2 ou L3 par défaut des ports, `mgmt0` = 1re carte ; vPC sur Nexus 9000v (LACP, `peer-switch`, cohérence de type 1/2, suspension du secondaire) ; HSRP actif/actif ; sorties de `show vpc` | ⏳ |
 | 3.07 | 4 Nexus 9000v simultanés (32 Go) ; `/31` et MTU 9216 sur Nexus 9000v ; `bfd` sous `router ospf` ; message exact d'une redistribution sans *route-map* ; `show routing hash` sur Nexus 9000v ; agrégat BGP construit depuis les routes OSPF redistribuées | ⏳ |
+| 3.08 | Underlay multicast PIM-SM et RP *anycast* pour VXLAN sur Nexus 9000v (plan de données VXLAN du 9000v) ; mélange multicast et `ingress-replication protocol static` sur une même `nve1` ; capture EVE sur un lien de Nexus ; sorties de `show nve vni` et `show nve peers` | ⏳ |
 
 ## Fil rouge
 
