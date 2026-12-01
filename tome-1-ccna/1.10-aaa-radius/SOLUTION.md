@@ -278,6 +278,10 @@ aaa authorization commands 15 default group TAC-NETCORP local
 aaa accounting commands 15 default start-stop group TAC-NETCORP
 ```
 
+### Tâche 14
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. **Authentication** (qui es-tu ?), **Authorization** (qu'as-tu le droit de faire ?), **Accounting** (qu'as-tu fait ?).

@@ -151,6 +151,10 @@ Ce que le script **ne masque pas** et qui peut encore poser problème :
 
 Une anonymisation automatique **réduit** le risque, elle ne le supprime pas : on relit toujours le résultat. Et on respecte la politique de l'entreprise, qui peut interdire purement et simplement certains outils.
 
+### Tâche 9
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. L'**apprentissage automatique** apprend à partir de données pour prédire, classer ou détecter (anomalies, prévisions). L'**IA générative** produit du contenu nouveau (texte, code) à partir d'une demande.

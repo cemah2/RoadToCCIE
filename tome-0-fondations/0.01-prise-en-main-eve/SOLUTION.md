@@ -4,13 +4,21 @@
 
 ## Partie 1
 
-**Tâche 1.** R1 est un nœud **IOL** (template `iol`, image `x86_64_crb_linux-adventerprisek9-ms.iol.bin`, 1024 Mo de RAM configurés, 1 groupe de 4 ports Ethernet). LNX1 est un nœud **QEMU** (template `linux`, image `linux-lubuntu-20.04`, 2048 Mo, 1 vCPU). IOL est un **binaire Linux** qui s'exécute comme un simple processus sur le serveur EVE. QEMU lance une **machine virtuelle complète**, accélérée par KVM, avec son propre noyau.
+### Tâche 1
 
-**Tâche 2.** Le lab consomme environ 3 Go de RAM : les trois nœuds IOL en utilisent quelques centaines de Mo chacun, la VM Lubuntu environ 1,5 Go.
+R1 est un nœud **IOL** (template `iol`, image `x86_64_crb_linux-adventerprisek9-ms.iol.bin`, 1024 Mo de RAM configurés, 1 groupe de 4 ports Ethernet). LNX1 est un nœud **QEMU** (template `linux`, image `linux-lubuntu-20.04`, 2048 Mo, 1 vCPU). IOL est un **binaire Linux** qui s'exécute comme un simple processus sur le serveur EVE. QEMU lance une **machine virtuelle complète**, accélérée par KVM, avec son propre noyau.
 
-**Tâche 3.** Les nœuds IOL utilisent une console **telnet** (port série virtuel). LNX1 utilise **VNC** (écran graphique). En mode HTML5, EVE relaie les deux dans le navigateur.
+### Tâche 2
 
-**Tâche 4.** Les interfaces IOL s'appellent `Ethernet<groupe>/<port>`. IOL simule des groupes de 4 ports, et `e0/3` est le quatrième port du premier groupe. Dans EVE, on règle le nombre de groupes avec le paramètre *Ethernet portgroups* du nœud.
+Le lab consomme environ 3 Go de RAM : les trois nœuds IOL en utilisent quelques centaines de Mo chacun, la VM Lubuntu environ 1,5 Go.
+
+### Tâche 3
+
+Les nœuds IOL utilisent une console **telnet** (port série virtuel). LNX1 utilise **VNC** (écran graphique). En mode HTML5, EVE relaie les deux dans le navigateur.
+
+### Tâche 4
+
+Les interfaces IOL s'appellent `Ethernet<groupe>/<port>`. IOL simule des groupes de 4 ports, et `e0/3` est le quatrième port du premier groupe. Dans EVE, on règle le nombre de groupes avec le paramètre *Ethernet portgroups* du nœud.
 
 ## Partie 2
 
@@ -45,6 +53,8 @@ Un réseau OOB permet d'administrer les équipements **même quand le réseau de
 
 ## Partie 3
 
+### Tâches 8 à 11
+
 | Action | Effet sur la configuration |
 |---|---|
 | `write memory` puis Stop/Start | **Conservée** : la NVRAM du nœud (dans son dossier de travail) contient la startup-config. |
@@ -54,6 +64,8 @@ Un réseau OOB permet d'administrer les équipements **même quand le réseau de
 À retenir : `write memory` protège contre un **redémarrage**, l'**Export CFG** protège contre un **Wipe**, et l'export du lab (zip) protège contre la **perte du serveur**. Dans ce workbook, les configurations initiales de chaque lab sont livrées comme des configurations exportées : un Wipe remet donc toujours le lab dans son état de départ.
 
 ## Partie 4
+
+### Tâche 12
 
 1. **Proxmox** est un hyperviseur de **type 1** (*bare-metal*, basé sur KVM). EVE-NG installé dans une VM Proxmox est lui-même un hyperviseur (QEMU/KVM) qui s'exécute **dans une VM** : c'est de la virtualisation imbriquée.
 2. Les nœuds QEMU d'EVE utilisent les instructions de virtualisation du processeur (Intel VT-x). Elles doivent être exposées à la VM EVE : type de CPU `host` dans Proxmox et module `kvm_intel` avec `nested=1` sur l'hôte. Sans elles, QEMU émule le processeur en logiciel, ce qui est extrêmement lent, et certains nœuds refusent de démarrer.

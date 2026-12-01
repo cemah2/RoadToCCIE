@@ -6,7 +6,9 @@ Configurations finales : [`configs/solution/`](configs/solution/) (R4 est inchan
 
 ## Partie 1 : calculs
 
-**Tâche 1.** `/19` = `255.255.224.0`. Dans le troisième octet, le pas est de 32 et le multiple de 32 inférieur ou égal à 130 est 128.
+### Tâche 1
+
+`/19` = `255.255.224.0`. Dans le troisième octet, le pas est de 32 et le multiple de 32 inférieur ou égal à 130 est 128.
 
 | Élément | Valeur |
 |---|---|
@@ -16,7 +18,9 @@ Configurations finales : [`configs/solution/`](configs/solution/) (R4 est inchan
 | Dernière adresse utilisable | 10.45.159.254 |
 | Nombre d'hôtes | 2¹³ − 2 = 8 190 |
 
-**Tâche 2.** On découpe toujours du plus grand besoin au plus petit, pour rester aligné sur les frontières :
+### Tâche 2
+
+On découpe toujours du plus grand besoin au plus petit, pour rester aligné sur les frontières :
 
 | Besoin | Préfixe | Plage | Hôtes possibles |
 |---|---|---|---|
@@ -28,13 +32,17 @@ Configurations finales : [`configs/solution/`](configs/solution/) (R4 est inchan
 
 Il reste 192.168.50.232/29, .240/28, etc. Sur les liens point à point, un /31 (RFC 3021) est accepté par IOS-XE et économise des adresses.
 
-**Tâche 3.** 2^(24−20) = **16 réseaux /24**, de 172.16.32.0/24 à **172.16.47.0/24**.
+### Tâche 3
 
-**Tâche 4.**
+2^(24−20) = **16 réseaux /24**, de 172.16.32.0/24 à **172.16.47.0/24**.
+
+### Tâche 4
 - `2001:0db8:0000:0012:0000:0000:0000:0001` → **`2001:db8:0:12::1`** (on supprime les zéros de tête, puis on remplace la plus longue suite de blocs nuls par `::`, une seule fois).
 - `2001:db8::cafe:1` → **`2001:0db8:0000:0000:0000:0000:cafe:0001`**.
 
-**Tâche 5.** `aabb.cc00.0100` → on coupe en deux (`aabb.cc` | `00.0100`), on insère `fffe` au milieu (`aabb:ccff:fe00:0100`), puis on inverse le 7ᵉ bit du premier octet : `aa` = 1010 1010 → 1010 1000 = `a8`. Résultat : **`a8bb:ccff:fe00:100`**.
+### Tâche 5
+
+`aabb.cc00.0100` → on coupe en deux (`aabb.cc` | `00.0100`), on insère `fffe` au milieu (`aabb:ccff:fe00:0100`), puis on inverse le 7ᵉ bit du premier octet : `aa` = 1010 1010 → 1010 1000 = `a8`. Résultat : **`a8bb:ccff:fe00:100`**.
 
 ## Partie 2 : adressage
 
@@ -170,6 +178,10 @@ Le retour fonctionne déjà par le lien direct R3–R1. La coupure se limite à 
 
 - **Sans la route 10.1.2.0/24 sur R3** : un paquet vers 10.1.2.1 part sur la route par défaut vers R4. R4 le renvoie à R3 par sa route 10.0.0.0/8, R3 le renvoie à R4, et ainsi de suite jusqu'à expiration du TTL : c'est une **boucle de routage**, visible avec `traceroute` qui alterne entre 10.3.4.3 et 10.3.4.4.
 - **Résumé des loopbacks** : `10.255.0.0/29` couvre 10.255.0.0 à 10.255.0.7, donc les quatre loopbacks.
+
+### Tâche 17
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
 
 ## Réponses aux questions d'entretien
 

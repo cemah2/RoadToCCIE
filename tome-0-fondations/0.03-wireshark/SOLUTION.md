@@ -4,7 +4,7 @@
 
 ## Partie 1 : ARP
 
-**Tâche 1.**
+### Tâche 1
 1. La requête ARP part vers **`ff:ff:ff:ff:ff:ff`** (diffusion) : PC1 ne connaît pas encore l'adresse MAC de 192.168.1.254 et demande à tout le segment « qui a 192.168.1.254 ? ».
 2. *EtherType* **0x0806** pour ARP, **0x0800** pour IPv4 (0x86DD pour IPv6, 0x8100 pour une étiquette 802.1Q).
 3. La réponse est en **unicast**, directement vers l'adresse MAC de PC1, qui figure dans la requête.
@@ -13,7 +13,7 @@ Pour la lecture, Wireshark affiche les 6 premiers caractères de l'adresse MAC s
 
 ## Partie 2 : ce qui change à chaque saut
 
-**Tâche 2.**
+### Tâche 2
 
 | Champ | Sur C2 (PC1 → R1) | Sur C3 (R1 → R2) |
 |---|---|---|
@@ -25,14 +25,14 @@ Pour la lecture, Wireshark affiche les 6 premiers caractères de l'adresse MAC s
 
 À chaque saut, le routeur **décapsule la trame**, consulte sa table de routage avec l'adresse IP de destination, **décrémente le TTL** (et recalcule le checksum IP), puis **réencapsule** le paquet dans une nouvelle trame avec ses propres adresses MAC. Les adresses IP ne changent pas, sauf en cas de NAT (lab 1.08).
 
-**Tâche 3.**
+### Tâche 3
 1. **TTL = 1** pour la première série de sondes, puis 2, puis 3…
 2. R1 décrémente le TTL à 0, jette le paquet et renvoie un **ICMP Time-to-live exceeded (type 11, code 0)** à PC1, avec sa propre adresse comme source.
 3. Chaque série de sondes a un TTL plus grand d'une unité, et le routeur à N sauts révèle son adresse par le message ICMP de type 11. La destination répond par un *echo reply* (sondes ICMP) ou un *port unreachable* (sondes UDP), et traceroute s'arrête.
 
 ## Partie 3 : TCP et telnet
 
-**Tâche 4.**
+### Tâche 4
 1. Ouverture en trois temps :
    - R1 → R2 : `[SYN]` Seq=0 ;
    - R2 → R1 : `[SYN, ACK]` Seq=0 Ack=1 ;
@@ -44,20 +44,24 @@ Pour la lecture, Wireshark affiche les 6 premiers caractères de l'adresse MAC s
 
 ## Partie 4 : trames de contrôle
 
-**Tâche 5.**
+### Tâche 5
 1. **CDP** : `01:00:0c:cc:cc:cc` (multicast Cisco, partagé avec DTP et VTP). **STP** : `01:80:c2:00:00:00`, l'adresse IEEE. Sur un port d'accès, le switch n'émet que des BPDU au format IEEE pour le VLAN du port. Les BPDU PVST+ propriétaires (SSTP, `01:00:0c:cc:cc:cd`, une par VLAN avec l'identifiant du VLAN) n'apparaissent que sur les **trunks** : tu les verras en capturant le trunk du lab 1.01. Wireshark indique aussi la version : *Spanning Tree* (802.1D) ou *Rapid Spanning Tree*, selon le mode configuré sur SW1.
 2. **CDP toutes les 60 s** (durée de validité de 180 s). **BPDU toutes les 2 s** (hello time).
 3. Nom de l'équipement (`SW1`), port d'émission (`Ethernet0/0`), plateforme, version logicielle complète, capacités (switch, routeur), VLAN natif, duplex, adresses de management. C'est très utile pour documenter… et pour un attaquant : on désactive CDP vers les utilisateurs (lab 1.01).
 
 ## Partie 5 : boîte à outils
 
-**Tâche 6.**
+### Tâche 6
 1. `ip.addr == 192.168.1.10`
 2. `!(arp or cdp or stp)`
 3. `icmp.type == 0`
 4. `frame.len > 100`
 
 Autres filtres utiles : `eth.addr == aa:bb:cc:00:01:00`, `tcp.port == 23`, `tcp.analysis.retransmission` (retransmissions : signe de pertes), `ip.ttl < 5`.
+
+### Tâche 7
+
+*Fichier → Enregistrer sous*, format **pcapng** (il garde les commentaires et les métadonnées d'interface ; le vieux format `pcap` les perd). Nomme le fichier avec le lab et la date : `0.03-arp-dhcp-2026-12-01.pcapng`. Pour n'enregistrer que les paquets filtrés : *Fichier → Exporter les paquets spécifiés*, « Tous les paquets affichés ».
 
 ## Réponses aux questions d'entretien
 

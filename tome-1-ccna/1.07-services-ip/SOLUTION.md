@@ -181,6 +181,10 @@ Nov 30 15:12:20 192.168.10.253 31: *Nov 30 15:12:20.004 CET: %LINK-3-UPDOWN: Int
 
 Exemple `%LINK-3-UPDOWN` : *facility* **LINK**, sévérité **3 (error)**, mnémonique **UPDOWN**, puis le texte. Les messages arrivent avec l'adresse source configurée (la Loopback0 pour les routeurs). C'est elle qu'on retrouve dans les journaux, quelle que soit l'interface de sortie.
 
+### Tâche 14
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. **Discover** (le client cherche un serveur, en diffusion), **Offer** (le serveur propose une adresse), **Request** (le client demande l'adresse proposée, en diffusion pour informer les autres serveurs), **Ack** (le serveur confirme et attribue le bail).

@@ -159,6 +159,10 @@ R2 tombe à 90, R1 (100) devient maître. Après le rétablissement, R2 remonte 
 | Adresse virtuelle = adresse d'une interface | Non | Oui : le routeur propriétaire (*owner*) a la priorité 255 |
 | Norme | Propriétaire Cisco (RFC 2281, informative) | Norme IETF (RFC 5798) |
 
+### Tâche 11
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. À fournir aux postes une **passerelle par défaut toujours disponible**, alors qu'ils ne savent en utiliser qu'une, configurée statiquement ou par DHCP.

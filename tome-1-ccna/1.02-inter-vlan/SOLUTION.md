@@ -153,6 +153,10 @@ Pour joindre la Loopback0, R1 répond depuis l'adresse de l'interface par laquel
 
 Ce comportement est utile : une SVI down retire sa route, ce qui évite d'annoncer un réseau injoignable. C'est aussi pour ça qu'on limite les VLAN autorisés sur chaque trunk à ceux qui sont vraiment présents de l'autre côté.
 
+### Tâche 11
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. **Router-on-a-stick** : simple et économique, il ne demande qu'un routeur et un lien. En revanche, tout le trafic inter-VLAN passe dans un seul lien et dans le processeur du routeur, et ce lien est un point unique de défaillance.

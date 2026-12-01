@@ -195,6 +195,10 @@ Link ID         ADV Router      Tag
 
 En coupant R3 e0/1 et R4 e0/1, les deux routeurs voient immédiatement leur interface tomber. Ils suppriment l'adjacence, renvoient leurs LSA et recalculent (SPF) : le trafic bascule sur R2–R4 en **1 à 2 secondes**. Si la panne n'était visible d'aucun côté (un seul côté désactivé dans EVE, ou un équipement intermédiaire), l'adjacence tomberait quand même au bout du **dead interval** (40 s). C'est toute la différence avec le routage statique du lab 1.05 : OSPF finit **toujours** par détecter la perte d'un voisin.
 
+### Tâche 14
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. *Down → (Attempt) → Init → 2-Way → ExStart → Exchange → Loading → Full.*

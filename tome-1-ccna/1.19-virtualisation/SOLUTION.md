@@ -149,6 +149,17 @@ State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
 
 L'espace de noms a ses propres interfaces, sa propre table de routage (sans route par défaut) et ses propres sockets (aucun service à l'écoute). C'est exactement ce que Docker crée pour chaque conteneur, avant d'y ajouter l'isolation des processus et des fichiers. Le principe est le même que les VRF des routeurs (lab 2.12) : plusieurs tables de routage indépendantes sur un même équipement.
 
+### Tâche 11
+
+```
+$ docker rm -f a1 a2
+$ docker network rm lab-net
+$ sudo ip netns del boite        # supprime aussi veth-boite ; l'autre bout de la paire disparaît avec elle
+$ docker ps -a ; docker network ls ; ip netns list ; ip link
+```
+
+Les quatre dernières commandes doivent ne plus montrer que l'état initial. Nettoyer, c'est aussi vérifier qu'on a bien compris ce qu'on avait créé.
+
 ## Réponses aux questions d'entretien
 
 1. Le **type 1** s'installe directement sur le matériel (ESXi, Proxmox, Hyper-V). Le **type 2** est une application sur un système existant (VirtualBox, Workstation).

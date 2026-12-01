@@ -220,6 +220,10 @@ PC1> trace 2001:db8:300:0:6e1a:21ff:93b2:7c40
 
 Chemin direct : 100 + 10 = 110. Chemin par R2 : 10 + 10 + 10 = 30. Le coût est appliqué **en sortie** de R1 : le trafic retour de CLIENT3 vers PC1 utilise toujours le lien direct, sauf si tu modifies aussi le coût côté R3 (`ipv6 ospf cost 100` sur R3 e0/2). C'est un piège classique de routage asymétrique.
 
+### Tâche 12
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. **Globale** (`2000::/3`) : routable sur Internet. **Link-local** (`FE80::/10`) : valable sur un seul lien, présente sur toute interface IPv6, jamais routée. **Unique local** (`FC00::/7`, en pratique `FD00::/8`) : l'équivalent des adresses privées, routable en interne seulement.

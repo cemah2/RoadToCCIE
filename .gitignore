@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 *.png.tmp
 .DS_Store
+configs/panne/
+.panne-en-cours.json
+verifications-*.md

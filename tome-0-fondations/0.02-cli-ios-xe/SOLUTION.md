@@ -6,7 +6,7 @@ Configurations finales : [`configs/solution/`](configs/solution/).
 
 ## Partie 1 : naviguer
 
-**Tâche 1.**
+### Tâche 1
 
 | Mode | Invite | Pour y entrer |
 |---|---|---|
@@ -17,9 +17,11 @@ Configurations finales : [`configs/solution/`](configs/solution/).
 
 `end` ou **Ctrl+Z** ramène directement au mode privilégié. `exit` remonte d'un niveau, et `disable` repasse en mode utilisateur.
 
-**Tâche 2.** `show ip i?` liste les commandes qui commencent par `i` (`igmp`, `interface`…). `show ip interface ?` liste les mots-clés suivants (`brief`, un nom d'interface…). `sh ip int br` fonctionne parce que chaque abréviation est **unique** à son niveau. La touche **Tab** complète le mot.
+### Tâche 2
 
-**Tâche 3.**
+`show ip i?` liste les commandes qui commencent par `i` (`igmp`, `interface`…). `show ip interface ?` liste les mots-clés suivants (`brief`, un nom d'interface…). `sh ip int br` fonctionne parce que chaque abréviation est **unique** à son niveau. La touche **Tab** complète le mot.
+
+### Tâche 3
 
 | Commande | Message | Signification |
 |---|---|---|
@@ -27,7 +29,7 @@ Configurations finales : [`configs/solution/`](configs/solution/).
 | `show ip` | `% Incomplete command.` | Il manque au moins un argument |
 | `s` | `% Ambiguous command: "s"` | Plusieurs commandes commencent par `s` |
 
-**Tâche 4.**
+### Tâche 4
 
 ```
 R1# shwo run
@@ -37,7 +39,7 @@ Translating "shwo"...domain server (255.255.255.255)
 
 Le blocage dure plusieurs secondes : le routeur interprète `shwo` comme un nom d'hôte et tente de le résoudre. Correction : `no ip domain lookup`.
 
-**Tâche 5.**
+### Tâche 5
 
 ```
 R1(config)# line con 0
@@ -50,7 +52,7 @@ Raccourcis utiles : **Ctrl+A** (début de ligne), **Ctrl+E** (fin de ligne), **C
 
 ## Partie 2 : configuration de base
 
-**Tâche 6.**
+### Tâche 6
 
 ```
 R1(config)# interface Ethernet0/0
@@ -64,9 +66,11 @@ SW1(config-if)#  no shutdown
 
 LNX1 : `sudo nmcli con mod "Wired connection 1" ipv4.method manual ipv4.addresses 10.0.0.200/24`, puis `sudo nmcli con up "Wired connection 1"`.
 
-**Tâche 7.** `do show ip interface brief` : le préfixe `do` exécute une commande exec depuis n'importe quel mode de configuration.
+### Tâche 7
 
-**Tâche 8.**
+`do show ip interface brief` : le préfixe `do` exécute une commande exec depuis n'importe quel mode de configuration.
+
+### Tâche 8
 
 ```
 R1# show running-config | include address
@@ -79,7 +83,7 @@ Les filtres respectent les expressions régulières : `| include up|down`, `| ex
 
 ## Partie 3 : sécuriser l'accès
 
-**Tâche 9.**
+### Tâche 9
 
 ```
 R1(config)# banner motd ^
@@ -90,7 +94,7 @@ R1(config)# username admin privilege 15 algorithm-type scrypt secret Cisco!Lab
 R1(config)# username noc privilege 1 algorithm-type scrypt secret Noc!Lab
 ```
 
-**Tâche 10.**
+### Tâche 10
 
 ```
 line con 0
@@ -103,7 +107,7 @@ enable secret 9 $9$...              <- type 9 : scrypt, véritable hachage
 
 Le **type 7** est un chiffrement réversible, avec un algorithme public : n'importe quel outil le décode en une seconde. Il protège seulement d'un regard par-dessus l'épaule. Le **type 9** (scrypt) est un hachage salé et coûteux à attaquer : c'est le minimum pour les secrets. Le type 8 (PBKDF2-SHA256) est aussi acceptable, mais les types 4 et 5 sont dépréciés. Supprime le mot de passe de test avec `no password` sous `line con 0`.
 
-**Tâche 11.**
+### Tâche 11
 
 ```
 R1(config)# ip domain name lab.local
@@ -125,9 +129,11 @@ Avec `noc` (privilège 1), l'invite est `R1>` : `show running-config` est refus�
 
 ## Partie 4 : sauvegarde et retour arrière
 
-**Tâche 12.** La running-config est en RAM, la startup-config en NVRAM. `copy running-config startup-config` (ou `write memory`) enregistre. `erase startup-config` (ou `write erase`) efface la configuration de démarrage : on l'utilise avant de remettre un équipement à zéro (retour d'usine, réaffectation), suivi d'un `reload` **sans** enregistrer.
+### Tâche 12
 
-**Tâches 13 et 14.**
+La running-config est en RAM, la startup-config en NVRAM. `copy running-config startup-config` (ou `write memory`) enregistre. `erase startup-config` (ou `write erase`) efface la configuration de démarrage : on l'utilise avant de remettre un équipement à zéro (retour d'usine, réaffectation), suivi d'un `reload` **sans** enregistrer.
+
+### Tâches 13 et 14
 
 ```
 R1# show file systems            <- sur IOL, le système de fichiers local s'appelle unix:
@@ -159,7 +165,7 @@ Rollback Done
 
 Sur un vrai routeur ou un C8000V, le chemin est `flash:` ou `bootflash:`. Le principe est le même.
 
-**Tâche 15.**
+### Tâche 15
 
 ```
 R1(config)# alias exec sib show ip interface brief

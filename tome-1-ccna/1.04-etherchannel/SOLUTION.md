@@ -147,6 +147,10 @@ SW2# show etherchannel summary
 
 Le membre est **suspendu** (`s`) : sa configuration diffère de celle du Port-channel. Rétablis avec `switchport trunk native vlan 999`. C'est la raison de la règle « on configure le Port-channel, pas les membres ».
 
+### Tâche 11
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. Vitesse et duplex, mode du port (accès ou trunk), VLAN d'accès ou VLAN natif, VLAN autorisés, encapsulation, et le type (L2 ou L3).

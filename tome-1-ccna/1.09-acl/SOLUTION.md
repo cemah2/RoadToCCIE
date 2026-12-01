@@ -6,6 +6,10 @@ Configurations finales : [`R1.cfg`](configs/solution/R1.cfg) et [`R2.cfg`](confi
 
 ## Partie 1 : ACL standard
 
+### Tâche 1
+
+Avant toute ACL, tout passe : les quatre pings répondent et `telnet 192.168.2.10 80` comme `telnet 192.168.2.10 23` ouvrent la connexion (ou sont refusés par le serveur, ce qui prouve aussi que le paquet est arrivé). Note ces résultats : c'est ta référence pour mesurer l'effet de chaque ACL.
+
 ### Tâche 2 : le mauvais placement
 
 ```
@@ -189,6 +193,10 @@ L'adjacence remonte au *hello* suivant. Sur un lien entre routeurs, pense toujou
 
 - **PC1 → `10.255.0.1`** : oui. Le paquet passe par R1 e0/0 (autorisé par la ligne 60 de `LAN1-VERS-SERVEURS`) et la réponse reste sur R1.
 - **PC3 → `10.255.0.1`** : non. La requête traverse R2 sans problème, mais la **réponse** de R1, de source `10.255.0.1`, entre dans R2 par e0/1 : elle n'est pas autorisée par `DEPUIS-R1` et elle est journalisée. Une ACL IOS ne garde aucune trace des sessions : chaque sens d'un échange doit être autorisé. Seul un pare-feu à états (ou une ACL réflexive, ZBF) suit les sessions.
+
+### Tâche 11
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
 
 ## Réponses aux questions d'entretien
 

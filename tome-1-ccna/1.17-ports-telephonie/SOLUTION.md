@@ -129,6 +129,10 @@ Besoin : 38 × 7 W + 10 × 30 W = 266 + 300 = **566 W** > 370 W. Le budget ne su
 
 Au-delà du budget, le switch refuse d'alimenter les nouveaux appareils, par ordre de priorité des ports (puis de numéro de port) : un téléphone ou une borne reste éteint alors que son câble est bon. Solutions : alimentations plus puissantes (ou une seconde alimentation), priorité PoE haute sur les bornes, alimentation de certaines bornes par injecteur, ou répartition des appareils sur plusieurs switchs.
 
+### Tâche 8
+
+`write memory` sur R1 et SW1, puis **Export CFG** dans EVE.
+
 ## Partie 5 : les autres équipements d'extrémité
 
 ### Tâche 9

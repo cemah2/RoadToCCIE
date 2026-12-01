@@ -193,6 +193,10 @@ interface Ethernet0/1
 
 Avec une authentification AAA (lab 1.10), le champ `user` donne le **nom de l'administrateur** : on sait qui a fait quoi, et quand. `hidekeys` masque les mots de passe saisis dans les commandes journalisées.
 
+### Tâche 11
+
+`write memory` sur R1, R2 et SW1 ; l'archive configurée à la tâche 10 en garde aussi une copie horodatée sur LNX1. Puis **Export CFG** dans EVE.
+
 ## Partie 5 : copier des fichiers vers et depuis l'équipement
 
 ### Tâche 12

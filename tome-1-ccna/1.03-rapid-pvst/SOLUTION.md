@@ -204,6 +204,10 @@ SW3(config)# spanning-tree loopguard default
 
 Si un port *Alternate* ou racine **cesse de recevoir des BPDU** sans que le lien tombe (lien unidirectionnel, processus planté chez le voisin), le Spanning Tree classique finirait par le faire passer en *designated*, puis en *forwarding*, ce qui crée une boucle. Loop Guard le met à la place en état *loop-inconsistent* (bloqué) jusqu'au retour des BPDU. Il est complémentaire de **UDLD**, vu au Tome 2.
 
+### Tâche 13
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. Le **pont racine** est le switch qui a le plus petit Bridge ID (priorité, puis adresse MAC). On force le choix en baissant la priorité (`spanning-tree vlan X priority`) sur le switch voulu, et on prévoit un secondaire.

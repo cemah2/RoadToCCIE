@@ -80,6 +80,21 @@ python3 tools/verifier.py --all                     # tout le dépôt
 
 [`tools/verifier.py`](../tools/verifier.py) contrôle qu'un lab est cohérent avec lui-même : adresses du schéma présentes dans les configurations, fichiers EVE lisibles, liens Markdown valides, scripts shell corrects. Il ne remplace pas un passage dans EVE-NG (voir [points à vérifier](points-a-verifier.md)), mais il attrape les erreurs de recopie. Une adresse d'étape intermédiaire, absente de la solution finale, se marque `check: false` dans `lab.yaml`.
 
+### S'entraîner avec le réseau : pannes et vérifications
+
+```bash
+python3 tools/panne.py tome-2-ccnp/2.05-ospf-multizone --nombre 2   # injecte deux pannes dans configs/panne/, sans les nommer
+python3 tools/panne.py --reveler                                      # révèle les pannes après le dépannage
+python3 tools/verif_lab.py tome-2-ccnp/2.05-ospf-multizone --extraire                    # tests tirés du tableau Vérifications
+python3 tools/verif_lab.py tome-2-ccnp/2.05-ospf-multizone --inventaire inventaire.yaml  # les joue sur les équipements (Netmiko)
+```
+
+[`tools/panne.py`](../tools/panne.py) prend les configurations de `configs/solution/` et y applique une ou plusieurs transformations tirées au sort (mauvaise zone OSPF, masque faux, VLAN manquant sur un trunk, ACL qui bloque un voisin, clé modifiée…) : ce qui en sort, dans `configs/panne/` (non versionné), se charge dans EVE comme un lab de dépannage neuf, sans que tu connaisses la panne. `--lister` montre ce qui est possible sur un lab, `--graine` rejoue une même session.
+
+[`tools/verif_lab.py`](../tools/verif_lab.py) lit le tableau « Vérifications et résultats attendus » d'un README, reconnaît les commandes `show`/`ping` et les équipements cités, les exécute avec Netmiko d'après un inventaire YAML (format dans l'en-tête du script, mots de passe par variables d'environnement) et écrit un rapport daté dans le dossier du lab, chaque sortie à côté du résultat attendu. Les fragments entre apostrophes inversées du résultat attendu (`FULL/DR`) sont cherchés dans la sortie pour un PASS automatique ; le reste se lit.
+
+[`tools/poste-admin/`](../tools/poste-admin/README.md) contient un Dockerfile du poste d'administration (Netmiko, NAPALM, pyATS, Ansible et ses collections Cisco, pynetbox, ncclient, scapy, outils réseau) pour lancer tout cela, et les scripts des labs d'automatisation, depuis une machine qui voit le réseau du lab.
+
 ### Adapter les labs à ton serveur
 
 Si une image porte un autre nom chez toi, modifie le champ `image` du type d'équipement dans `tools/eve-images.yaml`, puis lance `build --all`. Tous les labs sont régénérés avec le bon nom.

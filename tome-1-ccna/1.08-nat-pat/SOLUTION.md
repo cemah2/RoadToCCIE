@@ -134,6 +134,10 @@ R1# debug ip nat
 
 PC1 ne sort plus : son trafic entre par une interface *outside* et sort par une autre interface *outside*. La règle `inside source` ne s'applique qu'au trafic qui va d'une interface inside vers une interface outside, donc aucune traduction n'a lieu. Le paquet part avec son adresse privée et la réponse ne revient jamais. `debug ip nat` ne montre aucune ligne pour ces paquets : **l'absence de traduction est le symptôme**. Méthode de dépannage : (1) interfaces inside et outside, (2) ACL de sélection (`show access-lists`, les compteurs augmentent-ils ?), (3) règle `ip nat inside source`, (4) routage de retour vers l'adresse publique.
 
+### Tâche 9
+
+`write memory` (ou `copy running-config startup-config`) sur chaque équipement modifié, puis **Export CFG** dans EVE pour qu'un Wipe te rende cet état final.
+
 ## Réponses aux questions d'entretien
 
 1. **Statique** : correspondance fixe 1:1, dans les deux sens (publier un serveur). **Dynamique** : 1:1 temporaire, piochée dans un pool, uniquement à l'initiative de l'intérieur. **PAT** : N:1, plusieurs hôtes derrière une seule adresse, distingués par les ports.

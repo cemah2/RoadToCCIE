@@ -170,6 +170,20 @@ def check_markdown(lab_dir):
             err(f"{md.relative_to(REPO)} : marqueurs labgen incomplets")
 
 
+def check_tasks(lab_dir):
+    """Chaque **Tâche n.** du README a son titre « ### Tâche n » (ou « Tâches a et b / a à b ») dans SOLUTION.md."""
+    readme, sol = lab_dir / "README.md", lab_dir / "SOLUTION.md"
+    if not (readme.exists() and sol.exists()):
+        return
+    asked = {int(n) for n in re.findall(r"\*\*Tâche (\d+)", readme.read_text())}
+    answered = set()
+    for m in re.finditer(r"^#{2,3} .*?[Tt]âches? (\d+)(?: (et|à) (\d+))?", sol.read_text(), re.M):
+        a, b = int(m.group(1)), int(m.group(3) or m.group(1))
+        answered |= {a, b} if m.group(2) == "et" else set(range(a, b + 1))
+    if asked - answered:
+        err(f"{sol.relative_to(REPO)} : tâches sans titre « ### Tâche n » : {sorted(asked - answered)}")
+
+
 def check_scripts(lab_dir):
     for sh in lab_dir.rglob("*.sh"):
         r = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
@@ -191,6 +205,7 @@ for arg in args:
             check_addresses(lab)
             check_eve(lab)
     check_markdown(p)
+    check_tasks(p)
     if (p / "lab.yaml").exists():
         check_scripts(p)
 

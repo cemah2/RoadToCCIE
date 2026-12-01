@@ -1,0 +1,14 @@
+netmiko>=4.4
+napalm>=5.0
+ansible>=10.0
+pyats[full]>=24.0 ; python_version < "3.13"
+pynetbox>=7.4
+ncclient>=0.6.15
+requests>=2.32
+pyyaml>=6.0
+jinja2>=3.1
+xmltodict>=0.13
+textfsm>=1.1
+ntc-templates>=7.0
+rich>=13.0
+scapy>=2.6
