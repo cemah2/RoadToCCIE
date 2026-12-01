@@ -33,4 +33,5 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 | [3.14](3.14-sdwan-config-groups-dia-qos/) | [SD-WAN Cisco : groupes de configuration, accès Internet local et QoS](3.14-sdwan-config-groups-dia-qos/) | ★★★★★ | 4 h | CCIE EI 2.2, CCIE EI 2.5, ENCOR 1.2 |
 | [3.15](3.15-mpls-isis-ldp/) | [Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE](3.15-mpls-isis-ldp/) | ★★★★☆ | 4 h | CCIE EI 3.1, Hors CCIE EI · opérateur (SPCOR) |
 | [3.16](3.16-mpls-l3vpn/) | [MPLS L3VPN : TransitNet ouvre ses services](3.16-mpls-l3vpn/) | ★★★★☆ | 5 h | CCIE EI 3.1, Hors CCIE EI · opérateur (SPCOR) |
+| [3.17](3.17-l3vpn-avance/) | [L3VPN avancé : hub and spoke, extranet et Internet en VRF](3.17-l3vpn-avance/) | ★★★★★ | 5 h | CCIE EI 3.1, Hors CCIE EI · opérateur (SPCOR) |
 <!-- labgen:catalog:end -->

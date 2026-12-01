@@ -131,7 +131,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.15 | Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE | ✅ |
 | 3.16 | MPLS L3VPN : TransitNet ouvre ses services | ✅ |
 | | **→ NetCorp NC.09 : le WAN opérateur** | ✅ |
-| 3.17 | L3VPN avancé : hub and spoke, extranet, Internet en VRF | ⏳ |
+| 3.17 | L3VPN avancé : hub and spoke, extranet et Internet en VRF | ✅ |
 | 3.18 | L2VPN : VPWS et EVPN | ⏳ |
 | 3.19 | Segment Routing et TI-LFA | ⏳ |
 | 3.20 | BGP opérateur : RR hiérarchiques, RPKI, communautés | ⏳ |

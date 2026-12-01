@@ -1,0 +1,176 @@
+# Lab 3.17 · L3VPN avancé : hub and spoke, extranet et Internet en VRF
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 5 h |
+| **Blueprint** | CCIE EI v1.1 3.1 (L3VPN : topologies par RT, extranet, accès Internet) ; hors CCIE EI : opérateur (SPCOR) |
+| **Prérequis** | Lab 3.16 (même topologie, dans son état final) |
+| **Technologies** | Topologie *hub and spoke* par *route targets* (deux VRF sur le PE du hub, sous-interfaces 802.1Q, `allowas-in`), extranet de services partagés (`export map` et RT additionnel, IOS XR et IOS-XE), table Internet dans une VRF, `import map` pour n'importer que la route par défaut, NAT côté client, contraintes des adresses qui se chevauchent |
+
+## Contexte
+
+Trois demandes arrivent chez TransitNet :
+
+- **NetCorp** installe un pare-feu central à Paris : tout le trafic entre ses sites doit passer par **CE-PAR**, y compris entre Lyon et Bordeaux. NetCorp a déjà reconfiguré CE-PAR avec deux sous-interfaces (VLAN 100 et 200) et deux sessions BGP.
+- TransitNet lance un service de **DNS et NTP** partagé (CE-SVC, `172.30.0.0/24`) pour ses clients, à commencer par Bordeaux (NetCorp) et la gestion de Client B.
+- **Client B** achète un accès **Internet** pour son site 2. TransitNet transporte sa table Internet dans une VRF `INTERNET`, raccordée à son transitaire (INET). Client B a obtenu `203.0.113.64/28`, et CE-B2 traduit déjà ses postes vers `203.0.113.65`.
+
+## Objectifs
+
+- Construire une topologie de VPN avec les seuls *route targets*.
+- Ouvrir un extranet de façon contrôlée, préfixe par préfixe.
+- Donner un accès Internet à un client sans mettre Internet dans la table globale ni dans la VRF du client.
+- Expliquer pourquoi les adresses qui se chevauchent limitent les extranets.
+
+## Topologie
+
+![Topologie du lab 3.17](topology.svg)
+
+<!-- labgen:resources:start -->
+**13 nœuds** : 2 × IOS XRv 9000 24.3, 10 × Routeur IOL-XE 17.15, 1 × PC virtuel (VPCS)  
+**RAM estimée** : ~33.2 Go · Fichier EVE : [`eve/Lab-3-17-L3VPN-Avance.zip`](eve/Lab-3-17-L3VPN-Avance.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **PE1** | GigabitEthernet0/0/0/0 | `172.20.0.0/31` | P1 Gi0/0/0/0 |
+| **PE1** | GigabitEthernet0/0/0/1 | `172.20.0.2/31` | P2 e0/0 |
+| **PE1** | GigabitEthernet0/0/0/2 | - | CE-PAR e0/0 |
+| **PE1** | GigabitEthernet0/0/0/2.100 | `172.21.1.1/30` | VRF NETCORP-HUB-IN |
+| **PE1** | GigabitEthernet0/0/0/2.200 | `172.21.1.5/30` | VRF NETCORP-HUB-OUT |
+| **PE1** | GigabitEthernet0/0/0/3 | `172.21.11.1/30` | CE-B1 e0/0 |
+| **PE1** | Loopback0 | `172.20.255.1/32` | Router-ID, NET 49.0001.1720.2025.5001.00 |
+| **P1** | GigabitEthernet0/0/0/0 | `172.20.0.1/31` | PE1 Gi0/0/0/0 |
+| **P1** | GigabitEthernet0/0/0/1 | `172.20.0.4/31` | P2 e0/1 |
+| **P1** | GigabitEthernet0/0/0/2 | `172.20.0.6/31` | PE2 e0/0 |
+| **P1** | Loopback0 | `172.20.255.11/32` | Router-ID, NET 49.0001.1720.2025.5011.00 |
+| **P2** | Ethernet0/0 | `172.20.0.3/31` | PE1 Gi0/0/0/1 |
+| **P2** | Ethernet0/1 | `172.20.0.5/31` | P1 Gi0/0/0/1 |
+| **P2** | Ethernet0/2 | `172.20.0.8/31` | PE2 e0/1 |
+| **P2** | Ethernet0/3 | `172.20.0.10/31` | PE3 e0/0 |
+| **P2** | Loopback0 | `172.20.255.12/32` | Router-ID, NET 49.0001.1720.2025.5012.00 |
+| **PE2** | Ethernet0/0 | `172.20.0.7/31` | P1 Gi0/0/0/2 |
+| **PE2** | Ethernet0/1 | `172.20.0.9/31` | P2 e0/2 |
+| **PE2** | Ethernet0/2 | `172.21.2.1/30` | CE-LYO e0/0 |
+| **PE2** | Ethernet0/3 | `172.21.99.1/30` | INET e0/0 |
+| **PE2** | Loopback0 | `172.20.255.2/32` | Router-ID, NET 49.0001.1720.2025.5002.00 |
+| **PE3** | Ethernet0/0 | `172.20.0.11/31` | P2 e0/3 |
+| **PE3** | Ethernet0/1 | `172.21.3.1/30` | CE-BDX e0/0 |
+| **PE3** | Ethernet0/2 | `172.21.13.1/30` | CE-B2 e0/0 |
+| **PE3** | Ethernet0/3 | `172.21.30.1/30` | CE-SVC e0/0 |
+| **PE3** | Loopback0 | `172.20.255.3/32` | Router-ID, NET 49.0001.1720.2025.5003.00 |
+| **CE-PAR** | Ethernet0/0 | - | PE1 Gi0/0/0/2 |
+| **CE-PAR** | Ethernet0/0.100 | `172.21.1.2/30` | Hub, entrée (VLAN 100) |
+| **CE-PAR** | Ethernet0/0.200 | `172.21.1.6/30` | Hub, sortie (VLAN 200) |
+| **CE-PAR** | Loopback1 | `10.2.10.1/24` | LAN du site (simulé) |
+| **CE-LYO** | Ethernet0/0 | `172.21.2.2/30` | PE2 e0/2 |
+| **CE-LYO** | Loopback1 | `10.1.10.1/24` | LAN du site (simulé) |
+| **CE-BDX** | Ethernet0/0 | `172.21.3.2/30` | PE3 e0/1 |
+| **CE-BDX** | Loopback1 | `10.11.20.1/24` | LAN du site (simulé) |
+| **CE-B1** | Ethernet0/0 | `172.21.11.2/30` | PE1 Gi0/0/0/3 |
+| **CE-B1** | Loopback1 | `10.1.10.1/24` | LAN du site (simulé) |
+| **CE-B2** | Ethernet0/0 | `172.21.13.2/30` | PE3 e0/2 |
+| **CE-B2** | Ethernet0/1 | `10.2.20.1/24` | PC-B2 eth0 |
+| **CE-B2** | Loopback1 | `10.2.10.1/24` | LAN du site (simulé) |
+| **CE-B2** | Loopback2 | `192.168.202.1/24` | Gestion de Client B (unique) |
+| **CE-SVC** | Ethernet0/0 | `172.21.30.2/30` | PE3 e0/3 |
+| **CE-SVC** | Loopback1 | `172.30.0.1/24` | DNS .53, NTP .123 |
+| **INET** | Ethernet0/0 | `172.21.99.2/30` | PE2 e0/3 |
+| **INET** | Loopback1 | `198.51.100.1/24` | Internet (simulé) |
+| **PC-B2** | eth0 | `10.2.20.10/24` | CE-B2 e0/1 |
+<!-- labgen:addressing:end -->
+
+| VRF | PE | RD | Export | Import |
+|---|---|---|---|---|
+| `NETCORP-HUB-IN` | PE1 | `172.20.255.1:101` | - | `64500:101` |
+| `NETCORP-HUB-OUT` | PE1 | `172.20.255.1:102` | `64500:102` | - |
+| `NETCORP` (spokes) | PE2, PE3 | `<loopback>:100` | `64500:101` | `64500:102` ; PE3 : aussi `64500:900` |
+| `CLIENTB` | PE1, PE3 | `<loopback>:200` | `64500:200` | `64500:200` ; PE3 : aussi `64500:900` et la route par défaut de `64500:999` |
+| `SERVICES` | PE3 | `172.20.255.3:900` | `64500:900` | `64500:901` |
+| `INTERNET` | PE2 | `172.20.255.2:999` | `64500:999` | `64500:999` |
+
+## Mise en place
+
+1. Importe `eve/Lab-3-17-L3VPN-Avance.zip` : TransitNet démarre dans l'état final du lab 3.16. CE-PAR et CE-B2 ont déjà leur nouvelle configuration ; CE-SVC et INET sont configurés.
+2. Les liens vers CE-SVC (PE3 e0/3) et INET (PE2 e0/3) sont adressés, pas encore dans leur VRF.
+
+## Tâches
+
+### Partie 1 : NetCorp en hub and spoke
+
+**Tâche 1.** Avant de toucher à quoi que ce soit : `traceroute 10.11.20.1 source 10.1.10.1` depuis CE-LYO. Par où passe le trafic ? Et pourquoi CE-PAR n'a-t-il plus de session BGP avec PE1 ?
+
+**Tâche 2.** Sur PE1, remplace la VRF `NETCORP` par `NETCORP-HUB-IN` (sous-interface 100) et `NETCORP-HUB-OUT` (sous-interface 200), avec leurs RT. Sur PE2 et PE3, passe `NETCORP` en spoke (export `64500:101`, import `64500:102`).
+
+**Tâche 3.** Vérifie les sessions de CE-PAR : il reçoit les réseaux de Lyon et de Bordeaux sur la session 100. Les renvoie-t-il sur la session 200 ? Que fait PE1 de ces routes, et pourquoi ? Corrige.
+
+**Tâche 4.** Refais le `traceroute` de la tâche 1. Lis `show ip route vrf NETCORP 10.11.20.0` sur PE2 : quel est le *next-hop* BGP, et pourquoi ce n'est pas PE3 ?
+
+**Tâche 5.** *(Papier)* Que se passerait-il si le hub utilisait OSPF plutôt qu'eBGP avec TransitNet ? Et si les spokes importaient aussi `64500:101` ?
+
+### Partie 2 : l'extranet des services partagés
+
+**Tâche 6.** Crée la VRF `SERVICES` sur PE3 (route statique vers `172.30.0.0/24` par CE-SVC), qui exporte `64500:900`. Fais importer `64500:900` par `NETCORP` et `CLIENTB` sur PE3. Depuis CE-BDX, `ping 172.30.0.123 source 10.11.20.1` : la réponse revient-elle ? Pourquoi ?
+
+**Tâche 7.** N'ouvre le retour qu'à des préfixes précis : `10.11.20.0/24` (Bordeaux) et `192.168.202.0/24` (gestion de Client B) reçoivent en plus le RT `64500:901`, importé par `SERVICES`. Vérifie avec `show bgp vpnv4 unicast vrf SERVICES` et des *pings* sourcés.
+
+**Tâche 8.** Pourquoi refuser l'extranet à `10.2.10.0/24` de Client B, et à tout `10.1.0.0/16` ? Que deviendrait la table de `SERVICES` ?
+
+### Partie 3 : Internet dans une VRF
+
+**Tâche 9.** Crée la VRF `INTERNET` sur PE2 et la session eBGP avec INET (AS 65300). Que reçoit PE2 ? Où se trouve cette table, et pourquoi pas dans la table globale de TransitNet ?
+
+**Tâche 10.** Donne à Client B, **sur PE3 seulement**, la route par défaut de `INTERNET` et rien d'autre ; exporte vers `INTERNET` le seul préfixe public de Client B. Vérifie sur CE-B2 (`show ip route`) et sur INET (`show ip bgp`).
+
+**Tâche 11.** Depuis PC-B2, `ping 198.51.100.1`, puis `show ip nat translations` sur CE-B2. Depuis CE-B2, `ping 198.51.100.1 source 10.2.10.1` échoue : pourquoi ?
+
+**Tâche 12.** *(Papier)* Avantages d'une table Internet en VRF pour un opérateur ? Que faudrait-il pour que le site 1 de Client B sorte aussi par Internet ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show bgp vrf NETCORP-HUB-OUT` (PE1) | Réseaux de CE-PAR, de Lyon et de Bordeaux, appris de `172.21.1.6`, chemin `65001 64500` |
+| `traceroute 10.11.20.1 source 10.1.10.1` (CE-LYO) | Passe par CE-PAR (`172.21.1.6`), puis de nouveau par PE1 (`172.21.1.1`) |
+| `show ip route vrf SERVICES` (PE3) | `172.30.0.0/24`, `10.11.20.0/24`, `192.168.202.0/24` seulement |
+| `ping 172.30.0.123 source 192.168.202.1` (CE-B2) | OK |
+| `show ip route` (CE-B2) | Route par défaut apprise de TransitNet, aucun préfixe d'Internet |
+| `show ip bgp` (INET) | `203.0.113.64/28` seul côté clients |
+| `ping 198.51.100.1` (PC-B2) | OK, traduit en `203.0.113.65` |
+
+## Indices
+
+<details>
+<summary>Tâche 3 : la boucle qui n'en est pas une, encore</summary>
+
+Les routes des spokes reviennent de CE-PAR avec le chemin `65001 64500` : PE1 y voit son propre AS. Ici, pas d'`as-override` possible : c'est le PE qui reçoit qui doit accepter.
+</details>
+
+<details>
+<summary>Tâche 6 : le chemin retour</summary>
+
+Une VRF qui importe les services sait les joindre ; la VRF `SERVICES` sait-elle joindre Bordeaux ?
+</details>
+
+## Pour aller plus loin
+
+- Fais passer **Paris** lui aussi par le pare-feu (trafic entre le LAN de Paris et les spokes) : que faut-il changer sur CE-PAR ?
+- Ajoute un second hub (Lyon) pour la redondance, avec des préférences BGP.
+- Réalise l'extranet sur PE1 (IOS XR) avec `export route-policy` et `import route-policy`.
+
+## Questions d'entretien
+
+1. Comment construire un *hub and spoke* avec des RT ? Pourquoi deux VRF sur le PE du hub ?
+2. Pourquoi `allowas-in` sur le PE du hub ?
+3. Qu'est-ce qu'un extranet, et quel est son principal piège ?
+4. Différence entre `import map` et `export map` ?
+5. Quelles façons de donner Internet à un client L3VPN connais-tu ?
+6. Pourquoi mettre la table Internet d'un opérateur dans une VRF ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et [`configs/solution/`](configs/solution/).
