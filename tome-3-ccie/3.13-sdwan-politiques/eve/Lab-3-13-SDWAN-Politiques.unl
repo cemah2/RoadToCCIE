@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-3-13-SDWAN-Politiques" id="79c80a7c-4db3-53cc-af33-f56c23ba3f62" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 3.13 - SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif)</description>
+  <topology>
+    <nodes>
+      <node id="1" name="ADM" type="qemu" template="linux" image="linux-lubuntu-20.04" console="vnc" cpu="1" ram="2048" ethernet="2" uuid="47c996bf-cdb0-531f-955f-4432d14c7f6b" delay="0" icon="Server.png" config="0" left="370" top="63">
+        <interface id="0" name="e0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="2" name="VMANAGE" type="qemu" template="vtmgmt" image="vtmgmt-20.9.9.1" console="telnet" cpu="8" ram="16384" ethernet="2" uuid="ec731194-f642-5365-b082-6840fa0d2854" delay="0" icon="Server.png" config="0" left="186" top="321">
+        <interface id="0" name="eth0" type="ethernet" network_id="2"/>
+        <interface id="1" name="eth1" type="ethernet" network_id="1"/>
+      </node>
+      <node id="3" name="VBOND" type="qemu" template="vtbond" image="vtbond-20.9.9.1" console="telnet" cpu="2" ram="2048" ethernet="3" uuid="bc6a9704-7983-5d2d-9479-5dc82b848b71" delay="0" icon="Server.png" config="0" left="370" top="321">
+        <interface id="0" name="eth0" type="ethernet" network_id="1"/>
+        <interface id="1" name="ge0/0" type="ethernet" network_id="2"/>
+      </node>
+      <node id="4" name="VSMART" type="qemu" template="vtsmart" image="vtsmart-20.9.9.1" console="telnet" cpu="2" ram="4096" ethernet="2" uuid="c7553fcc-af6b-5554-bed9-1e2a2a789da3" delay="0" icon="Server.png" config="0" left="566" top="321">
+        <interface id="0" name="eth0" type="ethernet" network_id="2"/>
+        <interface id="1" name="eth1" type="ethernet" network_id="1"/>
+      </node>
+      <node id="5" name="DC-RTR" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="370" top="638">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="3"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="4"/>
+      </node>
+      <node id="6" name="INET" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="796" top="476">
+        <interface id="0" name="e0/0" type="ethernet" network_id="3"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="5"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="6"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="7"/>
+      </node>
+      <node id="7" name="MPLS" type="iol" template="iol" image="x86_64_crb_linux-adventerprisek9-ms.iol.bin" ethernet="1" nvram="1024" ram="1024" serial="0" delay="0" icon="Router.png" config="1" left="796" top="844">
+        <interface id="0" name="e0/0" type="ethernet" network_id="4"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="8"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="9"/>
+      </node>
+      <node id="8" name="EDGE-LYO" type="qemu" template="c8000v" image="c8000v-17-09-04a" console="telnet" cpu="1" ram="4096" ethernet="4" uuid="85797f8b-2d04-597f-98c2-5b3a8efc5938" delay="0" icon="CSRv1000.png" config="0" left="1164" top="362">
+        <interface id="0" name="Gi1" type="ethernet" network_id="5"/>
+        <interface id="1" name="Gi2" type="ethernet" network_id="8"/>
+        <interface id="2" name="Gi3" type="ethernet" network_id="10"/>
+      </node>
+      <node id="9" name="EDGE-PAR" type="qemu" template="c8000v" image="c8000v-17-09-04a" console="telnet" cpu="1" ram="4096" ethernet="4" uuid="d120aba6-f4c7-5a78-ab89-985c9887a0b8" delay="0" icon="CSRv1000.png" config="0" left="1164" top="615">
+        <interface id="0" name="Gi1" type="ethernet" network_id="6"/>
+        <interface id="1" name="Gi2" type="ethernet" network_id="9"/>
+        <interface id="2" name="Gi3" type="ethernet" network_id="11"/>
+      </node>
+      <node id="10" name="EDGE-BDX" type="qemu" template="c8000v" image="c8000v-17-09-04a" console="telnet" cpu="1" ram="4096" ethernet="4" uuid="62638235-07c7-5398-8dd2-094640507ea1" delay="0" icon="CSRv1000.png" config="0" left="1164" top="867">
+        <interface id="0" name="Gi1" type="ethernet" network_id="7"/>
+        <interface id="2" name="Gi3" type="ethernet" network_id="12"/>
+      </node>
+      <node id="11" name="PC-LYO" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="1463" top="362">
+        <interface id="0" name="eth0" type="ethernet" network_id="10"/>
+      </node>
+      <node id="12" name="PC-PAR" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="1463" top="615">
+        <interface id="0" name="eth0" type="ethernet" network_id="11"/>
+      </node>
+      <node id="13" name="PC-BDX" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="1463" top="867">
+        <interface id="0" name="eth0" type="ethernet" network_id="12"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="VPN512" left="370" top="166" visibility="1"/>
+      <network id="2" type="bridge" name="VPN0" left="370" top="476" visibility="1"/>
+      <network id="3" type="bridge" name="Net-DC-RTR-e0_1" left="583" top="557" visibility="0"/>
+      <network id="4" type="bridge" name="Net-DC-RTR-e0_2" left="583" top="741" visibility="0"/>
+      <network id="5" type="bridge" name="Net-INET-e0_1" left="979" top="419" visibility="0"/>
+      <network id="6" type="bridge" name="Net-INET-e0_2" left="979" top="546" visibility="0"/>
+      <network id="7" type="bridge" name="Net-INET-e0_3" left="979" top="672" visibility="0"/>
+      <network id="8" type="bridge" name="Net-MPLS-e0_1" left="979" top="603" visibility="0"/>
+      <network id="9" type="bridge" name="Net-MPLS-e0_2" left="979" top="730" visibility="0"/>
+      <network id="10" type="bridge" name="Net-EDGE-LYO-Gi3" left="1313" top="362" visibility="0"/>
+      <network id="11" type="bridge" name="Net-EDGE-PAR-Gi3" left="1313" top="615" visibility="0"/>
+      <network id="12" type="bridge" name="Net-EDGE-BDX-Gi3" left="1313" top="867" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="5">ISBMYWIgMy4xMyAoZXRhdCBmaW5hbCBkdSBsYWIgMy4xMikgLSBEQy1SVFIgKGluY2hhbmdlKQpob3N0bmFtZSBEQy1SVFIKIQpubyBpcCBkb21haW4gbG9va3VwCiEKY2xvY2sgdGltZXpvbmUgQ0VUIDEgMApjbG9jayBzdW1tZXItdGltZSBDRVNUIHJlY3VycmluZyBsYXN0IFN1biBNYXIgMjowMCBsYXN0IFN1biBPY3QgMzowMAohCmludGVyZmFjZSBFdGhlcm5ldDAvMAogZGVzY3JpcHRpb24gVlBOIDAgZGVzIGNvbnRyb2xldXJzIFNELVdBTgogaXAgYWRkcmVzcyAxNzIuMTYuMC4yNTQgMjU1LjI1NS4yNTUuMAogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzEKIGRlc2NyaXB0aW9uIFRyYW5zcG9ydCBJbnRlcm5ldCAoSU5FVCkKIGlwIGFkZHJlc3MgMTAwLjY0LjAuMiAyNTUuMjU1LjI1NS4yNTIKIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MC8yCiBkZXNjcmlwdGlvbiBUcmFuc3BvcnQgTVBMUwogaXAgYWRkcmVzcyAxMC4yMDAuMC4yIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQppcCByb3V0ZSAxMDAuNjQuMC4wIDI1NS4yNTUuMC4wIDEwMC42NC4wLjEKaXAgcm91dGUgMTAuMjAwLjAuMCAyNTUuMjU1LjAuMCAxMC4yMDAuMC4xCiEKbnRwIG1hc3RlciAzCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="6">ISBMYWIgMy4xMyAoZXRhdCBmaW5hbCBkdSBsYWIgMy4xMikgLSBJTkVUIChpbmNoYW5nZSkKaG9zdG5hbWUgSU5FVAohCm5vIGlwIGRvbWFpbiBsb29rdXAKIQppbnRlcmZhY2UgTG9vcGJhY2sxCiBkZXNjcmlwdGlvbiBJbnRlcm5ldCAoc2ltdWxlKSwgcG91ciBsJ2FjY2VzIGRpcmVjdCBkdSBsYWIgMy4xNAogaXAgYWRkcmVzcyAxOTguNTEuMTAwLjEgMjU1LjI1NS4yNTUuMAohCmludGVyZmFjZSBFdGhlcm5ldDAvMAogZGVzY3JpcHRpb24gRGF0YWNlbnRlciAoY29udHJvbGV1cnMpCiBpcCBhZGRyZXNzIDEwMC42NC4wLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDAvMQogZGVzY3JpcHRpb24gRURHRS1MWU8gR2kxCiBpcCBhZGRyZXNzIDEwMC42NC4xLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDAvMgogZGVzY3JpcHRpb24gRURHRS1QQVIgR2kxCiBpcCBhZGRyZXNzIDEwMC42NC4yLjEgMjU1LjI1NS4yNTUuMjUyCiBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDAvMwogZGVzY3JpcHRpb24gRURHRS1CRFggR2kxCiBpcCBhZGRyZXNzIDEwMC42NC4xMS4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQppcCByb3V0ZSAxNzIuMTYuMC4wIDI1NS4yNTUuMjU1LjAgMTAwLjY0LjAuMgohCmlwIGh0dHAgc2VydmVyCiEKbGluZSBjb24gMAogZXhlYy10aW1lb3V0IDAgMAogbG9nZ2luZyBzeW5jaHJvbm91cwohCmVuZAo=</config>
+      <config id="7">ISBMYWIgMy4xMyAoZXRhdCBmaW5hbCBkdSBsYWIgMy4xMikgLSBNUExTIChpbmNoYW5nZSkKaG9zdG5hbWUgTVBMUwohCm5vIGlwIGRvbWFpbiBsb29rdXAKIQppbnRlcmZhY2UgRXRoZXJuZXQwLzAKIGRlc2NyaXB0aW9uIERhdGFjZW50ZXIgKGNvbnRyb2xldXJzKQogaXAgYWRkcmVzcyAxMC4yMDAuMC4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzEKIGRlc2NyaXB0aW9uIEVER0UtTFlPIEdpMgogaXAgYWRkcmVzcyAxMC4yMDAuMS4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgRXRoZXJuZXQwLzIKIGRlc2NyaXB0aW9uIEVER0UtUEFSIEdpMgogaXAgYWRkcmVzcyAxMC4yMDAuMi4xIDI1NS4yNTUuMjU1LjI1Mgogbm8gc2h1dGRvd24KIQppcCByb3V0ZSAxNzIuMTYuMC4wIDI1NS4yNTUuMjU1LjAgMTAuMjAwLjAuMgohCmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIGxvZ2dpbmcgc3luY2hyb25vdXMKIQplbmQK</config>
+      <config id="11">c2V0IHBjbmFtZSBQQy1MWU8KaXAgMTAuMTAxLjEwLjEwLzI0IDEwLjEwMS4xMC4xCg==</config>
+      <config id="12">c2V0IHBjbmFtZSBQQy1QQVIKaXAgMTAuMTAyLjEwLjEwLzI0IDEwLjEwMi4xMC4xCg==</config>
+      <config id="13">c2V0IHBjbmFtZSBQQy1CRFgKaXAgMTAuMTExLjEwLjEwLzI0IDEwLjExMS4xMC4xCg==</config>
+    </configs>
+  </objects>
+</lab>

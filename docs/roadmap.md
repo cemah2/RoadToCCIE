@@ -125,7 +125,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | **SD-WAN Cisco** | | |
 | 3.11 | SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle | ✅ |
 | 3.12 | SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V) | ✅ |
-| 3.13 | Politiques centralisées : contrôle, données, AAR | ⏳ |
+| 3.13 | SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif) | ✅ |
 | 3.14 | Groupes de configuration, QoS et accès Internet local | ⏳ |
 | **L'opérateur TransitNet** | | |
 | 3.15 | Cœur MPLS : IS-IS et LDP (IOS XR et IOS-XE) | ⏳ |

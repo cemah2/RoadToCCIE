@@ -114,6 +114,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 3.10 | Sous-interfaces 802.1Q (`Ethernet1/8.100`) en VRF sur Nexus 9000v ; route par défaut eBGP réannoncée en type 5 ; rejet par boucle d'AS de la route de l'autre locataire ; `redistribute direct` en type 5 ; chemin réel du `trace` entre locataires | ⏳ |
 | 3.11 | Modèles EVE `vtmgmt`, `vtsmart`, `vtbond` (noms d'interfaces, `eth0` puis `ge0/0` pour le Validator) ; premier démarrage de SD-WAN Manager 20.9 (disque, *persona*, 16 Go suffisants ?) ; chemin exact des menus de la PKI d'entreprise en 20.9 ; `request execute vpn 512 scp` ; codes d'erreur de `show control connections-history` | ⏳ |
 | 3.12 | Fichier de provisionnement du portail Plug and Play avec un *Smart Account* gratuit (sinon : liste en CSV acceptée ?) ; `controller-mode enable` sur c8000v 17.9.4a dans EVE (RAM) ; signature automatique des certificats des routeurs avec une PKI d'entreprise pour les contrôleurs ; `copy scp:` vers SD-WAN Manager sur le VPN 0 (`allow-service sshd`) ; routes par défaut sur deux transports pour les connexions de contrôle | ⏳ |
+| 3.13 | Activation d'une politique centralisée sur un Controller géré par un modèle CLI ; forme exacte de la politique hub-and-spoke générée par l'assistant ; sorties de `show sdwan policy service-path` et `app-route stats` ; délai de bascule de l'AAR avec les intervalles par défaut ; pertes simulées par EVE-NG Pro | ⏳ |
 
 ## Fil rouge
 
