@@ -30,7 +30,7 @@
 <!-- labgen:addressing:start -->
 | Équipement | Interface | IPv4 | IPv6 | Connecté à / rôle |
 |---|---|---|---|---|
-| **ISP1** | Ethernet0/0 | `100.64.1.1/30` | `2001:db8:ff01::1/64` | R1 e0/0 |
+| **ISP1** | Ethernet0/0 | `100.64.1.1/30` | - | R1 e0/0 |
 | **ISP1** | Ethernet0/1 | `100.64.0.1/30` | - | ISP2 e0/1 |
 | **ISP1** | Ethernet0/2 | `100.64.11.1/30` | - | BR1 e0/0 |
 | **ISP1** | Ethernet0/3 | `100.64.12.1/30` | - | BR2 e0/0 |
@@ -40,14 +40,14 @@
 | **ISP2** | Ethernet0/2 | `100.64.13.1/30` | - | DC1 e0/0 |
 | **ISP2** | Loopback1 | `1.1.1.1/24` | - | Internet |
 | **PE1** | Ethernet0/0 | `172.16.0.1/30` | - | PE2 e0/0 |
-| **PE1** | Ethernet0/1 | `172.16.1.1/30` | - | R3 e0/0 |
+| **PE1** | Ethernet0/1 | - | - | R3 e0/0 |
 | **PE1** | Loopback0 | `172.16.255.1/32` | - | Router-ID |
-| **R1** | Ethernet0/0 | `100.64.1.2/30` | `2001:db8:ff01::2/64` | ISP1 e0/0 |
+| **R1** | Ethernet0/0 | `100.64.1.2/30` | - | ISP1 e0/0 |
 | **R1** | Ethernet0/1 | `10.10.254.1/30` | - | SW1 e0/0 |
 | **R1** | Ethernet0/2 | `10.10.254.5/30` | - | SW2 e0/0 |
 | **R1** | Loopback0 | `10.10.255.1/32` | - | Router-ID |
 | **R1** | Tunnel100 | `10.200.0.1/24` | - | DMVPN (couche dmvpn) |
-| **R3** | Ethernet0/0 | `172.16.1.2/30` | - | PE1 e0/1 |
+| **R3** | Ethernet0/0 | - | - | PE1 e0/1 |
 | **R3** | Ethernet0/1 | `10.10.254.17/30` | - | SW1 e0/2 |
 | **R3** | Ethernet0/2 | `10.10.254.21/30` | - | SW2 e0/2 |
 | **R3** | Loopback0 | `10.10.255.3/32` | - | Router-ID |
@@ -65,9 +65,7 @@
 | **SW1** | Ethernet1/2 | - | - | SW4 e0/1 |
 | **SW1** | Loopback0 | `10.10.255.11/32` | - | Router-ID, RP et BSR |
 | **SW1** | Vlan10 | `10.10.10.2/24` | - | UTILISATEURS (VIP .1) |
-| **SW1** | Vlan10 | - | `2001:db8:10:10::2/64` | IPv6 (couche ipv6) |
 | **SW1** | Vlan20 | `10.10.20.2/24` | - | VOIX (VIP .1) |
-| **SW1** | Vlan20 | - | `2001:db8:10:20::2/64` | IPv6 (couche ipv6) |
 | **SW1** | Vlan99 | `10.10.99.2/24` | - | GESTION (VIP .1) |
 | **SW2** | Ethernet0/0 | `10.10.254.6/30` | - | R1 e0/2 |
 | **SW2** | Ethernet0/1 | `10.10.254.14/30` | - | R2 e0/2 |
@@ -78,9 +76,7 @@
 | **SW2** | Ethernet1/2 | - | - | SW3 e0/1 |
 | **SW2** | Loopback0 | `10.10.255.12/32` | - | Router-ID |
 | **SW2** | Vlan10 | `10.10.10.3/24` | - | UTILISATEURS (VIP .1) |
-| **SW2** | Vlan10 | - | `2001:db8:10:10::3/64` | IPv6 (couche ipv6) |
 | **SW2** | Vlan20 | `10.10.20.3/24` | - | VOIX (VIP .1) |
-| **SW2** | Vlan20 | - | `2001:db8:10:20::3/64` | IPv6 (couche ipv6) |
 | **SW2** | Vlan99 | `10.10.99.3/24` | - | GESTION (VIP .1) |
 | **SW3** | Ethernet0/0 | - | - | SW1 e1/1 |
 | **SW3** | Ethernet0/1 | - | - | SW2 e1/2 |
@@ -95,10 +91,10 @@
 | **AUTO** | e0 | - | - | SW3 e0/3 |
 | **PC2** | eth0 | - | - | SW4 e0/2 |
 | **PE2** | Ethernet0/0 | `172.16.0.2/30` | - | PE1 e0/0 |
-| **PE2** | Ethernet0/1 | `172.16.2.1/30` | - | DC1 e0/1 |
+| **PE2** | Ethernet0/1 | - | - | DC1 e0/1 |
 | **PE2** | Loopback0 | `172.16.255.2/32` | - | Router-ID |
 | **DC1** | Ethernet0/0 | `100.64.13.2/30` | - | ISP2 e0/2 |
-| **DC1** | Ethernet0/1 | `172.16.2.2/30` | - | PE2 e0/1 |
+| **DC1** | Ethernet0/1 | - | - | PE2 e0/1 |
 | **DC1** | Ethernet0/2 | `10.30.10.1/24` | - | SRV1 eth0 |
 | **DC1** | Loopback0 | `10.30.255.1/32` | - | Router-ID |
 | **DC1** | Tunnel100 | `10.200.0.13/24` | - | DMVPN (couche dmvpn) |
