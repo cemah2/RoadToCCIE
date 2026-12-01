@@ -164,7 +164,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 4.11 | Atelier de conception : du besoin à l'architecture (Helios) | ✅ |
 | 4.12 | Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite | ✅ |
 | 4.13 | Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC | ✅ |
-| 4.14 | Conception SD-WAN | ⏳ |
+| 4.14 | Conception SD-WAN : de DMVPN à Catalyst SD-WAN chez Helios | ✅ |
 | **Dépannage** | | |
 | 4.15 | Session de dépannage 1 | ⏳ |
 | 4.16 | Session de dépannage 2 | ⏳ |

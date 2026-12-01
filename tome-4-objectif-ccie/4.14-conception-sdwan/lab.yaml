@@ -1,0 +1,127 @@
+id: '4.14'
+title: 'Conception SD-WAN : de DMVPN à Catalyst SD-WAN chez Helios'
+short: Conception-SDWAN
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 2.1
+- CCIE EI 2.2
+- CCIE EI 2.4
+- CCIE EI 2.5
+- ENCOR 1.2
+nodes:
+  VMANAGE:
+    kind: vmanage
+    x: 470
+    y: 80
+    role: Hébergés dans le cloud
+    label_pos: left
+  VSMART:
+    kind: vsmart
+    x: 640
+    y: 80
+    role: ''
+    label_pos: top
+  VBOND:
+    kind: vbond
+    x: 810
+    y: 80
+    role: ''
+    label_pos: right
+  INTERNET:
+    kind: iol-isp
+    x: 640
+    y: 300
+    role: Internet (couleurs biz-internet, public-internet)
+    label_pos: top
+  MPLS:
+    kind: iol-isp
+    x: 640
+    y: 520
+    role: MPLS (couleur mpls, restrict)
+    label_pos: bottom
+  TLS-E1:
+    kind: c8000v
+    x: 250
+    y: 300
+    role: Siège · Edge 1 (ISP1)
+    label_pos: left
+  TLS-E2:
+    kind: c8000v
+    x: 250
+    y: 520
+    role: Siège · Edge 2 (ISP2, MPLS)
+    label_pos: left
+  MPL-E1:
+    kind: c8000v
+    x: 420
+    y: 780
+    role: Datacenter · Edge (MPLS, Internet)
+    label_pos: bottom
+  AGENCE-A:
+    kind: c8000v
+    x: 1040
+    y: 220
+    role: Agence type A · fibre + 4G
+    label_pos: right
+  AGENCE-B:
+    kind: c8000v
+    x: 1040
+    y: 420
+    role: Agence type B · deux Internet
+    label_pos: right
+  USINE:
+    kind: c8000v
+    x: 1040
+    y: 620
+    role: Usine · MPLS + Internet · OT
+    label_pos: right
+links:
+- a: TLS-E1:Gi1
+  b: INTERNET:e0/0
+  style: wan
+- a: TLS-E2:Gi1
+  b: INTERNET:e0/1
+  style: wan
+- a: TLS-E2:Gi2
+  b: MPLS:e0/0
+  style: wan
+- a: TLS-E1:Gi3
+  b: TLS-E2:Gi3
+  style: routed
+  label: Extension de TLOC
+- a: MPL-E1:Gi1
+  b: MPLS:e0/1
+  style: wan
+- a: MPL-E1:Gi2
+  b: INTERNET:e0/2
+  style: wan
+- a: AGENCE-A:Gi1
+  b: INTERNET:e0/3
+  style: wan
+  label: Fibre
+- a: AGENCE-B:Gi1
+  b: INTERNET:e1/0
+  style: wan
+  label: 2 × Internet
+- a: USINE:Gi1
+  b: MPLS:e0/2
+  style: wan
+- a: USINE:Gi2
+  b: INTERNET:e1/1
+  style: wan
+groups:
+- name: Contrôleurs
+  nodes:
+  - VMANAGE
+  - VSMART
+  - VBOND
+  color: purple
+  pad: 45
+- name: Siège de Toulouse
+  nodes:
+  - TLS-E1
+  - TLS-E2
+  color: blue
+  pad: 50
+paper: true

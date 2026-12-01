@@ -147,6 +147,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 4.11 | Étude sur papier : rien à vérifier sur la plateforme ; relire le corrigé une fois les labs Helios (4.15 à 4.21) testés, pour que les choix décrits correspondent exactement aux configurations | ⏳ |
 | 4.12 | `distance 200` dans OSPF et `distance eigrp 120 180` sur IOL ; `show ip ospf rib` (routes calculées mais non installées) ; absence de perte de la sonde IP SLA à 1 s pendant chaque bascule ; `max-metric router-lsa` et choix de l'anneau ; compteurs `Number of failures` de `show ip sla statistics` | ⏳ |
 | 4.13 | BFD sur IOL (`bfd interval`, `bfd all-interfaces`, `fall-over bfd`) ; interface IOL qui reste up quand l'autre côté est arrêté ; syntaxe `fast-reroute per-prefix enable prefix-priority low` et `show ip route repair-paths` ; `bgp additional-paths install` et `bgp advertise-best-external` (affichage `backup/repair`) ; HSRP `timers msec` et `preempt delay` ; IP SLA `udp-jitter … num-packets 1000 interval 20` et compteur de pertes | ⏳ |
+| 4.14 | Étude sur papier : vérifier dans la documentation Catalyst SD-WAN récente les valeurs par défaut citées (BFD 1 s, `app-route poll-interval` 10 min), le comportement d'AAR sans transport conforme, la disponibilité des groupes de configuration et de Cloud OnRamp for SaaS dans la version visée | ⏳ |
 
 ## Fil rouge
 

@@ -40,4 +40,5 @@ Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switch
 | [4.11](4.11-atelier-conception/) | [Atelier de conception : du besoin à l'architecture (Helios)](4.11-atelier-conception/) | ★★★★★ | 4 h | CCIE EI 1.1, CCIE EI 2.1, CCIE EI 3.1, ENCOR 1.1 |
 | [4.12](4.12-migration-sans-coupure/) | [Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite](4.12-migration-sans-coupure/) | ★★★★★ | 4 h | CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, ENARSI 1.2 |
 | [4.13](4.13-haute-disponibilite-convergence/) | [Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC](4.13-haute-disponibilite-convergence/) | ★★★★★ | 4 h | CCIE EI 1.4, CCIE EI 1.5, CCIE EI 4.5, ENARSI 1.10, ENCOR 3.3.c |
+| [4.14](4.14-conception-sdwan/) | [Conception SD-WAN : de DMVPN à Catalyst SD-WAN chez Helios](4.14-conception-sdwan/) | ★★★★★ | 4 h | CCIE EI 2.1, CCIE EI 2.2, CCIE EI 2.4, CCIE EI 2.5, ENCOR 1.2 |
 <!-- labgen:catalog:end -->
