@@ -141,7 +141,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.23 | Intégration continue réseau : Git, Batfish et pyATS | ✅ |
 | 3.24 | Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana | ✅ |
 | 3.25 | Programmabilité à l'échelle : transactions NETCONF et RESTCONF en parallèle | ✅ |
-| 3.26 | Supervision : Zabbix ou LibreNMS, Syslog centralisé | ⏳ |
+| 3.26 | Supervision : LibreNMS, SNMPv3, Syslog et alertes | ✅ |
 | | **→ NetCorp NC.10 : l'automatisation** | ⏳ |
 | 3.27 | Campus fabric LISP/VXLAN sur Catalyst 9000v | ⏳ |
 
