@@ -1,0 +1,145 @@
+# Lab 3.14 · SD-WAN Cisco : groupes de configuration, accès Internet local et QoS
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 4 h |
+| **Blueprint** | CCIE EI v1.1 2.2 (déploiement, modèles), 2.5 (politiques, QoS) ; ENCOR v1.2 1.2 |
+| **Prérequis** | Lab 3.13 (dans le **même** lab EVE), lab 2.24 (QoS) |
+| **Technologies** | Groupes de configuration (profils système, transport et service, variables par équipement), déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport, route de service vers le VPN 0, `ip nat route vrf` ; politique localisée de QoS : classes de transfert, files, LLQ, lissage, classification par DSCP |
+
+## Contexte
+
+Bordeaux est la première d'une longue série d'agences : NetCorp ne veut plus configurer ses routeurs un par un, ni même modèle par modèle, mais avec les **groupes de configuration** de SD-WAN Manager, où une agence se décrit une fois et ne diffère des autres que par quelques variables.
+
+Deux besoins arrivent avec : l'agence doit sortir sur **Internet directement** (sans remonter à Paris), et la voix doit rester prioritaire sur son unique lien de 20 Mbit/s.
+
+## Objectifs
+
+- Décrire un type de site par un groupe de configuration et le déployer.
+- Mettre en place l'accès Internet local d'un VPN de service.
+- Construire une QoS de bout en bout : classification au LAN, files sur le WAN, lissage.
+- Lire la configuration générée et repérer une dérive.
+
+## Topologie
+
+Celle du [lab 3.12](../3.12-sdwan-wan-edges/) : continue dans le même lab EVE.
+
+![Topologie du lab 3.14](topology.svg)
+
+<!-- labgen:resources:start -->
+**13 nœuds** : 1 × Linux Lubuntu 20.04 (bureau), 1 × SD-WAN Manager 20.9, 1 × SD-WAN Validator 20.9, 1 × SD-WAN Controller 20.9, 1 × Routeur IOL-XE 17.15, 2 × Routeur opérateur (IOL-XE), 3 × Catalyst 8000V 17.9.4a, 3 × PC virtuel (VPCS)  
+**RAM estimée** : ~37.3 Go · Fichier EVE : [`eve/Lab-3-14-SDWAN-ConfigGroups.zip`](eve/Lab-3-14-SDWAN-ConfigGroups.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+Celui du lab 3.12. `198.51.100.1` (Loopback1 d'INET) représente Internet.
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **ADM** | e0 | `192.168.255.100/24` | VPN512 (réseau) |
+| **VMANAGE** | eth0 | `172.16.0.1/24` | VPN0 (réseau) |
+| **VMANAGE** | eth1 | `192.168.255.1/24` | VPN512 (réseau) |
+| **VBOND** | eth0 | `192.168.255.2/24` | VPN512 (réseau) |
+| **VBOND** | ge0/0 | `172.16.0.2/24` | VPN0 (réseau) |
+| **VSMART** | eth0 | `172.16.0.3/24` | VPN0 (réseau) |
+| **VSMART** | eth1 | `192.168.255.3/24` | VPN512 (réseau) |
+| **DC-RTR** | Ethernet0/0 | `172.16.0.254/24` | VPN0 (réseau) |
+| **DC-RTR** | Ethernet0/1 | `100.64.0.2/30` | INET e0/0 |
+| **DC-RTR** | Ethernet0/2 | `10.200.0.2/30` | MPLS e0/0 |
+| **INET** | Ethernet0/0 | `100.64.0.1/30` | DC-RTR e0/1 |
+| **INET** | Ethernet0/1 | `100.64.1.1/30` | EDGE-LYO Gi1 |
+| **INET** | Ethernet0/2 | `100.64.2.1/30` | EDGE-PAR Gi1 |
+| **INET** | Ethernet0/3 | `100.64.11.1/30` | EDGE-BDX Gi1 |
+| **MPLS** | Ethernet0/0 | `10.200.0.1/30` | DC-RTR e0/2 |
+| **MPLS** | Ethernet0/1 | `10.200.1.1/30` | EDGE-LYO Gi2 |
+| **MPLS** | Ethernet0/2 | `10.200.2.1/30` | EDGE-PAR Gi2 |
+| **EDGE-LYO** | GigabitEthernet1 | `100.64.1.2/30` | INET e0/1 |
+| **EDGE-LYO** | GigabitEthernet2 | `10.200.1.2/30` | MPLS e0/1 |
+| **EDGE-LYO** | GigabitEthernet3 | `10.101.10.1/24` | PC-LYO eth0 |
+| **EDGE-PAR** | GigabitEthernet1 | `100.64.2.2/30` | INET e0/2 |
+| **EDGE-PAR** | GigabitEthernet2 | `10.200.2.2/30` | MPLS e0/2 |
+| **EDGE-PAR** | GigabitEthernet3 | `10.102.10.1/24` | PC-PAR eth0 |
+| **EDGE-BDX** | GigabitEthernet1 | `100.64.11.2/30` | INET e0/3 |
+| **EDGE-BDX** | GigabitEthernet3 | `10.111.10.1/24` | PC-BDX eth0 |
+| **PC-LYO** | eth0 | `10.101.10.10/24` | EDGE-LYO Gi3 |
+| **PC-PAR** | eth0 | `10.102.10.10/24` | EDGE-PAR Gi3 |
+| **PC-BDX** | eth0 | `10.111.10.10/24` | EDGE-BDX Gi3 |
+<!-- labgen:addressing:end -->
+
+| Classe | DSCP | File | Traitement sur le WAN de Bordeaux |
+|---|---|---|---|
+| VOIX | EF (46) | 0 | Prioritaire (LLQ), limitée à 20 % |
+| CRITIQUE | AF31 (26) | 1 | 30 % de la bande restante |
+| DEFAUT | le reste | 2 | 70 % de la bande restante, WRED |
+| Lissage | | | 20 Mbit/s sur Gi1 |
+
+## Mise en place
+
+1. Reprends le lab EVE du 3.13 dans son état final.
+2. Détache le modèle CLI d'EDGE-BDX (lab 3.12, tâche 9) : un routeur ne peut pas être géré à la fois par un modèle et par un groupe de configuration.
+
+## Tâches
+
+### Partie 1 : le groupe de configuration
+
+**Tâche 1.** Dans **Configuration > Configuration Groups**, crée le groupe `AGENCES` (assistant *Create Configuration Group*) : profil système (organisation, Validator, NTP), profil de transport (Gi1 en `biz-internet`, route par défaut), profil de service (VPN 10, Gi3). Paramètre en **variables** tout ce qui change d'une agence à l'autre. Lesquelles ?
+
+**Tâche 2.** Associe EDGE-BDX au groupe, renseigne ses variables et déploie. Compare `show running-config` avant et après : qu'a généré SD-WAN Manager ? Vérifie que BFD, OMP et le VPN 10 fonctionnent toujours.
+
+**Tâche 3.** Modifie à la main la description de Gi3 sur EDGE-BDX. Que signale SD-WAN Manager ? Que devient la modification au prochain déploiement ?
+
+### Partie 2 : l'accès Internet local
+
+**Tâche 4.** Depuis PC-BDX, `ping 198.51.100.1`. Échec : pourquoi ?
+
+**Tâche 5.** Dans le groupe : NAT sur l'interface de transport, et dans le VPN 10 une route `0.0.0.0/0` vers le VPN 0 (NAT). Redéploie. Refais le *ping*, puis lis `show ip nat translations` et `show ip route vrf 10` sur EDGE-BDX. Le trafic vers `10.101.10.10` part-il aussi en local ?
+
+**Tâche 6.** *(Papier)* Avec la politique hub-and-spoke du lab 3.13, que faudrait-il pour que le trafic Internet de Bordeaux passe **par Paris** (pare-feu central) au lieu de sortir en local ? Avantages et risques de chaque choix ?
+
+### Partie 3 : la QoS
+
+**Tâche 7.** Crée une politique localisée : trois classes de transfert (VOIX en file 0, CRITIQUE en file 1, DEFAUT en file 2), une carte QoS (*QoS map*) avec les pourcentages du tableau, et une classification par DSCP. Applique-la à EDGE-BDX (QoS map sur Gi1, classification en entrée de Gi3), avec un lissage de 20 Mbit/s sur Gi1.
+
+**Tâche 8.** Depuis EDGE-PAR, envoie du trafic marqué vers Bordeaux (`ping vrf 10 10.111.10.10 tos 184 repeat 100`). Sur EDGE-BDX, lis `show policy-map interface GigabitEthernet1` et `show sdwan policy qos-map-info`. Pourquoi les compteurs de la file 0 n'augmentent-ils pas avec ce *ping* ? Comment le faire apparaître dans la file 0 de Bordeaux ?
+
+**Tâche 9.** *(Papier)* Le DSCP du paquet d'origine est-il visible par les routeurs de l'opérateur entre deux sites ? Que fait le SD-WAN de l'en-tête externe ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| Configuration Groups > AGENCES | EDGE-BDX `Deployed`, `In Sync` |
+| `ping 198.51.100.1` (PC-BDX) | OK |
+| `show ip nat translations` (EDGE-BDX) | `10.111.10.10` traduit en `100.64.11.2` |
+| `show ip route vrf 10` (EDGE-BDX) | `0.0.0.0/0` en `n` (NAT) vers la table globale ; réseaux des sites en `m` (OMP) |
+| `show policy-map interface GigabitEthernet1` (EDGE-BDX) | Lissage à 20 Mbit/s, classes VOIX, CRITIQUE et DEFAUT |
+
+## Indices
+
+<details>
+<summary>Tâche 8 : dans quel sens ?</summary>
+
+La QoS de sortie s'applique au trafic qui **quitte** EDGE-BDX par Gi1. Les *pings* reçus de Paris entrent par Gi1 ; ce sont les **réponses** de PC-BDX qui en sortent, avec le marquage que leur donne PC-BDX… ou la classification de Gi3.
+</details>
+
+## Pour aller plus loin
+
+- Ajoute un second site au groupe `AGENCES` (un nouveau C8000V) : combien de temps pour le raccorder ?
+- Remplace l'accès direct par une politique de données centralisée `nat use-vpn 0` restreinte à certaines applications.
+- Ajoute un pare-feu de site (politique de sécurité SD-WAN : *zone-based firewall*) devant l'accès Internet de Bordeaux.
+
+## Questions d'entretien
+
+1. Modèles de fonctions, modèles d'équipement, groupes de configuration : quelles différences ?
+2. Qu'est-ce qu'une variable d'équipement, et pourquoi en limiter le nombre ?
+3. Comment fonctionne l'accès Internet direct sur un routeur SD-WAN ?
+4. Que deviennent les marquages DSCP dans les tunnels IPsec du SD-WAN ?
+5. Pourquoi lisser l'interface WAN d'une agence ?
+6. Qu'est-ce qu'une dérive de configuration, et comment SD-WAN Manager la traite-t-il ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et la [configuration générée d'EDGE-BDX](configs/solution/EDGE-BDX.cfg).
