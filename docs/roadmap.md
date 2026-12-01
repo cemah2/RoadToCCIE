@@ -168,7 +168,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | **Dépannage** | | |
 | 4.15 | Session de dépannage 1 (Helios) : campus, OSPF et agences | ✅ |
 | 4.16 | Session de dépannage 2 (Helios) : Internet, MPLS et services | ✅ |
-| 4.17 | Session de dépannage 3 | ⏳ |
+| 4.17 | Session de dépannage 3 (Helios) : pannes croisées | ✅ |
 | **Examens blancs** | | |
 | 4.18 | Examen blanc : module Design | ⏳ |
 | 4.19 | Examen blanc : Deploy, partie 1 | ⏳ |
