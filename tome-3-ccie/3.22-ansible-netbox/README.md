@@ -53,11 +53,11 @@ Première demande à traiter de cette façon : un VLAN 30 VISITEURS à l'agence 
 | **SW1** | Ethernet0/0 | - | R3 e0/1 |
 | **SW1** | Ethernet0/1 | - | PC31 eth0 |
 | **SW1** | Ethernet0/2 | - | PC32 eth0 |
-| **SW1** | Ethernet0/3 | `10.3.30.10/24` | PC33 eth0 |
+| **SW1** | Ethernet0/3 | - | PC33 eth0 |
 | **SW1** | Vlan99 | `10.3.99.11/24` | Administration |
 | **PC31** | eth0 | - | SW1 e0/1 |
 | **PC32** | eth0 | - | SW1 e0/2 |
-| **PC33** | eth0 | - | SW1 e0/3 |
+| **PC33** | eth0 | `10.3.30.10/24` | SW1 e0/3 |
 <!-- labgen:addressing:end -->
 
 ## Mise en place

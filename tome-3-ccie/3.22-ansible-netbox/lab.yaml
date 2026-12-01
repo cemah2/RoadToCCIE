@@ -33,4 +33,4 @@ links:
   - {a: "R3:e0/1", b: "SW1:e0/0", subnet: 10.3.99.0/24, a_ip: ".254", label: "VLAN 99 (natif)"}
   - {a: "PC31:eth0", b: "SW1:e0/1"}
   - {a: "PC32:eth0", b: "SW1:e0/2"}
-  - {a: "PC33:eth0", b: "SW1:e0/3", subnet: 10.3.30.0/24, b_ip: ".10", show_subnet: false}
+  - {a: "PC33:eth0", b: "SW1:e0/3", subnet: 10.3.30.0/24, a_ip: ".10", show_subnet: false}
