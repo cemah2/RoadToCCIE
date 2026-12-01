@@ -8,7 +8,7 @@ certifications:
 - ENCOR 5.2.b
 - ENCOR 2.2.a
 - ENCOR 5.4.b
-- CCIE EI 5.1
+- CCIE EI 4.1
 networks:
   DMVPN:
     x: 1300

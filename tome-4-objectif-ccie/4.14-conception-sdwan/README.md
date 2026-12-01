@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
 | **Format** | Étude sur papier, sans équipement |
-| **Blueprint** | CCIE EI v1.1 2.1 (architecture SD-WAN), 2.2 (déploiement), 2.4 (politiques de contrôle et de données), 2.5 (politiques localisées et QoS) ; ENCOR 1.2 |
+| **Blueprint** | CCIE EI v1.1 2.2 (SD-WAN : architecture des contrôleurs, déploiement, OMP, politiques centralisées et localisées) ; 2.1 (SD-Access, pour l'interconnexion) ; ENCOR 1.2 |
 | **Prérequis** | Labs 3.11 à 3.14, 4.08, 4.11 |
 | **Compétences** | Choix des contrôleurs et de leur hébergement, couleurs et TLOC, topologies par VPN, AAR, accès Internet local, segmentation, haute disponibilité, migration depuis DMVPN |
 

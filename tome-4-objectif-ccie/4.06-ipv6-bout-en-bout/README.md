@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | CCIE EI v1.1 1.6 (IPv6), 5.3 (sécurité du premier saut), ENARSI 1.10.a, ENCOR 3.3 |
+| **Blueprint** | CCIE EI v1.1 4.5.c (DHCPv6, SLAAC, délégation de préfixe), 4.2.c (sécurité du premier saut IPv6), 1.4.b (OSPFv3) ; ENARSI 1.10.a, 3.4 ; ENCOR 3.3 |
 | **Prérequis** | Labs 1.12, 2.08, 2.19 et 2.30 |
 | **Technologies** | DHCPv6-PD et préfixe général, SLAAC, DHCPv6 sans état et avec état, drapeaux M/O/A des annonces de routeur, ACL IPv6 et règles implicites du Neighbor Discovery, OSPFv3 sans adresse IPv4, route par défaut apprise par RA et redistribuée, tunnel IPv6 sur IPv4 (6in4) et MTU, RA Guard et DHCPv6 Guard |
 

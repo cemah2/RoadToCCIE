@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 8 h |
 | **Type** | Lab de synthèse, fil rouge (étape 9 sur 10) |
-| **Blueprint** | CCIE EI v1.1 : 3.1 (L3VPN, côté client), 1.5 (BGP), 2.1 (SD-WAN, conception) ; ENARSI v1.2 : 1.2 (redistribution), 1.11 (BGP) |
+| **Blueprint** | CCIE EI v1.1 : 3.2 (L3VPN, côté client), 1.5 (BGP), 2.2 (SD-WAN, conception) ; ENARSI v1.2 : 1.2 (redistribution), 1.11 (BGP) |
 | **Prérequis** | [NetCorp 08](../netcorp-08-le-datacenter/), labs 3.15 et 3.16 (MPLS, L3VPN), 3.11 à 3.14 (SD-WAN) |
 | **À faire après** | Lab 3.16. L'état final de ce lab sert de point de départ à NetCorp 10. |
 

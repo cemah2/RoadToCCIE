@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 5 h |
-| **Blueprint** | CCIE EI v1.1 2.2 (déploiement), 2.3 (plan de contrôle et de données : OMP, TLOC, BFD) ; ENCOR v1.2 1.2 |
+| **Blueprint** | CCIE EI v1.1 2.2.b (déploiement des WAN Edges), 2.2.c (OMP, TLOC, BFD) ; ENCOR v1.2 1.2 |
 | **Prérequis** | Lab 3.11 |
 | **Technologies** | Liste des WAN Edges (portail Plug and Play), mode contrôleur du Catalyst 8000V, amorçage (`system`, interfaces de tunnel, couleurs, `restrict`), installation de la racine, activation par numéro de châssis et jeton, signature automatique des certificats des routeurs ; TLOC, BFD entre TLOC, OMP, VPN de service ; mode CLI et mode géré par SD-WAN Manager |
 

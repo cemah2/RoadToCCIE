@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | CCIE EI v1.1 3.1 (MPLS : services de couche 2, notions) ; hors CCIE EI : opérateur (SPCOR : L2VPN, EVPN) |
+| **Blueprint** | CCIE EI v1.1 3.2 (MPLS : services de couche 2, notions) ; hors CCIE EI : opérateur (SPCOR : L2VPN, EVPN) |
 | **Prérequis** | Lab 3.15 (même cœur, dans son état final), lab 3.09 (EVPN dans un datacenter) |
 | **Technologies** | VPWS (*pseudowire* Ethernet, EoMPLS) signalé par LDP ciblé : `xconnect` sur IOS-XE, `l2vpn xconnect group` et `l2transport` sur IOS XR ; étiquette de circuit virtuel (VC), MTU et type de *pseudowire* ; EVPN VPWS signalé par BGP (famille `l2vpn evpn`, routes de type 1) ; comparaison avec VPLS et EVPN multipoint |
 

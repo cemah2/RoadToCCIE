@@ -5,7 +5,6 @@ level: 5
 duration: 5 h
 certifications:
 - CCIE EI 2.2
-- CCIE EI 2.3
 - ENCOR 1.2
 networks:
   VPN512:

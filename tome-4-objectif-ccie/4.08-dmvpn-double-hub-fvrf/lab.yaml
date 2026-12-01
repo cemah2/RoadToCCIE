@@ -4,10 +4,8 @@ short: DMVPN-Double-Hub
 level: 5
 duration: 5 h
 certifications:
-- CCIE EI 3.2
 - CCIE EI 3.3
 - ENARSI 2.3
-- ENARSI 2.4
 nodes:
   CORE:
     kind: iol-l3

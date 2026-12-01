@@ -32,13 +32,13 @@ Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, fai
 | [1.13](1.13-hsrp-vrrp/) | [Redondance de passerelle : HSRP et VRRP](1.13-hsrp-vrrp/) | ★★★☆☆ | 2 h 30 | CCNA 3.4 |
 | [1.14](1.14-vpn-ipsec/) | [VPN IPsec site à site : crypto map et VTI](1.14-vpn-ipsec/) | ★★★☆☆ | 3 h | CCNA 4.5, CCNA 4.3 |
 | [1.15](1.15-dns-bind9/) | [Un vrai serveur DNS : bind9](1.15-dns-bind9/) | ★★☆☆☆ | 2 h 30 | CCNA 4.4, CCNA 1.7 |
-| [1.16](1.16-supervision/) | [Supervision : Syslog, SNMP et sauvegarde des configurations](1.16-supervision/) | ★★★☆☆ | 3 h | CCNA 5.6, CCNA 5.4, CCNA 4.2 |
+| [1.16](1.16-supervision/) | [Supervision : Syslog, SNMP et sauvegarde des configurations](1.16-supervision/) | ★★★☆☆ | 3 h | CCNA 5.6, CCNA 5.4, CCNA 4.2, ENARSI 4.2 |
 | [1.17](1.17-ports-telephonie/) | [Ports d'extrémité et téléphonie IP](1.17-ports-telephonie/) | ★★☆☆☆ | 2 h | CCNA 2.2, CCNA 2.3, CCNA 1.7 |
-| [1.18](1.18-sans-fil/) | [Réseaux sans fil : notions RF et contrôleur 9800-CL](1.18-sans-fil/) | ★★★☆☆ | 3 h | CCNA Sans-fil |
-| [1.19](1.19-virtualisation/) | [Virtualisation et conteneurs : VM, Docker et réseaux virtuels](1.19-virtualisation/) | ★★☆☆☆ | 2 h 30 | CCNA 1.2 |
+| [1.18](1.18-sans-fil/) | [Réseaux sans fil : notions RF et contrôleur 9800-CL](1.18-sans-fil/) | ★★★☆☆ | 3 h | CCNA 1.5 |
+| [1.19](1.19-virtualisation/) | [Virtualisation et conteneurs : VM, Docker et réseaux virtuels](1.19-virtualisation/) | ★★☆☆☆ | 2 h 30 | CCNA 1.2, ENCOR 2.1 |
 | [1.20](1.20-automatisation/) | [Gestion du réseau : JSON, API REST et Ansible](1.20-automatisation/) | ★★★☆☆ | 3 h 30 | CCNA 5.3, CCNA 5.5 |
 | [1.21](1.21-ia-ingenieur-reseau/) | [L'IA au service de l'ingénieur réseau : utiliser, vérifier, protéger](1.21-ia-ingenieur-reseau/) | ★★☆☆☆ | 2 h | CCNA 5.1, CCNA 5.2 |
-| [1.22](1.22-depannage-l2/) | [Dépannage des interfaces et de la couche 2](1.22-depannage-l2/) | ★★☆☆☆ | 2 h | CCNA 2.4, CCNA 2.1, CCNA 4.7 |
+| [1.22](1.22-depannage-l2/) | [Dépannage des interfaces et de la couche 2](1.22-depannage-l2/) | ★★☆☆☆ | 2 h | CCNA 2.4, CCNA 2.1, CCNA 4.7, CCNA 1.1 |
 | [1.23](1.23-tickets-ccna/) | [Tickets de dépannage CCNA](1.23-tickets-ccna/) | ★★★☆☆ | 3 h | CCNA 2.4, CCNA 3.3, CCNA 4.3, CCNA 4.6, CCNA 1.7 |
 | [1.24](1.24-examen-blanc-ccna/) | [Examen blanc pratique CCNA : l'agence de Bordeaux](1.24-examen-blanc-ccna/) | ★★★☆☆ | 3 h | CCNA (tout le blueprint) |
 <!-- labgen:catalog:end -->

@@ -3,7 +3,7 @@ title: "Multicast : IGMP, PIM-SM, RPF et SSM"
 short: "Multicast"
 level: 4
 duration: "3 h"
-certifications: [ENCOR 3.3.d]
+certifications: [ENCOR 3.3.d, CCIE EI 1.6]
 nodes:
   SRC: {kind: iol-server, x: 100, y: 250, role: "Source du flux", label_pos: top}
   R1: {kind: iol-l3, x: 320, y: 250, role: "Premier routeur (FHR)", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router-ID"}]}

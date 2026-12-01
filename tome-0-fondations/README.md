@@ -16,7 +16,7 @@ Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, fai
 <!-- labgen:catalog:start -->
 | Lab | Titre | Niveau | Durée | Certifications |
 |---|---|---|---|---|
-| [0.01](0.01-prise-en-main-eve/) | [Prise en main d'EVE-NG et réseau de management](0.01-prise-en-main-eve/) | ★☆☆☆☆ | 1 h 30 | CCNA 1.2 |
+| [0.01](0.01-prise-en-main-eve/) | [Prise en main d'EVE-NG et réseau de management](0.01-prise-en-main-eve/) | ★☆☆☆☆ | 1 h 30 | CCNA 1.2, ENCOR 2.1 |
 | [0.02](0.02-cli-ios-xe/) | [La CLI Cisco IOS-XE](0.02-cli-ios-xe/) | ★☆☆☆☆ | 2 h | CCNA 4.1, CCNA 2.4 |
 | [0.03](0.03-wireshark/) | [Analyser le trafic avec Wireshark](0.03-wireshark/) | ★☆☆☆☆ | 1 h 30 | CCNA 2.4 |
 | [0.04](0.04-linux-reseau/) | [Linux pour l'ingénieur réseau](0.04-linux-reseau/) | ★☆☆☆☆ | 2 h | CCNA 4.2, CCNA 2.4 |

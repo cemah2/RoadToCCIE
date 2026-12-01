@@ -3,7 +3,7 @@ title: "Python et Netmiko : inventaire, sauvegarde, déploiement et conformité"
 short: "Python-Netmiko"
 level: 3
 duration: "4 h"
-certifications: [ENCOR 6.1, ENCOR 6.2, ENCOR 6.7]
+certifications: [ENCOR 6.1, ENCOR 6.2, ENCOR 6.7, CCIE EI 5.1]
 networks:
   INTERNET: {x: 120, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
 nodes:

@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | CCIE EI v1.1 2.4 (politiques de contrôle), 2.5 (politiques de données, AAR) ; ENCOR v1.2 1.2 |
+| **Blueprint** | CCIE EI v1.1 2.2.e (politiques centralisées : contrôle, données, routage selon l'application) ; ENCOR v1.2 1.2 |
 | **Prérequis** | Lab 3.12 (dans le **même** lab EVE) |
 | **Technologies** | Politique centralisée de SD-WAN Manager : listes (VPN, sites, TLOC, préfixes), politique de topologie *hub-and-spoke* (politique de contrôle `out`), politique de données `from-service` (filtrage), routage applicatif (AAR) avec classe de SLA et couleur préférée ; activation sur le Controller ; vérifications `show sdwan policy`, `service-path`, `app-route stats` |
 

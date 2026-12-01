@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★☆☆ |
 | **Durée estimée** | 2 h 30 |
-| **Blueprint** | ENCOR v1.2 2.2.a (VRF) ; ENARSI v1.2 1.6 (VRF-Lite) ; CCIE EI 1.2.b (VRF-Lite) |
+| **Blueprint** | ENCOR v1.2 2.2.a (VRF) ; ENARSI v1.2 1.7 (VRF-Lite) ; CCIE EI 1.2.d (VRF-Lite) |
 | **Prérequis** | Labs 1.02 (sous-interfaces), 2.05 |
 | **Technologies** | `vrf definition`, `vrf forwarding`, sous-interfaces 802.1Q par VRF, OSPF par VRF, adresses qui se chevauchent, commandes `vrf` (`ping`, `show ip route`, `show ip arp`), fuite de routes par routes statiques entre VRF |
 

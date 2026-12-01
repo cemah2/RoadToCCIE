@@ -3,7 +3,7 @@ title: "NETCONF, RESTCONF et YANG"
 short: "NETCONF-RESTCONF"
 level: 4
 duration: "4 h"
-certifications: [ENCOR 4.6, ENCOR 6.2, ENCOR 6.3, ENCOR 6.4, ENCOR 6.5]
+certifications: [ENCOR 4.6, ENCOR 6.2, ENCOR 6.3, ENCOR 6.4, ENCOR 6.5, ENCOR 5.3, CCIE EI 5.3]
 networks:
   INTERNET: {x: 130, y: 460, shape: cloud, eve_type: pnet0, label: "Cloud0"}
 nodes:

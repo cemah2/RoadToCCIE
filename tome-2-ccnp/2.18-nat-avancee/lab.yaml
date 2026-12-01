@@ -3,7 +3,7 @@ title: "NAT avancée : NAT dans les VRF et NAT64"
 short: "NAT-Avancee"
 level: 4
 duration: "2 h 30"
-certifications: [ENCOR 3.3.b, ENARSI 1.6]
+certifications: [ENCOR 3.3.b, ENARSI 1.7, CCIE EI 4.5]
 nodes:
   ISP: {kind: iol-isp, x: 470, y: 90, role: "Opérateur · Internet IPv4", label_pos: top, addresses: [{if: lo1, ipv4: 198.51.100.80/32, desc: "Serveur web (IPv4 seulement)"}]}
   R1: {kind: c8000v, x: 470, y: 300, role: "Routeur multiclient", label_pos: left}

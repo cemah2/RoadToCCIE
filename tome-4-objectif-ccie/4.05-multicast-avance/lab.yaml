@@ -4,8 +4,7 @@ short: Multicast-Avance
 level: 5
 duration: 5 h
 certifications:
-- CCIE EI 4.4
-- ENARSI 1.12
+- CCIE EI 1.6
 - ENCOR 3.3.d
 nodes:
   SRCA:

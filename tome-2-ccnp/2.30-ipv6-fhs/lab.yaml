@@ -3,7 +3,7 @@ title: "IPv6 First Hop Security : RA Guard, DHCPv6 Guard et Source Guard"
 short: "IPv6-FHS"
 level: 4
 duration: "3 h"
-certifications: [ENARSI 3.4]
+certifications: [ENARSI 3.4, CCIE EI 4.2]
 nodes:
   R1: {kind: iol-l3, x: 470, y: 100, role: "Passerelle légitime", label_pos: right, addresses: [{if: e0/0, ipv6: "fe80::1", desc: "Lien local (passerelle annoncée)"}, {if: lo1, ipv6: "2001:db8:ffff::1/128", desc: "« Internet » (cible de test)"}]}
   SW1: {kind: iol-l2, x: 470, y: 290, role: "Switch d'accès · VLAN 10", label_pos: left}

@@ -3,7 +3,7 @@ title: "IPv6 avancé : délégation de préfixe, options DHCPv6 et tunnel 6in4"
 short: "IPv6-Avance"
 level: 3
 duration: "3 h"
-certifications: [ENARSI 4.4, ENCOR 2.2.b]
+certifications: [ENARSI 4.4, ENCOR 2.2.b, CCIE EI 4.5]
 nodes:
   ISP: {kind: iol-isp, x: 470, y: 80, role: "Opérateur IPv6 · délègue des /56", label_pos: top, addresses: [{if: lo1, ipv6: "2001:db8:cafe::53/128", desc: "DNS de l'opérateur"}, {if: lo2, ipv6: "2001:db8:cafe::80/128", desc: "Serveur web"}]}
   R1: {kind: iol-l3, x: 470, y: 260, role: "Routeur de l'agence (CPE)", label_pos: right, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Extrémité du tunnel"}, {if: tu0, ipv6: "2001:db8:4000:ff::1/64", desc: "Tunnel 6in4 vers R3"}]}

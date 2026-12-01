@@ -23,27 +23,27 @@ Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, fai
 | [3.02](3.02-asav-vpn-ha/) | [ASAv : VPN site à site IKEv2 et haute disponibilité (failover)](3.02-asav-vpn-ha/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
 | [3.03](3.03-fortigate-politiques-vpn/) | [FortiGate : politiques, NAT, publication et VPN IPsec vers IOS-XE](3.03-fortigate-politiques-vpn/) | ★★★★☆ | 4 h | Hors CCIE EI · sécurité périmétrique |
 | [3.04](3.04-fortigate-sdwan-profils/) | [FortiGate : SD-WAN à deux opérateurs et profils de sécurité](3.04-fortigate-sdwan-profils/) | ★★★★☆ | 4 h | Hors CCIE EI · SD-WAN et sécurité Fortinet |
-| [3.05](3.05-interop-ipsec-bgp/) | [Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS](3.05-interop-ipsec-bgp/) | ★★★★☆ | 4 h | CCIE EI 3.2, Hors CCIE EI · multi-constructeur |
+| [3.05](3.05-interop-ipsec-bgp/) | [Interopérabilité : IPsec et BGP entre Cisco, FortiGate et VyOS](3.05-interop-ipsec-bgp/) | ★★★★☆ | 4 h | CCIE EI 3.3, Hors CCIE EI · multi-constructeur |
 | [3.06](3.06-nxos-vpc/) | [NX-OS : prise en main et vPC](3.06-nxos-vpc/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR) |
 | [3.07](3.07-nxos-ospf-bgp/) | [NX-OS : fabric spine-leaf, OSPF, BFD et BGP en bordure](3.07-nxos-ospf-bgp/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR), ENCOR 1.1 |
 | [3.08](3.08-vxlan-flood-learn/) | [VXLAN en flood and learn : multicast et réplication à la source](3.08-vxlan-flood-learn/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b |
 | [3.09](3.09-vxlan-bgp-evpn/) | [VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast](3.09-vxlan-bgp-evpn/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b |
 | [3.10](3.10-fabric-multi-locataire/) | [Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure](3.10-fabric-multi-locataire/) | ★★★★★ | 5 h | Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b |
 | [3.11](3.11-sdwan-controleurs/) | [SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle](3.11-sdwan-controleurs/) | ★★★★★ | 5 h | CCIE EI 2.1, CCIE EI 2.2, ENCOR 1.2 |
-| [3.12](3.12-sdwan-wan-edges/) | [SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V)](3.12-sdwan-wan-edges/) | ★★★★★ | 5 h | CCIE EI 2.2, CCIE EI 2.3, ENCOR 1.2 |
-| [3.13](3.13-sdwan-politiques/) | [SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif)](3.13-sdwan-politiques/) | ★★★★★ | 4 h | CCIE EI 2.4, CCIE EI 2.5, ENCOR 1.2 |
-| [3.14](3.14-sdwan-config-groups-dia-qos/) | [SD-WAN Cisco : groupes de configuration, accès Internet local et QoS](3.14-sdwan-config-groups-dia-qos/) | ★★★★★ | 4 h | CCIE EI 2.2, CCIE EI 2.5, ENCOR 1.2 |
-| [3.15](3.15-mpls-isis-ldp/) | [Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE](3.15-mpls-isis-ldp/) | ★★★★☆ | 4 h | CCIE EI 3.1, Hors CCIE EI · opérateur (SPCOR) |
-| [3.16](3.16-mpls-l3vpn/) | [MPLS L3VPN : TransitNet ouvre ses services](3.16-mpls-l3vpn/) | ★★★★☆ | 5 h | CCIE EI 3.1, Hors CCIE EI · opérateur (SPCOR) |
-| [3.17](3.17-l3vpn-avance/) | [L3VPN avancé : hub and spoke, extranet et Internet en VRF](3.17-l3vpn-avance/) | ★★★★★ | 5 h | CCIE EI 3.1, Hors CCIE EI · opérateur (SPCOR) |
-| [3.18](3.18-l2vpn-vpws-evpn/) | [L2VPN : VPWS par LDP et EVPN VPWS entre IOS XR et IOS-XE](3.18-l2vpn-vpws-evpn/) | ★★★★★ | 4 h | CCIE EI 3.1, Hors CCIE EI · opérateur (SPCOR) |
-| [3.19](3.19-segment-routing-ti-lfa/) | [Segment Routing et TI-LFA sur le cœur de TransitNet](3.19-segment-routing-ti-lfa/) | ★★★★★ | 4 h | Hors CCIE EI · opérateur (SPCOR), CCIE EI 3.1 |
+| [3.12](3.12-sdwan-wan-edges/) | [SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V)](3.12-sdwan-wan-edges/) | ★★★★★ | 5 h | CCIE EI 2.2, ENCOR 1.2 |
+| [3.13](3.13-sdwan-politiques/) | [SD-WAN Cisco : politiques centralisées (contrôle, données, routage applicatif)](3.13-sdwan-politiques/) | ★★★★★ | 4 h | CCIE EI 2.2, ENCOR 1.2 |
+| [3.14](3.14-sdwan-config-groups-dia-qos/) | [SD-WAN Cisco : groupes de configuration, accès Internet local et QoS](3.14-sdwan-config-groups-dia-qos/) | ★★★★★ | 4 h | CCIE EI 2.2, ENCOR 1.2 |
+| [3.15](3.15-mpls-isis-ldp/) | [Cœur MPLS de TransitNet : IS-IS et LDP entre IOS XR et IOS-XE](3.15-mpls-isis-ldp/) | ★★★★☆ | 4 h | CCIE EI 3.2, Hors CCIE EI · opérateur (SPCOR), ENARSI 2.1 |
+| [3.16](3.16-mpls-l3vpn/) | [MPLS L3VPN : TransitNet ouvre ses services](3.16-mpls-l3vpn/) | ★★★★☆ | 5 h | CCIE EI 3.2, Hors CCIE EI · opérateur (SPCOR), ENARSI 2.2 |
+| [3.17](3.17-l3vpn-avance/) | [L3VPN avancé : hub and spoke, extranet et Internet en VRF](3.17-l3vpn-avance/) | ★★★★★ | 5 h | CCIE EI 3.2, Hors CCIE EI · opérateur (SPCOR) |
+| [3.18](3.18-l2vpn-vpws-evpn/) | [L2VPN : VPWS par LDP et EVPN VPWS entre IOS XR et IOS-XE](3.18-l2vpn-vpws-evpn/) | ★★★★★ | 4 h | CCIE EI 3.2, Hors CCIE EI · opérateur (SPCOR) |
+| [3.19](3.19-segment-routing-ti-lfa/) | [Segment Routing et TI-LFA sur le cœur de TransitNet](3.19-segment-routing-ti-lfa/) | ★★★★★ | 4 h | Hors CCIE EI · opérateur (SPCOR), CCIE EI 3.2 |
 | [3.20](3.20-bgp-operateur/) | [BGP opérateur : réflecteurs hiérarchiques, communautés et RPKI](3.20-bgp-operateur/) | ★★★★★ | 5 h | CCIE EI 1.5, Hors CCIE EI · opérateur (SPCOR) |
 | [3.21](3.21-netbox-source-de-verite/) | [NetBox, source de vérité du réseau](3.21-netbox-source-de-verite/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
 | [3.22](3.22-ansible-netbox/) | [Ansible piloté par NetBox](3.22-ansible-netbox/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
 | [3.23](3.23-ci-reseau/) | [Intégration continue réseau : Git, Batfish et pyATS](3.23-ci-reseau/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
-| [3.24](3.24-telemetrie-gnmi/) | [Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana](3.24-telemetrie-gnmi/) | ★★★★☆ | 4 h | ENCOR 4.1, ENCOR 6.3, Hors CCIE EI · automatisation (ENAUTO) |
+| [3.24](3.24-telemetrie-gnmi/) | [Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana](3.24-telemetrie-gnmi/) | ★★★★☆ | 4 h | ENCOR 4.1, ENCOR 6.3, Hors CCIE EI · automatisation (ENAUTO), CCIE EI 5.3 |
 | [3.25](3.25-netconf-restconf-echelle/) | [Programmabilité à l'échelle : transactions NETCONF et RESTCONF en parallèle](3.25-netconf-restconf-echelle/) | ★★★★★ | 4 h | ENCOR 6.2, ENCOR 6.4, ENCOR 6.5, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
-| [3.26](3.26-supervision-librenms/) | [Supervision : LibreNMS, SNMPv3, Syslog et alertes](3.26-supervision-librenms/) | ★★★★☆ | 4 h | ENCOR 4.1, ENCOR 5.1.a, CCNA 4.4 |
-| [3.27](3.27-campus-fabric-lisp-vxlan/) | [Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main)](3.27-campus-fabric-lisp-vxlan/) | ★★★★★ | 5 h | ENCOR 1.2, ENCOR 2.3.c, Hors CCIE EI · SD-Access (ENSDA) |
+| [3.26](3.26-supervision-librenms/) | [Supervision : LibreNMS, SNMPv3, Syslog et alertes](3.26-supervision-librenms/) | ★★★★☆ | 4 h | ENCOR 4.1, ENCOR 5.1.a, CCNA 4.4, ENARSI 4.2 |
+| [3.27](3.27-campus-fabric-lisp-vxlan/) | [Campus fabric LISP/VXLAN sur Catalyst 9000v (SD-Access à la main)](3.27-campus-fabric-lisp-vxlan/) | ★★★★★ | 5 h | ENCOR 1.2, ENCOR 2.3.c, Hors CCIE EI · SD-Access (ENSDA), CCIE EI 2.1 |
 <!-- labgen:catalog:end -->

@@ -3,7 +3,7 @@ title: "Réseaux sans fil : notions RF et contrôleur 9800-CL"
 short: "Sans-fil"
 level: 3
 duration: "3 h"
-certifications: [CCNA Sans-fil]
+certifications: [CCNA 1.5]
 networks:
   INTERNET: {x: 140, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
 nodes:

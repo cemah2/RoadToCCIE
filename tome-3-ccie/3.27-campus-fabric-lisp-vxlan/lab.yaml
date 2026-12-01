@@ -7,6 +7,7 @@ certifications:
 - ENCOR 1.2
 - ENCOR 2.3.c
 - Hors CCIE EI · SD-Access (ENSDA)
+- CCIE EI 2.1
 nodes:
   BCP1:
     kind: cat9kv

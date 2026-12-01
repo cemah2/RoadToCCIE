@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | Hors CCIE EI : opérateur (SPCOR : Segment Routing, TI-LFA) ; CCIE EI v1.1 3.1 (MPLS, pour le transport) |
+| **Blueprint** | Hors CCIE EI : opérateur (SPCOR : Segment Routing, TI-LFA) ; CCIE EI v1.1 3.2 (MPLS, pour le transport) |
 | **Prérequis** | Lab 3.15 (même cœur) |
 | **Technologies** | SR-MPLS avec IS-IS : SRGB, *prefix-SID* (index et étiquette), *adjacency-SID*, préférence SR ou LDP pendant la migration, retrait de LDP ; protection rapide : LFA, espaces P et Q, TI-LFA et liste de segments de secours ; `traceroute mpls` en SR |
 

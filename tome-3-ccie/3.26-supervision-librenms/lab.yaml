@@ -3,7 +3,7 @@ title: "Supervision : LibreNMS, SNMPv3, Syslog et alertes"
 short: "Supervision"
 level: 4
 duration: "4 h"
-certifications: [ENCOR 4.1, ENCOR 5.1.a, CCNA 4.4]
+certifications: [ENCOR 4.1, ENCOR 5.1.a, CCNA 4.4, ENARSI 4.2]
 networks:
   INTERNET: {x: 120, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
 nodes:

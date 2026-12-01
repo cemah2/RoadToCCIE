@@ -4,8 +4,9 @@ short: MPLS-ISIS-LDP
 level: 4
 duration: 4 h
 certifications:
-- CCIE EI 3.1
+- CCIE EI 3.2
 - Hors CCIE EI · opérateur (SPCOR)
+- ENARSI 2.1
 nodes:
   PE1:
     kind: xrv9k

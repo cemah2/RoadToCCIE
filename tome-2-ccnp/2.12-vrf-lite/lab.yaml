@@ -3,7 +3,7 @@ title: "VRF-Lite : tables de routage séparées et fuite de routes"
 short: "VRF-Lite"
 level: 3
 duration: "2 h 30"
-certifications: [ENCOR 2.2.a, ENARSI 1.6, CCIE EI 1.2.b]
+certifications: [ENCOR 2.2.a, ENARSI 1.7, CCIE EI 1.2.d]
 nodes:
   PC-R1: {kind: vpcs, x: 100, y: 130, role: "VRF ROUGE · 10.1.1.10"}
   PC-B1: {kind: vpcs, x: 100, y: 430, role: "VRF BLEU · 10.1.1.10"}

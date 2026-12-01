@@ -6,9 +6,9 @@ duration: 8 h
 certifications:
 - ENCOR 6.7
 - ENCOR 4.1
-- CCIE EI 4.1
+- CCIE EI 5.3
 - CCIE EI 1.5
-- CCIE EI 3.1
+- CCIE EI 3.2
 networks:
   DMVPN:
     x: 1300

@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 8 h (dont 2 h d'épreuve de dépannage chronométrée) |
 | **Type** | Lab de synthèse, fil rouge (étape 10 sur 10) |
-| **Blueprint** | ENCOR v1.2 : 4.1 (supervision), 6.7 (automatisation) ; CCIE EI v1.1 : 4.1 (automatisation, Python, Ansible), 1.5 (BGP), 3.1 (L3VPN) ; dépannage de style CCIE sur l'ensemble du réseau |
+| **Blueprint** | ENCOR v1.2 : 4.1 (supervision), 6.7 (automatisation) ; CCIE EI v1.1 : 5.x (automatisation, Python, Ansible), 1.5 (BGP), 3.2 (L3VPN) ; dépannage de style CCIE sur l'ensemble du réseau |
 | **Prérequis** | [NetCorp 09](../netcorp-09-le-wan-operateur/), labs 3.21 à 3.26 (NetBox, Ansible, intégration continue, télémétrie, supervision) |
 | **À faire après** | Lab 3.26. C'est la dernière étape du fil rouge. |
 

@@ -3,7 +3,7 @@ title: "Virtualisation du réseau : LISP et VXLAN"
 short: "LISP-VXLAN"
 level: 4
 duration: "3 h 30"
-certifications: [ENCOR 2.3.a, ENCOR 2.3.b]
+certifications: [ENCOR 2.3.a, ENCOR 2.3.b, CCIE EI 2.1]
 nodes:
   H1: {kind: vpcs, x: 90, y: 150, role: "EID site A"}
   H3: {kind: vpcs, x: 90, y: 400, role: "Segment L2 · site A"}

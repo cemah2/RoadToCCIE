@@ -7,9 +7,9 @@ certifications:
 - CCIE EI 1.1
 - CCIE EI 1.5
 - CCIE EI 2.1
-- CCIE EI 3.1
-- CCIE EI 4.6
-- CCIE EI 5.1
+- CCIE EI 3.2
+- CCIE EI 4.4
+- CCIE EI 4.1
 nodes:
   INTERNET:
     kind: iol-isp

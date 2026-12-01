@@ -38,10 +38,10 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | [NC.02](netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 | [NC.03](netcorp-03-le-siege/) | [NetCorp 03 : le siège de Paris](netcorp-03-le-siege/) | ★★★★☆ | 8 h | ENCOR 3.2.b, ENCOR 3.3.c, ENCOR 1.1.a, ENCOR 4.4, ENARSI 1.10 |
 | [NC.04](netcorp-04-deux-operateurs/) | [NetCorp 04 : deux opérateurs](netcorp-04-deux-operateurs/) | ★★★★☆ | 8 h | ENARSI 1.11, ENARSI 1.8, ENCOR 3.2.c, CCIE EI 1.5 |
-| [NC.05](netcorp-05-les-agences/) | [NetCorp 05 : les agences](netcorp-05-les-agences/) | ★★★★☆ | 8 h | ENARSI 2.3, ENARSI 1.2, ENCOR 2.2.b, CCIE EI 3.2 |
-| [NC.06](netcorp-06-la-securisation/) | [NetCorp 06 : la sécurisation](netcorp-06-la-securisation/) | ★★★★☆ | 8 h | ENCOR 5.1.b, ENCOR 5.2.b, ENCOR 2.2.a, ENCOR 5.4.b, CCIE EI 5.1 |
+| [NC.05](netcorp-05-les-agences/) | [NetCorp 05 : les agences](netcorp-05-les-agences/) | ★★★★☆ | 8 h | ENARSI 2.3, ENARSI 1.2, ENCOR 2.2.b, CCIE EI 3.3 |
+| [NC.06](netcorp-06-la-securisation/) | [NetCorp 06 : la sécurisation](netcorp-06-la-securisation/) | ★★★★☆ | 8 h | ENCOR 5.1.b, ENCOR 5.2.b, ENCOR 2.2.a, ENCOR 5.4.b, CCIE EI 4.1 |
 | [NC.07](netcorp-07-le-rachat/) | [NetCorp 07 : le rachat](netcorp-07-le-rachat/) | ★★★★☆ | 8 h | ENARSI 1.2, ENARSI 1.4, ENARSI 1.1, ENCOR 3.3.b, CCIE EI 1.2 |
 | [NC.08](netcorp-08-le-datacenter/) | [NetCorp 08 : le datacenter](netcorp-08-le-datacenter/) | ★★★★★ | 8 h | ENCOR 2.3.b, ENCOR 2.2.a, ENARSI 1.2, ENCOR 4.1, Hors CCIE EI · data center (DCCOR) |
-| [NC.09](netcorp-09-le-wan-operateur/) | [NetCorp 09 : le WAN opérateur](netcorp-09-le-wan-operateur/) | ★★★★★ | 8 h | CCIE EI 3.1, ENARSI 1.2, ENARSI 1.11, CCIE EI 1.5, CCIE EI 2.1 |
-| [NC.10](netcorp-10-l-automatisation/) | [NetCorp 10 : l'automatisation et l'épreuve finale](netcorp-10-l-automatisation/) | ★★★★★ | 8 h | ENCOR 6.7, ENCOR 4.1, CCIE EI 4.1, CCIE EI 1.5, CCIE EI 3.1 |
+| [NC.09](netcorp-09-le-wan-operateur/) | [NetCorp 09 : le WAN opérateur](netcorp-09-le-wan-operateur/) | ★★★★★ | 8 h | CCIE EI 3.2, ENARSI 1.2, ENARSI 1.11, CCIE EI 1.5, CCIE EI 2.1 |
+| [NC.10](netcorp-10-l-automatisation/) | [NetCorp 10 : l'automatisation et l'épreuve finale](netcorp-10-l-automatisation/) | ★★★★★ | 8 h | ENCOR 6.7, ENCOR 4.1, CCIE EI 5.3, CCIE EI 1.5, CCIE EI 3.2 |
 <!-- labgen:catalog:end -->

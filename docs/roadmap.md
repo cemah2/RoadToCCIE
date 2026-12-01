@@ -2,7 +2,7 @@
 
 Plan complet du workbook : 133 labs, tous disponibles (✅). L'ordre proposé est celui du parcours conseillé ; les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) s'intercalent après les labs indiqués, et les modules du [Parcours Métier](../parcours-metier/) à partir de la fin du Tome 1. Pour suivre **ta** progression, copie plutôt le [suivi de progression](suivi-progression.md) ; pour choisir un point d'entrée selon ton niveau, voir [la méthode](methode.md#0-par-où-commencer).
 
-Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 350-401 v1.2** (en vigueur depuis le 19 mars 2026) et **ENARSI 300-410 v1.2**, et au **CCIE Enterprise Infrastructure v1.1**. La version 1.2 d'ENCOR a retiré le sans-fil (parti dans la filière CCNP Wireless) et renforcé le multicast et l'automatisation.
+Les numéros de blueprint renvoient au **CCNA 200-301 v2.0** (premières sessions le 3 février 2027 ; jusque-là l'examen suit la v1.1, dont les sujets sont les mêmes à la numérotation et à la partie IA près), au **CCNP ENCOR 350-401 v1.2** (en vigueur depuis le 19 mars 2026) et **ENARSI 300-410 v1.2**, et au **CCIE Enterprise Infrastructure v1.1** (épreuve pratique : 1.x commutation et routage, 2.x SD-Access et SD-WAN, 3.x transport, 4.x sécurité et services, 5.x automatisation). L'[index par blueprint](index-blueprint.md) donne, pour chaque point, les labs qui le travaillent. La version 1.2 d'ENCOR a retiré le sans-fil (parti dans la filière CCNP Wireless) et renforcé le multicast et l'automatisation.
 
 ## Tome 0 · Fondations
 

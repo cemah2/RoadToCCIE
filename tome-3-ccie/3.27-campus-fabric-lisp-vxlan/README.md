@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 5 h |
-| **Blueprint** | ENCOR v1.2 1.2 (architecture SD-Access), 2.3.c (LISP) ; hors CCIE EI : SD-Access (ENSDA) |
+| **Blueprint** | ENCOR v1.2 1.3 (SD-Access), 2.3.a (LISP), 2.3.b (VXLAN) ; CCIE EI v1.1 2.1 (SD-Access : plans de contrôle et de données, sans Catalyst Center) ; hors CCIE EI : ENSDA |
 | **Prérequis** | Labs 3.08 à 3.10 (VXLAN), lab 3.15 (IS-IS) |
 | **Technologies** | Fabric de campus construite sans contrôleur : *underlay* IS-IS routé, *overlay* LISP (plan de contrôle : enregistrement, résolution, *map-cache*) et VXLAN (plan de données), rôles *edge*, *control plane* (MS/MR) et *border* (PxTR), VRF de fabric (instance 4099), passerelle *anycast*, `ip local-proxy-arp`, mobilité des hôtes (*dynamic-EID*), sortie de la fabric vers un routeur de fusion en eBGP |
 

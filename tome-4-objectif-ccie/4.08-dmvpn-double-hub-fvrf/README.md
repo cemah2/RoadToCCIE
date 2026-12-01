@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 5 h |
-| **Blueprint** | CCIE EI v1.1 3.2 (DMVPN), 3.3 (IPsec), ENARSI 2.3, ENARSI 2.4 |
+| **Blueprint** | CCIE EI v1.1 3.3 (DMVPN phase 3 double hub, NHRP, IPsec/IKEv2), ENARSI 2.3 |
 | **Prérequis** | Labs 2.21 à 2.23 |
 | **Technologies** | Front-door VRF (`vrf forwarding`, `tunnel vrf`), IKEv2 (porte-clés, profil, `match fvrf`), IPsec en mode transport, mGRE et NHRP (deux NHS, authentification, `redirect`, `shortcut`), BGP à voisins dynamiques (`bgp listen range`), hubs réflecteurs de routes, `default-originate`, agrégat, préférence locale sortante, redistribution de BGP dans OSPF (`bgp redistribute-internal`), bascule entre hubs |
 

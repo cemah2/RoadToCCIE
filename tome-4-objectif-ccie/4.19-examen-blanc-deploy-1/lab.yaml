@@ -9,10 +9,10 @@ certifications:
 - CCIE EI 1.3
 - CCIE EI 1.4
 - CCIE EI 1.5
-- CCIE EI 3.2
-- CCIE EI 4.4
+- CCIE EI 3.3
+- CCIE EI 1.6
 - CCIE EI 4.5
-- CCIE EI 5.1
+- CCIE EI 4.1
 nodes:
   ISP1:
     kind: iol-isp

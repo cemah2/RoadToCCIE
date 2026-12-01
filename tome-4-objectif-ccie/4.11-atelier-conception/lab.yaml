@@ -6,7 +6,7 @@ duration: 4 h
 certifications:
 - CCIE EI 1.1
 - CCIE EI 2.1
-- CCIE EI 3.1
+- CCIE EI 3.2
 - ENCOR 1.1
 nodes:
   INTERNET:

@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 5 h |
-| **Blueprint** | CCIE EI v1.1 3.1 (MPLS L3VPN : VRF, RD, RT, MP-BGP VPNv4, routage PE-CE) ; hors CCIE EI : opérateur (SPCOR) |
+| **Blueprint** | CCIE EI v1.1 3.2 (MPLS L3VPN : VRF, RD, RT, MP-BGP VPNv4, routage PE-CE) ; hors CCIE EI : opérateur (SPCOR) |
 | **Prérequis** | Lab 3.15 (même cœur), labs 2.12 (VRF-Lite) et 2.15 (BGP) |
 | **Technologies** | VRF sur IOS XR et IOS-XE, *route distinguisher*, *route targets*, MP-BGP VPNv4 avec un réflecteur de routes IOS XR, `route-policy` d'IOS XR, routage PE-CE en eBGP, OSPF et statique, redistribution dans la VRF, `as-override`, adresses qui se chevauchent entre clients, pile de deux étiquettes (transport et VPN) |
 

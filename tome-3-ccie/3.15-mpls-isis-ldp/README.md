@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | CCIE EI v1.1 3.1 (MPLS : fonctionnement, LDP, MPLS OAM) ; hors CCIE EI : opérateur (SPCOR : IS-IS, LDP) |
+| **Blueprint** | CCIE EI v1.1 3.2.a (MPLS : étiquettes, LDP, MPLS ping et traceroute) ; ENARSI 2.1 ; hors CCIE EI : opérateur (SPCOR : IS-IS, LDP) |
 | **Prérequis** | Lab 2.05 (OSPF), notions d'états de liens ; aucune expérience d'IOS XR nécessaire |
 | **Technologies** | IS-IS niveau 2 (NET, métriques larges, liens point à point, interface passive, bit de surcharge), authentification HMAC-MD5 des *hellos* et des LSP, base de données IS-IS ; LDP (configuration automatique par IS-IS, *router-id*, étiquettes pour les seules loopbacks, authentification MD5, synchronisation LDP-IGP, protection de session) ; PHP ; MPLS OAM (`ping` et `traceroute mpls`) ; IOS XR : configuration candidate et `commit` |
 

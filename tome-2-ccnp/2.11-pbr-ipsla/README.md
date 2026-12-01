@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★☆☆ |
 | **Durée estimée** | 3 h |
-| **Blueprint** | ENCOR v1.2 3.2.d (PBR), 4.4 (IP SLA), 3.3.b (NAT/PAT) ; ENARSI v1.2 1.7 (PBR) |
+| **Blueprint** | ENCOR v1.2 3.2.d (PBR), 4.4 (IP SLA), 3.3.b (NAT/PAT) ; ENARSI v1.2 1.6 (PBR), 4.5 (IP SLA) ; CCIE EI 1.2.c (PBR), 4.6 (IP SLA, suivi d'objets) |
 | **Prérequis** | Lab 1.08 (NAT), lab 2.04 (IP SLA et suivi) |
 | **Technologies** | IP SLA `icmp-echo`, objets de suivi avec délais, routes statiques suivies et flottantes, NAT par *route map* (`match interface`), PBR (`ip policy route-map`, `set ip next-hop verify-availability`), `debug ip policy` |
 

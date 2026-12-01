@@ -3,7 +3,7 @@ title: "Campus : HSRP avec suivi IP SLA, VRRPv3 et GLBP"
 short: "Campus-FHRP"
 level: 3
 duration: "3 h"
-certifications: [ENCOR 3.3.c, ENCOR 1.1.b, ENCOR 4.4, CCIE EI 4.5.a]
+certifications: [ENCOR 3.3.c, ENCOR 1.1.b, ENCOR 4.4, CCIE EI 4.5.a, CCIE EI 4.5]
 nodes:
   CORE: {kind: iol-l3, x: 450, y: 100, role: "Cœur · Lo1 8.8.8.8", label_pos: top}
   DIST1: {kind: iol-l3sw, x: 230, y: 270, role: "Distribution 1", label_pos: left}

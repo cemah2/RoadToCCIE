@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★☆☆ |
 | **Durée estimée** | 3 h (1 h de notions, 2 h de contrôleur) |
-| **Blueprint** | CCNA v2.0 : partie sans fil (principes, architectures, sécurité, configuration d'un WLAN) |
+| **Blueprint** | CCNA v2.0 1.5 (principes du sans-fil : bandes et canaux, RF, protocoles de sécurité, interférences), 2.2.b (ports des bornes) ; architectures et configuration d'un WLAN : hors CCNA v2.0, dans la filière CCNP Wireless |
 | **Prérequis** | Labs 1.02 et 1.10 |
 | **Technologies** | Bandes et canaux, décibels, normes 802.11, SSID et BSSID, architectures autonome, centralisée (CAPWAP) et cloud, modes des bornes, WPA2, WPA3, 802.1X, Catalyst 9800-CL : interface de gestion sans fil, WLAN, profils de politique, étiquettes, RADIUS, interface web |
 

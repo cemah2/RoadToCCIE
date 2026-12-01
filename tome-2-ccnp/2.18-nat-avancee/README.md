@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 2 h 30 |
-| **Blueprint** | ENCOR v1.2 3.3.b (NAT/PAT) ; ENARSI v1.2 1.6 (VRF-Lite) |
+| **Blueprint** | ENCOR v1.2 3.3.b (NAT/PAT) ; ENARSI v1.2 1.7 (VRF-Lite) ; CCIE EI 4.5.d (NAT dans les VRF) |
 | **Prérequis** | Lab 1.08 (NAT), lab 2.12 (VRF-Lite) |
 | **Technologies** | NAT dans les VRF (`ip nat inside source … vrf`), routes statiques vers la table globale (`global`), pools d'adresses, `show ip nat translations vrf`, `debug ip nat`, NAT64 avec état (préfixe `64:ff9b::/96`), NVI (en théorie) |
 

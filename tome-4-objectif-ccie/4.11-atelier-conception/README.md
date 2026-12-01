@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
 | **Format** | Étude sur papier, sans équipement |
-| **Blueprint** | CCIE EI v1.1 : module Design (toutes sections), en particulier 1.1, 2.1, 3.1 ; ENCOR 1.1 |
+| **Blueprint** | CCIE EI v1.1 : module Design (toutes sections), en particulier 1.1, 2.1, 3.2 ; ENCOR 1.1 |
 | **Prérequis** | Tomes 2 et 3 ; labs 4.01 à 4.10 conseillés |
 | **Compétences** | Analyse des exigences, choix argumentés, compromis, plan d'adressage, phasage, risques |
 

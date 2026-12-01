@@ -3,7 +3,7 @@ title: "Observer le trafic : SPAN, RSPAN, ERSPAN, Flexible NetFlow et debug cond
 short: "SPAN-NetFlow"
 level: 3
 duration: "3 h 30"
-certifications: [ENCOR 4.1, ENCOR 4.2, ENCOR 4.3]
+certifications: [ENCOR 4.1, ENCOR 4.2, ENCOR 4.3, ENARSI 4.6, CCIE EI 4.7]
 networks:
   INTERNET: {x: 1010, y: 250, shape: cloud, eve_type: pnet0, label: "Cloud0"}
 nodes:

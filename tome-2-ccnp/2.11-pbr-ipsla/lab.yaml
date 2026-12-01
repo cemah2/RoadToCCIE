@@ -3,7 +3,7 @@ title: "Deux opérateurs : IP SLA, routes suivies, NAT par route map et PBR"
 short: "PBR-IPSLA"
 level: 3
 duration: "3 h"
-certifications: [ENCOR 3.2.d, ENCOR 4.4, ENCOR 3.3.b, ENARSI 1.7, CCIE EI 1.2.d]
+certifications: [ENCOR 3.2.d, ENCOR 4.4, ENCOR 3.3.b, ENARSI 1.6, CCIE EI 1.2.c, ENARSI 4.5, CCIE EI 4.6]
 nodes:
   INET: {kind: iol-isp, x: 470, y: 90, role: "Internet", label_pos: top, addresses: [{if: lo1, ipv4: 8.8.8.8/32, desc: "DNS public"}, {if: lo2, ipv4: 9.9.9.9/32, desc: "Service de sauvegarde en ligne"}, {if: lo4, ipv4: 192.0.2.1/32, desc: "Cible de supervision n°1"}, {if: lo5, ipv4: 192.0.2.2/32, desc: "Cible de supervision n°2"}]}
   ISPA: {kind: iol-isp, x: 230, y: 250, role: "Opérateur A (fibre)", label_pos: left}

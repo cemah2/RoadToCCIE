@@ -3,7 +3,7 @@ title: "EIGRP classique puis nommé : DUAL, partage inégal, stub et résumés"
 short: "EIGRP"
 level: 3
 duration: "3 h"
-certifications: [ENCOR 3.2.a, ENARSI 1.9, CCIE EI 1.3]
+certifications: [ENCOR 3.2.a, ENARSI 1.9, CCIE EI 1.3, ENARSI 1.5]
 nodes:
   R5: {kind: iol-l3, x: 120, y: 120, role: "Agence (stub)", label_pos: left, addresses: [{if: lo0, ipv4: 10.255.0.5/32, desc: "Router ID"}, {if: lo1, ipv4: 192.168.50.1/24, desc: "LAN de l'agence"}]}
   R1: {kind: iol-l3, x: 400, y: 120, role: "Siège", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Router ID"}]}

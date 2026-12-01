@@ -4,9 +4,8 @@ short: QoS-Bout-En-Bout
 level: 5
 duration: 4 h
 certifications:
-- CCIE EI 4.6
-- ENCOR 1.6
-- ENARSI 2.2
+- CCIE EI 4.4
+- ENCOR 1.4
 nodes:
   PCBR:
     kind: iol-l3

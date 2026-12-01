@@ -3,7 +3,7 @@ title: "Protéger l'infrastructure : ACL avancées, uRPF et CoPP"
 short: "ACL-uRPF-CoPP"
 level: 4
 duration: "3 h 30"
-certifications: [ENCOR 5.2.a, ENCOR 5.2.b]
+certifications: [ENCOR 5.2.a, ENCOR 5.2.b, ENARSI 3.2, ENARSI 3.3]
 nodes:
   ATT: {kind: iol-server, x: 110, y: 110, role: "Internet · prestataire et attaquant", label_pos: top, addresses: [{if: lo1, ipv4: 10.1.10.99/32, desc: "Adresse usurpée (LAN de NetCorp)"}]}
   ISP: {kind: iol-isp, x: 380, y: 110, role: "Opérateur", label_pos: top, addresses: [{if: lo0, ipv4: 8.8.8.8/32, ipv6: "2001:db8:8888::8/128", desc: "Serveur Internet"}]}

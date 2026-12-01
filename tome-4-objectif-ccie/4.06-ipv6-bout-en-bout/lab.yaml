@@ -4,10 +4,11 @@ short: IPv6-Bout-En-Bout
 level: 5
 duration: 4 h
 certifications:
-- CCIE EI 1.6
-- CCIE EI 5.3
 - ENARSI 1.10.a
 - ENCOR 3.3
+- CCIE EI 4.5
+- CCIE EI 4.2
+- CCIE EI 1.4
 nodes:
   ISP:
     kind: iol-isp

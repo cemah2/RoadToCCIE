@@ -6,8 +6,6 @@ duration: 4 h
 certifications:
 - CCIE EI 2.1
 - CCIE EI 2.2
-- CCIE EI 2.4
-- CCIE EI 2.5
 - ENCOR 1.2
 nodes:
   VMANAGE:

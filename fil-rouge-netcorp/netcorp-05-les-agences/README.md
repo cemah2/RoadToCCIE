@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 8 h |
 | **Type** | Lab de synthèse, fil rouge (étape 5 sur 10) |
-| **Blueprint** | ENARSI v1.2 : 2.3, 1.2 ; ENCOR v1.2 : 2.2.b ; CCIE EI : 3.2 ; hors blueprint : pare-feu ASA |
+| **Blueprint** | ENARSI v1.2 : 2.3, 1.2 ; ENCOR v1.2 : 2.2.b ; CCIE EI : 3.3 ; hors blueprint : pare-feu ASA |
 | **Prérequis** | [NetCorp 04](../netcorp-04-deux-operateurs/), labs 2.10, 2.21, 3.01 et 3.02 |
 | **À faire après** | Lab 3.03. L'état final de ce lab sert de point de départ à NetCorp 06. |
 

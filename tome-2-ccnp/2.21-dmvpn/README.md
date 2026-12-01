@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | ENARSI v1.2 2.3 (DMVPN à un hub : mGRE, NHRP, IPsec, communications entre agences) ; ENCOR v1.2 2.2.b ; CCIE EI 3.2 (DMVPN) |
+| **Blueprint** | ENARSI v1.2 2.3 (DMVPN à un hub : mGRE, NHRP, IPsec, communications entre agences) ; ENCOR v1.2 2.2.b ; CCIE EI 3.3 (DMVPN) |
 | **Prérequis** | Lab 2.09 (EIGRP), lab 2.20 (GRE) |
 | **Technologies** | mGRE, NHRP (enregistrement, résolution, redirection, raccourci), EIGRP dans le DMVPN (*split horizon*, prochain saut), phases 1, 2 et 3, résumé sur le hub, IPsec en mode transport avec IKEv2 et clé partagée générique |
 

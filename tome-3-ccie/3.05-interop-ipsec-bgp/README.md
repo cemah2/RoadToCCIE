@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | CCIE EI v1.1 3.2 (VPN) ; hors blueprint : multi-constructeur |
+| **Blueprint** | CCIE EI v1.1 3.3 (VPN IPsec) ; 1.5 (BGP) ; hors blueprint : multi-constructeur |
 | **Prérequis** | Labs 2.22 (IPsec), 3.03 (FortiGate), 2.13 (BGP) |
 | **Technologies** | IKEv2 et ESP entre trois constructeurs, VPN par routage (VTI Cisco, `phase1-interface` FortiGate, `vti` VyOS), identités IKE, PFS, MTU et MSS, eBGP dans les tunnels, transit par le hub, VyOS (CLI `set` / `commit` / `save`, FRR), dépannage croisé |
 

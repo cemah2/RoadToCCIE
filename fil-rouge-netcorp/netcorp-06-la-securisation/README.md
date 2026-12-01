@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 8 h, dont environ 1 h d'installation d'ISE |
 | **Type** | Lab de synthèse, fil rouge (étape 6 sur 10) |
-| **Blueprint** | ENCOR v1.2 : 5.1.b (AAA), 5.2.b (CoPP), 2.2.a (VRF), 5.4.b (sécurité des terminaux) ; CCIE EI : 5.1 |
+| **Blueprint** | ENCOR v1.2 : 5.1.b (AAA), 5.2.b (CoPP), 2.2.a (VRF), 5.4.b (sécurité des terminaux) ; CCIE EI : 4.1 |
 | **Prérequis** | [NetCorp 05](../netcorp-05-les-agences/), labs 2.27 à 2.33 |
 | **À faire après** | Lab 2.33. L'état final de ce lab sert de point de départ à NetCorp 07. |
 

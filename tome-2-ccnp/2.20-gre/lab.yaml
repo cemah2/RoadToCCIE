@@ -3,7 +3,7 @@ title: "Tunnels GRE : routage par-dessus, routage récursif et MTU"
 short: "GRE"
 level: 3
 duration: "2 h"
-certifications: [ENCOR 2.2.b, ENARSI 2.3]
+certifications: [ENCOR 2.2.b, ENARSI 2.3, CCIE EI 3.1]
 nodes:
   ISP: {kind: iol-isp, x: 470, y: 90, role: "Internet", label_pos: top, addresses: [{if: lo1, ipv4: 8.8.8.8/32, desc: "Service Internet"}]}
   R1: {kind: iol-l3, x: 200, y: 280, role: "Siège", label_pos: left, addresses: [{if: tu0, ipv4: 172.16.12.1/30, desc: "Tunnel GRE vers R2"}]}

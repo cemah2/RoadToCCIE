@@ -3,7 +3,7 @@ title: "Prise en main d'EVE-NG et réseau de management"
 short: "Prise-en-main-EVE"
 level: 1
 duration: "1 h 30"
-certifications: [CCNA 1.2]
+certifications: [CCNA 1.2, ENCOR 2.1]
 networks:
   OOB: {x: 400, y: 380, width: 560, label: "OOB-MGMT (réseau de management)", subnet: "172.31.0.0/24", color: "#8e24aa"}
 nodes:

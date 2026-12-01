@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée** | 2 h 30, chronométrées |
 | **Format** | Six sections, 100 points ; correction par vérification du résultat |
-| **Blueprint** | CCIE EI v1.1, module 2 : 1.1 (commutation), 1.2 à 1.4 (routage, redistribution), 3.2 et 3.3 (DMVPN, IPsec), 4.5 (redondance de passerelle) |
+| **Blueprint** | CCIE EI v1.1, module 2 : 1.1 (commutation), 1.2 à 1.4 (routage, redistribution), 3.3 (DMVPN, IPsec), 4.5 (redondance de passerelle) |
 | **Prérequis** | [La description d'Helios](../helios.md) ; labs 4.01 à 4.10 |
 
 ## Les règles de l'épreuve

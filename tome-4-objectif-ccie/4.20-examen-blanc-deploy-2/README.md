@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée** | 2 h 30, chronométrées |
 | **Format** | Sept sections, 100 points ; correction par vérification du résultat |
-| **Blueprint** | CCIE EI v1.1, module 2 : 1.5 (BGP), 1.6 (IPv6), 3.1 (MPLS L3VPN), 4.1 à 4.6 (services, multicast, QoS), 5.1 (sécurité), 6.x (supervision) |
+| **Blueprint** | CCIE EI v1.1, module 2 : 1.5 (BGP), 1.6 (multicast), 3.2 (MPLS L3VPN), 4.1 (sécurité des équipements), 4.3 à 4.6 (supervision, QoS, services IPv4 et IPv6, IP SLA) |
 | **Prérequis** | Lab 4.19 ; [la description d'Helios](../helios.md) |
 
 ## Les règles de l'épreuve

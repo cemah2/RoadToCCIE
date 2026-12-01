@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 5 h |
-| **Blueprint** | CCIE EI v1.1 4.4 (multicast), ENARSI 1.12, ENCOR 3.3.d |
+| **Blueprint** | CCIE EI v1.1 1.6 (multicast), ENCOR 3.3.d |
 | **Prérequis** | Lab 2.25 |
 | **Technologies** | PIM-SM, BSR (C-BSR, C-RP, priorités et plages de groupes), Auto-RP en mode *sparse* (`autorp listener`, agent de mappage), MSDP entre RP de deux domaines, filtrage des SA, MBGP (famille `ipv4 multicast`) et contrôle RPF, frontières de domaine (`bsr-border`, `ip multicast boundary … filter-autorp`), SSM et IGMPv3 |
 

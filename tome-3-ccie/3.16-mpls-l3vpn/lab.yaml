@@ -4,8 +4,9 @@ short: MPLS-L3VPN
 level: 4
 duration: 5 h
 certifications:
-- CCIE EI 3.1
+- CCIE EI 3.2
 - Hors CCIE EI · opérateur (SPCOR)
+- ENARSI 2.2
 nodes:
   PE1:
     kind: xrv9k

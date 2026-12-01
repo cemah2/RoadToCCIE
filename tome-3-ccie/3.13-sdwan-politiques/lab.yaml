@@ -4,8 +4,7 @@ short: SDWAN-Politiques
 level: 5
 duration: 4 h
 certifications:
-- CCIE EI 2.4
-- CCIE EI 2.5
+- CCIE EI 2.2
 - ENCOR 1.2
 networks:
   VPN512:

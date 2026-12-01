@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★☆ |
 | **Durée estimée** | 3 h |
-| **Blueprint** | ENARSI v1.2 2.3 (DMVPN) ; ENCOR v1.2 2.2.b ; CCIE EI 3.2 |
+| **Blueprint** | ENARSI v1.2 2.3 (DMVPN) ; ENCOR v1.2 2.2.b ; CCIE EI 3.3 |
 | **Prérequis** | Lab 2.21 (même topologie) |
 | **Technologies** | Méthode de dépannage par couches (transport, IKE, IPsec, NHRP, routage), `show dmvpn`, `show ip nhrp`, `show crypto ikev2 sa`, `show crypto ipsec sa`, `debug crypto ikev2`, `debug nhrp`, NAT-T forcé |
 

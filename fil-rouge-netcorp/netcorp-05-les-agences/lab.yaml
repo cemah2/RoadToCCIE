@@ -7,7 +7,7 @@ certifications:
 - ENARSI 2.3
 - ENARSI 1.2
 - ENCOR 2.2.b
-- CCIE EI 3.2
+- CCIE EI 3.3
 networks:
   DMVPN:
     x: 1300

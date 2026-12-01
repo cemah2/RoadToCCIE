@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 5 h |
-| **Blueprint** | CCIE EI v1.1 5.1 (sécurité des équipements), 5.2 (sécurité de l'infrastructure), ENCOR 5.1, ENARSI 3.1, ENARSI 3.3 |
+| **Blueprint** | CCIE EI v1.1 4.1 (sécurité des équipements : CoPP, AAA), 4.2 (sécurité du réseau : commutation, routeurs, IPv6), ENCOR 5.1, ENARSI 3.1, ENARSI 3.3 |
 | **Prérequis** | Labs 1.11, 2.27 à 2.29 |
 | **Technologies** | DHCP snooping (ports de confiance, option 82, limitation), Dynamic ARP Inspection et ACL ARP, IP Source Guard et liaisons statiques, port-security, storm-control, AAA local, `scrypt`, SSH v2 restreint, `login block-for`, vues CLI (*parser views*), CoPP, ACL d'infrastructure (iACL), uRPF strict |
 

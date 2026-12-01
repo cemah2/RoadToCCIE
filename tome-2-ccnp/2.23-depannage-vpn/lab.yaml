@@ -3,7 +3,7 @@ title: "Dépannage des VPN : DMVPN, NHRP, IKEv2 et IPsec"
 short: "Depannage-VPN"
 level: 4
 duration: "3 h"
-certifications: [ENARSI 2.3, ENCOR 2.2.b, CCIE EI 3.2]
+certifications: [ENARSI 2.3, ENCOR 2.2.b, CCIE EI 3.3]
 nodes:
   HUB: {kind: iol-l3, x: 470, y: 110, role: "Hub · siège", label_pos: top, addresses: [{if: lo1, ipv4: 192.168.0.1/24, desc: "LAN du siège"}, {if: tu0, ipv4: 10.100.0.1/24, desc: "DMVPN (NHS)"}]}
   INET: {kind: iol-isp, x: 470, y: 300, role: "Internet", label_pos: right}

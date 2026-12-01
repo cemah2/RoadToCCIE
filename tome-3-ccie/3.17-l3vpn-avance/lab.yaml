@@ -4,7 +4,7 @@ short: L3VPN-Avance
 level: 5
 duration: 5 h
 certifications:
-- CCIE EI 3.1
+- CCIE EI 3.2
 - Hors CCIE EI · opérateur (SPCOR)
 nodes:
   PE1:

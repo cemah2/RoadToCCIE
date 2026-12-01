@@ -3,7 +3,7 @@ title: "QoS : classification, marquage, files d'attente et lissage"
 short: "QoS"
 level: 4
 duration: "3 h 30"
-certifications: [ENCOR 1.4]
+certifications: [ENCOR 1.4, CCIE EI 4.4]
 nodes:
   VOIP-BR: {kind: iol-server, x: 110, y: 150, role: "Téléphone simulé (IP SLA)", label_pos: top}
   PC-BR: {kind: iol-server, x: 110, y: 420, role: "Poste de l'agence", label_pos: bottom}

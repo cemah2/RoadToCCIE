@@ -3,7 +3,7 @@ title: "Télémétrie : gNMI, MDT, Telegraf, InfluxDB et Grafana"
 short: "Telemetrie"
 level: 4
 duration: "4 h"
-certifications: [ENCOR 4.1, ENCOR 6.3, "Hors CCIE EI · automatisation (ENAUTO)"]
+certifications: [ENCOR 4.1, ENCOR 6.3, "Hors CCIE EI · automatisation (ENAUTO)", CCIE EI 5.3]
 networks:
   INTERNET: {x: 120, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
 nodes:

@@ -4,7 +4,7 @@ short: Interop-IPsec-BGP
 level: 4
 duration: 4 h
 certifications:
-- CCIE EI 3.2
+- CCIE EI 3.3
 - Hors CCIE EI · multi-constructeur
 networks:
   CLOUD:

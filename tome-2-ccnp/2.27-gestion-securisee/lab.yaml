@@ -3,7 +3,7 @@ title: "Gestion sécurisée : VRF de gestion, SSH, NTP authentifié, Syslog et S
 short: "Gestion-securisee"
 level: 4
 duration: "4 h"
-certifications: [ENCOR 3.3.a, ENCOR 4.1, ENCOR 5.1.a]
+certifications: [ENCOR 3.3.a, ENCOR 4.1, ENCOR 5.1.a, ENARSI 4.1, ENARSI 4.3, CCIE EI 4.3]
 networks:
   INTERNET: {x: 100, y: 110, shape: cloud, eve_type: pnet0, label: "Cloud0"}
 nodes:

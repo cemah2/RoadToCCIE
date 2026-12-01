@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 5 h |
-| **Blueprint** | CCIE EI v1.1 3.1 (L3VPN : topologies par RT, extranet, accès Internet) ; hors CCIE EI : opérateur (SPCOR) |
+| **Blueprint** | CCIE EI v1.1 3.2 (L3VPN : topologies par RT, extranet, accès Internet) ; hors CCIE EI : opérateur (SPCOR) |
 | **Prérequis** | Lab 3.16 (même topologie, dans son état final) |
 | **Technologies** | Topologie *hub and spoke* par *route targets* (deux VRF sur le PE du hub, sous-interfaces 802.1Q, `allowas-in`), extranet de services partagés (`export map` et RT additionnel, IOS XR et IOS-XE), table Internet dans une VRF, `import map` pour n'importer que la route par défaut, NAT côté client, contraintes des adresses qui se chevauchent |
 

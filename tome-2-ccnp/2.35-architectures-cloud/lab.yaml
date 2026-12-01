@@ -3,7 +3,7 @@ title: "Architectures : conception, SD-Access, SD-WAN et raccordement au cloud"
 short: "Architectures-cloud"
 level: 3
 duration: "4 h (2 h de conception, 2 h de pratique)"
-certifications: [ENCOR 1.1, ENCOR 1.2, ENCOR 1.3, ENCOR 4.5, ENCOR 2.2.b]
+certifications: [ENCOR 1.1, ENCOR 1.2, ENCOR 1.3, ENCOR 4.5, ENCOR 2.2.b, ENARSI 4.7]
 nodes:
   PC-HQ: {kind: vpcs, x: 90, y: 280, role: "Poste du siège"}
   EDGE: {kind: iol-l3, x: 300, y: 280, role: "Bordure de NetCorp · AS 65001", label_pos: top, addresses: [{if: lo0, ipv4: 10.2.255.10/32, desc: "Router-ID"}, {if: tu1, ipv4: 169.254.10.2/30, desc: "Tunnel 1 (actif)"}, {if: tu2, ipv4: 169.254.11.2/30, desc: "Tunnel 2 (secours)"}]}

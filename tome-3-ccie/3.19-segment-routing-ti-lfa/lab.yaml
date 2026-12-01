@@ -5,7 +5,7 @@ level: 5
 duration: 4 h
 certifications:
 - Hors CCIE EI · opérateur (SPCOR)
-- CCIE EI 3.1
+- CCIE EI 3.2
 nodes:
   PE1:
     kind: xrv9k

@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | CCIE EI v1.1 4.6 (QoS), ENCOR 1.6, ENARSI 2.2 |
+| **Blueprint** | CCIE EI v1.1 4.4 (QoS), ENCOR 1.4 (QoS) |
 | **Prérequis** | Lab 2.24 |
 | **Technologies** | MQC, frontière de confiance et remarquage, DSCP (EF, CS3, AF21, CS1), police à deux couleurs, QoS hiérarchique (lissage parent, LLQ et CBWFQ enfant), `bandwidth remaining`, WRED par DSCP, QoS sur interface tunnel et `qos pre-classify`, limitation de l'opérateur, mesure par IP SLA `udp-jitter` (gigue, pertes, MOS) |
 

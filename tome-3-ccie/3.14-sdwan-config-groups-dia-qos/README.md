@@ -4,7 +4,7 @@
 |---|---|
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
-| **Blueprint** | CCIE EI v1.1 2.2 (déploiement, modèles), 2.5 (politiques, QoS) ; ENCOR v1.2 1.2 |
+| **Blueprint** | CCIE EI v1.1 2.2.d (modèles de configuration), 2.2.f (politiques localisées, QoS) ; ENCOR v1.2 1.2 |
 | **Prérequis** | Lab 3.13 (dans le **même** lab EVE), lab 2.24 (QoS) |
 | **Technologies** | Groupes de configuration (profils système, transport et service, variables par équipement), déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport, route de service vers le VPN 0, `ip nat route vrf` ; politique localisée de QoS : classes de transfert, files, LLQ, lissage, classification par DSCP |
 

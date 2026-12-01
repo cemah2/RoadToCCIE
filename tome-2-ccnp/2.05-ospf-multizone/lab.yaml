@@ -3,7 +3,7 @@ title: "OSPF multizone : rôles des routeurs et types de LSA"
 short: "OSPF-Multizone"
 level: 3
 duration: "3 h"
-certifications: [ENCOR 3.2.b, ENARSI 1.10, CCIE EI 1.4]
+certifications: [ENCOR 3.2.b, ENARSI 1.10, CCIE EI 1.4, ENARSI 1.5]
 networks:
   BACKBONE: {x: 470, y: 110, width: 640, label: "Segment de backbone", subnet: 10.0.123.0/24}
 nodes:
