@@ -1,0 +1,144 @@
+# Lab 4.08 · DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 5 h |
+| **Blueprint** | CCIE EI v1.1 3.2 (DMVPN), 3.3 (IPsec), ENARSI 2.3, ENARSI 2.4 |
+| **Prérequis** | Labs 2.21 à 2.23 |
+| **Technologies** | Front-door VRF (`vrf forwarding`, `tunnel vrf`), IKEv2 (porte-clés, profil, `match fvrf`), IPsec en mode transport, mGRE et NHRP (deux NHS, authentification, `redirect`, `shortcut`), BGP à voisins dynamiques (`bgp listen range`), hubs réflecteurs de routes, `default-originate`, agrégat, préférence locale sortante, redistribution de BGP dans OSPF (`bgp redistribute-internal`), bascule entre hubs |
+
+## Contexte
+
+Le siège a deux hubs DMVPN sur Internet : H1 en principal, H2 en secours. Pour isoler la table Internet de la table de l'entreprise, chaque routeur DMVPN place son interface Internet dans une VRF `INET` (*front-door VRF*). Le routage dans le tunnel passe par BGP : les hubs acceptent les agences sans les connaître à l'avance. Trois agences sont censées être raccordées ; une seule l'est vraiment, et encore.
+
+## Règles
+
+- **INET** est l'Internet : n'y touche pas.
+- **CORE** ne change pas.
+- Pas de route statique dans la table globale (les routes par défaut de la VRF `INET` sont déjà en place).
+- Les agences ne reçoivent aucune configuration de préférence : tout se décide sur les hubs.
+
+## Topologie
+
+![Topologie du lab 4.08](topology.svg)
+
+<!-- labgen:resources:start -->
+**7 nœuds** : 6 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-08-DMVPN-Double-Hub.zip`](eve/Lab-4-08-DMVPN-Double-Hub.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **CORE** | Ethernet0/0 | `10.1.255.1/30` | H1 e0/1 |
+| **CORE** | Ethernet0/1 | `10.1.255.5/30` | H2 e0/1 |
+| **CORE** | Loopback0 | `10.1.254.254/32` | Router-ID |
+| **CORE** | Loopback1 | `10.1.1.1/24` | Utilisateurs du siège |
+| **H1** | Ethernet0/0 | `100.64.1.2/30` | INET e0/0 |
+| **H1** | Ethernet0/1 | `10.1.255.2/30` | CORE e0/0 |
+| **H1** | Loopback0 | `10.1.254.1/32` | Router-ID |
+| **H1** | Tunnel0 | `10.0.0.1/24` | DMVPN (réseau) |
+| **H2** | Ethernet0/0 | `100.64.2.2/30` | INET e0/1 |
+| **H2** | Ethernet0/1 | `10.1.255.6/30` | CORE e0/1 |
+| **H2** | Loopback0 | `10.1.254.2/32` | Router-ID |
+| **H2** | Tunnel0 | `10.0.0.2/24` | DMVPN (réseau) |
+| **INET** | Ethernet0/0 | `100.64.1.1/30` | H1 e0/0 |
+| **INET** | Ethernet0/1 | `100.64.2.1/30` | H2 e0/0 |
+| **INET** | Ethernet0/2 | `100.64.11.1/30` | S1 e0/0 |
+| **INET** | Ethernet0/3 | `100.64.12.1/30` | S2 e0/0 |
+| **INET** | Ethernet1/0 | `100.64.13.1/30` | S3 e0/0 |
+| **S1** | Ethernet0/0 | `100.64.11.2/30` | INET e0/2 |
+| **S1** | Loopback1 | `10.100.1.1/24` | LAN de l'agence 1 |
+| **S1** | Tunnel0 | `10.0.0.11/24` | DMVPN (réseau) |
+| **S2** | Ethernet0/0 | `100.64.12.2/30` | INET e0/3 |
+| **S2** | Loopback1 | `10.100.2.1/24` | LAN de l'agence 2 |
+| **S2** | Tunnel0 | `10.0.0.12/24` | DMVPN (réseau) |
+| **S3** | Ethernet0/0 | `100.64.13.2/30` | INET e1/0 |
+| **S3** | Loopback1 | `10.100.3.1/24` | LAN de l'agence 3 |
+| **S3** | Tunnel0 | `10.0.0.13/24` | DMVPN (réseau) |
+<!-- labgen:addressing:end -->
+
+| Élément | Valeur |
+|---|---|
+| VRF `INET` | Interface `Ethernet0/0` de chaque routeur DMVPN (`100.64.x.2/30`, passerelle `.1`) |
+| Tunnel | `Tunnel0`, `10.0.0.0/24` (H1 `.1`, H2 `.2`, S1 `.11`, S2 `.12`, S3 `.13`), clé 100, NHRP `network-id 1`, authentification `NhrpCCIE` |
+| NHS | H1 `10.0.0.1` (NBMA `100.64.1.2`), H2 `10.0.0.2` (NBMA `100.64.2.2`) |
+| IPsec | IKEv2, clé partagée `Dmvpn!CCIE2026`, AES-256 et SHA-256 en mode transport |
+| BGP | AS 65000 ; hubs réflecteurs, voisins dynamiques `10.0.0.0/24` (groupe `AGENCES`), minuteurs 5/15 s |
+| Siège | OSPF aire 0 entre CORE, H1 et H2 |
+| LAN des agences | `10.100.1.0/24`, `10.100.2.0/24`, `10.100.3.0/24` (agrégat `10.100.0.0/16`) |
+
+## Mise en place
+
+Importe `eve/Lab-4-08-DMVPN-Double-Hub.zip` et démarre tout. L'état initial est dans [`configs/initial/`](configs/initial/).
+
+## Tâches
+
+### Partie 1 : la front-door VRF et IPsec
+
+**Tâche 1.** S2 ne s'enregistre auprès d'aucun hub. Explique, en suivant un paquet NHRP de S2 vers H1, dans quelle table chaque adresse est cherchée. Corrige.
+
+**Tâche 2.** S1 ne monte aucune association IPsec. Diagnostique avec les commandes IKEv2 (et un `debug` ciblé si besoin), puis corrige. Pourquoi le profil, qui accepte pourtant « n'importe quelle » identité, ne convient-il pas ?
+
+### Partie 2 : le routage dans le tunnel
+
+**Tâche 3.** Les agences ne doivent recevoir des hubs que la route par défaut et `10.100.0.0/16`. Elles doivent préférer H1 pour tout, H2 ne servant qu'en secours, **sans aucune configuration sur les agences**.
+
+**Tâche 4.** CORE ne connaît aucune agence. Annonce-lui `10.100.0.0/16` seulement, en préférant H1. Vérifie que CORE apprend réellement la route : sinon, trouve ce qui manque.
+
+### Partie 3 : la phase 3
+
+**Tâche 5.** Depuis S1, lance deux fois `traceroute 10.100.3.1 source Loopback1`, puis depuis S3 deux fois `traceroute 10.100.1.1 source Loopback1`. Explique le premier passage par le hub, puis le chemin direct. Pourquoi le comportement n'est-il pas symétrique ? Corrige, et montre la route installée par NHRP et l'association IPsec directe entre agences.
+
+### Partie 4 : la bascule
+
+**Tâche 6.** Coupe l'interface Internet de H1. Mesure le temps de bascule des agences (un `ping` continu depuis S1 vers `10.1.1.1`), puis vérifie le chemin de retour sur CORE. Que devient le raccourci entre S1 et S3 ? Rétablis H1 : les agences reviennent-elles sur H1 ?
+
+**Tâche 7.** *(Papier)* Le siège hésite entre ce modèle « un nuage, deux hubs » et « deux nuages » (un tunnel et un opérateur par hub). Compare la résilience, la configuration des agences et l'usage de deux accès Internet par agence. Pourquoi la front-door VRF est-elle presque indispensable dès qu'une agence a un accès Internet local ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show dmvpn` (H1, H2) | Trois agences, état `UP`, attribut `D` |
+| `show crypto ikev2 sa` (S1) | SA `READY` avec `100.64.1.2` et `100.64.2.2`, `fvrf INET` |
+| `show ip bgp` (S1) | `0.0.0.0` et `10.100.0.0/16` par H1 (préférence 100) et H2 (50), plus son propre LAN |
+| `show ip route 10.100.0.0` (CORE) | `O E2`, métrique 10, par H1 |
+| `show ip route nhrp` (S1, après le trafic) | `H 10.100.3.0/24` par `10.0.0.13` |
+| `show crypto session` (S1) | Une session avec S3 (`100.64.13.2`) en plus des hubs |
+
+## Indices
+
+<details>
+<summary>Tâche 1</summary>
+
+L'interface tunnel est dans la table globale, mais l'adresse de destination NBMA (`100.64.1.2`) n'est connue que dans la VRF `INET`. Une commande dit au tunnel où chercher.
+</details>
+
+<details>
+<summary>Tâche 4</summary>
+
+Par défaut, `redistribute bgp` dans un IGP ne reprend pas les routes apprises en iBGP.
+</details>
+
+## Pour aller plus loin
+
+- Donne à S3 un accès Internet local (NAT de la table globale vers la VRF `INET`) tout en gardant le reste par le siège.
+- Ajoute une QoS par tunnel sur les hubs (`ip nhrp group` côté agences, `ip nhrp map group` côté hubs).
+- Passe au modèle à deux nuages et compare la bascule.
+
+## Questions d'entretien
+
+1. Qu'est-ce qu'une front-door VRF, et que règle-t-elle ?
+2. Différences entre les phases 1, 2 et 3 de DMVPN ?
+3. Comment fonctionnent la redirection et le raccourci NHRP ?
+4. Pourquoi un `match fvrf` dans le profil IKEv2 ?
+5. Quel intérêt aux voisins BGP dynamiques sur un hub ?
+6. Pourquoi les hubs n'envoient-ils qu'un agrégat en phase 3 ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et [`configs/solution/`](configs/solution/).

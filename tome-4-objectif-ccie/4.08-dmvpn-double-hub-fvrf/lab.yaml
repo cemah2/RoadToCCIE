@@ -1,0 +1,180 @@
+id: '4.08'
+title: 'DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3'
+short: DMVPN-Double-Hub
+level: 5
+duration: 5 h
+certifications:
+- CCIE EI 3.2
+- CCIE EI 3.3
+- ENARSI 2.3
+- ENARSI 2.4
+nodes:
+  CORE:
+    kind: iol-l3
+    x: 640
+    y: 60
+    role: Cœur du siège · 10.1.0.0/16
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.1.254.254/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.1.1.1/24
+      desc: Utilisateurs du siège
+  H1:
+    kind: iol-l3
+    x: 420
+    y: 200
+    role: Hub principal
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.1.254.1/32
+      desc: Router-ID
+  H2:
+    kind: iol-l3
+    x: 860
+    y: 200
+    role: Hub de secours
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.1.254.2/32
+      desc: Router-ID
+  INET:
+    kind: iol-isp
+    x: 420
+    y: 410
+    role: Internet
+    label_pos: left
+  S1:
+    kind: iol-l3
+    x: 260
+    y: 620
+    role: Agence 1
+    label_pos: bottom
+    addresses:
+    - if: lo1
+      ipv4: 10.100.1.1/24
+      desc: LAN de l'agence 1
+  S2:
+    kind: iol-l3
+    x: 640
+    y: 640
+    role: Agence 2
+    label_pos: bottom
+    addresses:
+    - if: lo1
+      ipv4: 10.100.2.1/24
+      desc: LAN de l'agence 2
+  S3:
+    kind: iol-l3
+    x: 1020
+    y: 620
+    role: Agence 3
+    label_pos: bottom
+    addresses:
+    - if: lo1
+      ipv4: 10.100.3.1/24
+      desc: LAN de l'agence 3
+groups:
+- name: Siège
+  nodes:
+  - CORE
+  - H1
+  - H2
+  color: blue
+  pad: 55
+networks:
+  DMVPN:
+    x: 860
+    y: 410
+    shape: cloud
+    overlay: true
+    label: DMVPN Tunnel0 · 10.0.0.0/24
+links:
+- a: CORE:e0/0
+  b: H1:e0/1
+  style: routed
+  subnet: 10.1.255.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_dist: 62
+- a: CORE:e0/1
+  b: H2:e0/1
+  style: routed
+  subnet: 10.1.255.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_dist: 62
+- a: INET:e0/0
+  b: H1:e0/0
+  style: wan
+  subnet: 100.64.1.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: INET:e0/1
+  b: H2:e0/0
+  style: wan
+  subnet: 100.64.2.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: INET:e0/2
+  b: S1:e0/0
+  style: wan
+  subnet: 100.64.11.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: INET:e0/3
+  b: S2:e0/0
+  style: wan
+  subnet: 100.64.12.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: INET:e1/0
+  b: S3:e0/0
+  style: wan
+  subnet: 100.64.13.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: H1:tu0
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.0.0/24
+  a_ip: '.1'
+  b_ip: null
+  show_subnet: false
+- a: H2:tu0
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.0.0/24
+  a_ip: '.2'
+  b_ip: null
+  show_subnet: false
+- a: S1:tu0
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.0.0/24
+  a_ip: '.11'
+  b_ip: null
+  show_subnet: false
+- a: S2:tu0
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.0.0/24
+  a_ip: '.12'
+  b_ip: null
+  show_subnet: false
+- a: S3:tu0
+  b: net:DMVPN
+  style: tunnel
+  subnet: 10.0.0.0/24
+  a_ip: '.13'
+  b_ip: null
+  show_subnet: false
