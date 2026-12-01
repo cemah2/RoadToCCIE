@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
 | **Blueprint** | CCIE EI v1.1 1.2 (redistribution, filtrage, distance administrative), ENARSI 1.2, ENARSI 1.3 |
-| **Prérequis** | Labs 2.10 à 2.12, 4.01, 4.02 |
+| **Prérequis** | Labs 2.10, 4.01 et 4.02 |
 | **Technologies** | Redistribution mutuelle en deux points, métrique d'amorçage, réinjection et boucles, conditions de course à la convergence, étiquettes de route, distance administrative par préfixe, redistribution EIGRP vers EIGRP, résumé vers un partenaire et routes de rejet, résumé d'ASBR OSPF avec étiquette, `discard-route` |
 
 ## Contexte

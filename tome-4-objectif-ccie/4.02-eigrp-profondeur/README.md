@@ -5,7 +5,7 @@
 | **Niveau** | ★★★★★ |
 | **Durée estimée** | 4 h |
 | **Blueprint** | CCIE EI v1.1 1.3 (EIGRP), ENARSI 1.9, ENARSI 1.1 |
-| **Prérequis** | Labs 2.09 à 2.12 |
+| **Prérequis** | Lab 2.09 |
 | **Technologies** | Valeurs K, Router-ID et routes externes, stub (`receive-only`, `connected`, `summary`, `redistributed`, `leak-map`), condition de faisabilité et `variance`, migration du mode classique au mode nommé sans coupure (`eigrp upgrade-cli`), métriques larges et `rib-scale`, résumé avec `leak-map`, bornage des requêtes, étiquettes de route, authentification HMAC-SHA-256 |
 
 ## Contexte

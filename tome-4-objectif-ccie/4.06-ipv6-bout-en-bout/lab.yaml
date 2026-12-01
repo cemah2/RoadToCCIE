@@ -1,0 +1,153 @@
+id: '4.06'
+title: 'IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4'
+short: IPv6-Bout-En-Bout
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 1.6
+- CCIE EI 5.3
+- ENARSI 1.10.a
+- ENCOR 3.3
+nodes:
+  ISP:
+    kind: iol-isp
+    x: 640
+    y: 100
+    role: Opérateur · délégation /48
+    label_pos: top
+    addresses:
+    - if: lo1
+      ipv6: 2001:db8:ffff::1/64
+      desc: Internet IPv6
+  R1:
+    kind: iol-l3
+    x: 380
+    y: 260
+    role: Bordure du siège
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv6: 2001:db8:a00::1/128
+      desc: HQ-PD ::1/128 (préfixe délégué)
+  BR:
+    kind: iol-l3
+    x: 900
+    y: 260
+    role: Agence (IPv4 seulement chez l'opérateur)
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv6: 2001:db8:a00::3/128
+      desc: Router-ID OSPFv3 10.255.0.3
+  PC2:
+    kind: vpcs
+    x: 900
+    y: 450
+    role: SLAAC
+    label_pos: right
+  SW1:
+    kind: iol-l3sw
+    x: 380
+    y: 430
+    role: Distribution · DHCPv6
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv6: 2001:db8:a00::2/128
+      desc: Router-ID OSPFv3 10.255.0.2
+    - if: vl10
+      ipv6: 2001:db8:a00:10::1/64
+      desc: 'UTILISATEURS : SLAAC et DHCPv6 sans état'
+    - if: vl20
+      ipv6: 2001:db8:a00:20::1/64
+      desc: 'SERVEURS : DHCPv6 avec état'
+  SW2:
+    kind: iol-l2
+    x: 380
+    y: 600
+    role: Accès · sécurité du premier saut
+    label_pos: left
+  PC1:
+    kind: vpcs
+    x: 170
+    y: 770
+    role: VLAN 10 · SLAAC
+    label_pos: bottom
+  ROGUE:
+    kind: iol-l3
+    x: 380
+    y: 770
+    role: VLAN 10 · inconnu
+    label_pos: bottom
+  SRV1:
+    kind: iol-l3
+    x: 590
+    y: 770
+    role: VLAN 20 · DHCPv6
+    label_pos: bottom
+groups:
+- name: Siège
+  nodes:
+  - R1
+  - SW1
+  - SW2
+  - PC1
+  - ROGUE
+  - SRV1
+  color: blue
+  pad: 60
+- name: Agence
+  nodes:
+  - BR
+  - PC2
+  color: green
+  pad: 85
+links:
+- a: ISP:e0/0
+  b: R1:e0/0
+  style: wan
+  subnet: 198.51.100.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:f::/64
+  a_ip6: ::1
+  b_ip6: slaac
+- a: ISP:e0/1
+  b: BR:e0/0
+  style: wan
+  subnet: 198.51.100.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: IPv4 seulement
+- a: R1:e0/1
+  b: SW1:e0/0
+  style: routed
+  ipv6: 2001:db8:a00:ff::/64
+  a_ip6: ::1
+  b_ip6: ::2
+- a: R1:tu0
+  b: BR:tu0
+  style: tunnel
+  ipv6: 2001:db8:a00:fe::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  label: Tunnel 6in4
+- a: SW1:e0/1
+  b: SW2:e0/0
+  style: trunk
+  label: 802.1Q 10,20
+- a: SW2:e0/1
+  b: PC1:eth0
+  style: access
+- a: SW2:e0/2
+  b: ROGUE:e0/0
+  style: access
+- a: SW2:e0/3
+  b: SRV1:e0/0
+  style: access
+- a: BR:e0/1
+  b: PC2:eth0
+  style: access
+  ipv6: 2001:db8:a00:30::/64
+  a_ip6: ::1
+  b_ip6: slaac

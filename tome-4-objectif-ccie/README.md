@@ -32,4 +32,5 @@ Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switch
 | [4.03](4.03-bgp-profondeur/) | [BGP en profondeur : confédération, local-as, communautés et politiques des opérateurs](4.03-bgp-profondeur/) | ★★★★★ | 5 h | CCIE EI 1.5, ENARSI 1.11, ENARSI 1.2 |
 | [4.04](4.04-redistribution-multipoint/) | [Redistribution multipoint : étiquettes, distances administratives et domaines imbriqués](4.04-redistribution-multipoint/) | ★★★★★ | 4 h | CCIE EI 1.2, ENARSI 1.2, ENARSI 1.3 |
 | [4.05](4.05-multicast-avance/) | [Multicast avancé : BSR, Auto-RP, SSM, MSDP et MBGP entre deux domaines](4.05-multicast-avance/) | ★★★★★ | 5 h | CCIE EI 4.4, ENARSI 1.12, ENCOR 3.3.d |
+| [4.06](4.06-ipv6-bout-en-bout/) | [IPv6 de bout en bout : délégation de préfixe, SLAAC et DHCPv6, sécurité du premier saut, OSPFv3 et tunnel 6in4](4.06-ipv6-bout-en-bout/) | ★★★★★ | 4 h | CCIE EI 1.6, CCIE EI 5.3, ENARSI 1.10.a, ENCOR 3.3 |
 <!-- labgen:catalog:end -->
