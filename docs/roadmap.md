@@ -159,7 +159,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 4.07 | QoS de bout en bout : frontière de confiance, marquage, QoS hiérarchique sur tunnel et mesure par IP SLA | ✅ |
 | 4.08 | DMVPN double hub et front-door VRF : IKEv2, BGP dynamique et raccourcis de phase 3 | ✅ |
 | 4.09 | Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections | ✅ |
-| 4.10 | Sécurité de l'infrastructure en profondeur | ⏳ |
+| 4.10 | Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF | ✅ |
 | **Conception** | | |
 | 4.11 | Atelier de conception : du besoin à l'architecture | ⏳ |
 | 4.12 | Migration sans coupure | ⏳ |

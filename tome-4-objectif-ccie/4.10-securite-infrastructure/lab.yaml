@@ -1,0 +1,134 @@
+id: '4.10'
+title: 'Sécurité de l''infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF'
+short: Securite-Infrastructure
+level: 5
+duration: 5 h
+certifications:
+- CCIE EI 5.1
+- CCIE EI 5.2
+- ENCOR 5.1
+- ENARSI 3.1
+- ENARSI 3.3
+nodes:
+  ISP:
+    kind: iol-isp
+    x: 640
+    y: 90
+    role: AS 64500 · Internet (et attaquant)
+    label_pos: right
+    addresses:
+    - if: lo1
+      ipv4: 8.8.8.8/24
+      desc: Internet
+  EDGE:
+    kind: iol-l3
+    x: 640
+    y: 260
+    role: AS 65010 · bordure
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 203.0.113.1/32
+      desc: Router-ID, gestion
+  CORE:
+    kind: iol-l3
+    x: 640
+    y: 430
+    role: Passerelle · serveur DHCP
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 203.0.113.2/32
+      desc: Router-ID, gestion
+    - if: e0/1.10
+      ipv4: 203.0.113.129/25
+      desc: Passerelle VLAN 10 UTILISATEURS
+    - if: e0/1.99
+      ipv4: 10.99.0.1/24
+      desc: Passerelle VLAN 99 ADMINISTRATION
+  ACC:
+    kind: iol-l2
+    x: 640
+    y: 600
+    role: Accès · sécurité L2
+    label_pos: left
+  PC1:
+    kind: vpcs
+    x: 280
+    y: 780
+    role: VLAN 10 · DHCP
+    label_pos: bottom
+  PRN:
+    kind: iol-l3
+    x: 520
+    y: 780
+    role: VLAN 10 · imprimante, adresse fixe
+    label_pos: bottom
+    addresses:
+    - if: e0/0
+      ipv4: 203.0.113.200/25
+      desc: Adresse fixe, MAC 0200.0000.0200
+  ATK:
+    kind: iol-l3
+    x: 760
+    y: 780
+    role: VLAN 10 · intrus
+    label_pos: bottom
+    addresses:
+    - if: e0/0
+      ipv4: 203.0.113.250/25
+      desc: Adresse choisie par l'intrus
+    - if: lo0
+      ipv4: 198.18.0.1/32
+      desc: Adresse usurpable
+  ADMIN:
+    kind: iol-l3
+    x: 1000
+    y: 780
+    role: VLAN 99 · poste d'administration
+    label_pos: bottom
+    addresses:
+    - if: e0/0
+      ipv4: 10.99.0.10/24
+      desc: Poste d'administration
+groups:
+- name: AS 65010
+  nodes:
+  - EDGE
+  - CORE
+  - ACC
+  - PC1
+  - PRN
+  - ATK
+  - ADMIN
+  color: blue
+  pad: 50
+links:
+- a: ISP:e0/0
+  b: EDGE:e0/0
+  style: wan
+  subnet: 198.51.100.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: EDGE:e0/1
+  b: CORE:e0/0
+  style: routed
+  subnet: 203.0.113.16/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: CORE:e0/1
+  b: ACC:e0/0
+  style: trunk
+  label: 802.1Q 10,99
+- a: ACC:e0/1
+  b: PC1:eth0
+  style: access
+- a: ACC:e0/2
+  b: PRN:e0/0
+  style: access
+- a: ACC:e0/3
+  b: ATK:e0/0
+  style: access
+- a: ACC:e1/0
+  b: ADMIN:e0/0
+  style: access
