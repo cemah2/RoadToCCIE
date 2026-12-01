@@ -1,0 +1,159 @@
+# Lab 4.13 · Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC
+
+| | |
+|---|---|
+| **Niveau** | ★★★★★ |
+| **Durée estimée** | 4 h |
+| **Blueprint** | CCIE EI v1.1 1.4, 1.5 (convergence BGP), 4.5 (redondance de passerelle), ENARSI 1.10, ENCOR 3.3.c |
+| **Prérequis** | Labs 2.04, 4.01, 4.03 |
+| **Technologies** | Mesure de la convergence (IP SLA `udp-jitter` à 50 paquets/s), HSRP en millisecondes et délai de préemption, suivi d'objets (liste booléenne), BFD pour OSPF et eBGP, temporisations SPF et LSA, LFA (*IP FRR*) par préfixe, BGP PIC Edge (`additional-paths install`, `advertise-best-external`), redémarrage gracieux (papier) |
+
+## Contexte
+
+L'application métier, hébergée chez un hébergeur (H2), coupe ses sessions après deux secondes sans réponse. Le réseau de l'agence est redondant partout : deux passerelles, deux routeurs de cœur, deux liens vers l'hébergeur. Et pourtant, chaque panne coupe l'application, parfois plusieurs minutes. Objectif : **moins d'une seconde d'interruption** pour toute panne simple.
+
+Particularité utile : dans EVE, quand une interface IOL est arrêtée, l'interface d'en face reste `up` (comme derrière un commutateur ou un transport opérateur). La détection repose donc sur les protocoles, pas sur la perte de porteuse.
+
+## Règles
+
+- **ISP** est l'hébergeur : BFD est déjà actif de son côté ; n'y touche pas.
+- Les pannes se simulent par `shutdown` sur **un seul** côté du lien.
+- Pas de route statique (hormis l'ancre BGP de C1 et C2, déjà en place).
+
+## Topologie
+
+![Topologie du lab 4.13](topology.svg)
+
+<!-- labgen:resources:start -->
+**8 nœuds** : 6 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
+**RAM estimée** : ~4.7 Go · Fichier EVE : [`eve/Lab-4-13-HA-Convergence.zip`](eve/Lab-4-13-HA-Convergence.zip)
+<!-- labgen:resources:end -->
+
+## Plan d'adressage
+
+<!-- labgen:addressing:start -->
+| Équipement | Interface | IPv4 | Connecté à / rôle |
+|---|---|---|---|
+| **H1** | Ethernet0/0 | - | SW e0/0 |
+| **H1** | Ethernet0/0 | `10.1.10.10/24` | Hôte de mesure |
+| **SW** | Ethernet0/0 | - | H1 e0/0 |
+| **SW** | Ethernet0/1 | - | G1 e0/2 |
+| **SW** | Ethernet0/2 | - | G2 e0/2 |
+| **G1** | Ethernet0/0 | `10.1.0.1/30` | C1 e0/0 |
+| **G1** | Ethernet0/1 | `10.1.0.5/30` | C2 e0/1 |
+| **G1** | Ethernet0/2 | - | SW e0/1 |
+| **G1** | Ethernet0/2 | `10.1.10.2/24` | LAN (VIP 10.1.10.1) |
+| **G1** | Loopback0 | `10.1.255.1/32` | Router-ID |
+| **G2** | Ethernet0/0 | `10.1.0.9/30` | C2 e0/0 |
+| **G2** | Ethernet0/1 | `10.1.0.13/30` | C1 e0/1 |
+| **G2** | Ethernet0/2 | - | SW e0/2 |
+| **G2** | Ethernet0/2 | `10.1.10.3/24` | LAN (VIP 10.1.10.1) |
+| **G2** | Loopback0 | `10.1.255.2/32` | Router-ID |
+| **C1** | Ethernet0/0 | `10.1.0.2/30` | G1 e0/0 |
+| **C1** | Ethernet0/1 | `10.1.0.14/30` | G2 e0/1 |
+| **C1** | Ethernet0/2 | `10.1.0.17/30` | C2 e0/2 |
+| **C1** | Ethernet0/3 | `198.51.100.2/30` | ISP e0/0 |
+| **C1** | Loopback0 | `10.1.255.11/32` | Router-ID |
+| **C2** | Ethernet0/0 | `10.1.0.10/30` | G2 e0/0 |
+| **C2** | Ethernet0/1 | `10.1.0.6/30` | G1 e0/1 |
+| **C2** | Ethernet0/2 | `10.1.0.18/30` | C1 e0/2 |
+| **C2** | Ethernet0/3 | `198.51.100.6/30` | ISP e0/1 |
+| **C2** | Loopback0 | `10.1.255.12/32` | Router-ID |
+| **ISP** | Ethernet0/0 | `198.51.100.1/30` | C1 e0/3 |
+| **ISP** | Ethernet0/1 | `198.51.100.5/30` | C2 e0/3 |
+| **ISP** | Ethernet0/2 | `10.99.0.1/24` | H2 e0/0 |
+| **H2** | Ethernet0/0 | `10.99.0.10/24` | ISP e0/2 |
+<!-- labgen:addressing:end -->
+
+| Élément | Valeur |
+|---|---|
+| Passerelle | HSRPv2 groupe 1, VIP `10.1.10.1` ; G1 actif (priorité 110) |
+| Cœur | OSPF aire 0, liens point à point, référence 100 Gb/s ; C1 et C2 annoncent la route par défaut (métriques 10 et 20) |
+| BGP | AS 65001 (C1, C2, iBGP entre loopbacks) ; ISP AS 64500 annonce `10.99.0.0/24` et la route par défaut ; C1 principal (préférence 200), C2 secours (préfixe allongé deux fois vers ISP) |
+| BFD | 100 ms, multiplicateur 3 |
+
+## Mesurer
+
+H1 envoie en continu 1000 paquets espacés de 20 ms vers H2 (une mesure toutes les 30 s) :
+
+```
+H1# show ip sla statistics 1 | include Loss|Number of
+```
+
+Chaque paquet perdu représente 20 ms d'interruption. Pour les pannes longues (plusieurs dizaines de secondes), un `ping 10.99.0.10 repeat 1000` lancé depuis H1 suffit.
+
+## Mise en place
+
+Importe `eve/Lab-4-13-HA-Convergence.zip` et démarre tout. L'état initial (configurations par défaut, tout fonctionne) est dans [`configs/initial/`](configs/initial/).
+
+## Tâches
+
+### Partie 1 : mesurer l'existant
+
+**Tâche 1.** Mesure l'interruption pour trois pannes, en remettant tout en état entre chacune : (a) arrêt de G1 (toutes ses interfaces) ; (b) `shutdown` de `Ethernet0/0` de C1 (lien G1–C1, vu de C1) ; (c) `shutdown` de `Ethernet0/0` d'ISP (lien vers C1, vu d'ISP). Explique chaque durée par le minuteur responsable.
+
+### Partie 2 : la passerelle
+
+**Tâche 2.** Ramène la bascule de passerelle sous la seconde. Quand G1 revient, il doit reprendre son rôle, mais pas avant que son routage soit prêt. G1 doit aussi céder sa place s'il perd **ses deux** liens vers le cœur (pas un seul).
+
+### Partie 3 : le cœur
+
+**Tâche 3.** Active BFD sur les liens du cœur pour OSPF. Accélère le calcul SPF et la génération des LSA sans risquer l'instabilité en cas de rafale. Mesure la panne (b).
+
+**Tâche 4.** Active LFA sur G1 et G2. Montre, pour la route par défaut, le chemin de secours précalculé. Le gain est-il visible sur la panne (b) ? Dans quel cas LFA ne trouve-t-il pas de chemin sans boucle ?
+
+### Partie 4 : la sortie BGP
+
+**Tâche 5.** Active BFD pour les sessions eBGP. Mesure la panne (c).
+
+**Tâche 6.** Rends la bascule de C1 vers C2 indépendante du temps de calcul de BGP : C1 doit déjà avoir installé un chemin de secours. Pourquoi faut-il agir aussi sur C2 ? Mesure de nouveau la panne (c).
+
+### Partie 5 : bilan
+
+**Tâche 7.** Dresse le tableau des trois pannes, avant et après. Quelle panne simple reste au-dessus d'une seconde, s'il y en a une ?
+
+**Tâche 8.** *(Papier)* Le redémarrage gracieux (NSF/GR) et BFD semblent contradictoires : l'un veut garder les routes pendant un redémarrage, l'autre veut détecter une panne au plus vite. Comment les deux cohabitent-ils sur un routeur à double superviseur ?
+
+## Vérifications et résultats attendus
+
+| Commande | Résultat attendu |
+|---|---|
+| `show standby brief` (G1) | Actif, minuteurs 250/750 ms |
+| `show bfd neighbors` (G1, C1) | Sessions `Up` vers chaque voisin OSPF (et ISP pour C1) |
+| `show ip ospf fast-reroute prefix-summary` (G1) | Préfixes protégés |
+| `show ip route repair-paths 0.0.0.0` (G1) | Chemin de secours par l'autre routeur de cœur |
+| `show ip bgp 10.99.0.0` (C1) | Meilleur chemin par ISP, chemin `backup/repair` par C2 |
+| Mesures des pannes (a), (b), (c) | Moins d'une seconde chacune |
+
+## Indices
+
+<details>
+<summary>Tâche 1</summary>
+
+HSRP : minuteur de maintien de 10 s ; OSPF : intervalle de mort de 40 s ; BGP : temps de maintien de 180 s. Aucune interface ne tombe : seuls ces minuteurs détectent la panne.
+</details>
+
+<details>
+<summary>Tâche 6</summary>
+
+Un routeur BGP n'annonce que son meilleur chemin. Si C2 préfère passer par C1, que peut-il annoncer à C1 comme chemin de secours ?
+</details>
+
+## Pour aller plus loin
+
+- Remplace HSRP par VRRPv3 avec BFD, et compare.
+- Ajoute `ip event dampening` sur les liens du cœur et provoque des battements.
+- Mesure l'effet de `carrier-delay` sur une vraie perte de porteuse (`shutdown` des deux côtés).
+
+## Questions d'entretien
+
+1. Qu'est-ce que BFD, et pourquoi le préférer à des minuteurs de protocole réduits ?
+2. Comment fonctionnent les temporisations exponentielles de SPF ?
+3. Qu'est-ce qu'un LFA, et quelle condition doit-il remplir ?
+4. Qu'est-ce que BGP PIC Edge, et que faut-il pour qu'il ait un chemin de secours ?
+5. Pourquoi un délai de préemption HSRP ?
+6. Comment NSF/GR et BFD cohabitent-ils ?
+
+## Solution
+
+[SOLUTION.md](SOLUTION.md) et [`configs/solution/`](configs/solution/).

@@ -1,0 +1,163 @@
+id: '4.13'
+title: 'Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC'
+short: HA-Convergence
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 1.4
+- CCIE EI 1.5
+- CCIE EI 4.5
+- ENARSI 1.10
+- ENCOR 3.3.c
+nodes:
+  H1:
+    kind: iol-l3
+    x: 110
+    y: 330
+    role: Hôte · 10.1.10.10
+    label_pos: bottom
+    addresses:
+    - if: e0/0
+      ipv4: 10.1.10.10/24
+      desc: Hôte de mesure
+  SW:
+    kind: iol-l2
+    x: 290
+    y: 330
+    role: Accès
+    label_pos: bottom
+  G1:
+    kind: iol-l3
+    x: 500
+    y: 190
+    role: Passerelle HSRP active
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.1/32
+      desc: Router-ID
+    - if: e0/2
+      ipv4: 10.1.10.2/24
+      desc: LAN (VIP 10.1.10.1)
+  G2:
+    kind: iol-l3
+    x: 500
+    y: 470
+    role: Passerelle HSRP de secours
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.2/32
+      desc: Router-ID
+    - if: e0/2
+      ipv4: 10.1.10.3/24
+      desc: LAN (VIP 10.1.10.1)
+  C1:
+    kind: iol-l3
+    x: 820
+    y: 190
+    role: Cœur · eBGP principal
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.11/32
+      desc: Router-ID
+  C2:
+    kind: iol-l3
+    x: 820
+    y: 470
+    role: Cœur · eBGP de secours
+    label_pos: bottom
+    addresses:
+    - if: lo0
+      ipv4: 10.1.255.12/32
+      desc: Router-ID
+  ISP:
+    kind: iol-isp
+    x: 1100
+    y: 330
+    role: AS 64500
+    label_pos: top
+  H2:
+    kind: iol-l3
+    x: 1320
+    y: 330
+    role: Serveur distant · 10.99.0.10
+    label_pos: bottom
+groups:
+- name: AS 65001
+  nodes:
+  - SW
+  - G1
+  - G2
+  - C1
+  - C2
+  color: blue
+  pad: 55
+links:
+- a: H1:e0/0
+  b: SW:e0/0
+  style: access
+- a: SW:e0/1
+  b: G1:e0/2
+  style: access
+- a: SW:e0/2
+  b: G2:e0/2
+  style: access
+- a: G1:e0/0
+  b: C1:e0/0
+  style: routed
+  subnet: 10.1.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: G1:e0/1
+  b: C2:e0/1
+  style: routed
+  subnet: 10.1.0.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+  b_dist: 75
+- a: G2:e0/0
+  b: C2:e0/0
+  style: routed
+  subnet: 10.1.0.8/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: G2:e0/1
+  b: C1:e0/1
+  style: routed
+  subnet: 10.1.0.12/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+  b_dist: 75
+- a: C1:e0/2
+  b: C2:e0/2
+  style: routed
+  subnet: 10.1.0.16/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+  b_dist: 50
+  a_dist: 50
+- a: ISP:e0/0
+  b: C1:e0/3
+  style: wan
+  subnet: 198.51.100.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: ISP:e0/1
+  b: C2:e0/3
+  style: wan
+  subnet: 198.51.100.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: ISP:e0/2
+  b: H2:e0/0
+  style: access
+  subnet: 10.99.0.0/24
+  a_ip: '.1'
+  b_ip: '.10'
