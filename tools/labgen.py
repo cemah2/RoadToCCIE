@@ -773,9 +773,10 @@ def catalog_cmd(catalog: dict) -> None:
             y = yaml.safe_load(f)
         labs.append((d, y))
 
-    def sortkey(item):
+    def sortkey(item):  # tomes, puis fil rouge (NC.xx), puis Parcours Métier (M.xx)
         lid = str(item[1]["id"])
-        return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", lid)]
+        rang = 2 if lid.startswith("M.") else 1 if lid.startswith("NC.") else 0
+        return [rang] + [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", lid)]
 
     labs.sort(key=sortkey)
 

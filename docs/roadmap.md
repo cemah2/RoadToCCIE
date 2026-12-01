@@ -181,7 +181,7 @@ Ce qui fait la différence entre un candidat certifié et un ingénieur réseau 
 
 | Module | Titre | Statut |
 |---|---|---|
-| M.01 | Documenter un réseau : schémas, plans d'adressage, NetBox | ⏳ |
+| M.01 | Documenter un réseau : schémas, plans d'adressage, NetBox | ✅ |
 | M.02 | Gérer un changement : MOP, fenêtre de maintenance, retour arrière | ⏳ |
 | M.03 | Méthodologie de dépannage et gestion des tickets | ⏳ |
 | M.04 | Exploitation et conformité : sauvegardes, audits, durcissement | ⏳ |

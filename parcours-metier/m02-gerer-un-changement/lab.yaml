@@ -1,0 +1,236 @@
+id: M.02
+title: 'Gérer un changement : MOP, fenêtre de maintenance, retour arrière'
+short: M02-Changement
+level: 4
+duration: 4 h
+certifications:
+- 'Métier : gestion du changement'
+- ENCOR 3.2.b
+- ENCOR 3.3.b
+- ENCOR 4.4
+- ENARSI 1.10
+nodes:
+  ISP1:
+    kind: iol-isp
+    x: 780
+    y: 90
+    role: Opérateur principal
+    label_pos: top
+    addresses:
+    - if: lo1
+      ipv4: 8.8.8.8/24
+      desc: Internet
+    - if: lo2
+      ipv4: 9.9.9.9/32
+      desc: Cible de la sonde IP SLA (M.02)
+  ISP2:
+    kind: iol-isp
+    x: 500
+    y: 90
+    role: Second opérateur (M.02)
+    label_pos: left
+    addresses:
+    - if: lo1
+      ipv4: 1.1.1.1/24
+      desc: Internet (second opérateur)
+  RTR-SIEGE:
+    kind: iol-l3
+    x: 640
+    y: 250
+    role: Routeur du siège
+    label_pos: left
+  RTR-ANNEXE:
+    kind: iol-l3
+    x: 1260
+    y: 420
+    role: Routeur de l'annexe
+    label_pos: right
+  PC-ANNEXE:
+    kind: vpcs
+    x: 1260
+    y: 600
+    role: Poste de l'annexe
+    label_pos: bottom
+  SW-COEUR:
+    kind: iol-l3sw
+    x: 640
+    y: 420
+    role: Cœur · passerelles · DHCP
+    label_pos: left
+    addresses:
+    - if: vl10
+      ipv4: 10.10.10.1/24
+      desc: VLAN 10 BUREAUX
+    - if: vl20
+      ipv4: 10.10.20.1/24
+      desc: VLAN 20 TELEPHONIE
+    - if: vl30
+      ipv4: 10.10.30.1/24
+      desc: VLAN 30 IMPRIMANTES
+    - if: vl99
+      ipv4: 10.10.99.1/24
+      desc: VLAN 99 ADMINISTRATION
+  SW-ETG1:
+    kind: iol-l2
+    x: 420
+    y: 590
+    role: Étage 1
+    label_pos: left
+    addresses:
+    - if: vl99
+      ipv4: 10.10.99.11/24
+      desc: Administration
+  SW-ETG2:
+    kind: iol-l2
+    x: 860
+    y: 590
+    role: Étage 2
+    label_pos: right
+    addresses:
+    - if: vl99
+      ipv4: 10.10.99.12/24
+      desc: Administration
+  SW-ACCUEIL:
+    kind: iol-l2
+    x: 860
+    y: 760
+    role: Sous l'accueil
+    label_pos: right
+    addresses:
+    - if: vl99
+      ipv4: 10.10.99.13/24
+      desc: Administration
+  PC-COMPTA:
+    kind: vpcs
+    x: 300
+    y: 760
+    role: Comptabilité
+    label_pos: bottom
+  ADMIN:
+    kind: linux-server
+    x: 540
+    y: 760
+    role: Poste d'administration
+    label_pos: right
+    no_config: true
+    ram: 4096
+    cpu: 4
+    addresses:
+    - if: e0
+      ipv4: 10.10.99.10/24
+      desc: À configurer (Netplan)
+  PC-ACCUEIL:
+    kind: vpcs
+    x: 1060
+    y: 760
+    role: Accueil
+    label_pos: bottom
+  IMPRIMANTE:
+    kind: vpcs
+    x: 860
+    y: 920
+    role: Imprimante
+    label_pos: bottom
+    addresses:
+    - if: eth0
+      ipv4: 10.10.30.50/24
+      desc: Adresse fixe
+groups:
+- name: Siège
+  nodes:
+  - RTR-SIEGE
+  - SW-COEUR
+  - SW-ETG1
+  - SW-ETG2
+  - SW-ACCUEIL
+  - PC-COMPTA
+  - ADMIN
+  - PC-ACCUEIL
+  - IMPRIMANTE
+  color: blue
+  pad: 45
+- name: Annexe
+  nodes:
+  - RTR-ANNEXE
+  - PC-ANNEXE
+  color: green
+  pad: 140
+networks:
+  INTERNET:
+    x: 540
+    y: 1060
+    shape: cloud
+    eve_type: pnet0
+    label: Cloud0
+links:
+- a: ISP1:e0/0
+  b: RTR-SIEGE:e0/0
+  style: wan
+  subnet: 198.51.100.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: ISP1:e0/1
+  b: RTR-ANNEXE:e0/0
+  style: wan
+  subnet: 198.51.100.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  b_side: -1
+- a: ISP2:e0/0
+  b: RTR-SIEGE:e0/3
+  style: wan
+  subnet: 192.0.2.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: ISP1:e0/2
+  b: ISP2:e0/1
+  style: wan
+  subnet: 100.64.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: Peering
+- a: RTR-SIEGE:e0/1
+  b: SW-COEUR:e0/0
+  style: routed
+  subnet: 10.10.255.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: RTR-SIEGE:tu0
+  b: RTR-ANNEXE:tu0
+  style: tunnel
+  subnet: 10.10.254.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: GRE + IPsec
+  b_side: -1
+- a: RTR-ANNEXE:e0/1
+  b: PC-ANNEXE:eth0
+  style: access
+  subnet: 10.20.10.0/24
+  a_ip: '.1'
+  b_ip: null
+- a: SW-COEUR:e0/1
+  b: SW-ETG1:e0/0
+  style: trunk
+- a: SW-COEUR:e0/2
+  b: SW-ETG2:e0/0
+  style: trunk
+- a: SW-ETG2:e0/3
+  b: SW-ACCUEIL:e0/0
+  style: trunk
+- a: SW-ETG1:e0/1
+  b: PC-COMPTA:eth0
+  style: access
+- a: SW-ETG1:e0/2
+  b: ADMIN:e0
+  style: access
+- a: SW-ETG2:e0/1
+  b: PC-ACCUEIL:eth0
+  style: access
+- a: SW-ACCUEIL:e0/1
+  b: IMPRIMANTE:eth0
+  style: access
+- a: ADMIN:e1
+  b: net:INTERNET
+  style: wan
+  label: Internet (DHCP)

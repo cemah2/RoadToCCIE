@@ -21,7 +21,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 42 / 42 |
 | [Tome 3 · CCIE et au-delà](tome-3-ccie/) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 27 / 27 |
 | [Tome 4 · Objectif CCIE](tome-4-objectif-ccie/) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 21 / 21 |
-| [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
+| [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 1 / 5 |
 | [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 10 / 10 |
 
 Le plan détaillé est dans la [feuille de route](docs/roadmap.md).
@@ -187,6 +187,10 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [NC.08](fil-rouge-netcorp/netcorp-08-le-datacenter/) | [NetCorp 08 : le datacenter](fil-rouge-netcorp/netcorp-08-le-datacenter/) | ★★★★★ | 8 h | ENCOR 2.3.b, ENCOR 2.2.a, ENARSI 1.2, ENCOR 4.1, Hors CCIE EI · data center (DCCOR) |
 | [NC.09](fil-rouge-netcorp/netcorp-09-le-wan-operateur/) | [NetCorp 09 : le WAN opérateur](fil-rouge-netcorp/netcorp-09-le-wan-operateur/) | ★★★★★ | 8 h | CCIE EI 3.1, ENARSI 1.2, ENARSI 1.11, CCIE EI 1.5, CCIE EI 2.1 |
 | [NC.10](fil-rouge-netcorp/netcorp-10-l-automatisation/) | [NetCorp 10 : l'automatisation et l'épreuve finale](fil-rouge-netcorp/netcorp-10-l-automatisation/) | ★★★★★ | 8 h | ENCOR 6.7, ENCOR 4.1, CCIE EI 4.1, CCIE EI 1.5, CCIE EI 3.1 |
+| [M.01](parcours-metier/m01-documenter-un-reseau/) | [Documenter un réseau : schémas, plans d'adressage, NetBox](parcours-metier/m01-documenter-un-reseau/) | ★★★☆☆ | 4 h | Métier : documentation, CCNA 2.3, ENCOR 6.7 |
+| [M.02](parcours-metier/m02-gerer-un-changement/) | [Gérer un changement : MOP, fenêtre de maintenance, retour arrière](parcours-metier/m02-gerer-un-changement/) | ★★★★☆ | 4 h | Métier : gestion du changement, ENCOR 3.2.b, ENCOR 3.3.b, ENCOR 4.4, ENARSI 1.10 |
+| [M.03](parcours-metier/m03-methodologie-depannage/) | [Méthodologie de dépannage et gestion des tickets](parcours-metier/m03-methodologie-depannage/) | ★★★★☆ | 3 h | Métier : support et tickets, ENCOR 3.1.a, ENCOR 4.1, ENARSI 3.2, ENARSI 4.4 |
+| [M.04](parcours-metier/m04-exploitation-conformite/) | [Exploitation et conformité : sauvegardes, audits, durcissement](parcours-metier/m04-exploitation-conformite/) | ★★★★☆ | 4 h | Métier : exploitation, ENCOR 3.3.a, ENCOR 4.1, ENCOR 5.1.a, ENARSI 3.1 |
 <!-- labgen:catalog:end -->
 
 ## Avertissement
