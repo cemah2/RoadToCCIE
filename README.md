@@ -7,6 +7,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 - 🧪 **Pratique avant tout** : chaque lab est un fichier EVE-NG prêt à importer, avec ses configurations initiales.
 - 📈 **Progressif** : les premiers labs ciblent 1 à 3 technologies ; les derniers sont de grands scénarios multi-technologies.
 - 🧵 **Un fil rouge** : [NetCorp](fil-rouge-netcorp/), une entreprise dont tu construis le réseau du premier bureau jusqu'au datacenter.
+- 💼 **Un parcours métier** : [le cabinet Durand](parcours-metier/), pour ce qu'aucune certification n'évalue vraiment : documenter un réseau, mener un changement, traiter des tickets, passer un audit, préparer un entretien.
 - 🗺️ **Des schémas partout**, générés à partir de la description de chaque lab.
 - ✅ **Des solutions commentées** : configurations complètes, vérifications et réponses aux questions d'entretien.
 

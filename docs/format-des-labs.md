@@ -37,6 +37,10 @@ Chaque `README.md` suit la même trame, inspirée des workbooks de préparation 
 
 Les labs du **fil rouge NetCorp** ont un format différent : un cahier des charges noté sur 100 points, une recette (tests de validation) et un livrable à rédiger, comme pour un vrai projet.
 
+Les modules du **[Parcours Métier](../parcours-metier/)** (identifiants `M.01` à `M.05`) gardent la trame d'un énoncé, mais leurs livrables sont surtout des documents (dossier réseau, demande de changement, tickets, rapport d'audit) : la solution en contient des exemples remplis, à côté de `SOLUTION.md`, et le dossier [`parcours-metier/modeles/`](../parcours-metier/modeles/) les gabarits vierges. Les outils du poste d'administration (scripts Python, données NetBox, politique d'audit) sont rangés dans `configs/initial/ADMIN/` (ce qu'on donne au départ) et `configs/solution/ADMIN/` (ce que la solution propose).
+
+Les **études sur papier** (labs 4.11, 4.14, 4.18, module M.05) n'ont pas de fichier EVE : leur `lab.yaml` porte `paper: true` et ne sert qu'à générer le schéma.
+
 ## 3. Configurations dans EVE-NG
 
 Les configurations de `configs/initial/` sont **intégrées au fichier `.unl`** : à l'import, chaque nœud démarre avec sa configuration initiale.

@@ -111,10 +111,6 @@ nodes:
     no_config: true
     ram: 8192
     cpu: 4
-    addresses:
-    - if: e0
-      ipv4: 10.10.99.10/24
-      desc: À configurer (Netplan)
   PC-ACCUEIL:
     kind: vpcs
     x: 1060
@@ -127,10 +123,6 @@ nodes:
     y: 920
     role: Imprimante
     label_pos: bottom
-    addresses:
-    - if: eth0
-      ipv4: 10.10.30.50/24
-      desc: Adresse fixe
 links:
 - a: ISP1:e0/0
   b: RTR-SIEGE:e0/0
@@ -193,12 +185,20 @@ links:
 - a: SW-ETG1:e0/2
   b: ADMIN:e0
   style: access
+  subnet: 10.10.99.0/24
+  a_ip: null
+  b_ip: '.10'
+  label: VLAN 99
 - a: SW-ETG2:e0/1
   b: PC-ACCUEIL:eth0
   style: access
 - a: SW-ACCUEIL:e0/1
   b: IMPRIMANTE:eth0
   style: access
+  subnet: 10.10.30.0/24
+  a_ip: null
+  b_ip: '.50'
+  label: VLAN 30
 - a: ADMIN:e1
   b: net:INTERNET
   style: wan

@@ -77,12 +77,10 @@ ADMIN a 4 Go de RAM (pas de NetBox dans ce module). Le lien ISP2 est câblé ; s
 | **SW-ACCUEIL** | Ethernet0/1 | - | IMPRIMANTE eth0 |
 | **SW-ACCUEIL** | Vlan99 | `10.10.99.13/24` | Administration |
 | **PC-COMPTA** | eth0 | - | SW-ETG1 e0/1 |
-| **ADMIN** | e0 | - | SW-ETG1 e0/2 |
-| **ADMIN** | e0 | `10.10.99.10/24` | À configurer (Netplan) |
+| **ADMIN** | e0 | `10.10.99.10/24` | SW-ETG1 e0/2 |
 | **ADMIN** | e1 | - | INTERNET (réseau) |
 | **PC-ACCUEIL** | eth0 | - | SW-ETG2 e0/1 |
-| **IMPRIMANTE** | eth0 | - | SW-ACCUEIL e0/1 |
-| **IMPRIMANTE** | eth0 | `10.10.30.50/24` | Adresse fixe |
+| **IMPRIMANTE** | eth0 | `10.10.30.50/24` | SW-ACCUEIL e0/1 |
 <!-- labgen:addressing:end -->
 
 ## Mise en place
