@@ -41,4 +41,7 @@ Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switch
 | [4.12](4.12-migration-sans-coupure/) | [Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite](4.12-migration-sans-coupure/) | ★★★★★ | 4 h | CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, ENARSI 1.2 |
 | [4.13](4.13-haute-disponibilite-convergence/) | [Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC](4.13-haute-disponibilite-convergence/) | ★★★★★ | 4 h | CCIE EI 1.4, CCIE EI 1.5, CCIE EI 4.5, ENARSI 1.10, ENCOR 3.3.c |
 | [4.14](4.14-conception-sdwan/) | [Conception SD-WAN : de DMVPN à Catalyst SD-WAN chez Helios](4.14-conception-sdwan/) | ★★★★★ | 4 h | CCIE EI 2.1, CCIE EI 2.2, CCIE EI 2.4, CCIE EI 2.5, ENCOR 1.2 |
+| [4.15](4.15-depannage-1/) | [Session de dépannage 1 (Helios) : campus, OSPF et agences](4.15-depannage-1/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
+| [4.16](4.16-depannage-2/) | [Session de dépannage 2 (Helios) : Internet, MPLS et services](4.16-depannage-2/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
+| [4.17](4.17-depannage-3/) | [Session de dépannage 3 (Helios) : pannes croisées](4.17-depannage-3/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
 <!-- labgen:catalog:end -->

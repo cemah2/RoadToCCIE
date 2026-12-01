@@ -166,7 +166,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 4.13 | Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC | ✅ |
 | 4.14 | Conception SD-WAN : de DMVPN à Catalyst SD-WAN chez Helios | ✅ |
 | **Dépannage** | | |
-| 4.15 | Session de dépannage 1 | ⏳ |
+| 4.15 | Session de dépannage 1 (Helios) : campus, OSPF et agences | ✅ |
 | 4.16 | Session de dépannage 2 | ⏳ |
 | 4.17 | Session de dépannage 3 | ⏳ |
 | **Examens blancs** | | |

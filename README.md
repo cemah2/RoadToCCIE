@@ -20,7 +20,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 24 / 24 |
 | [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 42 / 42 |
 | [Tome 3 · CCIE et au-delà](tome-3-ccie/) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 27 / 27 |
-| [Tome 4 · Objectif CCIE](tome-4-objectif-ccie/) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 14 / 21 |
+| [Tome 4 · Objectif CCIE](tome-4-objectif-ccie/) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 15 / 21 |
 | [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
 | [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 10 / 10 |
 
@@ -170,6 +170,9 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [4.12](tome-4-objectif-ccie/4.12-migration-sans-coupure/) | [Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite](tome-4-objectif-ccie/4.12-migration-sans-coupure/) | ★★★★★ | 4 h | CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, ENARSI 1.2 |
 | [4.13](tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/) | [Haute disponibilité et convergence : HSRP rapide, BFD, LFA et BGP PIC](tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/) | ★★★★★ | 4 h | CCIE EI 1.4, CCIE EI 1.5, CCIE EI 4.5, ENARSI 1.10, ENCOR 3.3.c |
 | [4.14](tome-4-objectif-ccie/4.14-conception-sdwan/) | [Conception SD-WAN : de DMVPN à Catalyst SD-WAN chez Helios](tome-4-objectif-ccie/4.14-conception-sdwan/) | ★★★★★ | 4 h | CCIE EI 2.1, CCIE EI 2.2, CCIE EI 2.4, CCIE EI 2.5, ENCOR 1.2 |
+| [4.15](tome-4-objectif-ccie/4.15-depannage-1/) | [Session de dépannage 1 (Helios) : campus, OSPF et agences](tome-4-objectif-ccie/4.15-depannage-1/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
+| [4.16](tome-4-objectif-ccie/4.16-depannage-2/) | [Session de dépannage 2 (Helios) : Internet, MPLS et services](tome-4-objectif-ccie/4.16-depannage-2/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
+| [4.17](tome-4-objectif-ccie/4.17-depannage-3/) | [Session de dépannage 3 (Helios) : pannes croisées](tome-4-objectif-ccie/4.17-depannage-3/) | ★★★★★ | 2 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.1, CCIE EI 3.2, CCIE EI 4.4, ENARSI 1.1 |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 | [NC.03](fil-rouge-netcorp/netcorp-03-le-siege/) | [NetCorp 03 : le siège de Paris](fil-rouge-netcorp/netcorp-03-le-siege/) | ★★★★☆ | 8 h | ENCOR 3.2.b, ENCOR 3.3.c, ENCOR 1.1.a, ENCOR 4.4, ENARSI 1.10 |
