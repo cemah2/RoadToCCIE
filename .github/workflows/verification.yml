@@ -1,0 +1,29 @@
+name: Vérification du workbook
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances
+        run: pip install -r tools/requirements.txt
+      - name: Cohérence des labs (adresses, EVE, liens, scripts)
+        run: python3 tools/verifier.py --all
+      - name: Documents générés à jour (catalogues, encadrés, révision)
+        run: |
+          python3 tools/labgen.py build --all > /dev/null
+          if ! git diff --quiet -- '*.md' '*.tsv'; then
+            echo "::error::Des documents générés ne sont pas à jour. Lance : python3 tools/labgen.py build --all"
+            git --no-pager diff --stat -- '*.md' '*.tsv'
+            exit 1
+          fi
+      - name: Syntaxe des scripts Python
+        run: python3 -m compileall -q tools parcours-metier tome-1-ccna tome-2-ccnp tome-3-ccie tome-4-objectif-ccie fil-rouge-netcorp
