@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="Lab-3-09-VXLAN-EVPN" id="eb727737-e7de-56ee-b03f-c0307a81faa5" version="1" scripttimeout="300" lock="0" author="RoadToCCIE">
+  <description>Lab 3.09 - VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast</description>
+  <topology>
+    <nodes>
+      <node id="1" name="SPINE1" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="571289c1-dba3-5481-afb7-b4ec14e9f7a3" delay="0" icon="Switch L3.png" config="1" left="347" top="166">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="1"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="2"/>
+      </node>
+      <node id="2" name="SPINE2" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="183513ce-7e37-58d2-b8bb-a54d7ced0e65" delay="0" icon="Switch L3.png" config="1" left="807" top="166">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="3"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="4"/>
+      </node>
+      <node id="3" name="LEAF1" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="be04ce56-5b25-5c09-941c-ec9f08d2772c" delay="0" icon="Switch L3.png" config="1" left="347" top="499">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="1"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="3"/>
+        <interface id="5" name="Eth1/5" type="ethernet" network_id="5"/>
+        <interface id="6" name="Eth1/6" type="ethernet" network_id="6"/>
+      </node>
+      <node id="4" name="LEAF2" type="qemu" template="nxosv9k" image="nxosv9k-10.5.1-f" console="telnet" cpu="2" ram="8192" ethernet="9" uuid="1f3d880b-505e-5cfb-9c91-610c8a5f7784" delay="0" icon="Switch L3.png" config="1" left="807" top="499">
+        <interface id="1" name="Eth1/1" type="ethernet" network_id="2"/>
+        <interface id="2" name="Eth1/2" type="ethernet" network_id="4"/>
+        <interface id="5" name="Eth1/5" type="ethernet" network_id="7"/>
+        <interface id="6" name="Eth1/6" type="ethernet" network_id="8"/>
+      </node>
+      <node id="5" name="H1" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="232" top="741">
+        <interface id="0" name="eth0" type="ethernet" network_id="5"/>
+      </node>
+      <node id="6" name="H3" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="462" top="741">
+        <interface id="0" name="eth0" type="ethernet" network_id="6"/>
+      </node>
+      <node id="7" name="H2" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="692" top="741">
+        <interface id="0" name="eth0" type="ethernet" network_id="7"/>
+      </node>
+      <node id="8" name="H4" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="1" left="922" top="741">
+        <interface id="0" name="eth0" type="ethernet" network_id="8"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-SPINE1-Eth1_1" left="347" top="333" visibility="0"/>
+      <network id="2" type="bridge" name="Net-SPINE1-Eth1_2" left="577" top="333" visibility="0"/>
+      <network id="3" type="bridge" name="Net-SPINE2-Eth1_1" left="577" top="333" visibility="0"/>
+      <network id="4" type="bridge" name="Net-SPINE2-Eth1_2" left="807" top="333" visibility="0"/>
+      <network id="5" type="bridge" name="Net-LEAF1-Eth1_5" left="290" top="620" visibility="0"/>
+      <network id="6" type="bridge" name="Net-LEAF1-Eth1_6" left="405" top="620" visibility="0"/>
+      <network id="7" type="bridge" name="Net-LEAF2-Eth1_5" left="750" top="620" visibility="0"/>
+      <network id="8" type="bridge" name="Net-LEAF2-Eth1_6" left="864" top="620" visibility="0"/>
+    </networks>
+  </topology>
+  <objects>
+    <configs>
+      <config id="1">IUxhYiAzLjA5IC0gU1BJTkUxLCBldGF0IGluaXRpYWwgKHVuZGVybGF5IGR1IGxhYiAzLjA3KQpob3N0bmFtZSBTUElORTEKdXNlcm5hbWUgYWRtaW4gcGFzc3dvcmQgTmV0Q29ycCEyMDI2IHJvbGUgbmV0d29yay1hZG1pbgpubyBpcCBkb21haW4tbG9va3VwCiEKZmVhdHVyZSBvc3BmCmZlYXR1cmUgYmZkCiEKaW50ZXJmYWNlIEV0aGVybmV0MS8xCiAgZGVzY3JpcHRpb24gVmVycyBMRUFGMSBFdGgxLzEKICBubyBzd2l0Y2hwb3J0CiAgbXR1IDkyMTYKICBubyBpcCByZWRpcmVjdHMKICBpcCBhZGRyZXNzIDEwLjcwLjEwLjAvMzEKICBpcCBvc3BmIG5ldHdvcmsgcG9pbnQtdG8tcG9pbnQKICBpcCByb3V0ZXIgb3NwZiBVTkRFUkxBWSBhcmVhIDAuMC4wLjAKICBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDEvMgogIGRlc2NyaXB0aW9uIFZlcnMgTEVBRjIgRXRoMS8xCiAgbm8gc3dpdGNocG9ydAogIG10dSA5MjE2CiAgbm8gaXAgcmVkaXJlY3RzCiAgaXAgYWRkcmVzcyAxMC43MC4xMC4yLzMxCiAgaXAgb3NwZiBuZXR3b3JrIHBvaW50LXRvLXBvaW50CiAgaXAgcm91dGVyIG9zcGYgVU5ERVJMQVkgYXJlYSAwLjAuMC4wCiAgbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgbG9vcGJhY2swCiAgZGVzY3JpcHRpb24gUm91dGVyLUlECiAgaXAgYWRkcmVzcyAxMC43MC4wLjEvMzIKICBpcCByb3V0ZXIgb3NwZiBVTkRFUkxBWSBhcmVhIDAuMC4wLjAKIQpyb3V0ZXIgb3NwZiBVTkRFUkxBWQogIHJvdXRlci1pZCAxMC43MC4wLjEKICBiZmQKICBsb2ctYWRqYWNlbmN5LWNoYW5nZXMKIQpsaW5lIGNvbnNvbGUKICBleGVjLXRpbWVvdXQgMAo=</config>
+      <config id="2">IUxhYiAzLjA5IC0gU1BJTkUyLCBldGF0IGluaXRpYWwgKHVuZGVybGF5IGR1IGxhYiAzLjA3KQpob3N0bmFtZSBTUElORTIKdXNlcm5hbWUgYWRtaW4gcGFzc3dvcmQgTmV0Q29ycCEyMDI2IHJvbGUgbmV0d29yay1hZG1pbgpubyBpcCBkb21haW4tbG9va3VwCiEKZmVhdHVyZSBvc3BmCmZlYXR1cmUgYmZkCiEKaW50ZXJmYWNlIEV0aGVybmV0MS8xCiAgZGVzY3JpcHRpb24gVmVycyBMRUFGMSBFdGgxLzIKICBubyBzd2l0Y2hwb3J0CiAgbXR1IDkyMTYKICBubyBpcCByZWRpcmVjdHMKICBpcCBhZGRyZXNzIDEwLjcwLjEwLjQvMzEKICBpcCBvc3BmIG5ldHdvcmsgcG9pbnQtdG8tcG9pbnQKICBpcCByb3V0ZXIgb3NwZiBVTkRFUkxBWSBhcmVhIDAuMC4wLjAKICBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDEvMgogIGRlc2NyaXB0aW9uIFZlcnMgTEVBRjIgRXRoMS8yCiAgbm8gc3dpdGNocG9ydAogIG10dSA5MjE2CiAgbm8gaXAgcmVkaXJlY3RzCiAgaXAgYWRkcmVzcyAxMC43MC4xMC42LzMxCiAgaXAgb3NwZiBuZXR3b3JrIHBvaW50LXRvLXBvaW50CiAgaXAgcm91dGVyIG9zcGYgVU5ERVJMQVkgYXJlYSAwLjAuMC4wCiAgbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgbG9vcGJhY2swCiAgZGVzY3JpcHRpb24gUm91dGVyLUlECiAgaXAgYWRkcmVzcyAxMC43MC4wLjIvMzIKICBpcCByb3V0ZXIgb3NwZiBVTkRFUkxBWSBhcmVhIDAuMC4wLjAKIQpyb3V0ZXIgb3NwZiBVTkRFUkxBWQogIHJvdXRlci1pZCAxMC43MC4wLjIKICBiZmQKICBsb2ctYWRqYWNlbmN5LWNoYW5nZXMKIQpsaW5lIGNvbnNvbGUKICBleGVjLXRpbWVvdXQgMAo=</config>
+      <config id="3">IUxhYiAzLjA5IC0gTEVBRjEsIGV0YXQgaW5pdGlhbCAodW5kZXJsYXkgZHUgbGFiIDMuMDcpCmhvc3RuYW1lIExFQUYxCnVzZXJuYW1lIGFkbWluIHBhc3N3b3JkIE5ldENvcnAhMjAyNiByb2xlIG5ldHdvcmstYWRtaW4Kbm8gaXAgZG9tYWluLWxvb2t1cAohCmZlYXR1cmUgb3NwZgpmZWF0dXJlIGJmZAohCmludGVyZmFjZSBFdGhlcm5ldDEvMQogIGRlc2NyaXB0aW9uIFZlcnMgU1BJTkUxIEV0aDEvMQogIG5vIHN3aXRjaHBvcnQKICBtdHUgOTIxNgogIG5vIGlwIHJlZGlyZWN0cwogIGlwIGFkZHJlc3MgMTAuNzAuMTAuMS8zMQogIGlwIG9zcGYgbmV0d29yayBwb2ludC10by1wb2ludAogIGlwIHJvdXRlciBvc3BmIFVOREVSTEFZIGFyZWEgMC4wLjAuMAogIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MS8yCiAgZGVzY3JpcHRpb24gVmVycyBTUElORTIgRXRoMS8xCiAgbm8gc3dpdGNocG9ydAogIG10dSA5MjE2CiAgbm8gaXAgcmVkaXJlY3RzCiAgaXAgYWRkcmVzcyAxMC43MC4xMC41LzMxCiAgaXAgb3NwZiBuZXR3b3JrIHBvaW50LXRvLXBvaW50CiAgaXAgcm91dGVyIG9zcGYgVU5ERVJMQVkgYXJlYSAwLjAuMC4wCiAgbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgbG9vcGJhY2swCiAgZGVzY3JpcHRpb24gUm91dGVyLUlECiAgaXAgYWRkcmVzcyAxMC43MC4wLjExLzMyCiAgaXAgcm91dGVyIG9zcGYgVU5ERVJMQVkgYXJlYSAwLjAuMC4wCiEKdmxhbiAxMCwyMAohCmludGVyZmFjZSBFdGhlcm5ldDEvNQogIGRlc2NyaXB0aW9uIFNlcnZldXIgVkxBTiAxMAogIHN3aXRjaHBvcnQKICBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiAgc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAxMAogIHNwYW5uaW5nLXRyZWUgcG9ydCB0eXBlIGVkZ2UKICBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDEvNgogIGRlc2NyaXB0aW9uIFNlcnZldXIgVkxBTiAyMAogIHN3aXRjaHBvcnQKICBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiAgc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMAogIHNwYW5uaW5nLXRyZWUgcG9ydCB0eXBlIGVkZ2UKICBubyBzaHV0ZG93bgohCnJvdXRlciBvc3BmIFVOREVSTEFZCiAgcm91dGVyLWlkIDEwLjcwLjAuMTEKICBiZmQKICBsb2ctYWRqYWNlbmN5LWNoYW5nZXMKIQpsaW5lIGNvbnNvbGUKICBleGVjLXRpbWVvdXQgMAo=</config>
+      <config id="4">IUxhYiAzLjA5IC0gTEVBRjIsIGV0YXQgaW5pdGlhbCAodW5kZXJsYXkgZHUgbGFiIDMuMDcpCmhvc3RuYW1lIExFQUYyCnVzZXJuYW1lIGFkbWluIHBhc3N3b3JkIE5ldENvcnAhMjAyNiByb2xlIG5ldHdvcmstYWRtaW4Kbm8gaXAgZG9tYWluLWxvb2t1cAohCmZlYXR1cmUgb3NwZgpmZWF0dXJlIGJmZAohCmludGVyZmFjZSBFdGhlcm5ldDEvMQogIGRlc2NyaXB0aW9uIFZlcnMgU1BJTkUxIEV0aDEvMgogIG5vIHN3aXRjaHBvcnQKICBtdHUgOTIxNgogIG5vIGlwIHJlZGlyZWN0cwogIGlwIGFkZHJlc3MgMTAuNzAuMTAuMy8zMQogIGlwIG9zcGYgbmV0d29yayBwb2ludC10by1wb2ludAogIGlwIHJvdXRlciBvc3BmIFVOREVSTEFZIGFyZWEgMC4wLjAuMAogIG5vIHNodXRkb3duCiEKaW50ZXJmYWNlIEV0aGVybmV0MS8yCiAgZGVzY3JpcHRpb24gVmVycyBTUElORTIgRXRoMS8yCiAgbm8gc3dpdGNocG9ydAogIG10dSA5MjE2CiAgbm8gaXAgcmVkaXJlY3RzCiAgaXAgYWRkcmVzcyAxMC43MC4xMC43LzMxCiAgaXAgb3NwZiBuZXR3b3JrIHBvaW50LXRvLXBvaW50CiAgaXAgcm91dGVyIG9zcGYgVU5ERVJMQVkgYXJlYSAwLjAuMC4wCiAgbm8gc2h1dGRvd24KIQppbnRlcmZhY2UgbG9vcGJhY2swCiAgZGVzY3JpcHRpb24gUm91dGVyLUlECiAgaXAgYWRkcmVzcyAxMC43MC4wLjEyLzMyCiAgaXAgcm91dGVyIG9zcGYgVU5ERVJMQVkgYXJlYSAwLjAuMC4wCiEKdmxhbiAxMCwyMAohCmludGVyZmFjZSBFdGhlcm5ldDEvNQogIGRlc2NyaXB0aW9uIFNlcnZldXIgVkxBTiAxMAogIHN3aXRjaHBvcnQKICBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiAgc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAxMAogIHNwYW5uaW5nLXRyZWUgcG9ydCB0eXBlIGVkZ2UKICBubyBzaHV0ZG93bgohCmludGVyZmFjZSBFdGhlcm5ldDEvNgogIGRlc2NyaXB0aW9uIFNlcnZldXIgVkxBTiAyMAogIHN3aXRjaHBvcnQKICBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzCiAgc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMAogIHNwYW5uaW5nLXRyZWUgcG9ydCB0eXBlIGVkZ2UKICBubyBzaHV0ZG93bgohCnJvdXRlciBvc3BmIFVOREVSTEFZCiAgcm91dGVyLWlkIDEwLjcwLjAuMTIKICBiZmQKICBsb2ctYWRqYWNlbmN5LWNoYW5nZXMKIQpsaW5lIGNvbnNvbGUKICBleGVjLXRpbWVvdXQgMAo=</config>
+      <config id="5">c2V0IHBjbmFtZSBIMQppcCAxMC44MC4xMC4xMS8yNCAxMC44MC4xMC4xCg==</config>
+      <config id="6">c2V0IHBjbmFtZSBIMwppcCAxMC44MC4yMC4xMy8yNCAxMC44MC4yMC4xCg==</config>
+      <config id="7">c2V0IHBjbmFtZSBIMgppcCAxMC44MC4xMC4xMi8yNCAxMC44MC4xMC4xCg==</config>
+      <config id="8">c2V0IHBjbmFtZSBINAppcCAxMC44MC4yMC4xNC8yNCAxMC44MC4yMC4xCg==</config>
+    </configs>
+  </objects>
+</lab>

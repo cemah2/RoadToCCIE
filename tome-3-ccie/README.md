@@ -25,4 +25,5 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 | [3.06](3.06-nxos-vpc/) | [NX-OS : prise en main et vPC](3.06-nxos-vpc/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR) |
 | [3.07](3.07-nxos-ospf-bgp/) | [NX-OS : fabric spine-leaf, OSPF, BFD et BGP en bordure](3.07-nxos-ospf-bgp/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR), ENCOR 1.1 |
 | [3.08](3.08-vxlan-flood-learn/) | [VXLAN en flood and learn : multicast et réplication à la source](3.08-vxlan-flood-learn/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b |
+| [3.09](3.09-vxlan-bgp-evpn/) | [VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast](3.09-vxlan-bgp-evpn/) | ★★★★☆ | 4 h | Hors CCIE EI · data center (DCCOR), ENCOR 2.3.b |
 <!-- labgen:catalog:end -->
