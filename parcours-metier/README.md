@@ -39,9 +39,12 @@ Les identifiants de lab sont publics et volontairement faibles avant le module M
 | [M.02](m02-gerer-un-changement/) | [Gérer un changement : MOP, fenêtre de maintenance, retour arrière](m02-gerer-un-changement/) | ★★★★☆ | 4 h | Métier : gestion du changement, ENCOR 3.2.b, ENCOR 3.3.b, ENCOR 4.4, ENARSI 1.10 |
 | [M.03](m03-methodologie-depannage/) | [Méthodologie de dépannage et gestion des tickets](m03-methodologie-depannage/) | ★★★★☆ | 3 h | Métier : support et tickets, ENCOR 3.1.a, ENCOR 4.1, ENARSI 3.2, ENARSI 4.4 |
 | [M.04](m04-exploitation-conformite/) | [Exploitation et conformité : sauvegardes, audits, durcissement](m04-exploitation-conformite/) | ★★★★☆ | 4 h | Métier : exploitation, ENCOR 3.3.a, ENCOR 4.1, ENCOR 5.1.a, ENARSI 3.1 |
+| [M.05](m05-entretien-technique/) | [Préparer un entretien technique d'ingénieur réseau](m05-entretien-technique/) | ★★★☆☆ | 3 h | Métier : entretien d'embauche |
 <!-- labgen:catalog:end -->
 
-Le module **M.05** (préparer un entretien technique) se fait sur papier : [M.05](m05-entretien-technique/).
+Le module M.05 se fait sur papier (et à voix haute) : il n'a pas de lab EVE, son schéma est celui du réseau Durand qu'on présente en entretien.
+
+Ordre conseillé : M.01 à M.04 dans l'ordre (chacun part de l'état final du précédent), M.05 quand tu prépares un vrai entretien. Ils peuvent aussi s'intercaler entre les tomes : M.01 dès la fin du Tome 1, M.02 à M.04 après les labs OSPF, IP SLA (2.11) et gestion sécurisée (2.27) du Tome 2.
 
 ## Gabarits
 

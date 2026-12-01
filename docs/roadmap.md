@@ -185,4 +185,4 @@ Ce qui fait la différence entre un candidat certifié et un ingénieur réseau 
 | M.02 | Gérer un changement : MOP, fenêtre de maintenance, retour arrière | ✅ |
 | M.03 | Méthodologie de dépannage et gestion des tickets | ✅ |
 | M.04 | Exploitation et conformité : sauvegardes, audits, durcissement | ✅ |
-| M.05 | Préparer un entretien technique d'ingénieur réseau | ⏳ |
+| M.05 | Préparer un entretien technique d'ingénieur réseau | ✅ |
