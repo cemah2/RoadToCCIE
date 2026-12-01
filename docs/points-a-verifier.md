@@ -117,6 +117,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 3.13 | Activation d'une politique centralisée sur un Controller géré par un modèle CLI ; forme exacte de la politique hub-and-spoke générée par l'assistant ; sorties de `show sdwan policy service-path` et `app-route stats` ; délai de bascule de l'AAR avec les intervalles par défaut ; pertes simulées par EVE-NG Pro | ⏳ |
 | 3.14 | Écrans et profils des groupes de configuration en 20.9 (C8000V) ; noms des objets générés (ACL NAT, class-maps) ; sortie `show ip route vrf 10` avec la route NAT ; `show sdwan policy qos-map-info` ; conflit modèle CLI / groupe de configuration au moment de l'association | ⏳ |
 | 3.15 | Image `xrv9k-fullk9-24.3.1` : ordre des cartes dans EVE (Mgmt, deux réservées, puis Gi0/0/0/0), RAM minimale, application de la configuration de démarrage ; syntaxe XR : `key-string clear`, `accept-lifetime`, `lsp-password keychain … level 2`, `mpls ldp` / `neighbor` / `password clear`, `log session-protection` ; `mpls ldp password fallback` et `/31` sur IOL ; interopérabilité HMAC-MD5 IS-IS XR/XE ; plages d'étiquettes ; sorties `traceroute mpls` | ⏳ |
+| 3.16 | Comportement exact d'IOS XR sans `route-policy` en eBGP de VRF (message affiché) ; `as-override` sous l'`address-family` du voisin de VRF sur XR ; `redistribute bgp` sans `subnets` dans OSPF de VRF sur IOL 17.15 ; sorties `show cef vrf` et `show bgp vrf` d'IOS XR ; étiquettes affichées par `traceroute` à travers un P IOS XR | ⏳ |
 
 ## Fil rouge
 
