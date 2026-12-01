@@ -2,6 +2,19 @@
 
 Faire 133 labs ne suffit pas : on peut les terminer tous, solution ouverte à côté, et ne rien retenir. Cette page décrit une façon de travailler qui fait vraiment progresser, et ce qu'il faut éviter. Elle s'applique aussi bien au lab 1.01 qu'aux examens blancs du Tome 4.
 
+## 0. Par où commencer
+
+| Ta situation | Point d'entrée | Et pour vérifier que c'est le bon |
+|---|---|---|
+| Débutant, ou jamais touché EVE-NG | [Lab 0.01](../tome-0-fondations/0.01-prise-en-main-eve/), puis le Tome 0 en entier | Aucun : les quatre labs du Tome 0 servent partout ensuite |
+| Tu as déjà des bases (VLAN, routage statique) | Tome 0, puis le Tome 1 **dans l'ordre** | Si le lab 1.03 (spanning tree) et 1.09 (ACL) passent sans la solution, tu peux accélérer |
+| CCNA obtenu ou équivalent | L'[examen blanc 1.24](../tome-1-ccna/1.24-examen-blanc-ccna/) comme diagnostic, puis les labs du Tome 1 ratés, puis le Tome 2 | 80 points ou plus en moins de trois heures : direction le Tome 2 |
+| CCNP obtenu ou ingénieur en poste | [Tickets ENARSI 2.41](../tome-2-ccnp/2.41-tickets-enarsi/) et [examen blanc 2.42](../tome-2-ccnp/2.42-examen-blanc-ccnp/) comme diagnostic, puis l'[index par blueprint](index-blueprint.md) pour combler, puis les Tomes 3 et 4 | Les tickets dans le temps imparti |
+| Objectif CCIE, Tome 2 acquis | Tome 4 dans l'ordre, le Tome 3 en parallèle pour les sujets hors Cisco | Les trois sessions de dépannage (4.15 à 4.17) en moins de deux heures chacune |
+| Premier poste réseau dans trois mois | Tome 1 jusqu'au lab 1.13, puis NetCorp 01 et 02, puis [M.01](../parcours-metier/m01-documenter-un-reseau/), [M.03](../parcours-metier/m03-methodologie-depannage/) et [M.05](../parcours-metier/m05-entretien-technique/) | L'entretien blanc de M.05 |
+
+Quel que soit le point d'entrée, le [Parcours Métier](../parcours-metier/) et le [fil rouge NetCorp](../fil-rouge-netcorp/) ne se sautent pas : ce sont eux qui transforment des labs réussis en compétence de poste.
+
 ## 1. Le cycle d'un lab
 
 ```
