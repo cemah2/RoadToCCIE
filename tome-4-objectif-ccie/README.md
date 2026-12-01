@@ -38,4 +38,5 @@ Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switch
 | [4.09](4.09-commutation-mst-pvst/) | [Commutation en profondeur : région MST, frontière avec Rapid PVST+, EtherChannel et protections](4.09-commutation-mst-pvst/) | ★★★★★ | 4 h | CCIE EI 1.1, ENCOR 3.1.b, ENCOR 3.1.c |
 | [4.10](4.10-securite-infrastructure/) | [Sécurité de l'infrastructure en profondeur : couche 2, plan de gestion, CoPP, iACL et uRPF](4.10-securite-infrastructure/) | ★★★★★ | 5 h | CCIE EI 5.1, CCIE EI 5.2, ENCOR 5.1, ENARSI 3.1, ENARSI 3.3 |
 | [4.11](4.11-atelier-conception/) | [Atelier de conception : du besoin à l'architecture (Helios)](4.11-atelier-conception/) | ★★★★★ | 4 h | CCIE EI 1.1, CCIE EI 2.1, CCIE EI 3.1, ENCOR 1.1 |
+| [4.12](4.12-migration-sans-coupure/) | [Migration sans coupure : EIGRP vers OSPF, retrait d'un cœur et procédure écrite](4.12-migration-sans-coupure/) | ★★★★★ | 4 h | CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, ENARSI 1.2 |
 <!-- labgen:catalog:end -->

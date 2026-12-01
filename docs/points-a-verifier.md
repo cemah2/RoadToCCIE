@@ -145,6 +145,7 @@ Légende : ✅ confirmé en lab · ⏳ à confirmer · ❌ écart constaté (cor
 | 4.09 | Message `PVSTSIM_FAIL` et état `*PVST_Inc` sur IOL-L2 ; type de port affiché entre deux régions MST (révision différente) ; `spanning-tree etherchannel guard misconfig` actif par défaut et ports LACP suspendus face à un `mode on` ; coûts MST (long) et PVST+ (court) affichés ; `spanning-tree portfast` et `loopguard default` sur IOL-L2 XE 17.15 | ⏳ |
 | 4.10 | Message `inconsistent relay information` et `ip dhcp relay information trusted` sur une sous-interface IOL serveur DHCP ; DHCP snooping, DAI (`ip arp inspection filter`, `validate`), IP Source Guard et `ip source binding` sur IOL-L2 ; `mac-address` sur une interface IOL ; vues CLI (`parser view`, `username … view`) ; `enable algorithm-type scrypt secret` ; `show policy-map control-plane` et police dans la CoPP sur IOL ; compteurs uRPF sur une sous-interface ; VPCS `ip dhcp` dans le fichier de démarrage | ⏳ |
 | 4.11 | Étude sur papier : rien à vérifier sur la plateforme ; relire le corrigé une fois les labs Helios (4.15 à 4.21) testés, pour que les choix décrits correspondent exactement aux configurations | ⏳ |
+| 4.12 | `distance 200` dans OSPF et `distance eigrp 120 180` sur IOL ; `show ip ospf rib` (routes calculées mais non installées) ; absence de perte de la sonde IP SLA à 1 s pendant chaque bascule ; `max-metric router-lsa` et choix de l'anneau ; compteurs `Number of failures` de `show ip sla statistics` | ⏳ |
 
 ## Fil rouge
 
