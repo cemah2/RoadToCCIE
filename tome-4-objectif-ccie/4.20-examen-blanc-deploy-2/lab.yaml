@@ -1,0 +1,411 @@
+id: '4.20'
+title: 'Examen blanc : Deploy, partie 2 (Helios) : BGP, MPLS, multicast, IPv6, QoS et services'
+short: Deploy-2
+level: 5
+duration: 2 h 30
+certifications:
+- CCIE EI 1.1
+- CCIE EI 1.2
+- CCIE EI 1.3
+- CCIE EI 1.4
+- CCIE EI 1.5
+- CCIE EI 3.2
+- CCIE EI 4.4
+- CCIE EI 4.5
+- CCIE EI 5.1
+nodes:
+  ISP1:
+    kind: iol-isp
+    x: 430
+    y: 70
+    role: AS 65101 · Internet A
+    label_pos: left
+    addresses:
+    - if: lo1
+      ipv4: 8.8.8.8/24
+      ipv6: 2001:db8:ffff::1/64
+      desc: Internet
+  ISP2:
+    kind: iol-isp
+    x: 1170
+    y: 70
+    role: AS 65102 · Internet B
+    label_pos: right
+    addresses:
+    - if: lo1
+      ipv4: 1.1.1.1/24
+      desc: Internet
+  PE1:
+    kind: iol-isp
+    x: 800
+    y: 140
+    role: AS 65000 · MPLS
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 172.16.255.1/32
+      desc: Router-ID
+  R1:
+    kind: iol-l3
+    x: 560
+    y: 250
+    role: Bordure ISP1 · hub DMVPN
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.10.255.1/32
+      desc: Router-ID
+    - if: tu100
+      ipv4: 10.200.0.1/24
+      desc: DMVPN (couche dmvpn)
+  R3:
+    kind: iol-l3
+    x: 800
+    y: 250
+    role: CE MPLS
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.10.255.3/32
+      desc: Router-ID
+  R2:
+    kind: iol-l3
+    x: 1040
+    y: 250
+    role: Bordure ISP2 · hub DMVPN
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.10.255.2/32
+      desc: Router-ID
+    - if: tu100
+      ipv4: 10.200.0.2/24
+      desc: DMVPN (couche dmvpn)
+  SW1:
+    kind: iol-l3sw
+    x: 620
+    y: 440
+    role: Distribution · racine MST 0-1
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.10.255.11/32
+      desc: Router-ID, RP et BSR
+    - if: vl10
+      ipv4: 10.10.10.2/24
+      desc: UTILISATEURS (VIP .1)
+    - if: vl20
+      ipv4: 10.10.20.2/24
+      desc: VOIX (VIP .1)
+    - if: vl99
+      ipv4: 10.10.99.2/24
+      desc: GESTION (VIP .1)
+    - if: vl10
+      ipv6: 2001:db8:10:10::2/64
+      desc: IPv6 (couche ipv6)
+    - if: vl20
+      ipv6: 2001:db8:10:20::2/64
+      desc: IPv6 (couche ipv6)
+  SW2:
+    kind: iol-l3sw
+    x: 980
+    y: 440
+    role: Distribution · racine MST 2
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.10.255.12/32
+      desc: Router-ID
+    - if: vl10
+      ipv4: 10.10.10.3/24
+      desc: UTILISATEURS (VIP .1)
+    - if: vl20
+      ipv4: 10.10.20.3/24
+      desc: VOIX (VIP .1)
+    - if: vl99
+      ipv4: 10.10.99.3/24
+      desc: GESTION (VIP .1)
+    - if: vl10
+      ipv6: 2001:db8:10:10::3/64
+      desc: IPv6 (couche ipv6)
+    - if: vl20
+      ipv6: 2001:db8:10:20::3/64
+      desc: IPv6 (couche ipv6)
+  SW3:
+    kind: iol-l2
+    x: 620
+    y: 620
+    role: Accès
+    label_pos: left
+    addresses:
+    - if: vl99
+      ipv4: 10.10.99.13/24
+      desc: Gestion
+  SW4:
+    kind: iol-l2
+    x: 980
+    y: 620
+    role: Accès
+    label_pos: right
+    addresses:
+    - if: vl99
+      ipv4: 10.10.99.14/24
+      desc: Gestion
+  PC1:
+    kind: vpcs
+    x: 540
+    y: 780
+    role: VLAN 10
+    label_pos: bottom
+  AUTO:
+    kind: linux-server
+    x: 720
+    y: 780
+    role: VLAN 99 · 10.10.99.50
+    label_pos: bottom
+    no_config: true
+  PC2:
+    kind: vpcs
+    x: 980
+    y: 780
+    role: VLAN 20
+    label_pos: bottom
+  PE2:
+    kind: iol-isp
+    x: 1450
+    y: 250
+    role: AS 65000 · MPLS
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 172.16.255.2/32
+      desc: Router-ID
+  DC1:
+    kind: iol-l3
+    x: 1450
+    y: 540
+    role: Datacenter · CE MPLS · DMVPN
+    label_pos: right
+    addresses:
+    - if: lo0
+      ipv4: 10.30.255.1/32
+      desc: Router-ID
+    - if: tu100
+      ipv4: 10.200.0.13/24
+      desc: DMVPN (couche dmvpn)
+  SRV1:
+    kind: vpcs
+    x: 1450
+    y: 720
+    role: 10.30.10.10
+    label_pos: right
+  BR1:
+    kind: iol-l3
+    x: 230
+    y: 300
+    role: Agence de Nice
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.41.255.1/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.41.10.1/24
+      desc: LAN de Nice
+    - if: tu100
+      ipv4: 10.200.0.11/24
+      desc: DMVPN (couche dmvpn)
+  BR2:
+    kind: iol-l3
+    x: 230
+    y: 520
+    role: Agence de Rennes
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.42.255.1/32
+      desc: Router-ID
+    - if: lo1
+      ipv4: 10.42.10.1/24
+      desc: LAN de Rennes
+    - if: tu100
+      ipv4: 10.200.0.12/24
+      desc: DMVPN (couche dmvpn)
+groups:
+- name: Siège de Toulouse · AS 65010
+  nodes:
+  - R1
+  - R2
+  - R3
+  - SW1
+  - SW2
+  - SW3
+  - SW4
+  - PC1
+  - PC2
+  - AUTO
+  color: blue
+  pad: 45
+- name: Datacenter de Montpellier
+  nodes:
+  - DC1
+  - SRV1
+  color: green
+  pad: 90
+- name: Agences
+  nodes:
+  - BR1
+  - BR2
+  color: teal
+  pad: 45
+networks:
+  DMVPN:
+    x: 250
+    y: 760
+    shape: cloud
+    overlay: true
+    label: DMVPN Tunnel100 · 10.200.0.0/24
+links:
+- a: ISP1:e0/0
+  b: R1:e0/0
+  style: wan
+  subnet: 100.64.1.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:ff01::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  show_ipv6: false
+- a: ISP2:e0/0
+  b: R2:e0/0
+  style: wan
+  subnet: 100.64.2.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: ISP1:e0/1
+  b: ISP2:e0/1
+  style: wan
+  subnet: 100.64.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: Peering
+- a: ISP1:e0/2
+  b: BR1:e0/0
+  style: wan
+  subnet: 100.64.11.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+  a_dist: 60
+- a: ISP1:e0/3
+  b: BR2:e0/0
+  style: wan
+  subnet: 100.64.12.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: ISP2:e0/2
+  b: DC1:e0/0
+  style: wan
+  subnet: 100.64.13.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: PE1:e0/0
+  b: PE2:e0/0
+  style: wan
+  subnet: 172.16.0.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  label: Cœur MPLS
+  label_offset: -22
+- a: PE1:e0/1
+  b: R3:e0/0
+  style: wan
+  subnet: 172.16.1.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: PE2:e0/1
+  b: DC1:e0/1
+  style: wan
+  subnet: 172.16.2.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+- a: R1:e0/1
+  b: SW1:e0/0
+  style: routed
+  subnet: 10.10.254.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: R1:e0/2
+  b: SW2:e0/0
+  style: routed
+  subnet: 10.10.254.4/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: R2:e0/1
+  b: SW1:e0/1
+  style: routed
+  subnet: 10.10.254.8/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: R2:e0/2
+  b: SW2:e0/1
+  style: routed
+  subnet: 10.10.254.12/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: R3:e0/1
+  b: SW1:e0/2
+  style: routed
+  subnet: 10.10.254.16/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: R3:e0/2
+  b: SW2:e0/2
+  style: routed
+  subnet: 10.10.254.20/30
+  a_ip: '.1'
+  b_ip: '.2'
+  show_subnet: false
+- a: SW1:e0/3
+  b: SW2:e0/3
+  style: trunk
+  label: Po1
+  bundle: Po1
+- a: SW1:e1/0
+  b: SW2:e1/0
+  style: trunk
+  bundle: Po1
+- a: SW1:e1/1
+  b: SW3:e0/0
+  style: trunk
+- a: SW2:e1/1
+  b: SW4:e0/0
+  style: trunk
+- a: SW1:e1/2
+  b: SW4:e0/1
+  style: trunk
+- a: SW2:e1/2
+  b: SW3:e0/1
+  style: trunk
+- a: SW3:e0/2
+  b: PC1:eth0
+  style: access
+- a: SW3:e0/3
+  b: AUTO:e0
+  style: access
+- a: SW4:e0/2
+  b: PC2:eth0
+  style: access
+- a: DC1:e0/2
+  b: SRV1:eth0
+  style: access
+  subnet: 10.30.10.0/24
+  a_ip: '.1'
+  b_ip: '.10'
