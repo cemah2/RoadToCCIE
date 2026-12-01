@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 4.1 (SNMP, Syslog), 5.1.a (sécurisation de l'accès) ; CCNA 4.4 (Syslog) ; pratique d'exploitation
 > - **Avant de commencer** : Lab 2.27 (SNMPv3 et Syslog avancés), lab 3.21 (même réseau)
 > - **Au programme** : 8 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 30 · P2 ≈ 1 h 00 · P3 ≈ 1 h 30 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ NetCorp veut une supervision **classique**, opérationnelle tout de suite et san
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 1 × Ubuntu Server 24.04, 3 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-3-26-Supervision.zip`](eve/Lab-3-26-Supervision.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-3-26-Supervision.zip`](eve/Lab-3-26-Supervision.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -124,6 +126,7 @@ NetCorp veut une supervision **classique**, opérationnelle tout de suite et san
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : LibreNMS sous Docker (base, ordonnanceur, réception Syslog et interruptions SNMP) · découverte SNMPv3 `authPriv` · `lnms` en ligne de commande · cartes LLDP · ports et OSPF · journaux centralisés par équipement · interruptions (`linkDown`, OSPF, configuration) · règles d'alerte et transport par courriel (Mailpit) · maintenance planifiée · comparaison avec la télémétrie du lab 3.24.
 <!-- labgen:bilan:end -->

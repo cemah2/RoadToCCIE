@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 6.2 (Python), 6.4 (NETCONF, RESTCONF), 6.5 (YANG) ; hors CCIE EI : automatisation (DEVCOR, ENAUTO)
 > - **Avant de commencer** : Lab 2.38 (NETCONF, RESTCONF, YANG), lab 2.37 (Python)
 > - **Au programme** : 10 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 25 min · P3 ≈ 1 h 35 · P4 ≈ 50 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ Les scripts du lab 2.38 configurent un routeur à la fois, et rien ne garantit q
 
 <!-- labgen:resources:start -->
 **4 nœuds** : 1 × Ubuntu Server 24.04, 3 × Catalyst 8000V 17.9.4a  
-**RAM estimée** : ~13.2 Go · Fichier EVE : [`eve/Lab-3-25-NETCONF-Echelle.zip`](eve/Lab-3-25-NETCONF-Echelle.zip)
+**RAM estimée** : ~13.2 Go · Fichier EVE : [`eve/Lab-3-25-NETCONF-Echelle.zip`](eve/Lab-3-25-NETCONF-Echelle.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -120,6 +122,7 @@ Les scripts du lab 2.38 configurent un routeur à la fois, et rien ne garantit q
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : NETCONF sur IOS-XE : base candidate (`netconf-yang feature candidate-datastore`) · `lock` · `edit-config` · `validate` · `discard-changes` · `commit` confirmé avec `persist` · `cancel-commit` ; transaction sur plusieurs équipements en tout ou rien ; `ncclient` et exécution en parallèle (`ThreadPoolExecutor`) ; RESTCONF avec `requests` (sessions, `PATCH` ciblé, idempotence, nouvel essai) ; modèles natifs et IETF ; gabarits XML Jinja2.
 <!-- labgen:bilan:end -->

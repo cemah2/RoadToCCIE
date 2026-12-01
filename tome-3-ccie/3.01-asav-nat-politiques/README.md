@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors CCIE EI (sécurité périmétrique) ; base des labs 3.02 et NC.05
 > - **Avant de commencer** : Lab 1.08 (NAT), lab 2.29 (ACL), lab 2.33 (pare-feu à zones)
 > - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 1 h 20 · P3 ≈ 1 h 20 · P4 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Le fonctionnement d'un ASA diffère d'un routeur IOS sur des points qui piègent
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 1 × Routeur opérateur (IOL-XE), 1 × ASAv 9.22, 2 × Serveur simulé (IOL-XE), 1 × Routeur IOL-XE 17.15, 1 × PC virtuel (VPCS)  
-**RAM estimée** : ~4.4 Go · Fichier EVE : [`eve/Lab-3-01-ASAv-NAT.zip`](eve/Lab-3-01-ASAv-NAT.zip)
+**RAM estimée** : ~4.4 Go · Fichier EVE : [`eve/Lab-3-01-ASAv-NAT.zip`](eve/Lab-3-01-ASAv-NAT.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -151,6 +153,7 @@ Adresses publiques : `203.0.113.2` (ASA), `203.0.113.3` (serveur web publié), `
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco ASAv 9.22 : `nameif` et niveaux de sécurité · routage statique · objets réseau · NAT d'objet (*object NAT*) et NAT double (*twice NAT*) · ordre des sections NAT · proxy ARP · ACL d'interface (adresses réelles) · MPF (`class-map`, `policy-map`, `service-policy`, `inspect icmp`) · `packet-tracer` · `capture` · `show conn` · `show xlate` · uRPF · administration SSH.
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 3.3 (DMVPN phase 3 double hub, NHRP, IPsec/IKEv2), ENARSI 2.3
 > - **Avant de commencer** : Labs 2.21 à 2.23
 > - **Au programme** : 7 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 25 · P2 ≈ 1 h 25 · P3 ≈ 45 min · P4 ≈ 1 h 25 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ Le siège a deux hubs DMVPN sur Internet : H1 en principal, H2 en secours. Pour 
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 6 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-08-DMVPN-Double-Hub.zip`](eve/Lab-4-08-DMVPN-Double-Hub.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-08-DMVPN-Double-Hub.zip`](eve/Lab-4-08-DMVPN-Double-Hub.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -136,6 +138,7 @@ Importe `eve/Lab-4-08-DMVPN-Double-Hub.zip` et démarre tout. L'état initial es
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Front-door VRF (`vrf forwarding`, `tunnel vrf`) · IKEv2 (porte-clés, profil, `match fvrf`) · IPsec en mode transport · mGRE et NHRP (deux NHS, authentification, `redirect`, `shortcut`) · BGP à voisins dynamiques (`bgp listen range`) · hubs réflecteurs de routes · `default-originate` · agrégat · préférence locale sortante · redistribution de BGP dans OSPF (`bgp redistribute-internal`) · bascule entre hubs.
 <!-- labgen:bilan:end -->

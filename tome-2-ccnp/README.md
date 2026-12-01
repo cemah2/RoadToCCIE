@@ -12,6 +12,48 @@ Budget : la plupart des labs tiennent en 4 à 10 Go de RAM. ISE (labs 2.31 à 2.
 
 Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
 
+## Le parcours en un schéma
+
+```mermaid
+flowchart LR
+  T1([Tome 1]) --> A
+  subgraph A[Commutation]
+    direction LR
+    a1[2.01 VTP] --> a2[2.02 MST] --> a3[2.03 protections] --> a4[2.04 FHRP]
+  end
+  A --> B
+  subgraph B[IGP et redistribution]
+    direction LR
+    b1[2.05 OSPF multizone] --> b2[2.06 zones] --> b3[2.07 sécurité OSPF] --> b4[2.08 OSPFv3] --> b5[2.09 EIGRP] --> b6[2.10 redistribution] --> b7[2.11 PBR, IP SLA] --> b8[2.12 VRF]
+  end
+  B --> NC3{{NetCorp 03}} --> NC7{{NetCorp 07}} --> C
+  subgraph C[BGP]
+    direction LR
+    c1[2.13 sessions] --> c2[2.14 attributs] --> c3[2.15 filtrage] --> c4[2.16 double raccordement] --> c5[2.17 RR, IPv6]
+  end
+  C --> NC4{{NetCorp 04}} --> D
+  subgraph D[Services, VPN, QoS, multicast]
+    direction LR
+    d1[2.18 NAT] --> d2[2.19 IPv6] --> d3[2.20 GRE] --> d4[2.21 DMVPN] --> d5[2.22 FlexVPN] --> d6[2.23 dépannage VPN] --> d7[2.24 QoS] --> d8[2.25 multicast] --> d9[2.26 SPAN, NetFlow]
+  end
+  D --> NC5{{NetCorp 05}} --> E
+  subgraph E[Sécurité]
+    direction LR
+    e1[2.27 gestion] --> e2[2.28 AAA] --> e3[2.29 ACL, CoPP] --> e4[2.30 IPv6 FHS] --> e5[2.31 ISE] --> e6[2.32 802.1X] --> e7[2.33 segmentation]
+  end
+  E --> NC6{{NetCorp 06}} --> F
+  subgraph F[Architecture et automatisation]
+    direction LR
+    f1[2.34 Wi-Fi] --> f2[2.35 architectures] --> f3[2.36 LISP, VXLAN] --> f4[2.37 Python] --> f5[2.38 NETCONF] --> f6[2.39 Ansible] --> f7[2.40 EEM]
+  end
+  F --> G
+  subgraph G[Évaluation]
+    direction LR
+    g1[2.41 tickets] --> g2[2.42 examen blanc]
+  end
+  G --> M2{{Métier M.02, M.04}} --> T3([Tomes 3 et 4])
+```
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors CCIE EI : opérateur (SPCOR : Segment Routing, TI-LFA) ; CCIE EI v1.1 3.2 (MPLS, pour le transport)
 > - **Avant de commencer** : Lab 3.15 (même cœur)
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 55 min · P3 ≈ 1 h 45 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -39,7 +40,8 @@ Ta mission : migrer de LDP vers **Segment Routing** sans coupure, puis activer *
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 2 × IOS XRv 9000 24.3, 3 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~29.1 Go · Fichier EVE : [`eve/Lab-3-19-SR-TI-LFA.zip`](eve/Lab-3-19-SR-TI-LFA.zip)
+**RAM estimée** : ~29.1 Go · Fichier EVE : [`eve/Lab-3-19-SR-TI-LFA.zip`](eve/Lab-3-19-SR-TI-LFA.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -129,6 +131,7 @@ Importe `eve/Lab-3-19-SR-TI-LFA.zip` : le cœur est dans l'état final du lab 3.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : SR-MPLS avec IS-IS : SRGB · *prefix-SID* (index et étiquette) · *adjacency-SID* · préférence SR ou LDP pendant la migration · retrait de LDP ; protection rapide : LFA · espaces P et Q · TI-LFA et liste de segments de secours ; `traceroute mpls` en SR.
 <!-- labgen:bilan:end -->

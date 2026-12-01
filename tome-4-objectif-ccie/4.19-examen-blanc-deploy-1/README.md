@@ -31,7 +31,8 @@
 
 <!-- labgen:resources:start -->
 **18 nœuds** : 4 × Routeur opérateur (IOL-XE), 6 × Routeur IOL-XE 17.15, 2 × Switch L3 IOL-L2-XE 17.15, 2 × Switch IOL-L2-XE 17.15, 3 × PC virtuel (VPCS), 1 × Ubuntu Server 24.04  
-**RAM estimée** : ~9.4 Go · Fichier EVE : [`eve/Lab-4-19-Deploy-1.zip`](eve/Lab-4-19-Deploy-1.zip)
+**RAM estimée** : ~9.4 Go · Fichier EVE : [`eve/Lab-4-19-Deploy-1.zip`](eve/Lab-4-19-Deploy-1.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage

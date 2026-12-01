@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors CCIE EI : data center (Cisco DCCOR) ; ENCOR v1.2 1.1 (architectures)
 > - **Avant de commencer** : Lab 3.06 (NX-OS), labs 2.05 (OSPF) et 2.13 (BGP)
 > - **Au programme** : 7 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 2 h 15 · P2 ≈ 1 h 10 · P3 ≈ 35 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ Le centre de données de NetCorp ne sera pas un « cœur et distribution » comm
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 4 × Nexus 9000v NX-OS 10.5, 1 × Routeur IOL-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~32.6 Go · Fichier EVE : [`eve/Lab-3-07-NXOS-Fabric.zip`](eve/Lab-3-07-NXOS-Fabric.zip)
+**RAM estimée** : ~32.6 Go · Fichier EVE : [`eve/Lab-3-07-NXOS-Fabric.zip`](eve/Lab-3-07-NXOS-Fabric.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -130,6 +132,7 @@ Le centre de données de NetCorp ne sera pas un « cœur et distribution » comm
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Architecture spine-leaf (Clos) · liens routés en `/31` · MTU 9216 · OSPF nommé en *point-to-point* · ECMP · BFD · SVI de leaf · *leaf* de bordure · eBGP avec *route-maps* obligatoires de NX-OS · agrégat · route par défaut injectée dans OSPF ; papier : underlay eBGP (RFC 7938).
 <!-- labgen:bilan:end -->

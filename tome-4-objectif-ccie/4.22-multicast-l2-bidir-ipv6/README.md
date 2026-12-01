@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.6.a (multicast de couche 2 : IGMPv2/v3, IGMP snooping, querier, filtre, MLD), 1.6.b (RPF), 1.6.c (sparse mode, RP statique, bidir, frontière, PIMv6 anycast RP, chemins multiples), 1.2.b (routage multicast statique) ; ENCOR 3.3.d
 > - **Avant de commencer** : Labs 2.25 (multicast) et 4.05 (multicast avancé) ; lab 2.08 (OSPFv3) pour la partie IPv6
 > - **Au programme** : 17 tâches, 10 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 30 min · P3 ≈ 40 min · P4 ≈ 40 min · P5 ≈ 40 min · P6 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -42,7 +43,8 @@ Un domaine PIM-SM simple (R1, R2, R3, RP statique sur R1) distribue un flux vid�
 
 <!-- labgen:resources:start -->
 **11 nœuds** : 9 × Routeur IOL-XE 17.15, 2 × Switch IOL-L2-XE 17.15  
-**RAM estimée** : ~6.4 Go · Fichier EVE : [`eve/Lab-4-22-Multicast-L2-IPv6.zip`](eve/Lab-4-22-Multicast-L2-IPv6.zip)
+**RAM estimée** : ~6.4 Go · Fichier EVE : [`eve/Lab-4-22-Multicast-L2-IPv6.zip`](eve/Lab-4-22-Multicast-L2-IPv6.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -181,6 +183,7 @@ Les hôtes (SRC, RCV1 à RCV3, H1, H2) sont des routeurs IOL utilisés comme pos
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IGMP snooping et ports mrouter · IGMP querier sur un segment sans routeur · `ip igmp access-group` et `ip igmp limit` · IGMPv3 · PIM bidirectionnel (RP, DF, arbres partagés sans arbre source) · `ip multicast multipath` · `ip mroute` · MLDv2 · PIMv6 avec RP statique · anycast RP IPv6 (RFC 4610).
 <!-- labgen:bilan:end -->

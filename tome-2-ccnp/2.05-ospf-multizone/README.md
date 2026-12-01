@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.2.b (OSPFv2 en plusieurs zones) ; ENARSI v1.2 1.10.c (types de zones et de routeurs) ; CCIE EI 1.4 (OSPFv2)
 > - **Avant de commencer** : Lab 1.06 (OSPF en zone unique)
 > - **Au programme** : 10 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 35 min · P2 ≈ 20 min · P3 ≈ 1 h 10 · P4 ≈ 35 min · P5 ≈ 20 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ NetCorp regroupe son réseau étendu dans un domaine OSPF à trois zones : le ba
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 6 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-05-OSPF-Multizone.zip`](eve/Lab-2-05-OSPF-Multizone.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-05-OSPF-Multizone.zip`](eve/Lab-2-05-OSPF-Multizone.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -144,6 +146,7 @@ NetCorp regroupe son réseau étendu dans un domaine OSPF à trois zones : le ba
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : OSPFv2 multizone · ABR · ASBR · élection DR et BDR · LSA de types 1 à 5 · routes `O` · `O IA` · `O E1` · `O E2` · redistribution filtrée par *route-map* · `auto-cost reference-bandwidth`.
 <!-- labgen:bilan:end -->

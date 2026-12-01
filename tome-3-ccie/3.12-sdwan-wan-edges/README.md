@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 2.2.b (déploiement des WAN Edges), 2.2.c (OMP, TLOC, BFD) ; ENCOR v1.2 1.2
 > - **Avant de commencer** : Lab 3.11
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 05 · P2 ≈ 1 h 40 · P3 ≈ 1 h 05 · P4 ≈ 1 h 05 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ Le plan de contrôle du lab 3.11 est prêt. NetCorp raccorde trois sites : Lyon 
 
 <!-- labgen:resources:start -->
 **13 nœuds** : 1 × Linux Lubuntu 20.04 (bureau), 1 × SD-WAN Manager 20.9, 1 × SD-WAN Validator 20.9, 1 × SD-WAN Controller 20.9, 1 × Routeur IOL-XE 17.15, 2 × Routeur opérateur (IOL-XE), 3 × Catalyst 8000V 17.9.4a, 3 × PC virtuel (VPCS)  
-**RAM estimée** : ~37.3 Go · Fichier EVE : [`eve/Lab-3-12-SDWAN-Edges.zip`](eve/Lab-3-12-SDWAN-Edges.zip)
+**RAM estimée** : ~37.3 Go · Fichier EVE : [`eve/Lab-3-12-SDWAN-Edges.zip`](eve/Lab-3-12-SDWAN-Edges.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -142,6 +144,7 @@ Les transports ne se joignent pas entre eux : un TLOC `mpls` ne peut parler qu'�
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Liste des WAN Edges (portail Plug and Play) · mode contrôleur du Catalyst 8000V · amorçage (`system`, interfaces de tunnel, couleurs, `restrict`) · installation de la racine · activation par numéro de châssis et jeton · signature automatique des certificats des routeurs ; TLOC · BFD entre TLOC · OMP · VPN de service ; mode CLI et mode géré par SD-WAN Manager.
 <!-- labgen:bilan:end -->

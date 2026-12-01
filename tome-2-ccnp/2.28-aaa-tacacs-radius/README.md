@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 5.1.b (AAA : authentification et autorisation) ; sécurité d'infrastructure d'ENARSI
 > - **Avant de commencer** : Lab 1.10 (SSH, AAA local et RADIUS), lab 2.27 (gestion sécurisée)
 > - **Au programme** : 12 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 35 min · P2 ≈ 1 h 10 · P3 ≈ 35 min · P4 ≈ 1 h 10 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -141,6 +142,7 @@ Le compte local `admin` reste en secours.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `aaa new-model` · listes de méthodes · `tacacs server` · `radius server` · groupes de serveurs · interface source · autorisation *exec* et des commandes · `aaa authorization config-commands` · *accounting* · liste de secours locale · liste dédiée à la console · `test aaa` · `debug tacacs` · `debug radius` · tac_plus · FreeRADIUS 3 (`radtest`, `freeradius -X`) · attribut `Cisco-AVPair`.
 <!-- labgen:bilan:end -->

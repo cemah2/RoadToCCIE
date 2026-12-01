@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 2.1 (architecture SD-WAN), 2.2 (déploiement des contrôleurs) ; ENCOR v1.2 1.2
 > - **Avant de commencer** : Lab 2.35 (architectures, dont SD-WAN sur papier), notions de PKI (lab 2.22)
 > - **Au programme** : 7 tâches, 4 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 45 min · P2 ≈ 1 h 25 · P3 ≈ 2 h 10 · P4 ≈ 45 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -122,6 +123,7 @@ Commun : `site-id` 1000, `organization-name` **`NETCORP-SDWAN`** (à l'identique
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco Catalyst SD-WAN 20.9 : SD-WAN Manager (vManage) · Validator (vBond) · Controller (vSmart) ; VPN 0 et VPN 512 · `system-ip` · `site-id` · `organization-name` ; autorité de certification d'entreprise (OpenSSL) · CSR · installation des certificats ; DTLS · connexions de contrôle et d'orchestration ; dépannage avec `show control connections-history`.
 <!-- labgen:bilan:end -->

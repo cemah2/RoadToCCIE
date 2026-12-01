@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 4.1 (AAA, RADIUS et TACACS+), 4.2 (accès sécurisé)
 > - **Avant de commencer** : Labs 0.02 et 0.04
 > - **Au programme** : 14 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 25 min · P2 ≈ 50 min · P3 ≈ 25 min · P4 ≈ 40 min · P5 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -174,6 +175,7 @@ Teste avec `test aaa`, puis en SSH avec `netadmin` et `helpdesk`. Suis l'échang
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Mots de passe de type 0 · 7 et 9 · SSH v2 · protection contre les attaques par force brute · `aaa new-model` · listes de méthodes · autorisation `exec` · comptabilité · serveur FreeRADIUS sous Linux · attribut `Cisco-AVPair` · repli sur la base locale.
 <!-- labgen:bilan:end -->

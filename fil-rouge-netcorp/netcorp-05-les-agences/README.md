@@ -41,7 +41,8 @@ Le nuage DMVPN et ses liens en pointillés verts sont **logiques** : ils n'exist
 
 <!-- labgen:resources:start -->
 **29 nœuds** : 2 × Routeur opérateur (IOL-XE), 1 × Linux Lubuntu 20.04 (bureau), 6 × Routeur IOL-XE 17.15, 6 × Switch L3 IOL-L2-XE 17.15, 4 × Switch IOL-L2-XE 17.15, 8 × PC virtuel (VPCS), 1 × Serveur simulé (IOL-XE), 1 × ASAv 9.22  
-**RAM estimée** : ~14.7 Go · Fichier EVE : [`eve/Lab-NC-05-NetCorp-05.zip`](eve/Lab-NC-05-NetCorp-05.zip)
+**RAM estimée** : ~14.7 Go · Fichier EVE : [`eve/Lab-NC-05-NetCorp-05.zip`](eve/Lab-NC-05-NetCorp-05.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage

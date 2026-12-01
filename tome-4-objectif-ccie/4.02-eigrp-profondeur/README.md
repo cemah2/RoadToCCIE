@@ -34,7 +34,8 @@ Le réseau EIGRP de ce groupe a été monté par trois prestataires successifs. 
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 5 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-4-02-EIGRP-Profondeur.zip`](eve/Lab-4-02-EIGRP-Profondeur.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-4-02-EIGRP-Profondeur.zip`](eve/Lab-4-02-EIGRP-Profondeur.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -157,6 +158,7 @@ Importe `eve/Lab-4-02-EIGRP-Profondeur.zip` et démarre tout. L'état initial es
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Valeurs K · Router-ID et routes externes · stub (`receive-only`, `connected`, `summary`, `redistributed`, `leak-map`) · condition de faisabilité et `variance` · migration du mode classique au mode nommé sans coupure (`eigrp upgrade-cli`) · métriques larges et `rib-scale` · résumé avec `leak-map` · bornage des requêtes · étiquettes de route · authentification HMAC-SHA-256 · Stuck In Active (SIA-Query, `timers active-time`) · arrêt gracieux (hello *goodbye*).
 <!-- labgen:bilan:end -->

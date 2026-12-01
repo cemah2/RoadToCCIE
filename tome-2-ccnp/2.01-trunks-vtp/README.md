@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.1.a (dépannage des trunks 802.1Q statiques et dynamiques) ; CCIE EI 1.1.c (technologies VLAN, VTP)
 > - **Avant de commencer** : Tome 1, labs 1.01 et 1.22
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 40 min · P3 ≈ 40 min · P4 ≈ 25 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -149,6 +150,7 @@ Explique chaque résultat. Quel lien pose le problème le plus dangereux, et pou
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DTP (modes *auto*, *desirable*, *trunk*, *access*, *nonegotiate*) · encapsulation négociée · VTP version 3 (serveur primaire et secondaire, client, transparent, mot de passe caché) · VLAN étendus (1006 à 4094) · élagage VTP.
 <!-- labgen:bilan:end -->

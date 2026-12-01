@@ -34,7 +34,8 @@ Ce lab est noté sur **100 points**.
 
 <!-- labgen:resources:start -->
 **49 nœuds** : 3 × Routeur opérateur (IOL-XE), 2 × Linux Lubuntu 20.04 (bureau), 12 × Routeur IOL-XE 17.15, 6 × Switch L3 IOL-L2-XE 17.15, 4 × Switch IOL-L2-XE 17.15, 13 × PC virtuel (VPCS), 2 × Serveur simulé (IOL-XE), 1 × ASAv 9.22, 1 × Cisco ISE 3.4 (évaluation), 4 × Nexus 9000v NX-OS 10.5, 1 × Ubuntu Server 24.04  
-**RAM estimée** : ~70.0 Go · Fichier EVE : [`eve/Lab-NC-10-NetCorp-10.zip`](eve/Lab-NC-10-NetCorp-10.zip)
+**RAM estimée** : ~70.0 Go · Fichier EVE : [`eve/Lab-NC-10-NetCorp-10.zip`](eve/Lab-NC-10-NetCorp-10.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage

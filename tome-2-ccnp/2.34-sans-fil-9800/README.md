@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors ENCOR v1.2 (le sans-fil est passé dans la filière CCNP Wireless), mais indispensable en entreprise
 > - **Avant de commencer** : Lab 1.18 (notions RF, premier WLAN sur 9800-CL), lab 2.32 (802.1X)
 > - **Au programme** : 14 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 35 min · P2 ≈ 1 h 10 · P3 ≈ 15 min · P4 ≈ 35 min · P5 ≈ 35 min · P6 ≈ 35 min · P7 ≈ 15 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -165,6 +166,7 @@ NetCorp déploie le Wi-Fi sur ses deux sièges, avec un contrôleur par site, et
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Catalyst 9800-CL · WPA2-Entreprise et 802.11r (FT) · PMF (802.11w) · WPA3-Personnel (SAE) en transition · WPA3 Enhanced Open (OWE) · surcharge AAA (*aaa-override*) et VLAN par RADIUS · groupes de mobilité · itinérance L2 et L3 · ancre invités · FlexConnect (profil *flex*, commutation locale) · étiquettes et association des bornes.
 <!-- labgen:bilan:end -->

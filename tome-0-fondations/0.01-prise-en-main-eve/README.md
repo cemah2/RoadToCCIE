@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 1.2 (hyperviseurs, machines virtuelles, conteneurs)
 > - **Avant de commencer** : EVE-NG Pro installé, images préparées ([docs/installation-eve.md](../../docs/installation-eve.md))
 > - **Au programme** : 12 tâches, 6 tests de validation, 3 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 20 min · P3 ≈ 30 min · P4 ≈ 10 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -137,6 +138,7 @@ Depuis LNX1, pingue R1, R2 et SW1.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EVE-NG (nœuds IOL, QEMU, VPCS) · consoles · cycle de vie des configurations · export et import · réseau de management hors bande (OOB) · première configuration IOS-XE et Linux.
 <!-- labgen:bilan:end -->

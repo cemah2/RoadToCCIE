@@ -14,6 +14,39 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 
 Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
 
+## Le parcours en un schéma
+
+Les blocs sont indépendants ; les flèches vers NetCorp indiquent quand reprendre le fil rouge.
+
+```mermaid
+flowchart LR
+  subgraph A[Pare-feu et interopérabilité]
+    direction LR
+    a1[3.01 ASAv] --> a2[3.02 ASAv HA] --> a3[3.03 FortiGate] --> a4[3.04 FortiGate SD-WAN] --> a5[3.05 interop]
+  end
+  a3 --> NC5{{NetCorp 05}}
+  subgraph B[Centre de données]
+    direction LR
+    b1[3.06 vPC] --> b2[3.07 NX-OS] --> b3[3.08 VXLAN] --> b4[3.09 EVPN] --> b5[3.10 multi-locataire]
+  end
+  b5 --> NC8{{NetCorp 08}}
+  subgraph C[SD-WAN]
+    direction LR
+    c1[3.11 contrôleurs] --> c2[3.12 WAN Edges] --> c3[3.13 politiques] --> c4[3.14 groupes, DIA, QoS, API]
+  end
+  subgraph D[Opérateur]
+    direction LR
+    d1[3.15 IS-IS, LDP] --> d2[3.16 L3VPN] --> d3[3.17 L3VPN avancé] --> d4[3.18 L2VPN] --> d5[3.19 SR, TI-LFA] --> d6[3.20 BGP opérateur]
+  end
+  d2 --> NC9{{NetCorp 09}}
+  subgraph E[Automatisation et supervision]
+    direction LR
+    e1[3.21 NetBox] --> e2[3.22 Ansible, NetBox] --> e3[3.23 CI] --> e4[3.24 télémétrie] --> e5[3.25 NETCONF à l'échelle] --> e6[3.26 LibreNMS]
+  end
+  e6 --> NC10{{NetCorp 10}}
+  F[3.27 campus fabric]
+```
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->

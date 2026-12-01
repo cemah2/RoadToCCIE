@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 6.7 (outils d'automatisation) ; hors CCIE EI : automatisation (DEVCOR, ENAUTO)
 > - **Avant de commencer** : Labs 2.37 (Python), 2.39 (Ansible) : même réseau, dans l'état final du lab 2.39
 > - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 1 h 20 · P3 ≈ 25 min · P4 ≈ 1 h 20 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Le choix s'est porté sur **NetBox**, installé sur la plateforme AUTO.
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 1 × Ubuntu Server 24.04, 3 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-3-21-NetBox.zip`](eve/Lab-3-21-NetBox.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-3-21-NetBox.zip`](eve/Lab-3-21-NetBox.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -125,6 +127,7 @@ Le choix s'est porté sur **NetBox**, installé sur la plateforme AUTO.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : NetBox (déployé avec Docker) · modèle de données DCIM et IPAM (sites, fabricants, types et gabarits, rôles, plateformes, équipements, interfaces, câbles, VLAN, préfixes, adresses) · API REST et jetons · `pynetbox` · chargement idempotent depuis YAML · contextes de configuration · contrôle des écarts entre la source de vérité et le réseau.
 <!-- labgen:bilan:end -->

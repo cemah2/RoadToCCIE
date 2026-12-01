@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 1.7 (DHCPv4 client, serveur et relais), 4.4 (DNS, introduction), 5.6 (Syslog : contenu, niveaux, *facilities*). NTP n'est plus au blueprint, mais tout ingénieur réseau doit savoir le configurer.
 > - **Avant de commencer** : Labs 1.02 et 1.06, Tome 0 (Linux)
 > - **Au programme** : 14 tâches, 9 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 45 min · P2 ≈ 25 min · P3 ≈ 15 min · P4 ≈ 35 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -155,6 +156,7 @@ Le site a deux VLAN : les utilisateurs (VLAN 10) et un labo de tests (VLAN 20). 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Serveur DHCP IOS · plages exclues · options · relais (`ip helper-address`) · serveur DNS IOS · résolution de noms · NTP maître et client avec authentification · fuseau horaire · Syslog distant vers rsyslog.
 <!-- labgen:bilan:end -->

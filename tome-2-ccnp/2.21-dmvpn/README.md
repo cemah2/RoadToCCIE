@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENARSI v1.2 2.3 (DMVPN à un hub : mGRE, NHRP, IPsec, communications entre agences) ; ENCOR v1.2 2.2.b ; CCIE EI 3.3 (DMVPN)
 > - **Avant de commencer** : Lab 2.09 (EIGRP), lab 2.20 (GRE)
 > - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 1 h 10 · P3 ≈ 50 min · P4 ≈ 50 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ NetCorp ouvre trois agences, chacune avec un simple accès Internet. Un tunnel G
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 4 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-21-DMVPN.zip`](eve/Lab-2-21-DMVPN.zip)
+**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-21-DMVPN.zip`](eve/Lab-2-21-DMVPN.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -132,6 +134,7 @@ Réseau DMVPN (Tunnel0, non dessiné) : `10.100.0.0/24`. Le hub est le serveur N
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : mGRE · NHRP (enregistrement, résolution, redirection, raccourci) · EIGRP dans le DMVPN (*split horizon*, prochain saut) · phases 1 · 2 et 3 · résumé sur le hub · IPsec en mode transport avec IKEv2 et clé partagée générique.
 <!-- labgen:bilan:end -->

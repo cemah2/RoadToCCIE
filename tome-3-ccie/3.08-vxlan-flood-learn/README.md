@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 2.3.b (VXLAN) ; hors CCIE EI : data center (DCCOR)
 > - **Avant de commencer** : Lab 3.07 (fabric), lab 2.25 (multicast)
 > - **Au programme** : 8 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 00 · P2 ≈ 1 h 30 · P3 ≈ 1 h 30 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Ce lab commence par la forme la plus simple de VXLAN, le *flood and learn* : pas
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 4 × Nexus 9000v NX-OS 10.5, 4 × PC virtuel (VPCS)  
-**RAM estimée** : ~32.0 Go · Fichier EVE : [`eve/Lab-3-08-VXLAN-FL.zip`](eve/Lab-3-08-VXLAN-FL.zip)
+**RAM estimée** : ~32.0 Go · Fichier EVE : [`eve/Lab-3-08-VXLAN-FL.zip`](eve/Lab-3-08-VXLAN-FL.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -132,6 +134,7 @@ RP *anycast* : `10.70.0.100` sur les deux spines, pour les groupes `239.1.1.0/24
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VXLAN (RFC 7348) : VTEP · interface `nve` · VNI · correspondance VLAN–VNI (`vn-segment`) · trafic BUM ; underlay multicast PIM-SM avec RP *anycast* sur les spines ; réplication à la source (*ingress replication*) statique ; apprentissage des adresses MAC par le plan de données ; capture de l'encapsulation.
 <!-- labgen:bilan:end -->

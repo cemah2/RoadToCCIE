@@ -27,6 +27,34 @@ Budget : les approfondissements tiennent en 3 à 6 Go de RAM (routeurs et switch
 
 Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
 
+## Le parcours en un schéma
+
+```mermaid
+flowchart LR
+  T23([Tomes 2 et 3]) --> A
+  subgraph A[Approfondissements]
+    direction LR
+    a1[4.01 OSPF] --> a2[4.02 EIGRP] --> a3[4.03 BGP] --> a4[4.04 redistribution] --> a5[4.05 multicast] --> a6[4.22 multicast L2, bidir, IPv6]
+    a6 --> a7[4.06 IPv6] --> a8[4.07 QoS] --> a9[4.08 DMVPN] --> a10[4.09 commutation] --> a11[4.10 sécurité]
+  end
+  A --> B
+  subgraph B[Conception]
+    direction LR
+    b1[4.11 atelier Helios] --> b2[4.12 migration] --> b3[4.13 haute disponibilité] --> b4[4.14 SD-WAN]
+  end
+  B --> C
+  subgraph C[Dépannage Helios, 2 h chacun]
+    direction LR
+    c1[4.15] --> c2[4.16] --> c3[4.17]
+  end
+  C --> D
+  subgraph D[Examens blancs]
+    direction LR
+    d1[4.18 Design 3 h] --> d2[4.19 Deploy 1] --> d3[4.20 Deploy 2] --> d4[4.21 complet 8 h]
+  end
+  D --> M5{{Métier M.05}}
+```
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->

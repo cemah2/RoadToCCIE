@@ -35,7 +35,8 @@ Un audit vient de passer sur ce petit site : mots de passe en clair, Telnet ouve
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 1 × Routeur opérateur (IOL-XE), 5 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 1 × PC virtuel (VPCS)  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-10-Securite-Infrastructure.zip`](eve/Lab-4-10-Securite-Infrastructure.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-10-Securite-Infrastructure.zip`](eve/Lab-4-10-Securite-Infrastructure.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -150,6 +151,7 @@ Importe `eve/Lab-4-10-Securite-Infrastructure.zip` et démarre tout. Sur PC1 : `
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCP snooping (ports de confiance, option 82, limitation) · Dynamic ARP Inspection et ACL ARP · IP Source Guard et liaisons statiques · port-security · storm-control · AAA local · `scrypt` · SSH v2 restreint · `login block-for` · vues CLI (*parser views*) · CoPP · ACL d'infrastructure (iACL) · uRPF strict · VACL · PACL · IPv6 : RA Guard · DHCPv6 Guard · table de liaison et suivi des équipements · source guard.
 <!-- labgen:bilan:end -->

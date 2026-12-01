@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 5.1 et 5.2 (intelligence artificielle et apprentissage automatique appliqués aux réseaux)
 > - **Avant de commencer** : Labs 1.06 et 1.09
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 15 min · P3 ≈ 25 min · P4 ≈ 15 min · P5 ≈ 25 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Un stagiaire a demandé à un assistant IA la configuration de R3, le routeur du
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 1 × PC virtuel (VPCS), 3 × Routeur IOL-XE 17.15, 1 × Serveur simulé (IOL-XE)  
-**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-1-21-IA.zip`](eve/Lab-1-21-IA.zip)
+**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-1-21-IA.zip`](eve/Lab-1-21-IA.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -143,6 +145,7 @@ Un stagiaire a demandé à un assistant IA la configuration de R3, le routeur du
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IA · apprentissage automatique · IA générative et grands modèles de langage · AIOps · hallucinations · revue de configuration · rédaction de requêtes (*prompts*) · confidentialité et anonymisation des configurations.
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.3.c (HSRP, VRRP), 1.1.b (haute disponibilité), 4.4 (IP SLA) ; CCIE EI 4.5.a (HSRP, GLBP, VRRP)
 > - **Avant de commencer** : Lab 1.13 (HSRP et VRRP), labs 2.02 et 2.03
 > - **Au programme** : 12 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 15 min · P2 ≈ 30 min · P3 ≈ 15 min · P4 ≈ 15 min · P5 ≈ 45 min · P6 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ Le bâtiment principal de Lyon passe à une architecture de campus classique : u
 
 <!-- labgen:resources:start -->
 **9 nœuds** : 1 × Routeur IOL-XE 17.15, 2 × Switch L3 IOL-L2-XE 17.15, 2 × Switch IOL-L2-XE 17.15, 4 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.0 Go · Fichier EVE : [`eve/Lab-2-04-Campus-FHRP.zip`](eve/Lab-2-04-Campus-FHRP.zip)
+**RAM estimée** : ~3.0 Go · Fichier EVE : [`eve/Lab-2-04-Campus-FHRP.zip`](eve/Lab-2-04-Campus-FHRP.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -162,6 +164,7 @@ Loopback0 : DIST1 `10.255.0.1`, DIST2 `10.255.0.2`, CORE `10.255.0.3`. CORE port
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : HSRPv2 · VRRPv3 · GLBP (AVG, AVF, poids, partage de charge) · IP SLA `icmp-echo` · objets de suivi (*track*) avec délais · alignement de la racine spanning tree sur la passerelle active · EtherChannel LACP.
 <!-- labgen:bilan:end -->

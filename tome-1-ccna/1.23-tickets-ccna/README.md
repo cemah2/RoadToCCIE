@@ -35,7 +35,8 @@ Tu prends ta première astreinte chez NetCorp. Le réseau du site a été modifi
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 1 × Routeur opérateur (IOL-XE), 1 × Routeur IOL-XE 17.15, 1 × Switch L3 IOL-L2-XE 17.15, 1 × Serveur simulé (IOL-XE), 1 × Switch IOL-L2-XE 17.15, 3 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.0 Go · Fichier EVE : [`eve/Lab-1-23-Tickets-CCNA.zip`](eve/Lab-1-23-Tickets-CCNA.zip)
+**RAM estimée** : ~3.0 Go · Fichier EVE : [`eve/Lab-1-23-Tickets-CCNA.zip`](eve/Lab-1-23-Tickets-CCNA.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -132,6 +133,7 @@ Tu prends ta première astreinte chez NetCorp. Le réseau du site a été modifi
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCP et relais · routage inter-VLAN sur switch L3 · OSPF · NAT/PAT · ACL · DNS · NTP · management des switchs · VLAN.
 <!-- labgen:bilan:end -->

@@ -189,6 +189,7 @@ Lundi matin, cinq tickets attendent l'équipe réseau, tous sur le même site de
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Méthode de dépannage par couches · états des interfaces · err-disabled · base VLAN · trunks (VLAN autorisés, VLAN natif) · encapsulation 802.1Q · compteurs d'erreurs · câblage cuivre et fibre.
 <!-- labgen:bilan:end -->

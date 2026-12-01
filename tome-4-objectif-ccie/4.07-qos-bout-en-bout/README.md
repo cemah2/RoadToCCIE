@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 4.4 (QoS), ENCOR 1.4 (QoS)
 > - **Avant de commencer** : Lab 2.24
 > - **Au programme** : 8 tâches, 4 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 00 · P2 ≈ 1 h 00 · P3 ≈ 1 h 00 · P4 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -34,7 +35,8 @@ L'agence a un accès opérateur sur Ethernet à 10 Mb/s, mais un débit garanti 
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 5 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-4-07-QoS-Bout-En-Bout.zip`](eve/Lab-4-07-QoS-Bout-En-Bout.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-4-07-QoS-Bout-En-Bout.zip`](eve/Lab-4-07-QoS-Bout-En-Bout.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -121,6 +123,7 @@ Importe `eve/Lab-4-07-QoS-Bout-En-Bout.zip` et démarre tout. PHBR mesure en con
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : MQC · frontière de confiance et remarquage · DSCP (EF, CS3, AF21, CS1) · police à deux couleurs · QoS hiérarchique (lissage parent, LLQ et CBWFQ enfant) · `bandwidth remaining` · WRED par DSCP · QoS sur interface tunnel et `qos pre-classify` · limitation de l'opérateur · mesure par IP SLA `udp-jitter` (gigue, pertes, MOS).
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 2.2.a (VRF) ; ENARSI v1.2 1.7 (VRF-Lite) ; CCIE EI 1.2.d (VRF-Lite)
 > - **Avant de commencer** : Labs 1.02 (sous-interfaces), 2.05
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 15 min · P2 ≈ 50 min · P3 ≈ 35 min · P4 ≈ 50 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -139,6 +140,7 @@ NetCorp héberge sur son réseau étendu la filiale rachetée au lab 2.10. Probl
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `vrf definition` · `vrf forwarding` · sous-interfaces 802.1Q par VRF · OSPF par VRF · adresses qui se chevauchent · commandes `vrf` (`ping`, `show ip route`, `show ip arp`) · fuite de routes par routes statiques entre VRF.
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 5.1.b (AAA) ; base des labs 2.32, 2.33 et du Tome 3
 > - **Avant de commencer** : Lab 2.28 (TACACS+ et RADIUS)
 > - **Au programme** : 14 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 25 · P2 ≈ 1 h 45 · P3 ≈ 50 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -156,6 +157,7 @@ Les VLAN 10, 20 et 66 servent au lab 2.32.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco ISE 3.4 en licence d'évaluation · assistant d'installation · prérequis DNS et NTP · *personas* (PAN, MnT, PSN) · service *Device Admin* · groupes et équipements réseau (NAD) · groupes et utilisateurs internes · *command sets* · profils TACACS+ · *policy sets* · *Live Logs* · dépôt SFTP et sauvegarde de la configuration.
 <!-- labgen:bilan:end -->

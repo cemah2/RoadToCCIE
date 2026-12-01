@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 5.3 (approches de gestion : traditionnelle, contrôleur, API), 5.5 (Ansible)
 > - **Avant de commencer** : Labs 0.04 et 1.10
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 15 · P2 ≈ 40 min · P3 ≈ 1 h 35 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -141,6 +142,7 @@ Teste avec `ansible reseau -m ios_command -a "commands='show clock'"`.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Plans de contrôle · de données et de gestion · contrôleurs et API *northbound* / *southbound* · JSON et YAML · REST (verbes HTTP, codes de retour) · modèles YANG · RESTCONF · `curl` et `jq` · Ansible (inventaire, variables, playbooks, modules `ios_*`, idempotence, mode vérification).
 <!-- labgen:bilan:end -->

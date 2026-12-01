@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 1.3 (adressage IPv4), 1.4 (adressage IPv6), 3.1 (table de routage), 3.2.a à 3.2.d (routes statiques par défaut, réseau, hôte, flottantes)
 > - **Avant de commencer** : Tome 0
 > - **Au programme** : 17 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 45 min · P2 ≈ 25 min · P3 ≈ 35 min · P4 ≈ 20 min · P5 ≈ 25 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ NetCorp relie une agence (R1) à son siège, où deux routeurs de cœur (R2, R3)
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 3 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE), 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-1-05-Adressage-Statique.zip`](eve/Lab-1-05-Adressage-Statique.zip)
+**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-1-05-Adressage-Statique.zip`](eve/Lab-1-05-Adressage-Statique.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -170,6 +172,7 @@ NetCorp relie une agence (R1) à son siège, où deux routeurs de cœur (R2, R3)
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Calcul de sous-réseaux et VLSM · IPv6 (global, link-local, EUI-64, SLAAC) · routes statiques IPv4/IPv6 · distance administrative · routes flottantes · routage asymétrique.
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors CCIE EI (sécurité périmétrique) ; prépare NC.05
 > - **Avant de commencer** : Lab 3.01 (ASAv), lab 2.22 (IPsec), [FortiGate-VM en licence d'essai](../../docs/fortigate-essai.md)
 > - **Au programme** : 10 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 1 h 35 · P3 ≈ 1 h 10 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Le lab utilise la licence d'essai gratuite de FortiGate-VM : **3 interfaces, 3 p
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 1 × Routeur opérateur (IOL-XE), 1 × Routeur IOL-XE 17.15, 1 × PC virtuel (VPCS), 1 × FortiGate-VM 7.6.8, 1 × Linux Lubuntu 20.04 (bureau), 1 × Serveur simulé (IOL-XE)  
-**RAM estimée** : ~5.2 Go · Fichier EVE : [`eve/Lab-3-03-FortiGate.zip`](eve/Lab-3-03-FortiGate.zip)
+**RAM estimée** : ~5.2 Go · Fichier EVE : [`eve/Lab-3-03-FortiGate.zip`](eve/Lab-3-03-FortiGate.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -147,6 +149,7 @@ Le lab utilise la licence d'essai gratuite de FortiGate-VM : **3 interfaces, 3 p
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : FortiGate-VM 7.6 : licence d'essai · interfaces et rôles · politiques de pare-feu · NAT de sortie · VIP · VPN IPsec IKEv2 par routage (`phase1-interface`) · routes statiques et *blackhole* · politiques à interfaces multiples · `diagnose debug flow` · table de sessions ; VTI IKEv2 sur IOS-XE · `crypto engine compliance shield`.
 <!-- labgen:bilan:end -->

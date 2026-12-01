@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 2.5.a (pont racine, noms des ports), 2.5.b (états et rôles), 2.5.c (PortFast), 2.5.d (Root Guard, Loop Guard, BPDU Guard)
 > - **Avant de commencer** : Labs 1.01 et 1.02
 > - **Au programme** : 13 tâches, 9 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 20 min · P3 ≈ 20 min · P4 ≈ 30 min · P5 ≈ 30 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -157,6 +158,7 @@ Vérifie sur SW3 que le port racine du VLAN 10 mène à SW1 et celui du VLAN 20 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : PVST+ · Rapid PVST+ · priorité de pont · coût et priorité de port · PortFast · BPDU Guard · Root Guard · Loop Guard · err-disable recovery.
 <!-- labgen:bilan:end -->

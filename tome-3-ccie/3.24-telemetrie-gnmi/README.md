@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 4.1 (outils de diagnostic), 6.3 (modèles YANG) ; hors CCIE EI : automatisation (ENAUTO : télémétrie dirigée par les modèles)
 > - **Avant de commencer** : Lab 2.38 (NETCONF, RESTCONF, YANG)
 > - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 1 h 20 · P3 ≈ 1 h 20 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -115,6 +116,7 @@ La supervision de NetCorp interroge les équipements en SNMP toutes les cinq min
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Télémétrie dirigée par les modèles (MDT) : gNMI en abonnement (*dial-in*) et abonnements IETF poussés par l'équipement (*dial-out*, gRPC) · modes `sample` et `on_change` · chemins OpenConfig et natifs IOS-XE ; `gnmic` ; pile TIG : Telegraf (`inputs.gnmi`, `inputs.cisco_telemetry_mdt`) · InfluxDB 2 (Flux) · Grafana (source de données et tableau provisionnés, alerte).
 <!-- labgen:bilan:end -->

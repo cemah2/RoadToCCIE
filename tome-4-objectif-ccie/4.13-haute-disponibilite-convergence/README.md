@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.4, 1.5 (convergence BGP), 4.5 (redondance de passerelle), ENARSI 1.10, ENCOR 3.3.c
 > - **Avant de commencer** : Labs 2.04, 4.01, 4.03
 > - **Au programme** : 8 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 30 min · P3 ≈ 1 h 00 · P4 ≈ 1 h 00 · P5 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ Particularité utile : dans EVE, quand une interface IOL est arrêtée, l'interf
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 6 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~4.7 Go · Fichier EVE : [`eve/Lab-4-13-HA-Convergence.zip`](eve/Lab-4-13-HA-Convergence.zip)
+**RAM estimée** : ~4.7 Go · Fichier EVE : [`eve/Lab-4-13-HA-Convergence.zip`](eve/Lab-4-13-HA-Convergence.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -151,6 +153,7 @@ Importe `eve/Lab-4-13-HA-Convergence.zip` et démarre tout. L'état initial (con
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Mesure de la convergence (IP SLA `udp-jitter` à 50 paquets/s) · HSRP en millisecondes et délai de préemption · suivi d'objets (liste booléenne) · BFD pour OSPF et eBGP · temporisations SPF et LSA · LFA (*IP FRR*) par préfixe · BGP PIC Edge (`additional-paths install`, `advertise-best-external`) · redémarrage gracieux (papier).
 <!-- labgen:bilan:end -->

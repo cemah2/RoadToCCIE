@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 1.3 (SD-Access), 2.3.a (LISP), 2.3.b (VXLAN) ; CCIE EI v1.1 2.1 (SD-Access : plans de contrôle et de données, sans Catalyst Center) ; hors CCIE EI : ENSDA
 > - **Avant de commencer** : Labs 3.08 à 3.10 (VXLAN), lab 3.15 (IS-IS)
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 35 min · P2 ≈ 35 min · P3 ≈ 2 h 15 · P4 ≈ 35 min · P5 ≈ 1 h 05 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Avant d'acheter Catalyst Center, l'équipe veut comprendre ce qu'il configure : 
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 3 × Catalyst 9000v 17.15, 1 × Routeur IOL-XE 17.15, 4 × PC virtuel (VPCS)  
-**RAM estimée** : ~47.5 Go · Fichier EVE : [`eve/Lab-3-27-Campus-Fabric.zip`](eve/Lab-3-27-Campus-Fabric.zip)
+**RAM estimée** : ~47.5 Go · Fichier EVE : [`eve/Lab-3-27-Campus-Fabric.zip`](eve/Lab-3-27-Campus-Fabric.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -140,6 +142,7 @@ Avant d'acheter Catalyst Center, l'équipe veut comprendre ce qu'il configure : 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Fabric de campus construite sans contrôleur : *underlay* IS-IS routé · *overlay* LISP (plan de contrôle : enregistrement, résolution, *map-cache*) et VXLAN (plan de données) · rôles *edge* · *control plane* (MS/MR) et *border* (PxTR) · VRF de fabric (instance 4099) · passerelle *anycast* · `ip local-proxy-arp` · mobilité des hôtes (*dynamic-EID*) · sortie de la fabric vers un routeur de fusion en eBGP.
 <!-- labgen:bilan:end -->

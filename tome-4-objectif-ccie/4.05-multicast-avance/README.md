@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.6 (multicast), ENCOR 3.3.d
 > - **Avant de commencer** : Lab 2.25
 > - **Au programme** : 8 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 15 · P2 ≈ 3 h 45 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ Deux entreprises partenaires diffusent des flux multicast : le domaine A (AS 650
 
 <!-- labgen:resources:start -->
 **10 nœuds** : 10 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~5.9 Go · Fichier EVE : [`eve/Lab-4-05-Multicast-Avance.zip`](eve/Lab-4-05-Multicast-Avance.zip)
+**RAM estimée** : ~5.9 Go · Fichier EVE : [`eve/Lab-4-05-Multicast-Avance.zip`](eve/Lab-4-05-Multicast-Avance.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -145,6 +147,7 @@ Importe `eve/Lab-4-05-Multicast-Avance.zip` et démarre tout. PIM-SM est actif s
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : PIM-SM · BSR (C-BSR, C-RP, priorités et plages de groupes) · Auto-RP en mode *sparse* (`autorp listener`, agent de mappage) · MSDP entre RP de deux domaines · filtrage des SA · MBGP (famille `ipv4 multicast`) et contrôle RPF · frontières de domaine (`bsr-border`, `ip multicast boundary … filter-autorp`) · SSM et IGMPv3.
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 2.2.b (tunnels GRE et IPsec) ; thèmes IPsec du CCIE EI
 > - **Avant de commencer** : Lab 1.14 (IPsec et VTI), labs 2.20 et 2.21
 > - **Au programme** : 10 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 25 · P2 ≈ 1 h 25 · P3 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ NetCorp doit relier deux nouvelles agences et un partenaire. Pour le partenaire,
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 4 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-22-IPsec-FlexVPN.zip`](eve/Lab-2-22-IPsec-FlexVPN.zip)
+**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-22-IPsec-FlexVPN.zip`](eve/Lab-2-22-IPsec-FlexVPN.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -146,6 +148,7 @@ NetCorp doit relier deux nouvelles agences et un partenaire. Pour le partenaire,
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IKEv2 (propositions, politiques, *keyrings*, profils) · *smart defaults* · AES-GCM · PFS · DPD · VTI statique · FlexVPN : *virtual-template* (VTI dynamique) · identités FQDN · autorisation IKEv2 (`aaa authorization network`) · attribution d'adresse et routage poussés par IKEv2.
 <!-- labgen:bilan:end -->

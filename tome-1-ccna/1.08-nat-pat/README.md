@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 4.3 (NAT/PAT sur IOS XE)
 > - **Avant de commencer** : Lab 1.05
 > - **Au programme** : 9 tâches, 6 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 20 min · P3 ≈ 10 min · P4 ≈ 10 min · P5 ≈ 20 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -142,6 +143,7 @@ Depuis l'ISP, `telnet 203.0.113.2 8080` doit atteindre le serveur web, et tous l
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Adresses privées (RFC 1918) · inside/outside · NAT statique · NAT dynamique avec pool · PAT (*overload*) · redirection de port (NAT statique de port) · table de traductions · dépannage NAT.
 <!-- labgen:bilan:end -->

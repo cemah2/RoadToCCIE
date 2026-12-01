@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 2.2.a (VRF), 5.4 (conception de la sécurité : défense contre les menaces, sécurité des terminaux, NGFW, TrustSec, MACsec)
 > - **Avant de commencer** : Lab 2.12 (VRF-Lite), lab 2.29 (ACL), lab 2.32 (ISE)
 > - **Au programme** : 12 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 1 h 00 · P3 ≈ 1 h 20 · P4 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -38,7 +39,8 @@ Au siège de NetCorp, le switch de distribution route tous les VLAN entre eux : 
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 3 × PC virtuel (VPCS), 1 × Switch L3 IOL-L2-XE 17.15, 1 × Catalyst 8000V 17.9.4a, 1 × Routeur opérateur (IOL-XE), 2 × Serveur simulé (IOL-XE)  
-**RAM estimée** : ~6.4 Go · Fichier EVE : [`eve/Lab-2-33-Segmentation.zip`](eve/Lab-2-33-Segmentation.zip)
+**RAM estimée** : ~6.4 Go · Fichier EVE : [`eve/Lab-2-33-Segmentation.zip`](eve/Lab-2-33-Segmentation.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -168,6 +170,7 @@ Tout refus est journalisé. Les réponses aux flux autorisés passent automatiqu
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Macro-segmentation par VRF-Lite · VLAN de transit · routeur de fusion · pare-feu à zones d'IOS-XE (ZBFW : `zone security`, `zone-pair`, `class-map type inspect`, `inspect`, `drop log`) · NAT avec zones · micro-segmentation (TrustSec : SGT, SGACL, SXP) · MACsec.
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 4.1 (utilisateurs locaux), 2.4 (dépannage avec les commandes show)
 > - **Avant de commencer** : Lab 0.01
 > - **Au programme** : 15 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 25 min · P3 ≈ 25 min · P4 ≈ 30 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -143,6 +144,7 @@ Sur SW1, n'affiche que les interfaces *up* de `show ip interface brief`.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Modes de la CLI · aide contextuelle · messages d'erreur · filtres de sortie · configuration de base · mots de passe et chiffrement · utilisateurs locaux et privilèges · SSH v2 · running-config et startup-config · archive et retour arrière (`configure replace`) · alias.
 <!-- labgen:bilan:end -->

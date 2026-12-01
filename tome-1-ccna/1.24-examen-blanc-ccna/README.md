@@ -37,7 +37,8 @@ NetCorp ouvre une agence à Bordeaux (site n° 3). Le matériel est câblé : ch
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 1 × Routeur opérateur (IOL-XE), 1 × Routeur IOL-XE 17.15, 1 × Switch L3 IOL-L2-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-1-24-Examen-CCNA.zip`](eve/Lab-1-24-Examen-CCNA.zip)
+**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-1-24-Examen-CCNA.zip`](eve/Lab-1-24-Examen-CCNA.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage

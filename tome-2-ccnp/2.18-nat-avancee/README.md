@@ -138,6 +138,7 @@ NetCorp héberge sur un même routeur Catalyst 8000V deux clients, A et B, qui u
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : NAT dans les VRF (`ip nat inside source … vrf`) · routes statiques vers la table globale (`global`) · pools d'adresses · `show ip nat translations vrf` · `debug ip nat` · NAT64 avec état (préfixe `64:ff9b::/96`) · NVI (en théorie) · paire VASI entre VRF (`vasileft`/`vasiright`) · NAT statique par VRF (`match-in-vrf`).
 <!-- labgen:bilan:end -->

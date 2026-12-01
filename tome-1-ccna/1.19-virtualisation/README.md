@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 1.2 (hyperviseurs, machines virtuelles et conteneurs)
 > - **Avant de commencer** : Labs 0.01, 0.04 et 1.08
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 25 min · P3 ≈ 40 min · P4 ≈ 15 min · P5 ≈ 25 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -135,6 +136,7 @@ Les serveurs de NetCorp sont des machines virtuelles, et les développeurs livre
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Hyperviseurs de type 1 et 2 · virtualisation imbriquée · interfaces et commutateurs virtuels (ponts Linux, *tap*, *veth*) · Docker (images, conteneurs, ports publiés, réseaux) · NAT de Docker · espaces de noms réseau.
 <!-- labgen:bilan:end -->

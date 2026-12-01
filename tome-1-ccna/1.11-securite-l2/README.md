@@ -149,6 +149,7 @@ Les quatre PC obtiennent leur adresse par DHCP (`192.168.10.1` et suivantes, pas
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Serveur DHCP pirate · DHCP snooping (ports de confiance, table des baux, limitation de débit, option 82) · usurpation ARP · Dynamic ARP Inspection · port-security (maximum, *sticky*, modes de violation) · err-disabled et récupération automatique · storm-control (seuil, action) · RA Guard IPv6.
 <!-- labgen:bilan:end -->

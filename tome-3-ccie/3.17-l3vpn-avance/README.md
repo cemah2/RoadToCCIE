@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 3.2 (L3VPN : topologies par RT, extranet, accès Internet) ; hors CCIE EI : opérateur (SPCOR)
 > - **Avant de commencer** : Lab 3.16 (même topologie, dans son état final)
 > - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 2 h 05 · P2 ≈ 1 h 15 · P3 ≈ 1 h 40 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -39,7 +40,8 @@ Trois demandes arrivent chez TransitNet :
 
 <!-- labgen:resources:start -->
 **13 nœuds** : 2 × IOS XRv 9000 24.3, 10 × Routeur IOL-XE 17.15, 1 × PC virtuel (VPCS)  
-**RAM estimée** : ~33.2 Go · Fichier EVE : [`eve/Lab-3-17-L3VPN-Avance.zip`](eve/Lab-3-17-L3VPN-Avance.zip)
+**RAM estimée** : ~33.2 Go · Fichier EVE : [`eve/Lab-3-17-L3VPN-Avance.zip`](eve/Lab-3-17-L3VPN-Avance.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -169,6 +171,7 @@ Trois demandes arrivent chez TransitNet :
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Topologie *hub and spoke* par *route targets* (deux VRF sur le PE du hub, sous-interfaces 802.1Q, `allowas-in`) · extranet de services partagés (`export map` et RT additionnel, IOS XR et IOS-XE) · table Internet dans une VRF · `import map` pour n'importer que la route par défaut · NAT côté client · contraintes des adresses qui se chevauchent.
 <!-- labgen:bilan:end -->

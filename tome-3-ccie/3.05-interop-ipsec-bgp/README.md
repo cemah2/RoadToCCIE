@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 3.3 (VPN IPsec) ; 1.5 (BGP) ; hors blueprint : multi-constructeur
 > - **Avant de commencer** : Labs 2.22 (IPsec), 3.03 (FortiGate), 2.13 (BGP)
 > - **Au programme** : 6 tâches, 5 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 40 min · P3 ≈ 1 h 20 · P4 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Contrainte du lab : le FortiGate est en licence d'essai, donc **DES uniquement**
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 1 × Routeur opérateur (IOL-XE), 1 × Routeur IOL-XE 17.15, 1 × FortiGate-VM 7.6.8, 1 × VyOS Stream 2026.03, 2 × PC virtuel (VPCS), 1 × Linux Lubuntu 20.04 (bureau)  
-**RAM estimée** : ~5.2 Go · Fichier EVE : [`eve/Lab-3-05-Interop-IPsec-BGP.zip`](eve/Lab-3-05-Interop-IPsec-BGP.zip)
+**RAM estimée** : ~5.2 Go · Fichier EVE : [`eve/Lab-3-05-Interop-IPsec-BGP.zip`](eve/Lab-3-05-Interop-IPsec-BGP.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -143,6 +145,7 @@ Traite chaque ticket séparément, en partant de la solution, et **diagnostique 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IKEv2 et ESP entre trois constructeurs · VPN par routage (VTI Cisco, `phase1-interface` FortiGate, `vti` VyOS) · identités IKE · PFS · MTU et MSS · eBGP dans les tunnels · transit par le hub · VyOS (CLI `set` / `commit` / `save`, FRR) · dépannage croisé.
 <!-- labgen:bilan:end -->

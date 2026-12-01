@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors CCIE EI (SD-WAN et sécurité Fortinet) ; à rapprocher d'ENCOR v1.2 1.2 (SD-WAN)
 > - **Avant de commencer** : Lab 3.03, [FortiGate-VM en licence d'essai](../../docs/fortigate-essai.md)
 > - **Au programme** : 10 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 2 h 25 · P2 ≈ 1 h 35 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -141,6 +142,7 @@ Refais les tests de la tâche 2.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : FortiGate-VM 7.6 : SD-WAN (zone, membres, route statique vers la zone) · *performance SLA* (sondes, seuils de latence, de gigue et de pertes) · règles SD-WAN (mode SLA, mode manuel) · règle implicite · profils de sécurité en mode flux : antivirus · filtrage d'URL statique · contrôle applicatif · IPS ; inspection des certificats contre inspection approfondie.
 <!-- labgen:bilan:end -->

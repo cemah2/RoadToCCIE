@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.3.a (NTP et PTP), 4.1 (SNMP, Syslog), 5.1.a (lignes et authentification locale) ; services d'infrastructure d'ENARSI
 > - **Avant de commencer** : Lab 1.16 (Syslog, SNMPv3 de base, SCP), lab 2.12 (VRF-Lite)
 > - **Au programme** : 16 tâches, 9 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 00 · P2 ≈ 1 h 15 · P3 ≈ 1 h 00 · P4 ≈ 45 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -182,6 +183,7 @@ Depuis LNX1 : lis la branche *system* de R2, puis la branche USM. Essaie de modi
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VRF de gestion hors bande · `access-class … vrf-also` · SSHv2 · secrets `scrypt` · `login block-for` · SCP · NTP authentifié (MD5) · `ntp access-group` · chrony · Syslog en TCP dans une VRF · `logging discriminator` · journal des modifications (`archive log config`) · SNMPv3 avec vues restreintes et écriture limitée · traps SNMPv3 et *engine ID* · PTP (lecture de configuration).
 <!-- labgen:bilan:end -->

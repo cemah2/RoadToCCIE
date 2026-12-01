@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 6.7 ; hors CCIE EI : automatisation (DEVCOR : CI/CD, tests ; ENAUTO)
 > - **Avant de commencer** : Labs 3.21 et 3.22 (même réseau, NetBox et Ansible)
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 1 h 20 · P3 ≈ 55 min · P4 ≈ 1 h 50 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -39,7 +40,8 @@ Depuis le lab 3.22, les changements passent par NetBox et Ansible. Mais rien n'e
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 1 × Ubuntu Server 24.04, 3 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 3 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-3-23-CI-Reseau.zip`](eve/Lab-3-23-CI-Reseau.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-3-23-CI-Reseau.zip`](eve/Lab-3-23-CI-Reseau.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -142,6 +144,7 @@ Depuis le lab 3.22, les changements passent par NetBox et Ansible. Mais rien n'e
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Git (branches, demandes de fusion, protection de branche) · Gitea et Gitea Actions (runner, image de tâches, secrets) · `yamllint` · analyse de configurations avant déploiement avec Batfish (`pybatfish`, `pytest` : erreurs d'analyse, références, doublons d'adresses, sessions OSPF, `traceroute`, `testFilters`) · vérification après déploiement avec pyATS et Genie (banc de test, analyseurs, `pyats learn`, `pyats diff`).
 <!-- labgen:bilan:end -->

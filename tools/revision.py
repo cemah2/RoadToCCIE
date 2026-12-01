@@ -192,19 +192,20 @@ def cmd_suivi():
     out = ["# Suivi de progression", "",
            "Copie ce fichier hors du dépôt (ou dans une branche à toi) et coche au fur et à mesure. Trois colonnes à "
            "remplir : la date, ce que tu as obtenu (score d'un examen blanc, temps d'une session de dépannage, ou "
-           "simplement « fait sans solution » / « avec solution »), et ce qu'il reste à refaire. Un lab fait **avec** la "
+           "simplement « fait sans solution » / « avec solution »), l'auto-évaluation par technologie (A : sans aide, B : avec la "
+           "documentation, C : pas encore ; les technologies sont listées dans l'encadré de fin de chaque lab), et ce qu'il reste à refaire. Un lab fait **avec** la "
            "solution n'est pas acquis : prévois de le refaire à l'aveugle deux à quatre semaines plus tard (voir "
            "[la méthode](methode.md)).", ""]
     for t, label in TOPS:
         rows = [(d, y) for d, y in labs() if d.parent.name == t]
         if not rows:
             continue
-        out += [f"## {label}", "", "| Fait | Lab | Niveau | Durée prévue | Date | Résultat | À refaire / notes |",
-                "|---|---|---|---|---|---|---|"]
+        out += [f"## {label}", "", "| Fait | Lab | Niveau | Durée prévue | Date | Résultat | Auto-éval. (A/B/C par techno) | À refaire / notes |",
+                "|---|---|---|---|---|---|---|---|"]
         for d, y in rows:
             rel = "../" + d.relative_to(ROOT).as_posix()
             stars = "★" * int(y.get("level", 1)) + "☆" * (5 - int(y.get("level", 1)))
-            out.append(f"| ☐ | [{y['id']}]({rel}/) {y['title']} | {stars} | {y.get('duration', '-')} | | | |")
+            out.append(f"| ☐ | [{y['id']}]({rel}/) {y['title']} | {stars} | {y.get('duration', '-')} | | | | |")
         out.append("")
     (DOCS / "suivi-progression.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
     print("[revision] docs/suivi-progression.md")

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 2.2.a (VRF) et 2.3.b (VXLAN) ; hors CCIE EI : data center (DCCOR, DCIE)
 > - **Avant de commencer** : Lab 3.09, lab 2.33 (segmentation et routeur de fusion)
 > - **Au programme** : 7 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 25 · P2 ≈ 45 min · P3 ≈ 2 h 50 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ La fabric du lab 3.09 accueille un second **locataire** : une filiale de NetCorp
 
 <!-- labgen:resources:start -->
 **11 nœuds** : 4 × Nexus 9000v NX-OS 10.5, 6 × PC virtuel (VPCS), 1 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~32.6 Go · Fichier EVE : [`eve/Lab-3-10-Fabric-Multi-Locataire.zip`](eve/Lab-3-10-Fabric-Multi-Locataire.zip)
+**RAM estimée** : ~32.6 Go · Fichier EVE : [`eve/Lab-3-10-Fabric-Multi-Locataire.zip`](eve/Lab-3-10-Fabric-Multi-Locataire.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -149,6 +151,7 @@ La fabric du lab 3.09 accueille un second **locataire** : une filiale de NetCorp
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Plusieurs VRF dans une fabric EVPN (une L3VNI par locataire) · VNI de niveau 2 étendu entre leaves · routes de type 5 (préfixes) · `redistribute direct` avec *route-map* · leaf de bordure en VRF-Lite (sous-interfaces 802.1Q, une session eBGP par VRF) · route par défaut par locataire · routeur de fusion · prévention de boucle d'AS.
 <!-- labgen:bilan:end -->

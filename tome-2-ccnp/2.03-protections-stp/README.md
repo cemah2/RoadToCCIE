@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.1.c (spanning tree et protections : *root guard*, *BPDU guard*) ; CCIE EI 1.1.e (PortFast, BPDU Guard et Filter, Loop Guard, Root Guard)
 > - **Avant de commencer** : Lab 1.05, lab 2.02
 > - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 25 min · P2 ≈ 40 min · P3 ≈ 1 h 00 · P4 ≈ 25 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -141,6 +142,7 @@ Deux incidents en un mois sur le campus : un stagiaire a branché un switch de b
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Rapid PVST+ · PortFast (*edge*) · BPDU Guard · BPDU Filter · Root Guard · Loop Guard · `errdisable recovery` · `show spanning-tree inconsistentports`.
 <!-- labgen:bilan:end -->

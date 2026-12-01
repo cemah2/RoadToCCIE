@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 2.2.d (modèles de configuration), 2.2.f (politiques localisées, QoS) ; ENCOR v1.2 1.2
 > - **Avant de commencer** : Lab 3.13 (dans le **même** lab EVE), lab 2.24 (QoS)
 > - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 1 h 20 · P3 ≈ 1 h 20 · P4 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -39,7 +40,8 @@ Celle du [lab 3.12](../3.12-sdwan-wan-edges/) : continue dans le même lab EVE.
 
 <!-- labgen:resources:start -->
 **13 nœuds** : 1 × Linux Lubuntu 20.04 (bureau), 1 × SD-WAN Manager 20.9, 1 × SD-WAN Validator 20.9, 1 × SD-WAN Controller 20.9, 1 × Routeur IOL-XE 17.15, 2 × Routeur opérateur (IOL-XE), 3 × Catalyst 8000V 17.9.4a, 3 × PC virtuel (VPCS)  
-**RAM estimée** : ~37.3 Go · Fichier EVE : [`eve/Lab-3-14-SDWAN-ConfigGroups.zip`](eve/Lab-3-14-SDWAN-ConfigGroups.zip)
+**RAM estimée** : ~37.3 Go · Fichier EVE : [`eve/Lab-3-14-SDWAN-ConfigGroups.zip`](eve/Lab-3-14-SDWAN-ConfigGroups.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -154,6 +156,7 @@ Celui du lab 3.12. `198.51.100.1` (Loopback1 d'INET) représente Internet.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Groupes de configuration (profils système, transport et service, variables par équipement) · déploiement et dérive de configuration ; accès Internet direct (DIA) : NAT sur le transport · route de service vers le VPN 0 · `ip nat route vrf` ; politique localisée de QoS : classes de transfert · files · LLQ · lissage · classification par DSCP · API REST de SD-WAN Manager (session, jeton XSRF, état contre intention, tâches asynchrones).
 <!-- labgen:bilan:end -->

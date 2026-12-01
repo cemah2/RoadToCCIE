@@ -35,7 +35,8 @@ Tu es d'astreinte sur le réseau d'une filiale de NetCorp : un cœur OSPF, une a
 
 <!-- labgen:resources:start -->
 **9 nœuds** : 1 × Routeur opérateur (IOL-XE), 5 × Routeur IOL-XE 17.15, 1 × Serveur simulé (IOL-XE), 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-41-Tickets-ENARSI.zip`](eve/Lab-2-41-Tickets-ENARSI.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-41-Tickets-ENARSI.zip`](eve/Lab-2-41-Tickets-ENARSI.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -152,6 +153,7 @@ Tu es d'astreinte sur le réseau d'une filiale de NetCorp : un cœur OSPF, une a
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : OSPF (zones *stub*, contiguïté, MTU) · EIGRP (valeurs K) · redistribution (métriques d'amorçage, `subnets`) · BGP (eBGP, iBGP, source de mise à jour, filtres) · relais DHCP · PAT · ACL étendues et masques génériques.
 <!-- labgen:bilan:end -->

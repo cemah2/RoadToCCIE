@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 2.1.a (interfaces L2/L3), 2.1.c (LACP/EtherChannel)
 > - **Avant de commencer** : Labs 1.01 à 1.03
 > - **Au programme** : 11 tâches, 8 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 15 min · P3 ≈ 35 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -157,6 +158,7 @@ PC1 doit pinguer `10.255.0.1`.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EtherChannel L2 et L3 · LACP (active/passive) · PAgP (desirable/auto) · mode statique · répartition de charge · compatibilité des membres.
 <!-- labgen:bilan:end -->

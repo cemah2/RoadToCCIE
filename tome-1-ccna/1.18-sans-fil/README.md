@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 1.5 (principes du sans-fil : bandes et canaux, RF, protocoles de sécurité, interférences), 2.2.b (ports des bornes) ; architectures et configuration d'un WLAN : hors CCNA v2.0, dans la filière CCNP Wireless
 > - **Avant de commencer** : Labs 1.02 et 1.10
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 20 · P2 ≈ 35 min · P3 ≈ 1 h 05 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -138,6 +139,7 @@ NetCorp veut un Wi-Fi d'entreprise : un réseau pour le personnel, authentifié 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Bandes et canaux · décibels · normes 802.11 · SSID et BSSID · architectures autonome · centralisée (CAPWAP) et cloud · modes des bornes · WPA2 · WPA3 · 802.1X · Catalyst 9800-CL : interface de gestion sans fil · WLAN · profils de politique · étiquettes · RADIUS · interface web.
 <!-- labgen:bilan:end -->

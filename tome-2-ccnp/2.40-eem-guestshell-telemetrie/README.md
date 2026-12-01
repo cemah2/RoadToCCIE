@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 6.6 (applets EEM pour automatiser la configuration, le dépannage ou la collecte) ; télémétrie pilotée par les modèles (base du lab 3.24)
 > - **Avant de commencer** : Lab 2.11 (IP SLA et suivi d'objets), lab 2.38 (YANG)
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 15 · P2 ≈ 20 min · P3 ≈ 55 min · P4 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -124,6 +125,7 @@ Les scripts des labs 2.37 à 2.39 tournent **hors** des équipements : ils ne vo
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EEM (événements `syslog`, `timer cron`, `cli` avec `sync`, `track`, `none` ; actions `cli`, `syslog`, `puts`, `set`) · variables `$_cli_result` et `$_exit_status` · IOx et Guest Shell (VirtualPortGroup, `app-hosting`) · module Python `cli` · télémétrie pilotée par les modèles (abonnement `yang-push` périodique, gRPC en *dial-out*, encodage `kvgpb`) · Telegraf.
 <!-- labgen:bilan:end -->

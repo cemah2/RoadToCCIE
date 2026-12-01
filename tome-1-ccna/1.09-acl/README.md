@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 4.6 (configurer et vérifier des ACL)
 > - **Avant de commencer** : Labs 1.05 et 1.06
 > - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 40 min · P3 ≈ 15 min · P4 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Le réseau fonctionne, mais tout le monde peut tout joindre. La sécurité te tr
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 3 × PC virtuel (VPCS), 1 × Switch IOL-L2-XE 17.15, 3 × Routeur IOL-XE 17.15, 1 × Serveur simulé (IOL-XE)  
-**RAM estimée** : ~3.0 Go · Fichier EVE : [`eve/Lab-1-09-ACL.zip`](eve/Lab-1-09-ACL.zip)
+**RAM estimée** : ~3.0 Go · Fichier EVE : [`eve/Lab-1-09-ACL.zip`](eve/Lab-1-09-ACL.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -178,6 +180,7 @@ Tout le reste est refusé et journalisé. Écris l'ACL étendue **`DEPUIS-R1`** 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : ACL standard et étendues · numérotées et nommées · masques génériques (*wildcard*) · sens *in* / *out* · placement · numéros de séquence · journalisation · `access-class` sur les lignes VTY · effets de bord sur OSPF.
 <!-- labgen:bilan:end -->

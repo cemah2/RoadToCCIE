@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 4.5 (VPN IPsec site à site et accès distant), 4.3 (NAT)
 > - **Avant de commencer** : Labs 0.03, 1.06 et 1.08
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 15 min · P2 ≈ 1 h 05 · P3 ≈ 50 min · P4 ≈ 35 min · P5 ≈ 15 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ NetCorp ouvre une agence. Les deux sites ont chacun un accès Internet chez le m
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 2 × PC virtuel (VPCS), 2 × Catalyst 8000V 17.9.4a, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~8.6 Go · Fichier EVE : [`eve/Lab-1-14-VPN-IPsec.zip`](eve/Lab-1-14-VPN-IPsec.zip)
+**RAM estimée** : ~8.6 Go · Fichier EVE : [`eve/Lab-1-14-VPN-IPsec.zip`](eve/Lab-1-14-VPN-IPsec.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -155,6 +157,7 @@ Dans quel cas le mode **transport** est-il préférable au mode tunnel, et pourq
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IKEv2 (proposition, politique, trousseau de clés, profil) · ESP en mode tunnel · *transform-set* · crypto map et trafic « intéressant » · exemption de NAT · interface tunnel virtuelle (VTI) · OSPF dans le tunnel · dépannage IPsec.
 <!-- labgen:bilan:end -->

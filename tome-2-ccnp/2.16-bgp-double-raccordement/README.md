@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENARSI v1.2 1.11 (BGP), 1.8 (BFD) ; CCIE EI 1.5 (BGP), 1.2 (BFD)
 > - **Avant de commencer** : Labs 2.13 à 2.15, lab 2.08 (OSPFv3)
 > - **Au programme** : 9 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 55 min · P3 ≈ 1 h 20 · P4 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -40,7 +41,8 @@ C'est la configuration Internet la plus répandue dans les entreprises de taille
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 3 × Routeur opérateur (IOL-XE), 3 × Routeur IOL-XE 17.15, 1 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-16-BGP-Double-Raccordement.zip`](eve/Lab-2-16-BGP-Double-Raccordement.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-16-BGP-Double-Raccordement.zip`](eve/Lab-2-16-BGP-Double-Raccordement.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -151,6 +153,7 @@ C'est la configuration Internet la plus répandue dans les entreprises de taille
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : eBGP IPv4 et IPv6 (MP-BGP) · réception d'une route par défaut et de routes partielles · routes d'ancrage vers `Null0` · route par défaut conditionnelle dans OSPF · filtrage iBGP · BFD · annonce conditionnelle (`advertise-map`, `non-exist-map`).
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors CCIE EI : data center (Cisco DCCOR) ; à rapprocher d'ENCOR v1.2 3.1.c (EtherChannel) et 1.1 (conception)
 > - **Avant de commencer** : Lab 1.04 (EtherChannel), lab 2.04 (HSRP), lab 1.06 (OSPF)
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 05 · P2 ≈ 1 h 25 · P3 ≈ 1 h 25 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ NetCorp prépare son premier vrai **centre de données**, qui accueillera les se
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 1 × Routeur IOL-XE 17.15, 2 × Nexus 9000v NX-OS 10.5, 1 × Switch IOL-L2-XE 17.15, 3 × PC virtuel (VPCS)  
-**RAM estimée** : ~17.2 Go · Fichier EVE : [`eve/Lab-3-06-NXOS-vPC.zip`](eve/Lab-3-06-NXOS-vPC.zip)
+**RAM estimée** : ~17.2 Go · Fichier EVE : [`eve/Lab-3-06-NXOS-vPC.zip`](eve/Lab-3-06-NXOS-vPC.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -155,6 +157,7 @@ Pour chaque panne, prévois d'abord le résultat, puis vérifie, puis rétablis.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Nexus 9000v · NX-OS 10.5 : `feature` · VRF de gestion · *checkpoint* et *rollback* ; vPC : domaine · *peer-keepalive* dans une VRF · *peer-link* · ports vPC · ports orphelins · cohérence de type 1 et 2 · `peer-switch` · `peer-gateway` · `auto-recovery` · `delay restore` · `ip arp synchronize` ; HSRP actif/actif ; SVI de routage entre les deux Nexus.
 <!-- labgen:bilan:end -->

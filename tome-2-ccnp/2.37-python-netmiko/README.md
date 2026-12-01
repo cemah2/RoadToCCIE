@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 6.1 (composants de base de Python et scripts), 6.2 (JSON), 6.7 (outils avec ou sans agent)
 > - **Avant de commencer** : Lab 1.20 (JSON, API REST et Ansible), lab 0.04 (Linux)
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 1 h 20 · P3 ≈ 1 h 45 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -44,7 +45,8 @@ Trois écarts ont été volontairement laissés sur le parc : à toi de les trou
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 1 × Linux Lubuntu 20.04 (bureau), 3 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15  
-**RAM estimée** : ~3.8 Go · Fichier EVE : [`eve/Lab-2-37-Python-Netmiko.zip`](eve/Lab-2-37-Python-Netmiko.zip)
+**RAM estimée** : ~3.8 Go · Fichier EVE : [`eve/Lab-2-37-Python-Netmiko.zip`](eve/Lab-2-37-Python-Netmiko.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -133,6 +135,7 @@ Trois écarts ont été volontairement laissés sur le parc : à toi de les trou
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Environnement virtuel Python · Netmiko (SSH) · TextFSM et ntc-templates · YAML (inventaire) · JSON et CSV · `concurrent.futures` (parallélisme) · `difflib` · Jinja2 · `argparse` · expressions régulières · gestion des exceptions · codes de retour.
 <!-- labgen:bilan:end -->

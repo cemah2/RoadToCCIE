@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 4.6 (NETCONF et RESTCONF), 6.2 (JSON), 6.3 (modélisation YANG), 6.4 (API de Catalyst Center et de SD-WAN Manager), 6.5 (codes de réponse et contenus REST)
 > - **Avant de commencer** : Lab 2.37 (Python)
 > - **Au programme** : 15 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 1 h 20 · P3 ≈ 1 h 35 · P4 ≈ 30 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -149,6 +150,7 @@ GET  https://catc.netcorp.lab/dna/intent/api/v1/network-device     (en-tête X-A
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : YANG (modules, conteneurs, listes, feuilles, modèles IETF et natifs Cisco) · `pyang` · NETCONF (SSH 830, `<hello>`, capacités, `<get-config>`, `<edit-config>`, bases *running* et *candidate*, verrou, `<validate>`, `<commit>`) · `ncclient` · `xmltodict` · RESTCONF (HTTPS, URI, `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, codes 2xx et 4xx) · `curl` · `jq` · données opérationnelles.
 <!-- labgen:bilan:end -->

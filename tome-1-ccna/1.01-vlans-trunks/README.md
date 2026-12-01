@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 2.1.b (trunks 802.1Q), 2.2.a (ports d'extrémité pour hôtes), 2.3 (CDP/LLDP)
 > - **Avant de commencer** : Tome 0 (EVE-NG, CLI IOS-XE)
 > - **Au programme** : 13 tâches, 10 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 15 min · P3 ≈ 10 min · P4 ≈ 10 min · P5 ≈ 15 min · P6 ≈ 20 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -163,6 +164,7 @@ Explique en une phrase pourquoi le dernier test échoue, puis ce qu'il faudrait 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VLAN · VTP transparent · ports d'accès · trunk 802.1Q · VLAN natif · DTP · SVI de management · CDP · LLDP.
 <!-- labgen:bilan:end -->

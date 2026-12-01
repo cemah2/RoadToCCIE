@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 6.7 (outils d'orchestration avec et sans agent) ; base des labs 3.21 et 3.22
 > - **Avant de commencer** : Lab 1.20 (premiers pas avec Ansible), lab 2.37 (Python et Netmiko)
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 05 · P2 ≈ 45 min · P3 ≈ 1 h 05 · P4 ≈ 1 h 05 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -41,7 +42,8 @@ Le parc démarre dans l'état final du lab 2.37.
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 1 × Ubuntu Server 24.04, 3 × Routeur IOL-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-39-Ansible.zip`](eve/Lab-2-39-Ansible.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-39-Ansible.zip`](eve/Lab-2-39-Ansible.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -142,6 +144,7 @@ Le parc démarre dans l'état final du lab 2.37.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Ansible (contrôleur sur Ubuntu 24.04) · collections `cisco.ios` et `ansible.netcommon` · connexion `network_cli` · inventaire YAML · `group_vars` et `host_vars` · Ansible Vault · `ios_facts` et ressources réseau · modules de ressources (`ios_vlans`, `ios_l2_interfaces`) · `ios_config` (`parents`, `lines`, `backup`, `save_when`) · `ios_banner` · rôles · boucles · `--check` et `--diff` · idempotence · `assert` · `ios_ping`.
 <!-- labgen:bilan:end -->

@@ -398,7 +398,7 @@ def render_svg(lab: Lab) -> str:
            f'width="{W:.0f}" height="{H:.0f}" role="img" aria-label="{esc("Lab " + lab.id + " : " + lab.title)}">',
            f'<title>{esc("Lab " + lab.id + " - " + lab.title)}</title>',
            f'<rect x="{minx}" y="{miny}" width="{W}" height="{H}" rx="14" fill="#ffffff" stroke="#cfd8dc"/>',
-           text(minx + 20, miny + 28, f"Lab {lab.id} · {lab.title}", 16, 700, "#1a237e", "start"),
+           text(minx + 20, miny + 28, f"Lab {lab.id} · {lab.title}" + (" · vue logique (couche 3)" if getattr(lab, "logical", False) else ""), 16, 700, "#1a237e", "start"),
            text(maxx - 20, miny + 28, "RoadToCCIE", 12, 600, "#90a4ae", "end")]
 
     # groupes (zones, VLAN, sites)
@@ -467,6 +467,10 @@ def render_svg(lab: Lab) -> str:
                 tx += px * 11 * side
                 ty += py * 11 * side + 4
                 show_h = bool(host and l.get("show_host", True))
+                if getattr(lab, "logical", False):  # vue logique : pas de noms d'interfaces, seulement la partie hôte
+                    if show_h:
+                        labels_layer.append(text(tx, ty, host, 11, 500, "#1565c0", halo=True))
+                    continue
                 if py * side < -0.3 and show_h:  # étiquette au-dessus du trait : on empile vers le haut
                     labels_layer.append(text(tx, ty - 13, ifc, 11, 600, "#37474f", halo=True))
                     labels_layer.append(text(tx, ty, host, 11, 400, "#1565c0", halo=True))
@@ -719,6 +723,75 @@ def addressing_table(lab: Lab) -> str:
     return "\n".join(out)
 
 
+L3_SYMBOLS = {"router", "l3switch", "isp", "firewall"}
+
+
+def wants_logical(lab: Lab) -> bool:
+    if "logical_view" in lab.y:
+        return bool(lab.y["logical_view"])
+    l3 = sum(1 for n in lab.nodes.values() if n["kind"].get("symbol") in L3_SYMBOLS)
+    return l3 >= 3 and any(l.get("subnet") for l in lab.links) and not lab.y.get("paper")
+
+
+def logical_lab(lab: Lab) -> Lab:
+    """Copie du lab où les switchs de niveau 2 sont remplacés par des segments, et les interfaces masquées."""
+    import copy
+    L = copy.copy(lab)
+    L.logical = True
+    L.nodes = {k: dict(v) for k, v in lab.nodes.items()}
+    L.networks = {k: dict(v) for k, v in lab.networks.items()}
+    L.groups = [dict(g) for g in lab.groups]
+    l2 = {n for n, v in lab.nodes.items() if v["kind"].get("symbol") == "switch"}
+    # composantes connexes de switchs L2
+    comp = {n: n for n in l2}
+
+    def find(x):
+        while comp[x] != x:
+            comp[x] = comp[comp[x]]
+            x = comp[x]
+        return x
+    for l in lab.links:
+        if l["a_node"] in l2 and l["b_node"] in l2:
+            comp[find(l["a_node"])] = find(l["b_node"])
+    segs: dict[str, list[str]] = {}
+    for n in l2:
+        segs.setdefault(find(n), []).append(n)
+    seg_of = {}
+    for i, (root, members) in enumerate(sorted(segs.items())):
+        name = f"SEG{i + 1}"
+        xs = [float(lab.nodes[m]["x"]) for m in members]
+        ys = [float(lab.nodes[m]["y"]) for m in members]
+        vl = sorted({str(x) for m in members for x in re.findall(r"VLAN (\d+)", str(lab.nodes[m].get("role", "")))})
+        label = "Segment L2 · " + ", ".join(sorted(members)) + (f" · VLAN {', '.join(vl)}" if vl else "")
+        L.networks[name] = {"name": name, "x": sum(xs) / len(xs), "y": sum(ys) / len(ys),
+                            "width": max(160, 12 * len(label)), "label": label, "color": "#546e7a"}
+        for m in members:
+            seg_of[m] = name
+            L.nodes.pop(m, None)
+    links = []
+    for l in lab.links:
+        a, b = l["a_node"], l["b_node"]
+        if a in l2 and b in l2:
+            continue
+        nl = dict(l)
+        if a in l2:
+            nl.update(a_node="net:" + seg_of[a], a_if=None, a_addr=None, a_addr6=None, style="access")
+        if b in l2:
+            nl.update(b_node="net:" + seg_of[b], b_if=None, b_addr=None, b_addr6=None, style="access")
+        if nl["style"] == "trunk":
+            nl["style"] = "access"
+        if nl["a_node"].startswith("net:") or nl["b_node"].startswith("net:"):
+            nl.pop("bundle", None)
+            key = (nl["a_node"], nl["b_node"])
+            if any((x["a_node"], x["b_node"]) == key for x in links):  # membres d'un agrégat : un seul trait
+                continue
+        links.append(nl)
+    L.links = links
+    L.groups = [dict(g, nodes=[n for n in g["nodes"] if n not in l2]) for g in L.groups]
+    L.groups = [g for g in L.groups if g["nodes"]]
+    return L
+
+
 def resources_block(lab: Lab) -> str:
     counts: dict[str, int] = {}
     ram = 0
@@ -726,8 +799,10 @@ def resources_block(lab: Lab) -> str:
         counts[n["kind_name"]] = counts.get(n["kind_name"], 0) + 1
         ram += n["kind"].get("ram_estimate_mb", n["kind"].get("ram", 512))
     parts = [f"{c} × {lab.catalog[k]['label']}" for k, c in counts.items()]
+    extra = "  \n**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)" \
+        if (lab.dir / "topology-logique.svg").exists() else ""
     return (f"**{len(lab.nodes)} nœuds** : " + ", ".join(parts) +
-            f"  \n**RAM estimée** : ~{ram/1024:.1f} Go · Fichier EVE : [`eve/{lab.slug}.zip`](eve/{lab.slug}.zip)")
+            f"  \n**RAM estimée** : ~{ram/1024:.1f} Go · Fichier EVE : [`eve/{lab.slug}.zip`](eve/{lab.slug}.zip)" + extra)
 
 
 # --------------------------------------------------------------------------- encadrés de synthèse
@@ -810,6 +885,9 @@ def recap_blocks(t: str, lab: Lab) -> tuple[str, str]:
         parts.append(f"{n_q} questions d'entretien")
     if parts:
         top.append("> - **Au programme** : " + ", ".join(parts) + (" · étude sur papier, sans lab EVE" if paper else ""))
+    rythme = _rythme(t)
+    if rythme:
+        top.append("> - **Rythme conseillé** : " + rythme)
     top.append("> - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))")
 
     bot = ["## Avant de clore ce lab", "", "> [!IMPORTANT]", "> **Tests à faire, dans l'ordre** : coche au fur et à mesure ; un lab n'est terminé que si tout passe."]
@@ -833,10 +911,32 @@ def recap_blocks(t: str, lab: Lab) -> tuple[str, str]:
     bot.append("> - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir")
     bot.append("> - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))")
     if techs and not themes:
+        bot.append("> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)")
+    if techs and not themes:
         bot += [">", "> **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : " + " · ".join(techs) + "."]
     elif themes:
         bot += [">", "> **Récapitulatif** : note-toi sur 100 avec le barème du cahier des charges (" + " · ".join(themes) + ") ; en dessous de 80, refais les parties faibles avant de passer à la suite."]
     return "\n".join(top), "\n".join(bot)
+
+
+def _rythme(t: str) -> str:
+    """Répartit la durée estimée entre les parties, au prorata du nombre de tâches."""
+    dur = _header_row(t, "Durée estimée")
+    m = re.match(r"(\d+) h(?: (\d+))?", dur)
+    if not m:
+        return ""
+    total = int(m.group(1)) * 60 + int(m.group(2) or 0)
+    parts = re.findall(r"^### (Partie \d+[^\n]*)\n(.*?)(?=^### |^## |\Z)", t, re.M | re.S)
+    counts = [(name.split(" : ")[0], len(re.findall(r"^\*\*Tâche \d+", body, re.M))) for name, body in parts]
+    counts = [(n, c) for n, c in counts if c]
+    if len(counts) < 2:
+        return ""
+    tot = sum(c for _, c in counts)
+    out = []
+    for n, c in counts:
+        mn = max(10, int(round(total * c / tot / 5.0)) * 5)
+        out.append(f"{n.replace('Partie ', 'P')} ≈ {mn // 60} h {mn % 60:02d}" if mn >= 60 else f"{n.replace('Partie ', 'P')} ≈ {mn} min")
+    return " · ".join(out) + " (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)"
 
 
 def section_of(t: str, title: str) -> str:
@@ -887,6 +987,11 @@ def build(lab_dir: Path, catalog: dict) -> None:
         return
     created = ensure_initial_configs(lab)
     (lab_dir / "topology.svg").write_text(render_svg(lab), encoding="utf-8")
+    logical = lab_dir / "topology-logique.svg"
+    if wants_logical(lab):
+        logical.write_text(render_svg(logical_lab(lab)), encoding="utf-8")
+    elif logical.exists():
+        logical.unlink()
     eve = lab_dir / "eve"
     eve.mkdir(exist_ok=True)
     unl = render_unl(lab)

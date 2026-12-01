@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Métier ; CCNA 2.3 (CDP et LLDP) ; ENCOR 6.7 (outils d'automatisation)
 > - **Avant de commencer** : Tome 1 (commutation, routage, DHCP, NAT) ; le lab 3.21 (NetBox) aide pour la partie 6, sans être indispensable
 > - **Au programme** : 13 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 35 min · P2 ≈ 1 h 15 · P3 ≈ 20 min · P4 ≈ 35 min · P5 ≈ 20 min · P6 ≈ 35 min · P7 ≈ 20 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -44,7 +45,8 @@ Ce qu'il sait du réseau tient en une phrase : « il y a le siège, sur deux ét
 
 <!-- labgen:resources:start -->
 **13 nœuds** : 2 × Routeur opérateur (IOL-XE), 2 × Routeur IOL-XE 17.15, 4 × PC virtuel (VPCS), 1 × Switch L3 IOL-L2-XE 17.15, 3 × Switch IOL-L2-XE 17.15, 1 × Ubuntu Server 24.04  
-**RAM estimée** : ~5.9 Go · Fichier EVE : [`eve/Lab-M-01-M01-Documenter.zip`](eve/Lab-M-01-M01-Documenter.zip)
+**RAM estimée** : ~5.9 Go · Fichier EVE : [`eve/Lab-M-01-M01-Documenter.zip`](eve/Lab-M-01-M01-Documenter.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ADMIN a 8 Go de RAM et 4 vCPU pour NetBox (en plus de l'estimation ci-dessus). Relie le Cloud0 d'EVE à un réseau qui sort sur Internet.
@@ -139,6 +141,7 @@ Pourquoi deux schémas plutôt qu'un seul qui dirait tout ? Que mettrais-tu dans
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Découverte par CDP · tables ARP et MAC · `show` de référence · conventions de nommage et de description · schémas physique et logique · plan d'adressage · NetBox (DCIM et IPAM) · découverte automatique avec Netmiko.
 <!-- labgen:bilan:end -->

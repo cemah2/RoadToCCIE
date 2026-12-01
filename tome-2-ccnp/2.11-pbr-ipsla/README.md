@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.2.d (PBR), 4.4 (IP SLA), 3.3.b (NAT/PAT) ; ENARSI v1.2 1.6 (PBR), 4.5 (IP SLA) ; CCIE EI 1.2.c (PBR), 4.6 (IP SLA, suivi d'objets)
 > - **Avant de commencer** : Lab 1.08 (NAT), lab 2.04 (IP SLA et suivi)
 > - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 20 min · P3 ≈ 1 h 10 · P4 ≈ 20 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -39,7 +40,8 @@ L'agence de NetCorp vient de recevoir un second accès Internet : une ligne ADSL
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 3 × Routeur opérateur (IOL-XE), 1 × Routeur IOL-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-2-11-PBR-IPSLA.zip`](eve/Lab-2-11-PBR-IPSLA.zip)
+**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-2-11-PBR-IPSLA.zip`](eve/Lab-2-11-PBR-IPSLA.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -142,6 +144,7 @@ Mesure aussi le temps de bascule et le temps de retour, et explique-les.
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IP SLA `icmp-echo` · objets de suivi avec délais · routes statiques suivies et flottantes · NAT par *route map* (`match interface`) · PBR (`ip policy route-map`, `set ip next-hop verify-availability`) · `debug ip policy`.
 <!-- labgen:bilan:end -->

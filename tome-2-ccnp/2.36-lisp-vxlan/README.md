@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 2.3.a (LISP), 2.3.b (VXLAN) ; bases des labs 3.08 à 3.10 et 3.27
 > - **Avant de commencer** : Lab 2.05 (OSPF), lab 2.35 (architectures)
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 55 · P2 ≈ 1 h 35 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -38,7 +39,8 @@ L'atelier de conception du lab 2.35 a montré que SD-Access repose sur **LISP** 
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 4 × PC virtuel (VPCS), 3 × Catalyst 8000V 17.9.4a, 1 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~12.6 Go · Fichier EVE : [`eve/Lab-2-36-LISP-VXLAN.zip`](eve/Lab-2-36-LISP-VXLAN.zip)
+**RAM estimée** : ~12.6 Go · Fichier EVE : [`eve/Lab-2-36-LISP-VXLAN.zip`](eve/Lab-2-36-LISP-VXLAN.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -135,6 +137,7 @@ L'atelier de conception du lab 2.35 a montré que SD-Access repose sur **LISP** 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : *Underlay* et *overlay* · LISP (EID, RLOC, xTR, ITR, ETR, Map-Server, Map-Resolver, enregistrement, *map-cache*) · VXLAN (VNI, VTEP, interface NVE, réplication en tête de réseau, *flood and learn*) · *bridge-domain* et *service instance* sur IOS-XE · MTU de l'*underlay*.
 <!-- labgen:bilan:end -->

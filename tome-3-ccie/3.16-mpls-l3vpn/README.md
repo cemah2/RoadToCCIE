@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 3.2 (MPLS L3VPN : VRF, RD, RT, MP-BGP VPNv4, routage PE-CE) ; hors CCIE EI : opérateur (SPCOR)
 > - **Avant de commencer** : Lab 3.15 (même cœur), labs 2.12 (VRF-Lite) et 2.15 (BGP)
 > - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 15 · P2 ≈ 1 h 40 · P3 ≈ 50 min · P4 ≈ 1 h 15 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -40,7 +41,8 @@ Les routeurs des clients (CE) sont déjà configurés par les clients eux-mêmes
 
 <!-- labgen:resources:start -->
 **10 nœuds** : 2 × IOS XRv 9000 24.3, 8 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~32.0 Go · Fichier EVE : [`eve/Lab-3-16-MPLS-L3VPN.zip`](eve/Lab-3-16-MPLS-L3VPN.zip)
+**RAM estimée** : ~32.0 Go · Fichier EVE : [`eve/Lab-3-16-MPLS-L3VPN.zip`](eve/Lab-3-16-MPLS-L3VPN.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -160,6 +162,7 @@ Les routeurs des clients (CE) sont déjà configurés par les clients eux-mêmes
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : VRF sur IOS XR et IOS-XE · *route distinguisher* · *route targets* · MP-BGP VPNv4 avec un réflecteur de routes IOS XR · `route-policy` d'IOS XR · routage PE-CE en eBGP · OSPF et statique · redistribution dans la VRF · `as-override` · adresses qui se chevauchent entre clients · pile de deux étiquettes (transport et VPN).
 <!-- labgen:bilan:end -->

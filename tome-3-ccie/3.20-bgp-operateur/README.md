@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.5 (BGP : réflexion de routes, communautés, politiques) ; hors CCIE EI : opérateur (SPCOR : politique de transit, RPKI)
 > - **Avant de commencer** : Lab 3.15 (même cœur), labs 2.15 et 2.16 (BGP)
 > - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 30 · P2 ≈ 2 h 00 · P3 ≈ 1 h 30 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -41,7 +42,8 @@ Le cœur n'aura pas de session iBGP complète : deux niveaux de réflecteurs de 
 
 <!-- labgen:resources:start -->
 **9 nœuds** : 2 × IOS XRv 9000 24.3, 4 × Routeur IOL-XE 17.15, 2 × Routeur opérateur (IOL-XE), 1 × Ubuntu Server 24.04  
-**RAM estimée** : ~32.0 Go · Fichier EVE : [`eve/Lab-3-20-BGP-Operateur.zip`](eve/Lab-3-20-BGP-Operateur.zip)
+**RAM estimée** : ~32.0 Go · Fichier EVE : [`eve/Lab-3-20-BGP-Operateur.zip`](eve/Lab-3-20-BGP-Operateur.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -158,6 +160,7 @@ Le cœur n'aura pas de session iBGP complète : deux niveaux de réflecteurs de 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : iBGP à réflecteurs hiérarchiques (IOS XR et IOS-XE, `cluster-id`, `originator-id`, `cluster-list`) · cœur sans BGP au sens du transfert (LDP) · `next-hop-self` ; communautés de provenance et communautés d'action des clients · *local-preference* par type de voisin · politique de transit sans « vallée » (*valley-free*) ; RPL d'IOS XR (`prefix-set`, `community-set`, `route-policy`) ; validation d'origine RPKI (RTR, StayRTR) · rejet des annonces invalides.
 <!-- labgen:bilan:end -->

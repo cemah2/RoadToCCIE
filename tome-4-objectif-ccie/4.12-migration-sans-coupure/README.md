@@ -36,7 +36,8 @@ Ce lab se joue comme en production : avant chaque phase, tu écris ce que tu vas
 
 <!-- labgen:resources:start -->
 **8 nœuds** : 7 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~4.7 Go · Fichier EVE : [`eve/Lab-4-12-Migration-Sans-Coupure.zip`](eve/Lab-4-12-Migration-Sans-Coupure.zip)
+**RAM estimée** : ~4.7 Go · Fichier EVE : [`eve/Lab-4-12-Migration-Sans-Coupure.zip`](eve/Lab-4-12-Migration-Sans-Coupure.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -137,6 +138,7 @@ Importe `eve/Lab-4-12-Migration-Sans-Coupure.zip` et démarre tout. Attends que 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Protocoles en parallèle (*ships in the night*) · distance administrative par protocole et par type de route · alignement des coûts · bascule routeur par routeur · déplacement d'un point de redistribution · retrait de protocole · drainage d'un routeur (`max-metric router-lsa`) · mesure de la perte par IP SLA · procédure de changement (MOP).
 <!-- labgen:bilan:end -->

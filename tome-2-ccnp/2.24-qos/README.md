@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 1.4 (interpréter des configurations QoS) ; bases du lab 4.07 (CCIE)
 > - **Avant de commencer** : Lab 2.11 (IP SLA), lab 2.13 (BGP)
 > - **Au programme** : 13 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 50 min · P2 ≈ 1 h 05 · P3 ≈ 1 h 20 · P4 ≈ 15 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -38,7 +39,8 @@ Le « téléphone » de l'agence (VOIP-BR) mesure en permanence la qualité d'un
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 3 × Serveur simulé (IOL-XE), 2 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-24-QoS.zip`](eve/Lab-2-24-QoS.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-24-QoS.zip`](eve/Lab-2-24-QoS.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -175,6 +177,7 @@ policy-map PARENT
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : MQC (`class-map`, `policy-map`, `service-policy`) · DSCP et PHB · frontière de confiance · marquage · LLQ · CBWFQ · `bandwidth remaining` · WRED · *fair-queue* · *policing* · *shaping* · QoS hiérarchique (HQoS) · IP SLA `udp-jitter` avec codec.
 <!-- labgen:bilan:end -->

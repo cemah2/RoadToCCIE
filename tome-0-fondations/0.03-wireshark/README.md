@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 2.4 (dépannage avec ping, traceroute et capture de paquets)
 > - **Avant de commencer** : Labs 0.01 et 0.02
 > - **Au programme** : 7 tâches, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 15 min · P2 ≈ 25 min · P3 ≈ 15 min · P4 ≈ 15 min · P5 ≈ 25 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -125,6 +126,7 @@ Ce lab n'a pas de configuration à produire. Les réponses sont dans la [solutio
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Capture dans EVE-NG · filtres d'affichage Wireshark · Ethernet · ARP · IPv4 · ICMP · TTL · traceroute · poignée de main TCP · telnet en clair · CDP · Spanning Tree.
 <!-- labgen:bilan:end -->

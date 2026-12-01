@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Métier ; ENCOR 3.2.b (OSPF), 3.3.b (NAT), 4.4 (IP SLA) ; ENARSI 1.10
 > - **Avant de commencer** : Module M.01 (le réseau Durand et son dossier) ; labs 1.06 (OSPF), 1.08 (NAT) et 2.11 (PBR et IP SLA)
 > - **Au programme** : 12 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 40 · P2 ≈ 40 min · P3 ≈ 1 h 00 · P4 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -42,7 +43,8 @@ Le cabinet travaille de 8 h à 19 h, y compris le samedi matin en période fisca
 
 <!-- labgen:resources:start -->
 **13 nœuds** : 2 × Routeur opérateur (IOL-XE), 2 × Routeur IOL-XE 17.15, 4 × PC virtuel (VPCS), 1 × Switch L3 IOL-L2-XE 17.15, 3 × Switch IOL-L2-XE 17.15, 1 × Ubuntu Server 24.04  
-**RAM estimée** : ~5.9 Go · Fichier EVE : [`eve/Lab-M-02-M02-Changement.zip`](eve/Lab-M-02-M02-Changement.zip)
+**RAM estimée** : ~5.9 Go · Fichier EVE : [`eve/Lab-M-02-M02-Changement.zip`](eve/Lab-M-02-M02-Changement.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ADMIN a 4 Go de RAM (pas de NetBox dans ce module). Le lien ISP2 est câblé ; seul le côté opérateur est configuré.
@@ -168,6 +170,7 @@ ADMIN a 4 Go de RAM (pas de NetBox dans ce module). Le lien ISP2 est câblé ; s
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Demande de changement · procédure pas à pas (MOP) · go / no go · point d'arrêt et heure limite · photos avant / après · `configure replace` · migration du statique vers OSPF sans coupure · IP SLA et route suivie · NAT par route-map vers deux opérateurs · test de bascule.
 <!-- labgen:bilan:end -->

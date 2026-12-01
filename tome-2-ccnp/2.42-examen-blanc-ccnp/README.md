@@ -37,7 +37,8 @@ Tu es consultant chez un intégrateur. La clinique Saint-Éloi déménage son r�
 
 <!-- labgen:resources:start -->
 **10 nœuds** : 1 × Routeur opérateur (IOL-XE), 3 × Routeur IOL-XE 17.15, 2 × Switch L3 IOL-L2-XE 17.15, 1 × Switch IOL-L2-XE 17.15, 3 × PC virtuel (VPCS)  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-42-Examen-blanc-CCNP.zip`](eve/Lab-2-42-Examen-blanc-CCNP.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-42-Examen-blanc-CCNP.zip`](eve/Lab-2-42-Examen-blanc-CCNP.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage

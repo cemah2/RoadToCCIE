@@ -12,6 +12,39 @@ Budget : la plupart des labs tiennent en 2 à 6 Go de RAM (IOL et VPCS). Les lab
 
 Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, faire sans solution, vérifier, noter, refaire), la [banque de questions](../docs/banque-questions.md) pour réviser à voix haute et l'[index par blueprint](../docs/index-blueprint.md) pour cibler un point d'examen.
 
+## Le parcours en un schéma
+
+```mermaid
+flowchart LR
+  T0([Tome 0]) --> A
+  subgraph A[Commutation]
+    direction LR
+    a1[1.01 VLAN] --> a2[1.02 inter-VLAN] --> a3[1.03 STP] --> a4[1.04 EtherChannel]
+  end
+  A --> B
+  subgraph B[Adressage et routage]
+    direction LR
+    b1[1.05 statique] --> b2[1.06 OSPF] --> b3[1.07 services IP] --> b4[1.08 NAT]
+  end
+  B --> NC1{{NetCorp 01}} --> C
+  subgraph C[Sécurité et redondance]
+    direction LR
+    c1[1.09 ACL] --> c2[1.10 AAA] --> c3[1.11 sécurité L2] --> c4[1.12 IPv6] --> c5[1.13 HSRP]
+  end
+  C --> NC2{{NetCorp 02}} --> D
+  subgraph D[Services et gestion]
+    direction LR
+    d1[1.14 VPN] --> d2[1.15 DNS] --> d3[1.16 supervision] --> d4[1.17 téléphonie] --> d5[1.18 Wi-Fi] --> d5b[1.26 RF et 802.11]
+    d5b --> d6[1.19 virtualisation] --> d7[1.20 automatisation] --> d8[1.21 IA]
+  end
+  D --> E
+  subgraph E[Dépannage et examen]
+    direction LR
+    e1[1.22 dépannage L2] --> e0[1.25 réflexes] --> e2[1.23 tickets] --> e3[1.24 examen blanc]
+  end
+  E --> M1{{Métier M.01, M.03}} --> T2([Tome 2])
+```
+
 ## Labs disponibles
 
 <!-- labgen:catalog:start -->

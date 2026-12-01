@@ -36,7 +36,8 @@ Ce réseau OSPF « marche à peu près » : les voisins s'affichent, mais des ro
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 6 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-01-OSPF-Profondeur.zip`](eve/Lab-4-01-OSPF-Profondeur.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-01-OSPF-Profondeur.zip`](eve/Lab-4-01-OSPF-Profondeur.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -157,6 +158,7 @@ Importe `eve/Lab-4-01-OSPF-Profondeur.zip` et démarre tout. Les routeurs ont le
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Types de réseau et leurs incohérences · MTU et échange de bases · élection DR/BDR sans préemption · NSSA et traduction type 7 vers type 5 · adresse de transfert (*forwarding address*) · élection du traducteur · aire isolée du backbone et limites du lien virtuel · GRE dans l'aire 0 et routage récursif · authentification HMAC-SHA-256 · `prefix-suppression` · filtrage de LSA de type 3 sur plusieurs ABR · GTSM (`ttl-security`) · arrêt gracieux du processus · routeur stub au démarrage (`max-metric`) · temporisations SPF et LSA.
 <!-- labgen:bilan:end -->

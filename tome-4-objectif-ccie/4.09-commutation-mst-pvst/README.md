@@ -146,6 +146,7 @@ Importe `eve/Lab-4-09-MST-PVST.zip` et démarre tout. L'état initial est dans [
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Région MST (nom, révision, table VLAN-instance, *digest*) · IST et CIST · ports de frontière · simulation PVST+ et incohérence `PVST_Inc` · priorités et `sys-id-ext` · coût de chemin externe et interne · LACP et garde contre les mauvaises configurations d'EtherChannel · `errdisable` · Root Guard · BPDU Guard · Loop Guard · UDLD · élagage manuel des trunks · MTU système · table MAC (entrées statiques, vieillissement).
 <!-- labgen:bilan:end -->

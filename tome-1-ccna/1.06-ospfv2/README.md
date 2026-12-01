@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 3.1 (table de routage), 3.3.a (adjacences), 3.3.b (point à point), 3.3.c (DR/BDR en broadcast), 3.3.d (router-id)
 > - **Avant de commencer** : Lab 1.05
 > - **Au programme** : 14 tâches, 7 tests de validation, 5 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 25 min · P2 ≈ 15 min · P3 ≈ 25 min · P4 ≈ 10 min · P5 ≈ 45 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -38,7 +39,8 @@ Après l'expérience du lab 1.05, la direction a compris les limites du routage 
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 4 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE), 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-1-06-OSPFv2.zip`](eve/Lab-1-06-OSPFv2.zip)
+**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-1-06-OSPFv2.zip`](eve/Lab-1-06-OSPFv2.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -147,6 +149,7 @@ Après l'expérience du lab 1.05, la direction a compris les limites du routage 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : OSPFv2 zone 0 · router-id · `network` et `ip ospf area` · interfaces passives · élection DR/BDR · type de réseau point à point · coût et bande passante de référence · ECMP · route par défaut annoncée · LSDB.
 <!-- labgen:bilan:end -->

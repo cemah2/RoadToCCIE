@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENARSI v1.2 4.4 (DHCP IPv4 et IPv6) ; ENCOR v1.2 2.2.b (tunnels)
 > - **Avant de commencer** : Lab 1.12 (SLAAC, DHCPv6, relais)
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 1 h 20 · P3 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ Une agence de NetCorp reçoit un accès Internet **IPv6 natif** d'un opérateur 
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 1 × Routeur opérateur (IOL-XE), 4 × Routeur IOL-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-19-IPv6-Avance.zip`](eve/Lab-2-19-IPv6-Avance.zip)
+**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-19-IPv6-Avance.zip`](eve/Lab-2-19-IPv6-Avance.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -136,6 +138,7 @@ Le tunnel 6in4 (non dessiné) relie R1 et R3 entre leurs Loopback0 IPv4, avec le
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCPv6 *prefix delegation* (client et serveur) · préfixes généraux · `ipv6 address autoconfig default` · drapeaux M et O des annonces de routeur · `ipv6 nd prefix … no-autoconfig` · DHCPv6 sans état et avec état · import des options de l'opérateur · tunnel manuel IPv6 dans IPv4 (6in4).
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 1.2 (redistribution, filtrage, distance administrative), ENARSI 1.2, ENARSI 1.3
 > - **Avant de commencer** : Labs 2.10, 4.01 et 4.02
 > - **Au programme** : 8 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 30 · P2 ≈ 1 h 00 · P3 ≈ 1 h 30 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -34,7 +35,8 @@ Le siège tourne en OSPF, la production en EIGRP, et un partenaire en EIGRP 200.
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 6 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-04-Redistribution-Multipoint.zip`](eve/Lab-4-04-Redistribution-Multipoint.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-04-Redistribution-Multipoint.zip`](eve/Lab-4-04-Redistribution-Multipoint.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -137,6 +139,7 @@ Importe `eve/Lab-4-04-Redistribution-Multipoint.zip` et démarre tout. L'état i
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Redistribution mutuelle en deux points · métrique d'amorçage · réinjection et boucles · conditions de course à la convergence · étiquettes de route · distance administrative par préfixe · redistribution EIGRP vers EIGRP · résumé vers un partenaire et routes de rejet · résumé d'ASBR OSPF avec étiquette · `discard-route`.
 <!-- labgen:bilan:end -->

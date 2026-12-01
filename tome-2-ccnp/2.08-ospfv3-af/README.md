@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.2.b (OSPFv2/v3) ; ENARSI v1.2 1.10.a (familles d'adresses IPv4 et IPv6) ; CCIE EI 1.4
 > - **Avant de commencer** : Lab 1.12 (IPv6 et OSPFv3), labs 2.05 et 2.06
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 40 min · P2 ≈ 40 min · P3 ≈ 25 min · P4 ≈ 40 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ Le réseau de NetCorp passe en double pile. Aujourd'hui, IPv4 est routé par OSP
 
 <!-- labgen:resources:start -->
 **4 nœuds** : 4 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~2.3 Go · Fichier EVE : [`eve/Lab-2-08-OSPFv3-AF.zip`](eve/Lab-2-08-OSPFv3-AF.zip)
+**RAM estimée** : ~2.3 Go · Fichier EVE : [`eve/Lab-2-08-OSPFv3-AF.zip`](eve/Lab-2-08-OSPFv3-AF.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -136,6 +138,7 @@ Adresses *link-local* : `fe80::X` sur toutes les interfaces de RX (déjà config
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `router ospfv3` en mode familles d'adresses · instances (RFC 5838) · adresses *link-local* · migration depuis OSPFv2 · LSA OSPFv3 (types *Link* et *Intra-Area-Prefix*) · zone *stub* et résumé IPv6 · authentification IPsec.
 <!-- labgen:bilan:end -->

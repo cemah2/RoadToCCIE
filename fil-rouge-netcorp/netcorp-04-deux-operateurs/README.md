@@ -43,7 +43,8 @@ Les deux sites sont **en production**. Ce lab est noté sur **100 points**.
 
 <!-- labgen:resources:start -->
 **22 nœuds** : 2 × Routeur opérateur (IOL-XE), 1 × Linux Lubuntu 20.04 (bureau), 3 × Routeur IOL-XE 17.15, 6 × Switch L3 IOL-L2-XE 17.15, 4 × Switch IOL-L2-XE 17.15, 6 × PC virtuel (VPCS)  
-**RAM estimée** : ~10.3 Go · Fichier EVE : [`eve/Lab-NC-04-NetCorp-04.zip`](eve/Lab-NC-04-NetCorp-04.zip)
+**RAM estimée** : ~10.3 Go · Fichier EVE : [`eve/Lab-NC-04-NetCorp-04.zip`](eve/Lab-NC-04-NetCorp-04.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage

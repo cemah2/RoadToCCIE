@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Hors CCIE EI (sécurité périmétrique) ; prépare NC.05
 > - **Avant de commencer** : Lab 3.01 (ASAv), lab 2.22 (IPsec et FlexVPN)
 > - **Au programme** : 8 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 2 h 00 · P2 ≈ 2 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -34,7 +35,8 @@ Le pare-feu du siège (lab 3.01) devient critique : l'agence de Bordeaux, équip
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 1 × Routeur opérateur (IOL-XE), 2 × ASAv 9.22, 2 × Routeur IOL-XE 17.15, 2 × PC virtuel (VPCS)  
-**RAM estimée** : ~5.8 Go · Fichier EVE : [`eve/Lab-3-02-ASAv-VPN-HA.zip`](eve/Lab-3-02-ASAv-VPN-HA.zip)
+**RAM estimée** : ~5.8 Go · Fichier EVE : [`eve/Lab-3-02-ASAv-VPN-HA.zip`](eve/Lab-3-02-ASAv-VPN-HA.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -140,6 +142,7 @@ Remets le lab dans l'état de la tâche 8 (ASA1 actif), puis traite chaque ticke
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Cisco ASAv 9.22 : VPN site à site IKEv2 par *crypto map* · `tunnel-group` · exemption de NAT (*identity NAT*) · `sysopt connection permit-vpn` · interopérabilité avec IOS ; failover actif/en attente avec état (*stateful*) · adresses de secours · lien de failover · réplication de la configuration et des connexions.
 <!-- labgen:bilan:end -->

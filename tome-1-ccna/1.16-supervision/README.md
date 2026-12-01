@@ -148,6 +148,7 @@ L'équipe d'exploitation de NetCorp découvre les pannes par les appels des util
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Niveaux de gravité Syslog · destinations des journaux · rsyslog (un fichier par équipement) · SNMPv2c et SNMPv3 (`authPriv`) · vues et groupes · OID et MIB · `snmpwalk` · traps et `snmptrapd` · `archive` (sauvegarde automatique par SCP, journal des modifications) · copies SCP · SFTP et TFTP (`copy`, `ip scp server enable`) · vérification d'empreinte (`verify /md5`).
 <!-- labgen:bilan:end -->

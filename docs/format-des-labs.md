@@ -67,7 +67,7 @@ python3 tools/labgen.py build --all                     # tous les labs + catalo
 python3 tools/labgen.py catalog                         # catalogues des README seulement
 ```
 
-`build` produit `topology.svg`, `eve/*.unl` et `eve/*.zip`, crée une configuration de base pour chaque équipement qui n'en a pas, et remplit les blocs générés des README (entre les marqueurs `<!-- labgen:… -->`, à ne pas éditer à la main).
+`build` produit `topology.svg` (et, pour les labs qui ont au moins trois équipements de niveau 3, `topology-logique.svg` : la vue couche 3, où les switchs d'accès deviennent des segments et où les noms d'interfaces disparaissent ; `logical_view: true|false` dans `lab.yaml` force ou interdit cette vue), `eve/*.unl` et `eve/*.zip`, crée une configuration de base pour chaque équipement qui n'en a pas, et remplit les blocs générés des README (entre les marqueurs `<!-- labgen:… -->`, à ne pas éditer à la main).
 
 `build --all` et `catalog` régénèrent aussi les documents de révision avec [`tools/revision.py`](../tools/revision.py) : la [banque de questions](banque-questions.md) (et son export Anki `banque-questions.tsv`), l'[index par blueprint](index-blueprint.md) et le [suivi de progression](suivi-progression.md). Ils sont tirés des sections « Questions d'entretien » et « Réponses aux questions d'entretien » des labs (listes numérotées, même nombre d'items des deux côtés) et du champ `certifications` de `lab.yaml`.
 

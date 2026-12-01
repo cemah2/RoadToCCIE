@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENARSI v1.2 1.1 (distance administrative), 1.2 (*route maps*), 1.3 (prévention des boucles : filtrage, marquage), 1.4 (redistribution) ; CCIE EI 1.2 (concepts de routage)
 > - **Avant de commencer** : Labs 2.05 à 2.09
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 50 min · P2 ≈ 50 min · P3 ≈ 50 min · P4 ≈ 35 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -35,7 +36,8 @@ NetCorp a racheté une filiale qui fonctionne sous EIGRP. En attendant une migra
 
 <!-- labgen:resources:start -->
 **4 nœuds** : 4 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~2.3 Go · Fichier EVE : [`eve/Lab-2-10-Redistribution.zip`](eve/Lab-2-10-Redistribution.zip)
+**RAM estimée** : ~2.3 Go · Fichier EVE : [`eve/Lab-2-10-Redistribution.zip`](eve/Lab-2-10-Redistribution.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -133,6 +135,7 @@ NetCorp a racheté une filiale qui fonctionne sous EIGRP. En attendant une migra
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Redistribution EIGRP ↔ OSPF en deux points · métrique d'amorçage · `subnets` · marquage (*tags*) · `route-map` · `prefix-list` · `distribute-list route-map … in` · résumé externe · distance administrative · retour de routes (*route feedback*).
 <!-- labgen:bilan:end -->

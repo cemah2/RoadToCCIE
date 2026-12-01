@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.2.b (zones, résumés, filtrage) ; ENARSI v1.2 1.10.c (types de zones) et 1.5 (résumés) ; CCIE EI 1.4
 > - **Avant de commencer** : Lab 2.05
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 15 min · P2 ≈ 50 min · P3 ≈ 1 h 05 · P4 ≈ 50 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ Les petits sites de NetCorp tournent sur des routeurs modestes, reliés au sièg
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 5 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-06-OSPF-Zones-Speciales.zip`](eve/Lab-2-06-OSPF-Zones-Speciales.zip)
+**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-06-OSPF-Zones-Speciales.zip`](eve/Lab-2-06-OSPF-Zones-Speciales.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -142,6 +144,7 @@ Les petits sites de NetCorp tournent sur des routeurs modestes, reliés au sièg
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Zones *stub* · *totally stubby* · NSSA et *totally NSSA* · LSA de type 7 et traduction en type 5 · route par défaut dans les zones spéciales · résumés interzones (`area range`) et externes (`summary-address`) · route de rejet vers `Null0`.
 <!-- labgen:bilan:end -->

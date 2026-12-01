@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 4.5.c (DHCPv6, SLAAC, délégation de préfixe), 4.2.c (sécurité du premier saut IPv6), 1.4.b (OSPFv3) ; ENARSI 1.10.a, 3.4 ; ENCOR 3.3
 > - **Avant de commencer** : Labs 1.12, 2.08, 2.19 et 2.30
 > - **Au programme** : 7 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 1 h 45 · P3 ≈ 1 h 10 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -34,7 +35,8 @@ Le siège passe à IPv6. L'opérateur délègue un `/48` par DHCPv6-PD ; l'agenc
 
 <!-- labgen:resources:start -->
 **9 nœuds** : 1 × Routeur opérateur (IOL-XE), 4 × Routeur IOL-XE 17.15, 2 × PC virtuel (VPCS), 1 × Switch L3 IOL-L2-XE 17.15, 1 × Switch IOL-L2-XE 17.15  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-06-IPv6-Bout-En-Bout.zip`](eve/Lab-4-06-IPv6-Bout-En-Bout.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-06-IPv6-Bout-En-Bout.zip`](eve/Lab-4-06-IPv6-Bout-En-Bout.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -132,6 +134,7 @@ Importe `eve/Lab-4-06-IPv6-Bout-En-Bout.zip` et démarre tout. L'état initial e
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : DHCPv6-PD et préfixe général · SLAAC · DHCPv6 sans état et avec état · drapeaux M/O/A des annonces de routeur · ACL IPv6 et règles implicites du Neighbor Discovery · OSPFv3 sans adresse IPv4 · route par défaut apprise par RA et redistribuée · tunnel IPv6 sur IPv4 (6in4) et MTU · RA Guard et DHCPv6 Guard.
 <!-- labgen:bilan:end -->

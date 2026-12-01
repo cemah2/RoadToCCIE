@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 4.1 (debug conditionnel), 4.2 (Flexible NetFlow), 4.3 (SPAN, RSPAN, ERSPAN)
 > - **Avant de commencer** : Lab 1.16 (supervision), lab 0.04 (Linux)
 > - **Au programme** : 14 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 45 min · P2 ≈ 30 min · P3 ≈ 30 min · P4 ≈ 1 h 00 · P5 ≈ 45 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -158,6 +159,7 @@ Applique le *monitor* en entrée sur `GigabitEthernet1.10` et `GigabitEthernet2`
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : SPAN local · RSPAN (`remote-span`) · ERSPAN (GRE) · Flexible NetFlow (*record*, *exporter*, *monitor*) · NetFlow v9 · `tcpdump` · `tshark` · `nfcapd` et `nfdump` · `debug ip packet` avec ACL · *packet trace* IOS-XE (`debug platform condition`).
 <!-- labgen:bilan:end -->

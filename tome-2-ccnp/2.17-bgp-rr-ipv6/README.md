@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENARSI v1.2 1.11 (BGP interne, familles d'adresses) ; CCIE EI 1.5 (réflecteurs de routes, MP-BGP)
 > - **Avant de commencer** : Labs 2.13 à 2.16
 > - **Au programme** : 9 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 20 min · P2 ≈ 40 min · P3 ≈ 1 h 00 · P4 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ L'AS 65001 compte maintenant une dizaine de routeurs BGP : le maillage complet (
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 2 × Routeur opérateur (IOL-XE), 5 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-17-BGP-RR-IPv6.zip`](eve/Lab-2-17-BGP-RR-IPv6.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-17-BGP-RR-IPv6.zip`](eve/Lab-2-17-BGP-RR-IPv6.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -140,6 +142,7 @@ Les liens internes n'ont pas d'adresse IPv6 globale : seulement des *link-local*
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Réflecteurs de routes (RR) · clients et non-clients · `ORIGINATOR_ID` et `CLUSTER_LIST` · redondance des réflecteurs · *peer-groups* · MP-BGP IPv6 · prochain saut IPv6 sur une session IPv4 (adresse IPv4 mappée) · OSPFv3 sur des liens en *link-local* seulement.
 <!-- labgen:bilan:end -->

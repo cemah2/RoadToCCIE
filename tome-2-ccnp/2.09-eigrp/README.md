@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.2.a (EIGRP et OSPF : concepts) ; ENARSI v1.2 1.9 (EIGRP classique et nommé : voisinage, authentification, DUAL, stub, partage de charge, métriques) ; CCIE EI 1.3
 > - **Avant de commencer** : Lab 1.06, labs 2.05 à 2.08
 > - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 55 min · P2 ≈ 20 min · P3 ≈ 35 min · P4 ≈ 1 h 10 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ Une filiale de NetCorp utilise EIGRP depuis quinze ans, configuré « à l'ancie
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 5 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-09-EIGRP.zip`](eve/Lab-2-09-EIGRP.zip)
+**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-09-EIGRP.zip`](eve/Lab-2-09-EIGRP.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -134,6 +136,7 @@ Les interfaces IOL annoncent 10 Mb/s et un délai de 1000 µs ; les loopbacks 8 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : EIGRP classique (AS 100) et nommé · métrique composite classique et large (*wide metrics*) · DUAL (FD, RD, condition de faisabilité, successeur et successeur faisable) · `variance` · `eigrp stub` · résumé par interface · migration `eigrp upgrade-cli` · authentification HMAC-SHA-256.
 <!-- labgen:bilan:end -->

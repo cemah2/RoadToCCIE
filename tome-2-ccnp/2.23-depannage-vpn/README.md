@@ -28,7 +28,8 @@ Le DMVPN du lab 2.21 a été déployé par un prestataire. Le lundi matin, cinq 
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 4 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE)  
-**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-23-Depannage-VPN.zip`](eve/Lab-2-23-Depannage-VPN.zip)
+**RAM estimée** : ~2.9 Go · Fichier EVE : [`eve/Lab-2-23-Depannage-VPN.zip`](eve/Lab-2-23-Depannage-VPN.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -122,6 +123,7 @@ Toujours dans cet ordre, du bas vers le haut :
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Méthode de dépannage par couches (transport, IKE, IPsec, NHRP, routage) · `show dmvpn` · `show ip nhrp` · `show crypto ikev2 sa` · `show crypto ipsec sa` · `debug crypto ikev2` · `debug nhrp` · NAT-T forcé.
 <!-- labgen:bilan:end -->

@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.2.c (eBGP entre voisins directement connectés) ; ENARSI v1.2 1.11 (BGP interne et externe) ; CCIE EI 1.5
 > - **Avant de commencer** : Lab 2.05 (OSPF)
 > - **Au programme** : 9 tâches, 5 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 00 · P2 ≈ 1 h 00 · P3 ≈ 1 h 00 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -38,7 +39,8 @@ NetCorp (AS 65001) a obtenu son propre préfixe public, `203.0.113.0/24`, et deu
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 3 × Routeur opérateur (IOL-XE), 3 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-13-BGP-Sessions.zip`](eve/Lab-2-13-BGP-Sessions.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-13-BGP-Sessions.zip`](eve/Lab-2-13-BGP-Sessions.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -143,6 +145,7 @@ Les opérateurs envoient la table complète (leurs préfixes et ceux du transita
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : eBGP · iBGP en maillage complet sur loopbacks · `update-source` · `next-hop-self` · instruction `network` (correspondance exacte) · authentification MD5 des sessions · états d'une session · tables BGP.
 <!-- labgen:bilan:end -->

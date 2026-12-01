@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 5.2.a (ACL), 5.2.b (CoPP) ; sécurité d'infrastructure d'ENARSI (ACL temporelles, filtres IPv6, uRPF, CoPP)
 > - **Avant de commencer** : Lab 1.09 (ACL), lab 1.08 (NAT)
 > - **Au programme** : 11 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 35 · P2 ≈ 55 min · P3 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -36,7 +37,8 @@ Le routeur de bordure de NetCorp (R1) relie le réseau interne, une DMZ avec un 
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 3 × Serveur simulé (IOL-XE), 1 × Routeur opérateur (IOL-XE), 2 × Routeur IOL-XE 17.15, 1 × PC virtuel (VPCS)  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-29-ACL-uRPF-CoPP.zip`](eve/Lab-2-29-ACL-uRPF-CoPP.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-29-ACL-uRPF-CoPP.zip`](eve/Lab-2-29-ACL-uRPF-CoPP.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -164,6 +166,7 @@ En IPv6 : seulement HTTP, HTTPS et le *ping* vers `2001:db8:1:20::10`, tout le r
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : ACL étendues nommées · `object-group network` et `service` · numéros de séquence et `resequence` · `time-range` · mot-clé `established` et ses limites · filtres IPv6 (`ipv6 traffic-filter`) et découverte des voisins · uRPF strict et souple · `allow-default` · CoPP (`control-plane`, classes, *policers*).
 <!-- labgen:bilan:end -->

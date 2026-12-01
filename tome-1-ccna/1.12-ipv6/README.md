@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 1.4 (adressage IPv6, EUI-64, SLAAC), 1.7 (DHCP), 3.1 (table de routage). OSPFv3 dépasse le CCNA et prépare l'étape NetCorp NC.02.
 > - **Avant de commencer** : Labs 1.05 et 1.06
 > - **Au programme** : 12 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 00 · P2 ≈ 45 min · P3 ≈ 1 h 15 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -140,6 +141,7 @@ Toutes les interfaces des routeurs ont une adresse link-local manuelle `FE80::X`
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `ipv6 unicast-routing` · types d'adresses · EUI-64 · groupes multicast et adresse *solicited-node* · NDP et DAD · annonces de routeur (RA) et drapeaux M/O · SLAAC · DHCPv6 sans état et avec état · relais DHCPv6 · OSPFv3.
 <!-- labgen:bilan:end -->

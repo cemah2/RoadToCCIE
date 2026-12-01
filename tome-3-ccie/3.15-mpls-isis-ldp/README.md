@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCIE EI v1.1 3.2.a (MPLS : étiquettes, LDP, MPLS ping et traceroute) ; ENARSI 2.1 ; hors CCIE EI : opérateur (SPCOR : IS-IS, LDP)
 > - **Avant de commencer** : Lab 2.05 (OSPF), notions d'états de liens ; aucune expérience d'IOS XR nécessaire
 > - **Au programme** : 13 tâches, 7 tests de validation, 7 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 30 · P2 ≈ 1 h 30 · P3 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Ce cœur sert à tous les labs opérateur du tome (3.15 à 3.20).
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 2 × IOS XRv 9000 24.3, 3 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~29.1 Go · Fichier EVE : [`eve/Lab-3-15-MPLS-ISIS-LDP.zip`](eve/Lab-3-15-MPLS-ISIS-LDP.zip)
+**RAM estimée** : ~29.1 Go · Fichier EVE : [`eve/Lab-3-15-MPLS-ISIS-LDP.zip`](eve/Lab-3-15-MPLS-ISIS-LDP.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -140,6 +142,7 @@ Ce cœur sert à tous les labs opérateur du tome (3.15 à 3.20).
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : IS-IS niveau 2 (NET, métriques larges, liens point à point, interface passive, bit de surcharge) · authentification HMAC-MD5 des *hellos* et des LSP · base de données IS-IS ; LDP (configuration automatique par IS-IS, *router-id*, étiquettes pour les seules loopbacks, authentification MD5, synchronisation LDP-IGP, protection de session) ; PHP ; MPLS OAM (`ping` et `traceroute mpls`) ; IOS XR : configuration candidate et `commit`.
 <!-- labgen:bilan:end -->

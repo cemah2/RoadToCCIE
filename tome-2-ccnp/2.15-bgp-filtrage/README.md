@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENARSI v1.2 1.11 (BGP), 1.2 (*route maps*) ; CCIE EI 1.5
 > - **Avant de commencer** : Lab 2.14 (même topologie : son état final est l'état initial de ce lab)
 > - **Au programme** : 10 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 10 · P2 ≈ 55 min · P3 ≈ 55 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -42,7 +43,8 @@ L'opérateur B propose un service : un client qui marque sa route avec la commun
 
 <!-- labgen:resources:start -->
 **6 nœuds** : 3 × Routeur opérateur (IOL-XE), 3 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-15-BGP-Filtrage.zip`](eve/Lab-2-15-BGP-Filtrage.zip)
+**RAM estimée** : ~3.5 Go · Fichier EVE : [`eve/Lab-2-15-BGP-Filtrage.zip`](eve/Lab-2-15-BGP-Filtrage.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -142,6 +144,7 @@ L'opérateur B propose un service : un client qui marque sa route avec la commun
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Listes de préfixes (`ge`, `le`) · listes d'accès AS-path et expressions régulières · communautés (`set community`, `send-community`, communautés bien connues) · `maximum-prefix` · rafraîchissement des routes.
 <!-- labgen:bilan:end -->

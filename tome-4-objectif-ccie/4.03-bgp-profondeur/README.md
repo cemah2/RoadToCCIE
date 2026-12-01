@@ -34,7 +34,8 @@ L'AS 65000 est organisé en confédération de deux sous-AS, avec un opérateur 
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 2 × Routeur opérateur (IOL-XE), 5 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-03-BGP-Profondeur.zip`](eve/Lab-4-03-BGP-Profondeur.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-4-03-BGP-Profondeur.zip`](eve/Lab-4-03-BGP-Profondeur.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -160,6 +161,7 @@ Importe `eve/Lab-4-03-BGP-Profondeur.zip` et démarre tout. L'état initial est 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Confédération (identifiant, pairs, `ebgp-multihop` entre loopbacks, prochain saut conservé) · GTSM (`ttl-security`) · `local-as` avec `no-prepend` · `replace-as` et `dual-as` · `next-hop-self` · communautés bien connues dans une confédération (`no-export`, `local-AS`) · `send-community` · modèles (`template peer-session` / `peer-policy`) · préférence locale et expressions régulières d'AS-path · agrégation `summary-only` · communautés d'opérateur · `maximum-prefix` · agrégat `as-set` · ORF (*outbound route filtering*) · `remove-private-as` · AS de 4 octets (`AS_TRANS`, `asnotation dot`) · expressions régulières d'AS_PATH.
 <!-- labgen:bilan:end -->

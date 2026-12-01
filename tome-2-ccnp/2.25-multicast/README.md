@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 3.3.d (RPF, PIM-SM, IGMPv2 et v3, SSM, bidir, MSDP) ; bases du lab 4.05 (CCIE)
 > - **Avant de commencer** : Lab 2.05 (OSPF)
 > - **Au programme** : 11 tâches, 6 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 1 h 05 · P2 ≈ 50 min · P3 ≈ 50 min · P4 ≈ 15 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -37,7 +38,8 @@ Une contrainte : le lien direct entre R1 et R3 traverse un chiffreur d'un autre 
 
 <!-- labgen:resources:start -->
 **7 nœuds** : 3 × Serveur simulé (IOL-XE), 4 × Routeur IOL-XE 17.15  
-**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-25-Multicast.zip`](eve/Lab-2-25-Multicast.zip)
+**RAM estimée** : ~4.1 Go · Fichier EVE : [`eve/Lab-2-25-Multicast.zip`](eve/Lab-2-25-Multicast.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -140,6 +142,7 @@ Une contrainte : le lien direct entre R1 et R3 traverse un chiffreur d'un autre 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : `ip multicast-routing` · PIM *sparse mode* · RP statique · arbres partagé et de plus court chemin (SPT) · enregistrement (*register*) · bascule vers le SPT · contrôle RPF · `ip mroute` statique · IGMPv2 et IGMPv3 · SSM (232.0.0.0/8).
 <!-- labgen:bilan:end -->

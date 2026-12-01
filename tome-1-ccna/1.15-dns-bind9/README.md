@@ -15,6 +15,7 @@
 > - **Points du blueprint** : CCNA v2.0 : 4.4 (DNS), 1.7 (options DHCP)
 > - **Avant de commencer** : Labs 0.04, 1.07 et 1.10 (préparation d'un serveur Linux)
 > - **Au programme** : 10 tâches, 8 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 30 min · P2 ≈ 45 min · P3 ≈ 45 min · P4 ≈ 30 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -150,6 +151,7 @@ Interroge `ftp.netcorp.lab`. Que se passe-t-il ? Corrige l'erreur. Le collègue 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : bind9 · zone directe et zones inverses · enregistrements SOA · NS · A · CNAME · MX · PTR · numéro de série · TTL · serveur récursif et ACL · `dig` et `nslookup` · IOS client DNS · DHCP qui distribue le DNS.
 <!-- labgen:bilan:end -->

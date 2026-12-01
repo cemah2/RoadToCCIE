@@ -15,6 +15,7 @@
 > - **Points du blueprint** : Métier
 > - **Avant de commencer** : Les modules M.01 à M.04 ; tout lab du workbook peut servir d'exemple
 > - **Au programme** : 11 tâches · étude sur papier, sans lab EVE
+> - **Rythme conseillé** : P1 ≈ 35 min · P2 ≈ 35 min · P3 ≈ 35 min · P4 ≈ 35 min · P5 ≈ 15 min · P6 ≈ 35 min (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -149,6 +150,7 @@ C'est le réseau des modules M.01 à M.04, dans son état final. Si tu as géré
 > - [ ] Réponses rédigées **avant** d'ouvrir la solution, puis comparées
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Déroulé d'un recrutement · lecture d'une annonce · méthode STAR · portfolio · banque de questions techniques · présentation d'un réseau au tableau · exercice de conception · dépannage à voix haute · questions au recruteur.
 <!-- labgen:bilan:end -->

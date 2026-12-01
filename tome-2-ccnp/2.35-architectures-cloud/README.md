@@ -37,7 +37,8 @@ La direction de NetCorp prépare son plan à cinq ans : un campus qui va tripler
 
 <!-- labgen:resources:start -->
 **5 nœuds** : 1 × PC virtuel (VPCS), 2 × Routeur IOL-XE 17.15, 1 × Routeur opérateur (IOL-XE), 1 × Serveur simulé (IOL-XE)  
-**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-2-35-Architectures-cloud.zip`](eve/Lab-2-35-Architectures-cloud.zip)
+**RAM estimée** : ~2.4 Go · Fichier EVE : [`eve/Lab-2-35-Architectures-cloud.zip`](eve/Lab-2-35-Architectures-cloud.zip)  
+**Vue logique** (couche 3, sans les switchs d'accès ni les noms d'interfaces) : [`topology-logique.svg`](topology-logique.svg)
 <!-- labgen:resources:end -->
 
 ## Plan d'adressage
@@ -160,6 +161,7 @@ La direction de NetCorp prépare son plan à cinq ans : un campus qui va tripler
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : Architectures à deux et trois niveaux · *fabric* · haute disponibilité (redondance, FHRP, SSO/NSF) · SD-Access (LISP, VXLAN, SGT) · SD-WAN (Manager, Controller, Validator, WAN Edge, OMP, TLOC) · Catalyst Center · modèles de cloud ; en pratique : VPN IPsec double tunnel vers un fournisseur cloud · BGP sur les tunnels · actif/secours par *local preference* et *AS-path prepend*.
 <!-- labgen:bilan:end -->

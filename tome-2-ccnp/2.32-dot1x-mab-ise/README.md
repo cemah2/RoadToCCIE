@@ -15,6 +15,7 @@
 > - **Points du blueprint** : ENCOR v1.2 5.1.b (AAA) et 5.4 (sécurité des terminaux) ; contrôle d'accès du CCIE EI
 > - **Avant de commencer** : Lab 2.31 (ISE installé et configuré)
 > - **Au programme** : 11 tâches, 7 tests de validation, 6 questions d'entretien
+> - **Rythme conseillé** : P1 ≈ 45 min · P2 ≈ 1 h 05 · P3 ≈ 1 h 05 · P4 ≈ 1 h 05 (au prorata des tâches ; dépasse de moitié, c'est le signal de relire l'énoncé ou d'ouvrir un indice)
 > - **Méthode** : prévoir sur papier, faire sans la solution, vérifier chaque tâche, puis [noter](../../docs/modeles/journal-de-lab.md) ce qui a bloqué ([comment apprendre](../../docs/methode.md))
 <!-- labgen:apercu:end -->
 
@@ -162,6 +163,7 @@ Ce lab part de l'état final du lab 2.31 (ISE installé, SW1 et R1 administrés 
 > - [ ] Configuration comparée à `configs/solution/`, différences comprises
 > - [ ] [Journal de lab](../../docs/modeles/journal-de-lab.md) rempli : blocages, commandes découvertes, à revoir
 > - [ ] Reprise à l'aveugle planifiée dans trois semaines ([suivi](../../docs/suivi-progression.md))
+> - [ ] **Auto-évaluation** notée dans le suivi, pour chaque technologie ci-dessous : **A** je sais le faire sans aide · **B** avec la documentation · **C** pas encore (un C = une reprise à prévoir)
 >
 > **Récapitulatif** : à la fin de ce lab, tu dois savoir configurer, vérifier et expliquer : 802.1X (EAPOL, PEAP-MSCHAPv2) · MAB · `authentication order` et `priority` · VLAN dynamiques (attributs RADIUS de tunnel) · profils d'autorisation · groupes d'*endpoints* · *policy sets* d'accès au réseau · *Live Sessions* · changement d'autorisation (CoA) · supplicant NetworkManager.
 <!-- labgen:bilan:end -->
