@@ -121,7 +121,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | 3.08 | VXLAN en flood and learn : multicast et réplication à la source | ✅ |
 | 3.09 | VXLAN BGP EVPN : routes de type 2, 3 et 5, passerelle anycast | ✅ |
 | 3.10 | Fabric VXLAN EVPN multi-locataire : VRF, routes de type 5 et leaf de bordure | ✅ |
-| | **→ NetCorp NC.09 : le datacenter** | ⏳ |
+| | **→ NetCorp NC.08 : le datacenter** | ✅ |
 | **SD-WAN Cisco** | | |
 | 3.11 | SD-WAN Cisco : contrôleurs, autorité de certification et plan de contrôle | ✅ |
 | 3.12 | SD-WAN Cisco : raccordement des WAN Edges (Catalyst 8000V) | ✅ |
@@ -130,7 +130,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | **L'opérateur TransitNet** | | |
 | 3.15 | Cœur MPLS : IS-IS et LDP (IOS XR et IOS-XE) | ⏳ |
 | 3.16 | MPLS L3VPN : TransitNet ouvre ses services | ⏳ |
-| | **→ NetCorp NC.08 : le WAN opérateur** | ⏳ |
+| | **→ NetCorp NC.09 : le WAN opérateur** | ⏳ |
 | 3.17 | L3VPN avancé : hub and spoke, extranet, Internet en VRF | ⏳ |
 | 3.18 | L2VPN : VPWS et EVPN | ⏳ |
 | 3.19 | Segment Routing et TI-LFA | ⏳ |

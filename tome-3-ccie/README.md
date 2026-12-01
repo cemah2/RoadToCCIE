@@ -5,7 +5,7 @@ Ce tome prépare au **CCIE Enterprise Infrastructure v1.1** et ouvre sur ce qu'u
 ## Comment travailler ce tome
 
 1. Les blocs sont indépendants : tu peux commencer par celui dont tu as besoin au travail. Dans un bloc, fais les labs dans l'ordre.
-2. Les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) reprennent ici : NC.05 après le lab 3.03, puis NC.06 et NC.07 ; NC.08 après le lab 3.16, NC.09 après le lab 3.10, NC.10 après le lab 3.26.
+2. Les étapes du [fil rouge NetCorp](../fil-rouge-netcorp/) reprennent ici : NC.05 après le lab 3.03, puis NC.06 et NC.07 ; NC.08 après le lab 3.10, NC.09 après le lab 3.16, NC.10 après le lab 3.26.
 3. Les énoncés donnent moins d'indices : comme au CCIE, c'est à toi de trouver la commande de vérification qui prouve qu'une exigence est remplie.
 
 Licences : le FortiGate tourne en licence d'essai gratuite, très limitée (3 interfaces, 3 politiques, 3 routes, DES) ; lis [FortiGate-VM en licence d'essai](../docs/fortigate-essai.md) avant le lab 3.03. L'ASAv sans licence est limité en débit, ce qui ne gêne pas les labs.

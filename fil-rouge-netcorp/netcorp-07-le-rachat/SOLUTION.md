@@ -200,4 +200,4 @@ icmp 10.21.10.10:1     10.1.10.10:1       10.31.30.10:1      10.1.30.10:1
 
 - La double NAT est une **solution d'attente** : elle complique le dépannage, les journaux et toute application qui transporte des adresses. La renumérotation de Grenoble doit la remplacer.
 - Les agences ne joignent pas Grenoble (choix de la direction) ; à revoir si besoin.
-- NetCorp 08 : l'opérateur TransitNet propose un WAN MPLS pour relier les sites, puis la migration vers le SD-WAN.
+- NetCorp 08 : le datacenter de Paris ; NetCorp 09 : l'opérateur TransitNet propose un WAN MPLS pour relier les sites, puis la migration vers le SD-WAN.

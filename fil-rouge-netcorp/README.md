@@ -4,7 +4,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 
 - Chaque étape fournit la configuration de départ (la solution de l'étape précédente) : tu peux donc reprendre le fil à n'importe quelle étape.
 - Chaque étape est notée sur 100 points, avec un cahier des charges, une recette et un livrable, comme une vraie mise en service.
-- À partir de l'étape 8, NetCorp rencontre **TransitNet**, l'opérateur que tu construis dans les labs SP du Tome 3, qui lui fournit son WAN MPLS.
+- À partir de l'étape 9, NetCorp rencontre **TransitNet**, l'opérateur que tu construis dans les labs SP du Tome 3, qui lui fournit son WAN MPLS.
 
 ## L'histoire
 
@@ -17,8 +17,8 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | NC.05 | Les agences | Trois agences en DMVPN phase 3 protégé par IPsec, deux hubs, EIGRP redistribué dans OSPF ; pare-feu ASA devant la DMZ | Labs 2.21 et 3.03 | ✅ Disponible |
 | NC.06 | La sécurisation | ISE : TACACS+ pour les administrateurs, 802.1X et MAB (Lyon fermé, Paris en surveillance) ; CoPP ; réseau invité en VRF | Lab 2.33 | ✅ Disponible |
 | NC.07 | Le rachat | Société de Grenoble sous EIGRP en `10.1.0.0/16` comme Lyon : redistribution mutuelle filtrée et étiquetée, double NAT statique | Lab 2.10 | ✅ Disponible |
-| NC.08 | Le WAN opérateur | MPLS L3VPN fourni par TransitNet, puis migration vers le SD-WAN | Lab 3.16 | ⏳ |
-| NC.09 | Le datacenter | Fabric VXLAN EVPN, services centralisés, supervision | Lab 3.10 | ⏳ |
+| NC.08 | Le datacenter | Fabric VXLAN EVPN à Paris, raccordée au campus en VRF-lite (OSPF, résumé étiqueté) ; supervision centralisée : Syslog et SNMPv3 | Lab 3.10 | ✅ Disponible |
+| NC.09 | Le WAN opérateur | MPLS L3VPN fourni par TransitNet, puis migration vers le SD-WAN | Lab 3.16 | ⏳ |
 | NC.10 | L'automatisation | NetBox comme source de vérité, Ansible, télémétrie, puis mock final de style CCIE | Lab 3.26 | ⏳ |
 
 ## Conventions propres à NetCorp
@@ -27,6 +27,7 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 - **Adressage** : `10.<site>.<vlan>.0/24` (Lyon = 1, Paris = 2…), passerelle `.254`. Loopbacks en `10.<site>.255.<n>/32`.
 - **VLAN** : 10 ADMIN, 20 USERS, 30 SERVEURS, 40 VOIX (à partir de l'étape 2), 50 INVITES (à partir de l'étape 6), 99 MGMT, 666 PARKING, 999 NATIF.
 - **Agences** (à partir de l'étape 5) : sites 11 (Bordeaux), 12 (Lille) et 13 (Nantes), dans `10.8.0.0/13` ; DMVPN en `10.0.100.0/24`.
+- **Datacenter** (à partir de l'étape 8) : `10.2.96.0/19` (VLAN 100 SUPERVISION, 110 APPS, 120 BDD), fabric en AS 65020, underlay `10.2.248.0/23`, VRF `PROD`.
 
 ## Catalogue
 
@@ -40,4 +41,5 @@ NetCorp est une entreprise fictive qui grandit au fil du workbook. Chaque étape
 | [NC.05](netcorp-05-les-agences/) | [NetCorp 05 : les agences](netcorp-05-les-agences/) | ★★★★☆ | 8 h | ENARSI 2.3, ENARSI 1.2, ENCOR 2.2.b, CCIE EI 3.2 |
 | [NC.06](netcorp-06-la-securisation/) | [NetCorp 06 : la sécurisation](netcorp-06-la-securisation/) | ★★★★☆ | 8 h | ENCOR 5.1.b, ENCOR 5.2.b, ENCOR 2.2.a, ENCOR 5.4.b, CCIE EI 5.1 |
 | [NC.07](netcorp-07-le-rachat/) | [NetCorp 07 : le rachat](netcorp-07-le-rachat/) | ★★★★☆ | 8 h | ENARSI 1.2, ENARSI 1.4, ENARSI 1.1, ENCOR 3.3.b, CCIE EI 1.2 |
+| [NC.08](netcorp-08-le-datacenter/) | [NetCorp 08 : le datacenter](netcorp-08-le-datacenter/) | ★★★★★ | 8 h | ENCOR 2.3.b, ENCOR 2.2.a, ENARSI 1.2, ENCOR 4.1, Hors CCIE EI · data center (DCCOR) |
 <!-- labgen:catalog:end -->
