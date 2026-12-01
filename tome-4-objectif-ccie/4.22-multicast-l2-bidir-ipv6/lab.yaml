@@ -1,0 +1,218 @@
+id: '4.22'
+title: 'Multicast : IGMP snooping et querier, filtres, PIM bidirectionnel, chemins multiples et PIMv6'
+short: Multicast-L2-IPv6
+level: 5
+duration: 4 h
+certifications:
+- CCIE EI 1.6
+- CCIE EI 1.2.b
+- ENCOR 3.3.d
+nodes:
+  SRC:
+    kind: iol-l3
+    x: 100
+    y: 300
+    role: Source · .10 / ::10
+    label_pos: bottom
+  R1:
+    kind: iol-l3
+    x: 330
+    y: 300
+    role: RP (ASM et bidir) · anycast RP IPv6
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.0.255.1/32
+      ipv6: 2001:db8:ffff::1/128
+      desc: Router-ID, RP IPv4 (ASM et bidir)
+    - if: lo99
+      ipv6: 2001:db8:ffff::99/128
+      desc: Anycast RP IPv6
+  R2:
+    kind: iol-l3
+    x: 600
+    y: 130
+    role: Anycast RP IPv6
+    label_pos: top
+    addresses:
+    - if: lo0
+      ipv4: 10.0.255.2/32
+      ipv6: 2001:db8:ffff::2/128
+      desc: Router-ID
+    - if: lo99
+      ipv6: 2001:db8:ffff::99/128
+      desc: Anycast RP IPv6
+  R3:
+    kind: iol-l3
+    x: 600
+    y: 470
+    role: DR des récepteurs · RPF
+    label_pos: left
+    addresses:
+    - if: lo0
+      ipv4: 10.0.255.3/32
+      ipv6: 2001:db8:ffff::3/128
+      desc: Router-ID
+  SW1:
+    kind: iol-l2
+    x: 600
+    y: 660
+    role: Accès · IGMP snooping
+    label_pos: left
+    addresses:
+    - if: vl1
+      ipv4: 10.3.30.2/24
+      desc: Administration
+  RCV1:
+    kind: iol-l3
+    x: 400
+    y: 830
+    role: Récepteur · .11
+    label_pos: bottom
+    addresses:
+    - if: e0/0
+      ipv4: 10.3.30.11/24
+      ipv6: 2001:db8:30::11/64
+      desc: Récepteur
+  RCV2:
+    kind: iol-l3
+    x: 600
+    y: 830
+    role: Récepteur · .12
+    label_pos: bottom
+    addresses:
+    - if: e0/0
+      ipv4: 10.3.30.12/24
+      ipv6: 2001:db8:30::12/64
+      desc: Récepteur
+  RCV3:
+    kind: iol-l3
+    x: 800
+    y: 830
+    role: Poste non autorisé · .13
+    label_pos: bottom
+    addresses:
+    - if: e0/0
+      ipv4: 10.3.30.13/24
+      ipv6: 2001:db8:30::13/64
+      desc: Non autorisé
+  SW2:
+    kind: iol-l2
+    x: 1000
+    y: 300
+    role: Segment sans routeur · querier
+    label_pos: right
+    addresses:
+    - if: vl1
+      ipv4: 192.168.20.254/24
+      desc: Source des requêtes IGMP (querier)
+  H1:
+    kind: iol-l3
+    x: 1000
+    y: 110
+    role: Source L2 · 192.168.20.10
+    label_pos: right
+    addresses:
+    - if: e0/0
+      ipv4: 192.168.20.10/24
+      desc: Source L2
+  H2:
+    kind: iol-l3
+    x: 1000
+    y: 470
+    role: Récepteur L2 · 192.168.20.20
+    label_pos: right
+    addresses:
+    - if: e0/0
+      ipv4: 192.168.20.20/24
+      desc: Récepteur L2
+groups:
+- name: Domaine PIM · aire OSPF 0
+  nodes:
+  - SRC
+  - R1
+  - R2
+  - R3
+  color: blue
+  pad: 60
+- name: Accès
+  nodes:
+  - SW1
+  - RCV1
+  - RCV2
+  - RCV3
+  color: green
+  pad: 50
+- name: Îlot de couche 2 · aucun routeur
+  nodes:
+  - SW2
+  - H1
+  - H2
+  color: orange
+  pad: 70
+links:
+- a: SRC:e0/0
+  b: R1:e0/2
+  style: access
+  subnet: 10.1.10.0/24
+  a_ip: '.10'
+  b_ip: '.1'
+  ipv6: 2001:db8:10::/64
+  a_ip6: ::10
+  b_ip6: ::1
+- a: R1:e0/0
+  b: R2:e0/0
+  style: routed
+  subnet: 10.0.12.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:12::/64
+  a_ip6: ::1
+  b_ip6: ::2
+- a: R1:e0/1
+  b: R3:e0/0
+  style: routed
+  subnet: 10.0.13.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:13::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  label: coût OSPF 20
+  b_dist: 62
+- a: R2:e0/1
+  b: R3:e0/1
+  style: routed
+  subnet: 10.0.23.0/30
+  a_ip: '.1'
+  b_ip: '.2'
+  ipv6: 2001:db8:23::/64
+  a_ip6: ::1
+  b_ip6: ::2
+  a_dist: 62
+- a: R3:e0/2
+  b: SW1:e0/0
+  style: access
+  subnet: 10.3.30.0/24
+  a_ip: '.1'
+  b_ip: null
+  ipv6: 2001:db8:30::/64
+  a_ip6: ::1
+  b_ip6: null
+  label: VLAN 1
+- a: SW1:e0/1
+  b: RCV1:e0/0
+  style: access
+- a: SW1:e0/2
+  b: RCV2:e0/0
+  style: access
+- a: SW1:e0/3
+  b: RCV3:e0/0
+  style: access
+- a: SW2:e0/1
+  b: H1:e0/0
+  style: access
+- a: SW2:e0/2
+  b: H2:e0/0
+  style: access
+  label: 192.168.20.0/24

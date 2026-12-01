@@ -174,6 +174,8 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0** (premières session
 | 4.19 | Examen blanc : Deploy, partie 1 (Helios) : campus, OSPF, DMVPN et EIGRP | ✅ |
 | 4.20 | Examen blanc : Deploy, partie 2 (Helios) : BGP, MPLS, multicast, IPv6, QoS et services | ✅ |
 | 4.21 | Examen blanc complet (8 h) : Design, Deploy et Operate (Helios) | ✅ |
+| **Compléments du blueprint** | | |
+| 4.22 | Multicast : IGMP snooping et querier, filtres, PIM bidirectionnel, chemins multiples et PIMv6 | ✅ |
 
 ## Parcours Métier
 

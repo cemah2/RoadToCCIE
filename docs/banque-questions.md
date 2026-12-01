@@ -10,7 +10,7 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
 | [Tome 1 · CCNA](#tome-1-ccna) | 130 |
 | [Tome 2 · CCNP Enterprise](#tome-2-ccnp-enterprise) | 240 |
 | [Tome 3 · CCIE et au-delà](#tome-3-ccie-et-au-delà) | 162 |
-| [Tome 4 · Objectif CCIE](#tome-4-objectif-ccie) | 71 |
+| [Tome 4 · Objectif CCIE](#tome-4-objectif-ccie) | 77 |
 | [Parcours Métier](#parcours-métier) | 24 |
 
 ## Tome 0 · Fondations
@@ -4278,6 +4278,47 @@ Comment s'en servir : choisis un tome, lis la question, **réponds à voix haute
    </details>
 
 [Solution complète](../tome-4-objectif-ccie/4.13-haute-disponibilite-convergence/SOLUTION.md)
+
+### 4.22 · [Multicast : IGMP snooping et querier, filtres, PIM bidirectionnel, chemins multiples et PIMv6](../tome-4-objectif-ccie/4.22-multicast-l2-bidir-ipv6/)
+
+1. Que fait IGMP snooping, et que se passe-t-il sur un VLAN sans routeur quand on l'active ?
+   <details><summary>Réponse</summary>
+
+   Il écoute les rapports et les requêtes IGMP pour n'envoyer un groupe multicast que vers les ports qui l'ont demandé (et vers les ports routeur). Sur un VLAN sans routeur, personne n'envoie de requêtes : les entrées expirent et le trafic est coupé. Il faut un querier, ou désactiver le snooping dans ce VLAN.
+
+   </details>
+2. À quoi sert le querier IGMP, et qui l'est par défaut ?
+   <details><summary>Réponse</summary>
+
+   Envoyer les requêtes générales qui font répondre les hôtes et entretiennent les tables (routeurs et switchs). Par défaut, c'est le routeur PIM du segment qui a la plus petite adresse IP ; sans routeur, un switch peut jouer ce rôle.
+
+   </details>
+3. Comment empêcher un poste de s'abonner à n'importe quel groupe, et comment empêcher qu'il en demande des milliers ?
+   <details><summary>Réponse</summary>
+
+   `ip igmp access-group` (quels groupes) et `ip igmp limit` (combien d'états) sur l'interface du routeur ; sur le switch, un profil de filtrage IGMP sur les ports d'accès, et le snooping.
+
+   </details>
+4. Quand choisir PIM bidirectionnel plutôt que PIM-SM ? Qu'est-ce qu'un DF ?
+   <details><summary>Réponse</summary>
+
+   Quand beaucoup de sources parlent à beaucoup de récepteurs sur les mêmes groupes (collaboration, marchés financiers) : un seul arbre partagé par groupe, pas d'états `(S,G)`, pas de registres. Le DF est le routeur élu sur chaque segment pour remonter le trafic vers le RP, sur la base de la métrique unicast vers le RP.
+
+   </details>
+5. Comment un routeur choisit-il son voisin RPF quand il a deux chemins de même coût ? Comment forcer un chemin pour le multicast seulement ?
+   <details><summary>Réponse</summary>
+
+   Par défaut, le voisin de plus haute adresse IP ; avec `ip multicast multipath`, un hachage de la source (et du groupe) répartit les flux. Pour forcer un chemin multicast sans toucher à l'unicast : `ip mroute`.
+
+   </details>
+6. Quelles différences entre le multicast IPv4 et IPv6 côté plan de contrôle (IGMP/MLD, RP, anycast RP) ?
+   <details><summary>Réponse</summary>
+
+   MLD remplace IGMP (dans ICMPv6, source de lien local), PIM s'active globalement sur toutes les interfaces, le RP peut être statique, BSR ou embarqué dans l'adresse du groupe, et l'anycast RP se fait en PIM natif (RFC 4610) sans MSDP.
+
+   </details>
+
+[Solution complète](../tome-4-objectif-ccie/4.22-multicast-l2-bidir-ipv6/SOLUTION.md)
 
 ## Parcours Métier
 

@@ -17,6 +17,7 @@ La note est globale, avec un seuil minimal dans chaque module.
 2. **Conception (4.11 à 4.14)** : des études de cas sur papier (4.11, 4.14) et des opérations réelles sans coupure (4.12, 4.13). Rédige tes réponses avant de lire la solution : la justification compte autant que le choix.
 3. **Dépannage (4.15 à 4.17)** : trois sessions de dix pannes sur la même topologie de type CCIE, **Helios**, à résoudre en deux heures chacune.
 4. **Examens blancs (4.18 à 4.21)** : un module 1 complet, deux parties de module 2 sur Helios, puis l'examen complet de huit heures.
+5. **Compléments du blueprint (4.22 et suivants)** : des labs ajoutés après coup pour les points de l'épreuve que les approfondissements ne couvraient pas assez (multicast de couche 2 et IPv6, PIM bidirectionnel…). Fais-les **après 4.10 et avant les examens blancs** : leur numéro ne reflète que leur date d'ajout.
 
 Helios, l'entreprise des labs 4.15 à 4.21, est décrite une fois pour toutes dans [la description d'Helios](helios.md) : sites, plan d'adressage, conception couche par couche. Son architecture est celle que l'[atelier de conception 4.11](4.11-atelier-conception/) fait dessiner.
 
@@ -52,4 +53,5 @@ Avant de commencer : la [méthode de travail](../docs/methode.md) (prévoir, fai
 | [4.19](4.19-examen-blanc-deploy-1/) | [Examen blanc : Deploy, partie 1 (Helios) : campus, OSPF, DMVPN et EIGRP](4.19-examen-blanc-deploy-1/) | ★★★★★ | 2 h 30 | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.3, CCIE EI 1.6, CCIE EI 4.5, CCIE EI 4.1 |
 | [4.20](4.20-examen-blanc-deploy-2/) | [Examen blanc : Deploy, partie 2 (Helios) : BGP, MPLS, multicast, IPv6, QoS et services](4.20-examen-blanc-deploy-2/) | ★★★★★ | 2 h 30 | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.3, CCIE EI 1.6, CCIE EI 4.5, CCIE EI 4.1 |
 | [4.21](4.21-examen-blanc-complet/) | [Examen blanc complet (8 h) : Design, Deploy et Operate (Helios)](4.21-examen-blanc-complet/) | ★★★★★ | 8 h | CCIE EI 1.1, CCIE EI 1.2, CCIE EI 1.3, CCIE EI 1.4, CCIE EI 1.5, CCIE EI 3.3, CCIE EI 1.6, CCIE EI 4.5, CCIE EI 4.1 |
+| [4.22](4.22-multicast-l2-bidir-ipv6/) | [Multicast : IGMP snooping et querier, filtres, PIM bidirectionnel, chemins multiples et PIMv6](4.22-multicast-l2-bidir-ipv6/) | ★★★★★ | 4 h | CCIE EI 1.6, CCIE EI 1.2.b, ENCOR 3.3.d |
 <!-- labgen:catalog:end -->

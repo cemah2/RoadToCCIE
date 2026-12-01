@@ -144,6 +144,7 @@ Copie ce fichier hors du dépôt (ou dans une branche à toi) et coche au fur et
 | ☐ | [4.19](../tome-4-objectif-ccie/4.19-examen-blanc-deploy-1/) Examen blanc : Deploy, partie 1 (Helios) : campus, OSPF, DMVPN et EIGRP | ★★★★★ | 2 h 30 | | | |
 | ☐ | [4.20](../tome-4-objectif-ccie/4.20-examen-blanc-deploy-2/) Examen blanc : Deploy, partie 2 (Helios) : BGP, MPLS, multicast, IPv6, QoS et services | ★★★★★ | 2 h 30 | | | |
 | ☐ | [4.21](../tome-4-objectif-ccie/4.21-examen-blanc-complet/) Examen blanc complet (8 h) : Design, Deploy et Operate (Helios) | ★★★★★ | 8 h | | | |
+| ☐ | [4.22](../tome-4-objectif-ccie/4.22-multicast-l2-bidir-ipv6/) Multicast : IGMP snooping et querier, filtres, PIM bidirectionnel, chemins multiples et PIMv6 | ★★★★★ | 4 h | | | |
 
 ## Fil rouge NetCorp
 
