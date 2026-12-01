@@ -38,4 +38,5 @@ Budget : les pare-feu demandent 2 à 4 Go chacun, les labs de centre de données
 | [3.19](3.19-segment-routing-ti-lfa/) | [Segment Routing et TI-LFA sur le cœur de TransitNet](3.19-segment-routing-ti-lfa/) | ★★★★★ | 4 h | Hors CCIE EI · opérateur (SPCOR), CCIE EI 3.1 |
 | [3.20](3.20-bgp-operateur/) | [BGP opérateur : réflecteurs hiérarchiques, communautés et RPKI](3.20-bgp-operateur/) | ★★★★★ | 5 h | CCIE EI 1.5, Hors CCIE EI · opérateur (SPCOR) |
 | [3.21](3.21-netbox-source-de-verite/) | [NetBox, source de vérité du réseau](3.21-netbox-source-de-verite/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
+| [3.22](3.22-ansible-netbox/) | [Ansible piloté par NetBox](3.22-ansible-netbox/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
 <!-- labgen:catalog:end -->

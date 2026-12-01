@@ -1,0 +1,88 @@
+# Lab 3.21 - le reseau tel qu'il DOIT etre : donnees chargees dans NetBox par peupler_netbox.py
+# Ordre de creation impose par le modele de NetBox : organisation, puis types, puis equipements,
+# puis interfaces virtuelles, adressage, cables.
+
+sites:
+  - {name: Siege, slug: siege, description: "Siege de NetCorp"}
+  - {name: Agence 2, slug: agence-2}
+  - {name: Agence 3, slug: agence-3}
+
+fabricants:
+  - {name: Cisco, slug: cisco}
+
+plateformes:
+  # Le slug sert plus tard de network_os pour Ansible (lab 3.22)
+  - {name: Cisco IOS-XE, slug: cisco-ios, fabricant: cisco}
+
+roles:
+  - {name: Coeur, slug: coeur, color: "1565c0"}
+  - {name: Routeur d'agence, slug: routeur-agence, color: "2e7d32"}
+  - {name: Switch d'acces, slug: switch-acces, color: "ef6c00"}
+
+types:
+  - model: IOL-XE L3
+    slug: iol-xe-l3
+    fabricant: cisco
+    interfaces: [Ethernet0/0, Ethernet0/1, Ethernet0/2, Ethernet0/3]
+  - model: IOL-XE L2
+    slug: iol-xe-l2
+    fabricant: cisco
+    interfaces: [Ethernet0/0, Ethernet0/1, Ethernet0/2, Ethernet0/3]
+
+equipements:
+  - {name: R1, type: iol-xe-l3, role: coeur, site: siege, plateforme: cisco-ios}
+  - {name: R2, type: iol-xe-l3, role: routeur-agence, site: agence-2, plateforme: cisco-ios}
+  - {name: R3, type: iol-xe-l3, role: routeur-agence, site: agence-3, plateforme: cisco-ios}
+  - {name: SW1, type: iol-xe-l2, role: switch-acces, site: agence-3, plateforme: cisco-ios}
+
+vlans:
+  - {site: agence-3, vid: 10, name: UTILISATEURS}
+  - {site: agence-3, vid: 20, name: IMPRIMANTES}
+  - {site: agence-3, vid: 99, name: ADMINISTRATION}
+
+prefixes:
+  - {prefix: 10.0.99.0/24, description: "Administration (plateforme AUTO)", site: siege}
+  - {prefix: 10.255.0.0/24, description: "Loopbacks d'administration"}
+  - {prefix: 10.0.12.0/30, description: "Liaison R1 - R2"}
+  - {prefix: 10.0.13.0/30, description: "Liaison R1 - R3"}
+  - {prefix: 10.3.10.0/24, description: "Agence 3, utilisateurs", site: agence-3, vlan: 10}
+  - {prefix: 10.3.20.0/24, description: "Agence 3, imprimantes", site: agence-3, vlan: 20}
+  - {prefix: 10.3.99.0/24, description: "Agence 3, administration", site: agence-3, vlan: 99}
+
+# Interfaces : description et adresse ; les interfaces virtuelles (loopbacks, SVI,
+# sous-interfaces) sont creees par le script. "primaire: true" = adresse d'administration.
+interfaces:
+  R1:
+    Loopback0: {type: virtual, ip: 10.255.0.1/32, primaire: true}
+    Ethernet0/0: {description: "Station d'automatisation", ip: 10.0.99.254/24}
+    Ethernet0/1: {description: "Vers R2", ip: 10.0.12.1/30}
+    Ethernet0/2: {description: "Vers R3", ip: 10.0.13.1/30}
+  R2:
+    Loopback0: {type: virtual, ip: 10.255.0.2/32, primaire: true}
+    Ethernet0/0: {description: "Vers R1", ip: 10.0.12.2/30}
+  R3:
+    Loopback0: {type: virtual, ip: 10.255.0.3/32, primaire: true}
+    Ethernet0/0: {description: "Vers R1", ip: 10.0.13.2/30}
+    Ethernet0/1: {description: "VLAN 99 de l'agence 3", ip: 10.3.99.254/24}
+    Ethernet0/1.10: {type: virtual, parent: Ethernet0/1, description: "UTILISATEURS", ip: 10.3.10.254/24}
+    Ethernet0/1.20: {type: virtual, parent: Ethernet0/1, description: "IMPRIMANTES", ip: 10.3.20.254/24}
+  SW1:
+    Vlan99: {type: virtual, ip: 10.3.99.11/24, primaire: true}
+    Ethernet0/0: {description: "Vers R3", mode: tagged, untagged_vlan: 99, tagged_vlans: [10, 20]}
+    Ethernet0/1: {description: "PC31", mode: access, untagged_vlan: 10}
+    Ethernet0/2: {description: "PC32", mode: access, untagged_vlan: 20}
+
+cables:
+  - [R1, Ethernet0/1, R2, Ethernet0/0]
+  - [R1, Ethernet0/2, R3, Ethernet0/0]
+  - [R3, Ethernet0/1, SW1, Ethernet0/0]
+
+# Contexte de configuration commun : le standard NetCorp, applique a tous les equipements
+contexte_standard:
+  name: standard-netcorp
+  data:
+    domaine: netcorp.lab
+    ntp: [10.255.0.1]
+    syslog: [10.0.99.20]
+    administration: 10.0.99.0/24
+    banniere: "Acces reserve au personnel autorise de NetCorp."

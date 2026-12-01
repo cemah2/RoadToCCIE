@@ -1,0 +1,46 @@
+# Lab 3.22 - VLAN et ports des switchs, lus dans NetBox
+- name: VLAN des switchs d'acces
+  hosts: all
+  gather_facts: false
+  vars:
+    nb_vlans: "{{ query('netbox.netbox.nb_lookup', 'vlans', api_endpoint=nb_url, token=nb_token, api_filter='site=' ~ nb_site) }}"
+    nb_ports: "{{ query('netbox.netbox.nb_lookup', 'interfaces', api_endpoint=nb_url, token=nb_token,
+                  api_filter='device=' ~ inventory_hostname ~ ' type=1000base-t') }}"
+  tasks:
+    - name: Seulement les switchs d'acces (role NetBox)
+      when: nb_role == 'switch-acces'
+      block:
+        - name: VLAN du site
+          cisco.ios.ios_vlans:
+            config: "{{ nb_vlans | map(attribute='value') | map('ansible.utils.keep_keys', target=['vid', 'name'])
+                        | map('ansible.utils.replace_keys', target=[{'before': 'vid', 'after': 'vlan_id'}]) | list }}"
+            state: merged
+
+        - name: Ports d'acces
+          cisco.ios.ios_l2_interfaces:
+            config:
+              - name: "{{ item.value.name }}"
+                mode: access
+                access:
+                  vlan: "{{ item.value.untagged_vlan.vid }}"
+            state: merged
+          loop: "{{ nb_ports }}"
+          loop_control:
+            label: "{{ item.value.name }}"
+          when: (item.value.mode.value | default('')) == 'access'
+
+        - name: Ports en trunk
+          cisco.ios.ios_l2_interfaces:
+            config:
+              - name: "{{ item.value.name }}"
+                mode: trunk
+                trunk:
+                  encapsulation: dot1q
+                  native_vlan: "{{ item.value.untagged_vlan.vid }}"
+                  allowed_vlans: "{{ ([item.value.untagged_vlan.vid] + (item.value.tagged_vlans | map(attribute='vid') | list))
+                                     | sort | map('string') | list }}"
+            state: merged
+          loop: "{{ nb_ports }}"
+          loop_control:
+            label: "{{ item.value.name }}"
+          when: (item.value.mode.value | default('')) == 'tagged'

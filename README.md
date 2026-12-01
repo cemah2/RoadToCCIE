@@ -19,7 +19,7 @@ Objectif : devenir un ingénieur réseau opérationnel. Les certifications Cisco
 | [Tome 0 · Fondations](tome-0-fondations/) | EVE-NG, CLI IOS-XE, Wireshark, Linux | Prérequis | 4 / 4 |
 | [Tome 1 · CCNA](tome-1-ccna/) | Commutation, routage, services IP, sécurité, automatisation | CCNA 200-301 v2.0 | 24 / 24 |
 | [Tome 2 · CCNP Enterprise](tome-2-ccnp/) | OSPF, EIGRP, BGP, VPN, QoS, multicast, ISE, automatisation | ENCOR v1.2 + ENARSI | 42 / 42 |
-| [Tome 3 · CCIE et au-delà](tome-3-ccie/) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 21 / 27 |
+| [Tome 3 · CCIE et au-delà](tome-3-ccie/) | FortiGate, ASA, data center VXLAN, SD-WAN, MPLS, supervision | CCIE EI v1.1 | 22 / 27 |
 | [Tome 4 · Objectif CCIE](docs/roadmap.md#tome-4--objectif-ccie) | Approfondissements, conception, dépannage, examens blancs | CCIE EI v1.1 | 0 / 21 |
 | [Parcours Métier](docs/roadmap.md#parcours-métier) | Documentation, changements, tickets, entretiens | — | 0 / 5 |
 | [Fil rouge NetCorp](fil-rouge-netcorp/) | 10 étapes de synthèse, notées sur 100 | Tous niveaux | 9 / 10 |
@@ -150,6 +150,7 @@ Le workbook est construit sur un serveur Xeon E-2378G (8 cœurs / 16 threads), 1
 | [3.19](tome-3-ccie/3.19-segment-routing-ti-lfa/) | [Segment Routing et TI-LFA sur le cœur de TransitNet](tome-3-ccie/3.19-segment-routing-ti-lfa/) | ★★★★★ | 4 h | Hors CCIE EI · opérateur (SPCOR), CCIE EI 3.1 |
 | [3.20](tome-3-ccie/3.20-bgp-operateur/) | [BGP opérateur : réflecteurs hiérarchiques, communautés et RPKI](tome-3-ccie/3.20-bgp-operateur/) | ★★★★★ | 5 h | CCIE EI 1.5, Hors CCIE EI · opérateur (SPCOR) |
 | [3.21](tome-3-ccie/3.21-netbox-source-de-verite/) | [NetBox, source de vérité du réseau](tome-3-ccie/3.21-netbox-source-de-verite/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
+| [3.22](tome-3-ccie/3.22-ansible-netbox/) | [Ansible piloté par NetBox](tome-3-ccie/3.22-ansible-netbox/) | ★★★★☆ | 4 h | ENCOR 6.7, Hors CCIE EI · automatisation (DEVCOR, ENAUTO) |
 | [NC.01](fil-rouge-netcorp/netcorp-01-premier-bureau/) | [NetCorp 01 : le premier bureau de Lyon](fil-rouge-netcorp/netcorp-01-premier-bureau/) | ★★★☆☆ | 4 h | CCNA 2.x, CCNA 1.7, CCNA 4.1, CCNA 4.3, CCNA 5.6 |
 | [NC.02](fil-rouge-netcorp/netcorp-02-la-croissance/) | [NetCorp 02 : la croissance](fil-rouge-netcorp/netcorp-02-la-croissance/) | ★★★★☆ | 6 h | CCNA 2.5, CCNA 3.3, CCNA 3.4, CCNA 1.4, CCNA 4.6, CCNA 4.7 |
 | [NC.03](fil-rouge-netcorp/netcorp-03-le-siege/) | [NetCorp 03 : le siège de Paris](fil-rouge-netcorp/netcorp-03-le-siege/) | ★★★★☆ | 8 h | ENCOR 3.2.b, ENCOR 3.3.c, ENCOR 1.1.a, ENCOR 4.4, ENARSI 1.10 |

@@ -1,0 +1,51 @@
+# Lab 3.22 - une demande de changement : le VLAN 30 VISITEURS a l'agence 3.
+# Ce playbook ne touche AUCUN equipement : il ecrit dans NetBox, la source de verite.
+- name: Enregistrer le VLAN 30 dans NetBox
+  hosts: localhost
+  gather_facts: false
+  vars:
+    nb: &nb
+      netbox_url: "{{ nb_url }}"
+      netbox_token: "{{ nb_token }}"
+  tasks:
+    - name: VLAN 30
+      netbox.netbox.netbox_vlan:
+        <<: *nb
+        data: {site: agence-3, vid: 30, name: VISITEURS, status: active}
+
+    - name: Prefixe
+      netbox.netbox.netbox_prefix:
+        <<: *nb
+        data:
+          prefix: 10.3.30.0/24
+          description: "Agence 3, visiteurs"
+          scope_type: dcim.site
+          scope: agence-3
+          vlan: {site: agence-3, vid: 30}
+          status: active
+
+    - name: Sous-interface de R3
+      netbox.netbox.netbox_device_interface:
+        <<: *nb
+        data:
+          device: R3
+          name: Ethernet0/1.30
+          type: virtual
+          parent_interface: {device: R3, name: Ethernet0/1}
+          description: VISITEURS
+
+    - name: Passerelle
+      netbox.netbox.netbox_ip_address:
+        <<: *nb
+        data:
+          address: 10.3.30.254/24
+          assigned_object: {device: R3, name: Ethernet0/1.30}
+          status: active
+
+    - name: Port de SW1 pour PC33, et VLAN 30 sur le trunk
+      netbox.netbox.netbox_device_interface:
+        <<: *nb
+        data: "{{ item }}"
+      loop:
+        - {device: SW1, name: Ethernet0/3, description: PC33, mode: access, untagged_vlan: {site: agence-3, vid: 30}}
+        - {device: SW1, name: Ethernet0/0, tagged_vlans: [{site: agence-3, vid: 10}, {site: agence-3, vid: 20}, {site: agence-3, vid: 30}]}

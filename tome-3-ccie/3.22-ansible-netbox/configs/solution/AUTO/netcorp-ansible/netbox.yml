@@ -1,0 +1,17 @@
+# Lab 3.22 - inventaire dynamique : les equipements actifs de NetBox
+# Le jeton est lu dans la variable d'environnement NETBOX_TOKEN (jamais dans ce fichier).
+plugin: netbox.netbox.nb_inventory
+api_endpoint: http://127.0.0.1:8000
+validate_certs: false
+query_filters:
+  - status: active
+group_by:
+  - sites
+  - device_roles
+  - platforms
+# Le contexte de configuration rendu de chaque equipement devient des variables d'hote
+config_context: true
+flatten_config_context: true
+# ansible_host vient de l'adresse principale ; la plateforme NetBox donne le systeme
+compose:
+  ansible_network_os: "'cisco.ios.ios' if (platforms | default(['']))[0] == 'cisco-ios' else 'inconnu'"

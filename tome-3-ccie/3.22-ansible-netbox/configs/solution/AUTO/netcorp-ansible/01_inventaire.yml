@@ -1,0 +1,12 @@
+# Lab 3.22 - ce qu'Ansible sait de chaque equipement, sans s'y connecter
+- name: Variables tirees de NetBox
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Afficher les donnees utiles
+      ansible.builtin.debug:
+        msg:
+          - "Adresse de connexion : {{ ansible_host }}"
+          - "Systeme : {{ ansible_network_os }}"
+          - "Site : {{ nb_site }} ; role : {{ nb_role }}"
+          - "NTP : {{ ntp | default('absent') }} ; Syslog : {{ syslog | default('absent') }}"

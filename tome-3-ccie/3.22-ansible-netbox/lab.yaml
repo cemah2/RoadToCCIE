@@ -1,0 +1,36 @@
+id: "3.22"
+title: "Ansible piloté par NetBox"
+short: "Ansible-NetBox"
+level: 4
+duration: "4 h"
+certifications: [ENCOR 6.7, "Hors CCIE EI · automatisation (DEVCOR, ENAUTO)"]
+networks:
+  INTERNET: {x: 120, y: 470, shape: cloud, eve_type: pnet0, label: "Cloud0"}
+nodes:
+  AUTO: {kind: linux-server, x: 120, y: 280, role: "Plateforme d'automatisation · NetBox, Ansible", label_pos: top, ram: 8192, cpu: 4}
+  R1: {kind: iol-l3, x: 380, y: 280, role: "Cœur · siège", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.1/32, desc: "Administration"}]}
+  R2: {kind: iol-l3, x: 640, y: 150, role: "Agence 2", label_pos: top, addresses: [{if: lo0, ipv4: 10.255.0.2/32, desc: "Administration"}]}
+  R3:
+    kind: iol-l3
+    x: 640
+    y: 410
+    role: "Agence 3"
+    label_pos: bottom
+    addresses:
+      - {if: lo0, ipv4: 10.255.0.3/32, desc: "Administration"}
+      - {if: e0/1.10, ipv4: 10.3.10.254/24, desc: "VLAN 10 UTILISATEURS"}
+      - {if: e0/1.20, ipv4: 10.3.20.254/24, desc: "VLAN 20 IMPRIMANTES"}
+      - {if: e0/1.30, ipv4: 10.3.30.254/24, desc: "VLAN 30 VISITEURS (déployé par Ansible)"}
+  SW1: {kind: iol-l2, x: 900, y: 410, role: "Switch de l'agence 3", label_pos: right, addresses: [{if: vl99, ipv4: 10.3.99.11/24, desc: "Administration"}]}
+  PC31: {kind: vpcs, x: 820, y: 560, role: "VLAN 10"}
+  PC32: {kind: vpcs, x: 990, y: 560, role: "VLAN 20"}
+  PC33: {kind: vpcs, x: 1140, y: 410, role: "VLAN 30 · 10.3.30.10"}
+links:
+  - {a: "AUTO:e1", b: "net:INTERNET", style: wan, label: "Internet (DHCP)"}
+  - {a: "AUTO:e0", b: "R1:e0/0", subnet: 10.0.99.0/24, a_ip: ".20", b_ip: ".254", label: "Administration"}
+  - {a: "R1:e0/1", b: "R2:e0/0", style: routed, subnet: 10.0.12.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R1:e0/2", b: "R3:e0/0", style: routed, subnet: 10.0.13.0/30, a_ip: ".1", b_ip: ".2"}
+  - {a: "R3:e0/1", b: "SW1:e0/0", subnet: 10.3.99.0/24, a_ip: ".254", label: "VLAN 99 (natif)"}
+  - {a: "PC31:eth0", b: "SW1:e0/1"}
+  - {a: "PC32:eth0", b: "SW1:e0/2"}
+  - {a: "PC33:eth0", b: "SW1:e0/3", subnet: 10.3.30.0/24, b_ip: ".10", show_subnet: false}

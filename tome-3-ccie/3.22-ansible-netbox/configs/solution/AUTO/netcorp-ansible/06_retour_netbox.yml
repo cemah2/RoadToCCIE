@@ -1,0 +1,31 @@
+# Lab 3.22 - ce que le reseau sait mieux que NetBox : numero de serie et version, enregistres dans NetBox
+- name: Faits du reseau vers NetBox
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Lire les faits
+      cisco.ios.ios_facts:
+        gather_subset: min
+
+    - name: Champ personnalise pour la version (une seule fois)
+      netbox.netbox.netbox_custom_field:
+        netbox_url: "{{ nb_url }}"
+        netbox_token: "{{ nb_token }}"
+        data:
+          name: version_logicielle
+          label: Version logicielle
+          type: text
+          object_types: [dcim.device]
+      delegate_to: localhost
+      run_once: true
+
+    - name: Enregistrer serie et version
+      netbox.netbox.netbox_device:
+        netbox_url: "{{ nb_url }}"
+        netbox_token: "{{ nb_token }}"
+        data:
+          name: "{{ inventory_hostname }}"
+          serial: "{{ ansible_net_serialnum | default('') }}"
+          custom_fields:
+            version_logicielle: "{{ ansible_net_version }}"
+      delegate_to: localhost
