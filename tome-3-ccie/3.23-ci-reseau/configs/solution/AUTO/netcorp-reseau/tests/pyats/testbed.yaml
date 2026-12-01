@@ -1,0 +1,26 @@
+# Lab 3.23 - banc de test pyATS (le mot de passe vient de la variable NETCORP_PASS)
+testbed:
+  name: netcorp
+  credentials:
+    default:
+      username: admin
+      password: "%ENV{NETCORP_PASS}"
+devices:
+  R1: &routeur
+    os: iosxe
+    type: router
+    connections:
+      cli:
+        protocol: ssh
+        ip: 10.255.0.1
+        ssh_options: -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+  R2:
+    <<: *routeur
+    connections: {cli: {protocol: ssh, ip: 10.255.0.2, ssh_options: -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null}}
+  R3:
+    <<: *routeur
+    connections: {cli: {protocol: ssh, ip: 10.255.0.3, ssh_options: -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null}}
+  SW1:
+    os: iosxe
+    type: switch
+    connections: {cli: {protocol: ssh, ip: 10.3.99.11, ssh_options: -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null}}

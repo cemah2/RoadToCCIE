@@ -1,0 +1,8 @@
+# Lab 3.23 - regles de style YAML du depot
+extends: default
+rules:
+  line-length: {max: 160}
+  document-start: disable
+  truthy: {allowed-values: ["true", "false", "yes", "no"], check-keys: false}
+  comments: {min-spaces-from-content: 1}
+  indentation: {spaces: 2, indent-sequences: consistent}

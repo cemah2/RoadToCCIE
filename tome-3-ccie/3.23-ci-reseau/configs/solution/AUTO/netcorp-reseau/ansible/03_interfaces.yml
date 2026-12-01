@@ -1,0 +1,43 @@
+# Lab 3.23 (projet du lab 3.22) - descriptions et adresses des interfaces, lues dans NetBox
+- name: Interfaces depuis NetBox
+  hosts: all
+  gather_facts: false
+  vars:
+    nb_interfaces: "{{ query('netbox.netbox.nb_lookup', 'interfaces', api_endpoint=nb_url, token=nb_token,
+                       api_filter='device=' ~ inventory_hostname) }}"
+    nb_adresses: "{{ query('netbox.netbox.nb_lookup', 'ip-addresses', api_endpoint=nb_url, token=nb_token,
+                     api_filter='device=' ~ inventory_hostname) }}"
+  tasks:
+    - name: Descriptions voulues
+      ansible.builtin.set_fact:
+        descriptions: >-
+          {{ nb_interfaces | map(attribute='value') | selectattr('description')
+             | map('ansible.utils.keep_keys', target=['name', 'description']) | list }}
+
+    - name: Adresses voulues
+      ansible.builtin.set_fact:
+        adresses: >-
+          {{ adresses | default([]) + [{'name': item.value.assigned_object.name,
+                                        'ipv4': [{'address': item.value.address}]}] }}
+      loop: "{{ nb_adresses }}"
+      loop_control:
+        label: "{{ item.value.address }}"
+
+    - name: Sous-interfaces 802.1Q (encapsulation tiree du nom)
+      cisco.ios.ios_config:
+        parents: "interface {{ item.value.name }}"
+        lines: ["encapsulation dot1Q {{ item.value.name.split('.')[1] }}"]
+      loop: "{{ nb_interfaces }}"
+      loop_control:
+        label: "{{ item.value.name }}"
+      when: "'.' in item.value.name"
+
+    - name: Descriptions
+      cisco.ios.ios_interfaces:
+        config: "{{ descriptions }}"
+        state: merged
+
+    - name: Adresses IPv4
+      cisco.ios.ios_l3_interfaces:
+        config: "{{ adresses | default([]) }}"
+        state: merged

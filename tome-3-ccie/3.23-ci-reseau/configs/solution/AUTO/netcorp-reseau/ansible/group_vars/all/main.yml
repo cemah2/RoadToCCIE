@@ -1,0 +1,15 @@
+# Lab 3.23 (projet du lab 3.22) - connexion aux equipements ; tout le reste vient de NetBox
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_cli_ssh_type: paramiko
+ansible_user: admin
+ansible_password: "{{ vault_mot_de_passe }}"
+
+# Acces a NetBox pour les recherches (nb_lookup) et les mises a jour (modules netbox.netbox)
+nb_url: http://127.0.0.1:8000
+nb_token: "{{ lookup('ansible.builtin.env', 'NETBOX_TOKEN') }}"
+
+# L'equipement tel que NetBox le decrit (evalue a la demande) : site et role par leur slug
+nb_equipement: "{{ query('netbox.netbox.nb_lookup', 'devices', api_endpoint=nb_url, token=nb_token,
+                  api_filter='name=' ~ inventory_hostname) | first }}"
+nb_site: "{{ nb_equipement.value.site.slug }}"
+nb_role: "{{ nb_equipement.value.role.slug }}"

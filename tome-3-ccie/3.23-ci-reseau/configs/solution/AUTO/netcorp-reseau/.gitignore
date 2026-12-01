@@ -1,0 +1,8 @@
+# Secrets et fichiers produits : jamais dans le depot
+ansible/group_vars/all/vault.yml
+ansible/configs-generees/*.cfg
+avant/
+apres/
+differences/
+__pycache__/
+.pytest_cache/

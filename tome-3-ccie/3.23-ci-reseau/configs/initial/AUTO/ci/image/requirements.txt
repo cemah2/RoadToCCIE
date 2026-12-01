@@ -1,0 +1,9 @@
+ansible-core
+ansible-pylibssh
+paramiko
+netaddr
+pynetbox
+yamllint
+pybatfish
+pytest
+pyats[library]

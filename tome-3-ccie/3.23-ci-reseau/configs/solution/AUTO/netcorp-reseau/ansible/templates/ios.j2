@@ -1,0 +1,76 @@
+{# Lab 3.23 (projet du lab 3.22) - configuration IOS d'un equipement de NetCorp, entierement tiree de NetBox #}
+! Genere par Ansible depuis NetBox - ne pas modifier a la main
+hostname {{ inventory_hostname }}
+!
+no ip domain lookup
+ip domain name {{ domaine }}
+! Comptes locaux : geres hors de NetBox (coffre-fort), jamais dans les fichiers generes
+!
+{% if nb_role == 'switch-acces' %}
+{% for v in nb_vlans | sort(attribute='vid') %}
+vlan {{ v.vid }}
+ name {{ v.name }}
+!
+{% endfor %}
+{% endif %}
+{% for i in nb_interfaces | sort(attribute='name') %}
+{%   set ips = nb_adresses | selectattr('assigned_object.id', 'equalto', i.id) | list %}
+interface {{ i.name }}
+{%   if i.description %}
+ description {{ i.description }}
+{%   endif %}
+{%   if '.' in i.name %}
+ encapsulation dot1Q {{ i.name.split('.')[1] }}
+{%   endif %}
+{%   if i.mode and i.mode.value == 'access' %}
+ switchport access vlan {{ i.untagged_vlan.vid }}
+ switchport mode access
+{%   elif i.mode and i.mode.value == 'tagged' %}
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan {{ i.untagged_vlan.vid }}
+ switchport trunk allowed vlan {{ ([i.untagged_vlan.vid] + (i.tagged_vlans | map(attribute='vid') | list)) | sort | join(',') }}
+ switchport mode trunk
+{%   endif %}
+{%   for ip in ips %}
+ ip address {{ ip.address | ansible.utils.ipaddr('address') }} {{ ip.address | ansible.utils.ipaddr('netmask') }}
+{%   endfor %}
+{%   if not ips and not i.mode and i.type.value != 'virtual' and not i.description %}
+ shutdown
+{%   else %}
+ no shutdown
+{%   endif %}
+!
+{% endfor %}
+{% if nb_role == 'switch-acces' %}
+ip default-gateway {{ (nb_adresses | first).address | ansible.utils.ipaddr('network') | ansible.utils.ipmath(254) }}
+{% else %}
+router ospf 1
+ router-id {{ ansible_host }}
+ network 10.0.0.0 0.255.255.255 area 0
+{% endif %}
+!
+ip access-list standard MGMT-ACCESS
+ permit {{ administration | ansible.utils.ipaddr('network') }} {{ administration | ansible.utils.ipaddr('hostmask') }}
+!
+ip ssh version 2
+banner login ^
+{{ banniere }}
+^
+service password-encryption
+service timestamps log datetime msec localtime
+{% for s in ntp if s != ansible_host %}
+ntp server {{ s }}
+{% endfor %}
+{% for s in syslog %}
+logging host {{ s }}
+{% endfor %}
+!
+line con 0
+ exec-timeout 0 0
+ logging synchronous
+line vty 0 4
+ access-class MGMT-ACCESS in
+ login local
+ transport input ssh
+!
+end

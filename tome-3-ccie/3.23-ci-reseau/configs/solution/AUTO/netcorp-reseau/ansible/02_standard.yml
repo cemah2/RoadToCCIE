@@ -1,0 +1,32 @@
+# Lab 3.23 (projet du lab 3.22) - le standard NetCorp, a partir des contextes de configuration de NetBox
+- name: Standard NetCorp
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Domaine
+      cisco.ios.ios_config:
+        lines: ["ip domain name {{ domaine }}"]
+
+    - name: Horodatage des journaux (tache 10 du lab 3.23)
+      cisco.ios.ios_config:
+        lines: ["service timestamps log datetime msec localtime"]
+
+    - name: Serveurs NTP (sauf pour le serveur NTP lui-meme)
+      cisco.ios.ios_config:
+        lines: "{{ ntp | map('regex_replace', '^', 'ntp server ') | list }}"
+      when: ansible_host not in ntp
+
+    - name: Serveurs de journaux
+      cisco.ios.ios_config:
+        lines: "{{ syslog | map('regex_replace', '^', 'logging host ') | list }}"
+
+    - name: Banniere
+      cisco.ios.ios_banner:
+        banner: login
+        text: "{{ banniere }}"
+        state: present
+
+    - name: Acces d'administration
+      cisco.ios.ios_config:
+        parents: ip access-list standard MGMT-ACCESS
+        lines: ["permit {{ administration | ansible.utils.ipaddr('network') }} {{ administration | ansible.utils.ipaddr('hostmask') }}"]

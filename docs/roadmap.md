@@ -138,7 +138,7 @@ Les numéros de blueprint renvoient au **CCNA 200-301 v2.0**, au **CCNP ENCOR 35
 | **Automatisation et supervision** | | |
 | 3.21 | NetBox, source de vérité du réseau | ✅ |
 | 3.22 | Ansible piloté par NetBox | ✅ |
-| 3.23 | Intégration continue réseau : Git, pyATS, Batfish | ⏳ |
+| 3.23 | Intégration continue réseau : Git, Batfish et pyATS | ✅ |
 | 3.24 | Télémétrie : gNMI, Telegraf, InfluxDB, Grafana | ⏳ |
 | 3.25 | Programmabilité avancée : NETCONF et RESTCONF à l'échelle | ⏳ |
 | 3.26 | Supervision : Zabbix ou LibreNMS, Syslog centralisé | ⏳ |

@@ -1,0 +1,43 @@
+# Lab 3.23 - plateforme d'integration continue sur AUTO : Gitea (depot et Actions), runner, Batfish
+#   cd ~/ci && docker compose up -d gitea batfish
+#   (puis, avec le jeton d'enregistrement du runner dans .env : docker compose up -d runner)
+services:
+  gitea:
+    image: gitea/gitea:latest
+    restart: unless-stopped
+    environment:
+      - GITEA__server__ROOT_URL=http://10.0.99.20:3000/
+      - GITEA__server__SSH_PORT=2222
+      - GITEA__actions__ENABLED=true
+      - GITEA__security__INSTALL_LOCK=false
+    ports:
+      - "3000:3000"
+      - "2222:22"
+    volumes:
+      - gitea:/data
+
+  runner:
+    image: gitea/act_runner:latest
+    restart: unless-stopped
+    depends_on: [gitea]
+    environment:
+      - GITEA_INSTANCE_URL=http://10.0.99.20:3000
+      - GITEA_RUNNER_REGISTRATION_TOKEN=${RUNNER_TOKEN}
+      - GITEA_RUNNER_NAME=auto
+      - GITEA_RUNNER_LABELS=netcorp-ci:docker://netcorp-ci:latest
+      - CONFIG_FILE=/config.yaml
+    volumes:
+      - ./runner-config.yaml:/config.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - runner:/data
+
+  batfish:
+    image: batfish/batfish:latest
+    restart: unless-stopped
+    ports:
+      - "9996:9996"
+      - "9997:9997"
+
+volumes:
+  gitea: {}
+  runner: {}

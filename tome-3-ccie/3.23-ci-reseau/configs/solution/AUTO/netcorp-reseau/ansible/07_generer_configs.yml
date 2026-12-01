@@ -1,0 +1,18 @@
+# Lab 3.23 (projet du lab 3.22) - generer la configuration complete de chaque equipement a partir de NetBox
+#   (sans s'y connecter) ; ces fichiers servent au lab 3.23 (analyse par Batfish)
+- name: Configurations generees
+  hosts: all
+  gather_facts: false
+  vars:
+    nb_interfaces: "{{ query('netbox.netbox.nb_lookup', 'interfaces', api_endpoint=nb_url, token=nb_token,
+                       api_filter='device=' ~ inventory_hostname) | map(attribute='value') | list }}"
+    nb_adresses: "{{ query('netbox.netbox.nb_lookup', 'ip-addresses', api_endpoint=nb_url, token=nb_token,
+                     api_filter='device=' ~ inventory_hostname) | map(attribute='value') | list }}"
+    nb_vlans: "{{ query('netbox.netbox.nb_lookup', 'vlans', api_endpoint=nb_url, token=nb_token,
+                  api_filter='site=' ~ nb_site) | map(attribute='value') | list }}"
+  tasks:
+    - name: Rendre le gabarit
+      ansible.builtin.template:
+        src: templates/ios.j2
+        dest: "configs-generees/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost

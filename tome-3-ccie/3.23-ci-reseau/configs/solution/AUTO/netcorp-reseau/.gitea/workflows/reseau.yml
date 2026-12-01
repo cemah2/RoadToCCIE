@@ -1,0 +1,68 @@
+# Lab 3.23 - chaine d'integration et de deploiement du reseau NetCorp
+#   demande de fusion : controles et analyse (rien n'est deploye)
+#   fusion sur main   : controles, puis deploiement et verification
+name: Reseau NetCorp
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  NETBOX_TOKEN: ${{ secrets.NETBOX_TOKEN }}
+  NETCORP_PASS: ${{ secrets.NETCORP_PASS }}
+  ANSIBLE_FORCE_COLOR: "1"
+
+jobs:
+  verifier:
+    runs-on: netcorp-ci
+    steps:
+      - name: Recuperer le code
+        run: |
+          git init -q .
+          git remote add origin "${{ gitea.server_url }}/${{ gitea.repository }}.git"
+          git -c http.extraHeader="Authorization: token ${{ gitea.token }}" fetch -q --depth 1 origin "${{ gitea.sha }}"
+          git checkout -q FETCH_HEAD
+
+      - name: Style et syntaxe
+        run: |
+          yamllint -s .
+          cd ansible
+          for p in 02_standard.yml 03_interfaces.yml 04_vlans.yml 07_generer_configs.yml; do
+            ansible-playbook --syntax-check "$p"
+          done
+
+      - name: Generer les configurations depuis NetBox
+        run: |
+          printf 'vault_mot_de_passe: "%s"\n' "$NETCORP_PASS" > ansible/group_vars/all/vault.yml
+          cd ansible && ansible-playbook 07_generer_configs.yml
+
+      - name: Analyser les configurations avec Batfish
+        run: pytest -v tests/batfish
+
+  deployer:
+    if: gitea.event_name == 'push'
+    needs: verifier
+    runs-on: netcorp-ci
+    steps:
+      - name: Recuperer le code
+        run: |
+          git init -q .
+          git remote add origin "${{ gitea.server_url }}/${{ gitea.repository }}.git"
+          git -c http.extraHeader="Authorization: token ${{ gitea.token }}" fetch -q --depth 1 origin "${{ gitea.sha }}"
+          git checkout -q FETCH_HEAD
+          printf 'vault_mot_de_passe: "%s"\n' "$NETCORP_PASS" > ansible/group_vars/all/vault.yml
+
+      - name: Photographier le reseau avant
+        run: pyats learn interface ospf --testbed-file tests/pyats/testbed.yaml --output avant
+
+      - name: Deployer
+        run: cd ansible && ansible-playbook 02_standard.yml 03_interfaces.yml 04_vlans.yml --diff
+
+      - name: Verifier
+        run: python3 tests/pyats/verifier.py
+
+      - name: Photographier le reseau apres et comparer
+        run: |
+          pyats learn interface ospf --testbed-file tests/pyats/testbed.yaml --output apres
+          pyats diff avant apres --output differences || true
+          find differences -name 'diff_*' -exec cat {} \; || true

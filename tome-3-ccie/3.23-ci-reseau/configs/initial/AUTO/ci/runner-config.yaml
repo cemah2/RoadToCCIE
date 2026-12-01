@@ -1,0 +1,11 @@
+# Lab 3.23 - configuration du runner : les taches tournent dans l'image locale netcorp-ci,
+# sur le reseau de l'hote (acces a NetBox, a Batfish, a Gitea et aux equipements du lab)
+log:
+  level: info
+runner:
+  capacity: 1
+  timeout: 1h
+container:
+  network: host
+  force_pull: false
+  privileged: false
