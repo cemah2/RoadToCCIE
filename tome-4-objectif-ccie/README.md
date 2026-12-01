@@ -15,12 +15,14 @@ La note est globale, avec un seuil minimal dans chaque module.
 
 1. **Approfondissements (4.01 à 4.10)** : une technologie à la fois, avec ses interactions et ses pièges. Chaque lab s'ouvre sur un état initial qui fonctionne mal, puis demande des modifications sous contraintes. Fais-les sans regarder la solution, avec un chronomètre.
 2. **Conception (4.11 à 4.14)** : des études de cas sur papier (4.11, 4.14) et des opérations réelles sans coupure (4.12, 4.13). Rédige tes réponses avant de lire la solution : la justification compte autant que le choix.
-3. **Dépannage (4.15 à 4.17)** : trois sessions de dix pannes sur la même topologie de type CCIE, à résoudre en deux heures chacune.
-4. **Examens blancs (4.18 à 4.21)** : un module 1 complet, deux parties de module 2, puis l'examen complet de huit heures.
+3. **Dépannage (4.15 à 4.17)** : trois sessions de dix pannes sur la même topologie de type CCIE, **Helios**, à résoudre en deux heures chacune.
+4. **Examens blancs (4.18 à 4.21)** : un module 1 complet, deux parties de module 2 sur Helios, puis l'examen complet de huit heures.
+
+Helios, l'entreprise des labs 4.15 à 4.21, est décrite une fois pour toutes dans [la description d'Helios](helios.md) : sites, plan d'adressage, conception couche par couche. Son architecture est celle que l'[atelier de conception 4.11](4.11-atelier-conception/) fait dessiner.
 
 Règles générales, sauf mention contraire dans l'énoncé : pas de route statique, pas de route par défaut ajoutée à la main, pas de modification des équipements marqués « hors périmètre », et tout ce qui est demandé doit survivre à un rechargement (`write memory`).
 
-Budget : les approfondissements tiennent en 4 à 8 Go de RAM (routeurs et switchs IOL) ; la topologie des sessions de dépannage et des examens blancs demande environ 12 Go.
+Budget : les approfondissements tiennent en 3 à 6 Go de RAM (routeurs et switchs IOL) ; la topologie Helios (dépannage et examens blancs) demande environ 9,5 Go. Les labs 4.11, 4.14 et 4.18 sont des études sur papier.
 
 ## Labs disponibles
 
